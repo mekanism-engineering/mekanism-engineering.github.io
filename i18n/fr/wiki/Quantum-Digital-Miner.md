@@ -1,4 +1,4 @@
-<!-- source: e95a27fd819a8e19819e5019f5812ea513a5669e -->
+<!-- source: 8c3b8093fa4e6a8c57639065829216d22f588de4 -->
 # Quantum Digital Miner
 
 > Évolution de fin de jeu du Mineur digital : mêmes filtres et réglages, rayon jusqu'à 128, vitesse de minage octuplée,
@@ -14,7 +14,7 @@
 | Taille | Emprise de 3 × 3 sur 2 blocs de haut (bloc principal + 17 blocs d'encombrement, même emprise que le Mineur digital de Mekanism) |
 | Énergie | Suit la formule du Mineur digital de Mekanism (`usage.digitalMiner`, `storage.digitalMiner`) × `quantum_miner.energyMultiplier` (4,0 par défaut) : 4 000 J/t et 200 000 J de stockage sans mise à niveau, davantage selon les Mises à niveau de la vitesse et énergétiques, le rayon et la plage de hauteur |
 | Mises à niveau | Vitesse, Énergie, Ancrage, Générateur de Roche (les mises à niveau du Mineur digital de Mekanism) |
-| Configuration des faces | Non : c'est l'une des trois seules machines du mod sans l'écran de configuration des faces de Mekanism (les autres sont la Petrogenic Synthesis Plant et le Contrôleur de réseau quantique) ; le flux d'objets suit la disposition fixe des ports décrite plus bas, basculée entre Locale, Quantique et QIO depuis la colonne Liaison quantique |
+| Configuration des faces | Non : comme la Petrogenic Synthesis Plant, le Contrôleur de réseau quantique et le Quantum Digital Time Overclocker, elle n'a pas l'écran de configuration des faces de Mekanism ; le flux d'objets suit la disposition fixe des ports décrite plus bas, basculée entre Locale, Quantique et QIO depuis la colonne Liaison quantique |
 
 ## Ce qu'il fait
 
@@ -37,7 +37,7 @@ de minage, et mêmes Mises à niveau de la vitesse, énergétique, d'ancrage et 
   son propre chunk et le chunk en cours de minage restent chargés, et la recherche peut charger brièvement des chunks proches.
   Sans elle, un chunk non chargé dans le rayon est traité comme vide.
 
-Sa face avant porte un écran en direct : un état (`SEARCHING`, `MINING`, un `WARNING` orangé dès que le minage est bloqué
+Sa face avant porte un écran en direct : un état (`RECHERCHE`, `MINAGE`, une `ALERTE` orangée dès que le minage est bloqué
 pendant trois rafraîchissements de suite : un seul tick bloqué n'est pas une panne, puisqu'une machine à pleine vitesse vide sa
 réserve d'énergie à chaque tick), le pourcentage de la zone déjà miné, les blocs restants et une barre de cases pleines et vides.
 L'écran s'éteint quand la machine est arrêtée et garde sa dernière image une fois la zone terminée.
@@ -131,7 +131,7 @@ Au-delà de huit à la fois, les suivantes sont regroupées dans une seule notif
 
 ### Filtres rapides et listes de filtres enregistrées
 
-La fenêtre **Nouveau filtre** commence par deux raccourcis, et seule la liste des filtres change : le rayon, la hauteur, le Toucher de soie et tous
+La fenêtre **Nouveau filtre** commence par trois raccourcis, et seule la liste des filtres change : le rayon, la hauteur, le Toucher de soie et tous
 les autres réglages restent tels quels.
 
 - **Filtres rapides** : un court catalogue de tags de minerais. Le fer, l'or, le charbon et la redstone sont toujours proposés ; le cuivre, le lapis, le diamant,
@@ -146,6 +146,8 @@ les autres réglages restent tels quels.
   fenêtre indique « Personnel · ce monde » ou « Personnel · ce serveur ») : jusqu'à 32 listes de 128 filtres, noms de 24 caractères au plus.
   Une liste illisible est conservée mais pas appliquée (« Illisible ») ; une liste qui a besoin d'un tag ou d'un mod absent indique
   « Tag ou mod absent ».
+- **Chercher** (depuis la 1.4.0) : ouvre une recherche parmi les blocs, les tags de blocs et les mods, et ajoute le résultat comme
+  un filtre Mekanism ordinaire.
 
 ## Automatisation
 

@@ -31,6 +31,12 @@ Le plan tourne avec le contrôleur par quarts de tour et n'est jamais inversé e
 environ une fois par seconde et ne charge jamais de chunk pour le faire.
 :::
 
+:::tip[Laisser une machine la construire]
+Depuis la 1.4.0, le [Precision Multiblock Constructor](../../precision-multiblock-constructor/) peut construire la
+raffinerie à votre place : choisir Quantum Ore Refinery dans son écran Config, mettre les blocs dans sa Réserve et
+appuyer sur Démarrer.
+:::
+
 ## 2. Lui fournir de l'énergie et du minerai
 
 1. Amener de l'**énergie** à un port d'énergie (Joules ou Forge Energy, depuis un câble ou un bloc d'énergie).

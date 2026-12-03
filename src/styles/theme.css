@@ -696,6 +696,15 @@ starlight-lang-select select { width: 8.4rem; }
   .me-news-body > :last-child { margin-bottom: 1.15rem; align-self: end; }
   .me-news-body > .me-btn { justify-self: start; }
 }
+/* a wide card (the Constructor): its own row, picture on the left, text on the right */
+@media (min-width: 48rem) {
+  .me-news-card.wide { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .me-news-card.wide .me-news-visual { border-bottom: 0; border-right: 1px solid var(--me-t-line); aspect-ratio: auto; min-height: 100%; }
+  .me-news-card.wide .me-news-body { display: flex; }
+  .me-news-card.wide .me-news-body > *, .me-news-card.wide .me-news-body > h3 { margin-inline: 0; }
+  .me-news-card.wide .me-news-body > .me-eyebrow { padding-top: 0; }
+  .me-news-card.wide .me-news-body > :last-child { margin-bottom: 0; align-self: auto; }
+}
 .me-news-also { margin-top: 1rem; display: grid; gap: 0.8rem; }
 @media (min-width: 48rem) { .me-news-also { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .me-news-also > div { background: var(--me-f-card); border: 1px solid var(--me-t-line); border-radius: 16px; padding: 0.9rem 1rem; }

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 Le [Quantum Digital Miner](../../quantum-digital-miner/) est le successeur de fin de jeu du Mineur digital :
-les mêmes filtres et réglages, un rayon jusqu'à 128 blocs et une vitesse de minage multipliée par quatre (deux réglages
+les mêmes filtres et réglages, un rayon jusqu'à 128 blocs et une vitesse de minage multipliée par huit (deux réglages
 du serveur). Le [Digital Miner Companion](../../digital-miner-companion/) est la télécommande qui l'accompagne.
 
 ## 1. Fabriquer et placer le mineur
@@ -16,7 +16,9 @@ du serveur). Le [Digital Miner Companion](../../digital-miner-companion/) est la
 2. Le placer et l'alimenter : par ses propres ports, ou par une fréquence quantique (étape 3).
 3. Faire un clic droit dessus, puis cliquer sur **Configuration** (ou Maj + clic droit sur la machine) : régler le rayon,
    la plage de Y, les filtres, le Toucher de soie, l'Éjection automatique et le Tirage automatique, ainsi que le mode
-   inversé, avec le même écran et les mêmes règles que le Mineur digital.
+   inversé, avec le même écran et les mêmes règles que le Mineur digital. La fenêtre **Nouveau filtre** ajoute des
+   filtres rapides de minerais, des listes de filtres enregistrées et, depuis la 1.4.0, une ligne **Chercher** parmi les
+   blocs, les tags de blocs et les mods.
 
 ## 2. Récupérer ce qu'il mine
 
@@ -57,7 +59,7 @@ Une fois sa zone entièrement minée, un Quantum Digital Miner peut se déplacer
 - **Manuel** : placée devant le joueur, au-delà d'une marge de sécurité de 1 à 8 blocs (3 par défaut).
 
 Le déplacement coûte 80 MJ par défaut, prélevés sur la **batterie du Companion lui-même** : le recharger d'abord dans
-n'importe quel chargeur ou cube d'énergie de Mekanism. Le mineur atterrit sur une plateforme de pierre libre de 5 × 5.
+n'importe quel chargeur ou cube énergétique de Mekanism. Le mineur atterrit sur une plateforme de pierre libre de 5 × 5.
 
 ## Ensuite
 

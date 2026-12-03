@@ -38,6 +38,9 @@ la fréquence. Se tenir dessus : chaque objet porté qui stocke de l'énergie et
 
 - Le [Quantum Digital Miner](../../quantum-digital-miner/) peut prendre son **Énergie** sur une fréquence quantique,
   choisie dans sa colonne Liaison quantique.
+- La [Quantum Digital Pump](../../quantum-digital-pump/) et le
+  [Quantum Digital Time Overclocker](../../quantum-digital-time-overclocker/) (1.4.0) peuvent aussi puiser leur énergie
+  dans une fréquence quantique, choisie sur leur carte Énergie.
 - Le module quantique de la [Quantum Ore Refinery](../../quantum-ore-refinery/) envoie ses lingots vers une
   fréquence quantique ou QIO.
 

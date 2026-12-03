@@ -104,7 +104,7 @@ est au choix** dans le cadre de ces règles :
 - **Ports d'entrée** (`IP`, cinq ou plus) : un Configurateur fait passer chacun par **Objets** (affiché en rouge), **Fluides** (violet) et
   **Gaz** (jaune). Voir [Automatisation](Quantum-Ore-Refinery.md#automation).
 - **Module quantique** : un au plus, et seulement dans l'une de ces deux cases. Il prend la place du Port de sortie (la structure n'a alors pas de Port de sortie et
-  envoie ses produits vers une fréquence Quantum ou un QIO) ou la case au-dessus (`QM`) ; dans toute autre case, il n'est pas compté. S'il y a aussi un Port de sortie, le port
+  envoie ses produits vers une fréquence Quantum ou un QIO) ou la case au-dessus (`QM`) ; dans toute autre case, il n'est pas compté et l'écran du contrôleur le signale (la structure ne se forme pas tant qu'il n'est pas déplacé), et un second module est refusé de la même façon. S'il y a aussi un Port de sortie, le port
   sert de tampon de secours : ce que le module ne peut pas contenir sort par le port.
 - Un port appartient à une seule raffinerie.
 

@@ -36,6 +36,9 @@ the frequency. Stand on it: every item you carry that holds energy and is not fu
 
 - The [Quantum Digital Miner](../../quantum-digital-miner/) can take its **Energy** from a Quantum
   frequency, chosen in its Quantum link column.
+- The [Quantum Digital Pump](../../quantum-digital-pump/) and the
+  [Quantum Digital Time Overclocker](../../quantum-digital-time-overclocker/) (1.4.0) can draw their energy from a
+  Quantum frequency too, chosen on their Energy card.
 - The [Quantum Ore Refinery](../../quantum-ore-refinery/)'s Quantum Module sends its ingots to a
   Quantum or QIO frequency.
 

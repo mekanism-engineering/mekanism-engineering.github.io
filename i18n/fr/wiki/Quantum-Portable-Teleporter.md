@@ -27,7 +27,7 @@ fait sauter le joueur de trois façons, choisies avec les boutons en haut de l'�
   sûr (ou déplace l'arrivée vers l'endroit sûr le plus proche) et montre l'arrivée réelle avant tout paiement. Coûte 50 % de
   la batterie pleine.
 - **Aléatoire** : « Chercher » un endroit sûr quelque part entre 1 000 et 8 000 blocs dans la dimension actuelle.
-  Les endroits manifestement mauvais (océan, vide) sont écartés sans rien charger ; seul le tronçon prometteur trouvé est
+  Les endroits manifestement mauvais (océan, vide) sont écartés sans rien charger ; seul le chunk prometteur trouvé est
   chargé, brièvement, pour confirmer qu'il est sûr. La recherche est gratuite : seul le saut lui-même coûte de l'énergie, 25 % de la batterie
   pleine.
 
@@ -93,7 +93,7 @@ et déjà réglé pour gagner une étape.
 - **Radar** (à gauche) : le joueur au centre, le nord en haut, des anneaux gradués en blocs ; un point vert est une destination confirmée ou
   sélectionnée, un point ambre une destination par coordonnées pas encore vérifiée, un point rouge un essai aléatoire rejeté.
 - **Panneau** (au milieu), selon le mode :
-  - **Teleporter** : filtres Publique / Confiance / Privé sur la liste des fréquences de Téléporteur du joueur, chacune suivie de
+  - **Teleporter** : filtres Public / Confiance / Privé sur la liste des fréquences de Téléporteur du joueur, chacune suivie de
     « prêt » ou « inactif » ; en choisir une la sélectionne exactement comme la liste de fréquences de Mekanism. Sous la liste :
     l'arrivée et « le Teleporter actif le plus proche », ou la raison du refus.
   - **Coordonnées** : un bouton de dimension qui ouvre une liste déroulante des dimensions (cinq lignes, une barre de défilement et
@@ -137,7 +137,7 @@ Section `quantum_teleporter` de `mekanismengineering-server.toml` :
 | `randomTries` | 8 | 1–32 | Endroits essayés par une recherche aléatoire avant d'abandonner, sans coût ; une recherche relancée avant la fin de son temps de recharge reprend avec les essais déjà utilisés. |
 | `searchCooldownTicks` | 160 | 0–12 000 | Ticks entre deux recherches aléatoires. |
 | `jumpCooldownTicks` | 20 | 0–12 000 | Ticks après un saut avant que le même joueur puisse sauter à nouveau. |
-| `maxConcurrentChecks` | 2 | 1–64 | Tronçons de destination que tout le serveur peut charger en même temps pour les vérifications. |
+| `maxConcurrentChecks` | 2 | 1–64 | Chunks de destination que tout le serveur peut charger en même temps pour les vérifications. |
 | `destinationHoldTicks` | 200 | 20–1 200 | Ticks pendant lesquels une destination vérifiée reste chargée, en attendant le saut. |
 | `blockedDimensions` | aucune | – | Dimensions vers ou depuis lesquelles le téléporteur ne saute jamais, sous forme d'ids (par ex. `minecraft:the_end`). |
 | `allowCoordinates` | true | – | Désactivé, l'onglet « Coordonnées » est grisé et refuse toute vérification et tout saut, sans coût. |

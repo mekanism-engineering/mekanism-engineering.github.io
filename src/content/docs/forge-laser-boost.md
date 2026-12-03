@@ -3,20 +3,17 @@ title: "Laser boost"
 description: "Aim a Mekanism Laser at the back of a forge and it slowly warms up: up to twice as fast, for no extra energy, as long as the beam never stops."
 sidebar:
   order: 3
-  badge:
-    text: New
-    variant: tip
 machine:
   id: "forge_laser_boost"
   family: "Crafting"
   quantum: false
   structure: false
   model: "alloy_forge"
-  isNew: true
 ---
 
 Every [Alloy Forge](/alloy-forge/) and [Circuit Forge](/circuit-forge/), and every one of their factories, can be sped up
-with Mekanism's own lasers. The view above shows it: pick a beam and watch the forge warm up.
+with Mekanism's own lasers. Since 1.4.0 the Radiant and Exoversal Forges take a laser on their back face too, when their
+add-on is installed. The view above shows it: pick a beam and watch the forge warm up.
 
 ## Where the beam goes
 

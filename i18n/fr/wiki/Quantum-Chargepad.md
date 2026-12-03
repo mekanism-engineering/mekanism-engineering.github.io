@@ -1,4 +1,4 @@
-<!-- source: a49849dfd92f85108dc0f30e6dfb71b9f25e68cf -->
+<!-- source: 352cc98aad59bb1f06a9931bd7476910428ffa2f -->
 # Quantum Chargepad
 
 > La Plaque de rechargement de Mekanism au rythme de l'endgame : il suffit de monter dessus pour que tous les objets à énergie portés se rechargent en même temps, avec l'énergie d'un câble ou d'une fréquence quantique.
@@ -12,7 +12,7 @@
 | Taille | 1 bloc, une plaque d'un pixel sur laquelle on marche |
 | Énergie | 1 000 000 000 J (400 000 000 FE) stockés ; donne à chaque joueur jusqu'à 256 000 000 J (102 400 000 FE) par tick (`quantum_chargepad.energyStorage` / `transferRate`) |
 | Améliorations | Aucune, comme la Plaque de rechargement de Mekanism |
-| Configuration des faces | Oui (Mekanism), énergie seulement : entrée à l'arrière et par-dessous par défaut ; en mode quantum, aucune face ne prend d'énergie |
+| Configuration des faces | Non : l'énergie n'entre que par l'arrière et par-dessous, faces fixes ; en mode quantum, aucune face ne prend d'énergie |
 
 ## Ce qu'il fait
 
@@ -61,7 +61,7 @@ UXU
 - **P** : Plaque de rechargement (Mekanism), ×1
 - **X** : Cube d'énergie ultime, ×1
 
-Résultat : 1 Quantum Chargepad. L'énergie stockée dans la Plaque de rechargement et dans le Cube d'énergie passe dans la nouvelle plaque.
+Résultat : 1 Quantum Chargepad. L'énergie stockée dans la Plaque de rechargement et dans le Cube d'énergie ultime passe dans la nouvelle plaque.
 
 ## Premiers pas
 
@@ -69,7 +69,7 @@ Résultat : 1 Quantum Chargepad. L'énergie stockée dans la Plaque de rechargem
 2. **Mode local :** amener l'énergie à l'arrière ou par-dessous (un câble, la face de sortie d'un Cube d'énergie, un Récepteur
    d'énergie quantique). **Mode quantum :** faire un clic droit sur la plaque, appuyer sur **Quantum**, puis choisir une fréquence avec l'onglet de gauche.
 3. Marcher sur la plaque : tout ce qui n'est pas plein commence à se recharger en même temps.
-4. Utiliser un Configurateur pour faire entrer l'énergie par d'autres faces (mode local).
+4. Les faces d'énergie sont fixes : l'arrière et le dessous (mode local).
 
 ## L'interface
 
@@ -90,13 +90,13 @@ Faire un clic droit sur la plaque pour ouvrir son écran. Il est volontairement 
 
 Son propriétaire, son mode de sécurité et son mode sont conservés dans l'objet. La **fréquence ne l'est pas** : une plaque posée démarre
 toujours déliée, ainsi une plaque cassée ou copiée par quelqu'un d'autre ne peut jamais puiser dans le réseau privé de l'ancien propriétaire. Une Carte
-de configuration ne lie la plaque qu'à une fréquence qui existe encore. En mode local, l'énergie stockée et les réglages des faces sont conservés
+de configuration ne lie la plaque qu'à une fréquence qui existe encore. En mode local, l'énergie stockée est conservée
 comme avant.
 
 ## Automatisation
 
-Ses faces d'énergie se configurent comme sur toute machine de Mekanism (énergie seulement), et ne comptent qu'en mode local. La casser conserve son
-énergie et ses réglages de faces dans l'objet, et la plaque lâche son objet quand elle est minée à la pioche en mode Survie.
+Ses faces d'énergie sont fixes (l'arrière et le dessous) et ne comptent qu'en mode local. La casser conserve son
+énergie dans l'objet, et la plaque lâche son objet quand elle est minée à la pioche en mode Survie.
 
 ## Configuration
 

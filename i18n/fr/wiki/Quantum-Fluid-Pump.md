@@ -1,4 +1,4 @@
-<!-- source: e92df09a0eace53a02af337151624f31408aae5c -->
+<!-- source: 7508ea4a00bc9ee5752e5d359ebbac998579fac0 -->
 # Industrial Fluid Pump
 
 > Une seule pompe endgame de 3 × 3 × 3 au lieu d'une centaine de Pompes électriques.
@@ -24,9 +24,12 @@ comme n'importe quel fluide de Mekanism, jusqu'au réservoir de la pompe.
 - **L'eau** coule sans fin : la source reste en place, exactement comme avec la Pompe électrique de Mekanism.
 - **L'eau lourde** s'obtient en pompant de l'eau avec une Mise à niveau du filtre installée (la mise à niveau de Mekanism, une au maximum) :
   la pompe donne la quantité d'eau lourde par seau de Mekanism (10 mB), réduite par une part configurée.
+- **L'énergie** est payée à chaque tick où la pompe travaille quand elle prélève des sources (lave et autres fluides), en proportion du débit. Une source d'un fluide qui n'a pas de seau est laissée en place.
+- Pour vider toute une zone sans tuyau, voir la [Quantum Digital Pump](Quantum-Digital-Pump.md).
 - **La lave** est normalement consommée : chaque bloc source prélevé modifie réellement le monde, donc la pompe limite le nombre
   de sources prises en un tick et en cherche d'autres dans un rayon autour de l'aspiration.
-- **La lave gardée par le Stabilisateur de source** reste en place au lieu d'être consommée, et ne s'épuise jamais.
+- **La lave gardée par le Stabilisateur de source** reste en place au lieu d'être consommée, et ne s'épuise jamais. Depuis
+  la 1.4.0, le Stabilisateur garde de la même façon n'importe quel autre fluide.
 - **Les fluides d'autres mods** (tout fluide qu'un seau peut ramasser, y compris la Soul Lava) sont traités comme la lave : leurs blocs
   sources sont consommés, cherchés et limités de la même façon. Un Tuyau mécanique ne peut contenir que de l'eau ou de la lave, donc ces
   fluides amorcent la pompe autrement : une source du fluide doit toucher une face libre du **dernier tuyau** de la ligne d'aspiration.
@@ -63,7 +66,7 @@ détruit ni copié dans la pompe.
 ![Stabilisateur de source](images/source_stabilizer_upgrade.png)
 
 Se place dans l'emplacement Stabilisateur de source de la pompe (clic droit accroupi sur la pompe, l'objet en main) : les sources de lave restent
-en place pendant que la pompe les puise, contre davantage d'énergie.
+en place pendant que la pompe les puise, contre davantage d'énergie. Depuis la 1.4.0, il garde n'importe quel fluide, pas seulement la lave, à un prix propre à chaque fluide (voir la configuration plus bas) : eau x1, eau lourde x2, lave x4, tout autre fluide x5 par défaut.
 
 ![Recette du Stabilisateur de source](images/source_stabilizer_upgrade-recipe.png)
 
@@ -92,7 +95,7 @@ Résultat : 1 Stabilisateur de source.
    son propre réservoir puis affiche « Sortie bloquée ».
 6. Ouvrir l'écran pour lire ses lignes. Faire un clic droit accroupi sur n'importe lequel des 27 blocs de la pompe avec une Mise à niveau de la vitesse,
    énergétique, du filtre, de l'étouffement ou d'ancrage en main pour l'installer ; faire de même avec un Stabilisateur de source pour garder
-   les sources de lave au lieu de les consommer.
+   les sources (de lave ou, depuis la 1.4.0, de tout autre fluide) au lieu de les consommer.
 
 ## L'interface
 
@@ -121,7 +124,7 @@ La pompe dit toujours pourquoi elle ne déplace pas de fluide, elle n'attend jam
 | Entrée | Entrée : OK | Une aspiration, une source et un fluide accepté sont trouvés ; ce qui arrête la pompe ensuite figure sur la quatrième ligne. |
 | Entrée | Entrée : recherche | Recherche d'un réseau de tuyaux d'aspiration et d'une source valide. |
 | Entrée | Entrée : aucune aspiration | Aucune prise n'est réglée en aspiration, ou aucun tuyau n'y est branché. |
-| Entrée | Entrée : zone déchargée | Un tuyau de la ligne d'aspiration se trouve dans un tronçon déchargé. |
+| Entrée | Entrée : zone déchargée | Un tuyau de la ligne d'aspiration se trouve dans un chunk non chargé. |
 | Entrée | Entrée : source absente | La source utilisée par la pompe a disparu, ou il n'y a plus de source de lave (ou d'un autre fluide) dans le rayon de recherche. |
 | Entrée | Entrée : fluide incompatible | Le débit de ce fluide est réglé à zéro sur le serveur. |
 | Entrée | Entrée : réseau partagé | L'aspiration et l'une des sorties de la pompe partagent le même réseau de tuyaux. |
@@ -151,7 +154,7 @@ Section `quantum_fluid_pump` de `mekanismengineering-server.toml` :
 |---|---|---|---|
 | `baseRate` | 16 000 | 1–10 000 000 | Eau fournie par tick sans Mise à niveau de la vitesse, en mB/t. |
 | `lavaShare` | 0,75 | 0,0–1,0 | Part du débit d'eau appliquée à la lave consommée et aux autres fluides consommés. |
-| `stabilizedLavaShare` | 0,75 | 0,0–1,0 | Part du débit d'eau appliquée à la lave gardée par le Stabilisateur de source. |
+| `stabilizedLavaShare` | 0,75 | 0,0–1,0 | Part du débit d'eau appliquée à tout fluide autre que l'eau gardé par le Stabilisateur de source (la lave, et depuis la 1.4.0 les autres fluides). |
 | `heavyWaterShare` | 0,75 | 0,0–1,0 | Multiplie la règle d'eau lourde par seau de Mekanism pour la Mise à niveau du filtre. |
 | `maxSourcesPerTick` | 16 | 1–64 | Nombre maximal de blocs sources de lave (ou d'un autre fluide) que la pompe peut prendre au monde en un tick. |
 | `sourceRadius` | 32 | 4–64 | Rayon autour de l'aspiration, en blocs, dans lequel les sources consommées sont cherchées. |
@@ -159,15 +162,18 @@ Section `quantum_fluid_pump` de `mekanismengineering-server.toml` :
 | `energyUsage` | 32 000 J/t | 0–max | Énergie consommée par tick de travail sans amélioration. |
 | `energyStorage` | 16 000 000 J | 1–max | Énergie stockée sans Mise à niveau énergétique. |
 | `stabilizerEnergyMultiplier` | 4,0 | 1,0–64,0 | Multiplie la consommation d'énergie tant que le Stabilisateur de source garde une source de lave. |
+| `stabilizerOtherFluidsMultiplier` | 5,0 | 1,0–1 000,0 | Le même multiplicateur pour tout fluide autre que l'eau, l'eau lourde et la lave. |
+| `stabilizerFluids` | `minecraft:water=1`, `mekanism:heavy_water=2` | liste | Un `fluid_id=multiplicateur` par entrée (par exemple `allthemodium:soul_lava=8`) ; une entrée l'emporte sur les deux multiplicateurs ci-dessus. La liste noire des fluides passe toujours en premier. |
 | `tankCapacity` | 2 000 000 mB | 1 000–max | Capacité du réservoir de la pompe. |
+| `digitalPumpCapacity` | 1 000 000 mB | 1 000–max | Ce que la [Quantum Digital Pump](Quantum-Digital-Pump.md) stocke au total, tous les fluides dans la même capacité (1 000 seaux) ; elle s'arrête quand le total est atteint. Une nouvelle valeur s'applique quand le chunk de la pompe se recharge ; une valeur plus petite retire alors le surplus. |
 | `intakeMaxPipes` | 2 048 | 1–65 536 | Plus grand réseau de tuyaux d'aspiration que la pompe parcourt. |
 | `intakePipesPerTick` | 64 | 1–4 096 | Tuyaux du réseau d'aspiration parcourus en un tick. |
 | `intakeRecheckTicks` | 20 | 1–1 200 | Ticks entre deux vérifications que l'aspiration est toujours en place. |
 | `fluidloggedPipeIntake` | true | n/a | Autorise un Tuyau mécanique immergé (ou rempli au seau) à amorcer la pompe avec de l'eau ou de la lave. |
 | `otherFluids` | true | n/a | Pompe les fluides autres que l'eau et la lave : une source qui touche une face libre du dernier tuyau amorce la pompe, et ses sources sont prélevées comme celles de la lave. À `false`, la pompe ne gère que l'eau et la lave. |
+| `stabilizedLavaEnergyPerMb` | 50,0 J | 0,0–1 000 000,0 | Énergie minimale coûtée par chaque mB de fluide gardé par le Stabilisateur, quelles que soient les Mises à niveau énergétiques. |
 
-La configuration serveur a aussi une section `[fluids]` : `fluidBlacklist` (une liste d'identifiants de fluides, vide par défaut) nomme les fluides que le mod ne prélève jamais dans le monde, eau et lave comprises. Elle s'applique pour l'instant à cette pompe.
-| `stabilizedLavaEnergyPerMb` | 50,0 J | 0,0–1 000 000,0 | Énergie minimale coûtée par chaque mB de lave gardée par le Stabilisateur, quelles que soient les Mises à niveau énergétiques. |
+La configuration serveur a aussi une section `[fluids]` : `fluidBlacklist` (une liste d'identifiants de fluides, vide par défaut) nomme les fluides que le mod ne prélève jamais dans le monde, eau et lave comprises. Elle s'applique à cette pompe et à la [Quantum Digital Pump](Quantum-Digital-Pump.md).
 
 ## Astuces et dépannage
 

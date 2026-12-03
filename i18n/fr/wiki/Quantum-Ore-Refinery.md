@@ -1,4 +1,4 @@
-<!-- source: 468e2c22a01953c9dd20c25179f935824e191c77 -->
+<!-- source: bb88543561cb3772a58d491ba2d2d720597c9135 -->
 # Quantum Ore Refinery
 
 > Toute la chaîne de traitement du minerai de Mekanism dans un seul multibloc : du minerai en entrée, jusqu'à cinq lingots par minerai en sortie.
@@ -12,7 +12,7 @@
 | Taille | 10 × 4 × 3 blocs, 92 blocs obligatoires (voir [Structure et pièces](Quantum-Ore-Refinery-Structure.md)) |
 | Énergie | La consommation par tick de la Chambre d'enrichissement, lue dans la configuration de Mekanism (`usage.enrichmentChamber`, 50 J/t par défaut) ; une réserve au moins assez grande pour une pile de 64 recettes de minerai (640 000 J par défaut) |
 | Améliorations | Aucune |
-| Configuration des faces | Pas de configuration des faces Mekanism : les blocs de port de la structure (huit sur le plan) s'en chargent. Les ports d'entrée passent entre objets, fluides et gaz avec un Configurateur |
+| Configuration des faces | Pas de configuration des faces Mekanism : les blocs de port de la structure (sept sur le plan) s'en chargent. Les ports d'entrée passent entre objets, fluides et gaz avec un Configurateur |
 
 ## Ce qu'elle fait
 
@@ -39,7 +39,7 @@ laissés de côté restent fermés pour ce minerai, même un niveau du milieu (x
 contrôleur indique « Pas de recette ici ».
 
 Ce que la raffinerie accepte comme minerai est tout objet du tag `mekanismengineering:refinery_ores` (les minerais, les métaux bruts et les
-blocs de métal brut de fer, d'or, de cuivre, d'osmium, d'étain, de plomb et d'uranium) ou des tags communs des minerais, des matières brutes
+blocs de métal brut de fer, d'or, de cuivre, d'osmium, d'étain, de plomb, d'uranium, d'argent et de naquadah) ou des tags communs des minerais, des matières brutes
 et des blocs bruts (`c:ores/*`, `c:raw_materials/*`, `c:storage_blocks/raw_*` ; `forge:` en 1.20.1), à condition que la Chambre
 d'enrichissement de Mekanism ait une recette pour l'objet. Un datapack étend `refinery_ores` ; retirer un minerai de `refinery_ores` ne
 l'écarte plus de la raffinerie quand il figure aussi dans l'un des tags communs. Un minerai n'est écarté que si aucune recette de la
@@ -72,7 +72,7 @@ La machine a deux commandes, toutes deux sur l'écran Accueil :
 
 ## Vitesse et accélérateurs
 
-- **x1** traite une pile entière de jusqu'à 64 minerais **en un tick**.
+- **x1** traite une pile entière, jusqu'à 64 minerais, **en un tick**.
 - **x5** prend **200 ticks (10 secondes)** par travail sans accélérateur. Chacune des **huit places d'accélérateur** de la structure
   qui contient un Accélérateur de raffinerie de minerai raccourcit le travail ; avec les huit, il prend **4 ticks**. Plus un niveau donne de lingots,
   plus il est long : **x4 prend les trois quarts du temps de x5, x3 la moitié, x2 un quart** (50 ticks, 2,5 secondes, sans accélérateur ; 1 tick avec huit) :
@@ -112,6 +112,8 @@ chaque recette. En bref :
    contrôleur indique quel bloc est faux ou manquant, et où (« Formation impossible, bloc attendu : ... en (x, y, z) »).
 5. Quand le dernier bloc est posé, de la poudre de redstone court le long des arêtes de la structure, comme sur un multibloc de Mekanism (l'effet
    suit le réglage de Mekanism ; s'il est désactivé, un message « Multibloc formé » s'affiche à la place).
+
+Depuis la 1.4.0, le [Precision Multiblock Constructor](Precision-Multiblock-Constructor.md) peut aussi construire toute la structure à la place du joueur.
 
 Un port appartient à **une seule** raffinerie : un port déjà pris par un autre contrôleur empêche la seconde structure de se former
 (« le port en (x, y, z) sert déjà une autre Quantum Ore Refinery »).
@@ -167,17 +169,17 @@ niveau que ce stock rend possible (« Requis dès le x3 », ...), en rouge tant 
 ### Statistiques
 
 - **Production** : minerais traités par minute et lingots produits par minute, un graphique des lingots par minute sur les cinq dernières
-  minutes (non sauvegardé avec le monde), le **multiplicateur max** atteignable en ce moment, la **consommation**, et le nombre
+  minutes (non sauvegardé avec le monde), le **meilleur niveau possible** en ce moment, la **consommation**, et le nombre
   d'**accélérateurs** sur huit.
 - **Multiplicateurs** : un tableau des cinq niveaux face aux quatre stocks. Un stock que le niveau demande mais qui manque dans les réservoirs pour le
-  minerai en cours est encadré de rouge. Chaque niveau indique **Sélectionné**, **Disponible**, **En attente** (une ressource manque), **Fermé** (le minerai en cours n'a pas de recette à
+  minerai en cours est encadré de rouge. Chaque niveau indique **En cours**, **Disponible**, **En attente** (une ressource manque), **Fermé** (le minerai en cours n'a pas de recette à
   ce niveau), **Au max** (le plafond est plus bas) ou **Indisponible** (cette version ne fournit pas ce niveau).
 
 ## Le module quantique
 
 
 Le **Module quantique de raffinerie de minerai** est un bloc facultatif de la structure, au bout côté sortie, sur la rangée du milieu du deuxième étage,
-directement au-dessus de la place du Port de sortie, ou à cette place à la place du port (la structure se forme avec ou sans lui). Avec le module en place et une fréquence choisie sur son écran, les
+directement au-dessus de la place du Port de sortie, ou à la place de ce port lui-même (la structure se forme avec ou sans lui). Dans toute autre case, la structure ne se forme pas et l'écran du contrôleur le signale. Avec le module en place et une fréquence choisie sur son écran, les
 lingots vont dans le **tampon de 64 piles** du module au lieu des emplacements de sortie, et toutes les demi-secondes le tampon est envoyé
 vers la destination :
 
@@ -186,7 +188,7 @@ vers la destination :
 - **QIO** : une fréquence QIO, vers le stockage du réseau.
 
 L'écran du module propose le choix **Quantum | QIO**, la liste des fréquences utilisables et l'état de la destination
-(« Connecté », « Choisir une fréquence », « Aucune fréquence disponible »), avec le tampon (« Tampon x / 64 »). Quand la destination est
+(« Connecté », « Fréquence à choisir », « Aucune fréquence disponible »), avec le tampon (« Tampon x / 64 »). Quand la destination est
 pleine, absente ou supprimée, les lingots attendent dans le tampon (« Destination pleine », « Produits gardés dans le tampon ») ; rien n'est
 perdu, et ils repartent dès qu'il y a de la place. Un tampon plein empêche la machine de terminer ses travaux, exactement comme une sortie pleine.
 Sans le module, ou sans fréquence, les lingots repartent par le port de sortie, et ce que le tampon contient encore
@@ -238,7 +240,7 @@ d'enrichissement de Mekanism ; les recettes suivent celles de Mekanism.
 | Attend le x*N* | Les réservoirs ne couvrent pas encore le niveau que la machine attend : le niveau plafond avec Toujours actif sur OFF, le x2 avec Toujours actif sur ON. |
 | Pas de recette ici | Toujours actif est sur OFF et le niveau plafond en est un pour lequel le minerai en cours n'a pas de recette ; rien ne tourne et rien n'est prélevé. Cliquer sur un niveau que le minerai a, ou mettre Toujours actif sur ON. |
 | Manque d'énergie | Le travail ne peut pas payer l'énergie de ce tick ; il garde ce qu'il a payé et reprend quand l'énergie arrive. |
-| Attend ressources | Un travail terminé manque des produits chimiques de son niveau ; rien n'a été prélevé. |
+| Attend des ressources | Un travail terminé manque des produits chimiques de son niveau ; rien n'a été prélevé. |
 | Sortie pleine | Les produits ne rentrent pas ; le travail attend et réessaie toutes les demi-secondes. |
 | En marche à x*N* | Travaille au niveau *N*. |
 

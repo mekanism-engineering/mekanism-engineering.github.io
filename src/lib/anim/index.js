@@ -19,6 +19,9 @@ const MODULES = {
   precision_upgrade_controller: () => import('./upgrade-controller.js'),
   ultimate_quantum_energy_receiver: () => import('./receiver.js'),
   basic_time_overclocker: () => import('./overclocker.js'),
+  quantum_digital_pump: () => import('./qdp.js'),
+  quantum_digital_time_overclocker: () => import('./qdto.js'),
+  precision_multiblock_constructor: () => import('./constructor.js'),
   // a view about one thing around a block, on a page of its own: block id:focus
   'alloy_forge:laser': () => import('./forge-laser.js'),
 };

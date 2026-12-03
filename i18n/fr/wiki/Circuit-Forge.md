@@ -1,4 +1,4 @@
-<!-- source: d2fcc409f896dd257f46f7f4d3a6ef8532e88438 -->
+<!-- source: 09678c3b74137c78ed1cb78ba5c4936883bc502f -->
 # Circuit Forge
 
 > Fabrique les quatre circuits de contrôle de Mekanism à partir de lingots d'osmium, de redstone et des trois alliages, et garde les alliages en réserve dans la machine. Existe en quatre usines de 3, 5, 7 et 9 lignes.
@@ -111,7 +111,7 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 
 ## L'interface
 
-- **Bande d'état** (en haut) : « Inactif », « En marche », ou ce qui ne va pas (pas assez d'énergie, un ingrédient manquant, sortie pleine).
+- **Bande d'état** (en haut) : « Inactif », « En marche », ou ce qui ne va pas (pas assez d'énergie, un ingrédient manquant, sortie pleine, ou, en rouge, « Désactivé par le serveur » quand le réglage `circuit_forge.enabled` est coupé).
 - **Rangée Choix** : des boutons pour le circuit à fabriquer.
 - **Cellules orange et barres de réserve** : la cellule de redstone et les trois cellules d'alliage, avec la quantité en réserve (« En réserve : n / 64 »).
 - **Lignes** : un emplacement d'entrée, une flèche de progression et un emplacement de sortie pour chaque ligne.
@@ -121,8 +121,12 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 
 ## Automatisation
 
-Par défaut, les cellules orange sont à gauche, l'entrée sur le dessus, la sortie à droite et en dessous, et l'énergie à
-l'arrière. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Les circuits terminés sont éjectés par les faces de sortie.
+Par défaut, la face jaune (Extra, celle des cellules orange) est à gauche, l'entrée sur le dessus, la sortie à droite et en dessous, et
+l'énergie à l'arrière. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Les circuits terminés sont éjectés par
+les faces de sortie.
+
+Depuis la 1.4.0, la configuration des faces a aussi une face **Entrée / Sortie** (violette) : un seul tuyau ou un seul transporteur alimente la forge et la vide. Les objets vont dans les emplacements
+d'entrée, les produits sortent des emplacements de sortie, et chaque emplacement refuse toujours ce qu'il doit refuser.
 
 Casser la machine donne un objet qui garde ses objets, ses réserves d'alliages, son énergie et ses améliorations ; casser une usine fait de même.
 Une recette en cours de fabrication à ce moment-là est perdue.
@@ -133,6 +137,7 @@ Section `circuit_forge` de `mekanismengineering-server.toml` (voir [Configuratio
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
+| `enabled` | true | true / false | Interrupteur général de la Circuit Forge et de ses quatre usines. Coupé, ils sont masqués dans JEI, EMI et l'onglet créatif, leurs recettes de fabrication sont retirées (au démarrage du serveur et à chaque `/reload`) et les blocs déjà posés ne font plus rien et indiquent que le serveur les a coupés. Ceux qu'un joueur possède déjà restent dans son inventaire. Les Radiant et Exoversal Forges continuent de fonctionner, mais leurs premières recettes utilisent ces usines : on ne peut donc plus les fabriquer en survie tant que l'interrupteur est coupé. |
 | `energyUsage` | 100 J/t | 0 à max | Énergie consommée par tick pendant que la Circuit Forge travaille. Une usine consomme cette valeur pour chaque ligne. |
 | `energyStorage` | 80 000 J | 1 à max | Énergie que stocke la Circuit Forge. Une usine en stocke la moitié par ligne, et jamais moins qu'un tick de sa consommation. |
 

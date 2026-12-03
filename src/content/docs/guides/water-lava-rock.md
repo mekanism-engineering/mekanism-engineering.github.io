@@ -16,8 +16,14 @@ through the far end of a Mekanism Mechanical Pipe network.
 3. Feed the back face with energy, and connect a pipe or tank to the output face (right by default).
 
 Water flows without end. Lava sources are consumed, unless you install a **Source Stabilizer Upgrade** (shift +
-right-click the pump with it): then lava stays in place and never runs out, for four times the energy. With a Filter Upgrade, pumping water gives
-heavy water.
+right-click the pump with it): then lava stays in place and never runs out, for four times the energy. Since 1.4.0 the
+Stabilizer keeps any fluid in place, not only lava (fluids of other mods cost five times the energy by default). With a
+Filter Upgrade, pumping water gives heavy water.
+
+:::tip[A whole lake at once]
+The [Quantum Digital Pump](../../quantum-digital-pump/) (1.4.0) needs no pipe in the fluid: it takes every source in a
+cube around itself, radius up to 32, into one tank. The sources it takes do not come back, even in an ocean.
+:::
 
 ## 2. Make rock: the Petrogenic Synthesizer
 

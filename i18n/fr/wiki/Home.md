@@ -1,4 +1,4 @@
-<!-- source: a9f36e2b5b8a0f88aa4709806b88c8eb5c62b00d -->
+<!-- source: 36b312274b9152e20a3c6326eca64526e238bd96 -->
 # Mekanism: Engineering
 
 > Des outils d'ingénierie pour les usines Mekanism : minage à distance, raffinage du minerai sur toute la chaîne, distribution précise des objets, améliorations d'usine, pompage de fluides à grande échelle, synthèse de roches, forge d'alliages et de circuits, et suraccélération des machines.
@@ -24,7 +24,7 @@ Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder 
 
 La prise en charge de [JEI, EMI, Jade et WTHIT](JEI-Jade-WTHIT.md) est **facultative** elle aussi : si l'un d'eux est installé, l'addon y ajoute ses recettes et ses affichages ; sans eux, rien ne change.
 
-Notes de version : les [notes de la 1.3.1](../releases/1.3.1.md) listent ce qui a changé dans la version actuelle, et les [notes de la 1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
+Notes de version : les [notes de la 1.4.0](../releases/1.4.0.md) listent ce qui a changé dans la version actuelle, et les [notes de la 1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
 
 ## Ce qu'il ajoute
 
@@ -54,6 +54,7 @@ Notes de version : les [notes de la 1.3.1](../releases/1.3.1.md) listent ce qui 
 
 ### Fluides et roches
 
+- **[Quantum Digital Pump](Quantum-Digital-Pump.md)** *(Ajoutée en 1.4.0)* : une pompe sans tuyau dans le fluide, qui prend toutes les sources d'une zone autour d'elle (rayon de 10 au départ, jusqu'à 32) dans un stock commun de 1 000 seaux pour 8 fluides au plus.
 - **[Industrial Fluid Pump](Quantum-Fluid-Pump.md)** : une pompe de fin de jeu de 3 × 3 × 3, alimentée par un réseau de Tuyaux mécaniques, qui pompe de l'eau sans fin, de la lave, et de l'eau lourde avec une Mise à niveau du filtre.
 - **[Petrogenic Synthesizer](Petrogenic-Synthesizer.md)** : fabrique de la pierre, de l'obsidienne, du basalte, du granite et d'autres roches à partir d'eau et de lave, un produit à la fois.
 - **[Petrogenic Synthesis Plant](Petrogenic-Synthesis-Plant.md)** : fait tourner huit lignes de synthèse à la fois ; ses modules Hydro Condenser Upgrade et Magma Synthesizer Upgrade peuvent produire sa propre eau et sa propre lave à partir d'énergie.
@@ -62,10 +63,13 @@ Notes de version : les [notes de la 1.3.1](../releases/1.3.1.md) listent ce qui 
 
 - **[Alloy Forge](Alloy-Forge.md)** *(Ajoutée en 1.3)* : un Infuseur métallurgique renforcé pour les alliages : un lingot de cuivre devient un alliage infusé, puis renforcé, puis atomique dans une seule machine, avec trois réservoirs à remplir. Quatre usines font tourner 3, 5, 7 ou 9 lignes.
 - **[Circuit Forge](Circuit-Forge.md)** *(Ajoutée en 1.3)* : fabrique les quatre circuits de contrôle de Mekanism à partir de lingots d'osmium, de redstone et des trois alliages, et garde les alliages en réserve dans la machine. Quatre usines font tourner 3, 5, 7 ou 9 lignes.
+- **[Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md)** *(Ajouté en 1.4.0)* : le Time Overclocker pour toute une zone : il accélère chaque machine, générateur et plante d'un cube autour de lui, jusqu'à 18 blocs de chaque côté.
+- **Radiant Forge et Exoversal Forge** *(Ajoutées en 1.4.0)* : deux forges pour les alliages au-dessus de l'atomique, la première pour Mekanism Extras, la seconde pour Evolved Mekanism ; chacune n'existe que si son add-on est installé.
 - **[Basic Time Overclocker](Time-Overclocker.md)** *(Ajouté en 1.3)* : le poser à côté d'une machine, et la machine tourne seize fois plus vite (jusqu'à 1 024 fois avec le palier Supraquantum), contre de l'énergie.
 
 ### Logistique d'usine
 
+- **[Precision Multiblock Constructor](Precision-Multiblock-Constructor.md)** *(Ajouté en 1.4.0)* : construit un multibloc de Mekanism à votre place, couche par couche à partir du sol, avec un hologramme de la structure ; il ne casse jamais un bloc.
 - **[Precision Logistical Distributor](Precision-Logistical-Distributor.md)** : répartit les objets de son tampon vers ses faces de sortie, en parts exactes, équilibrées ou pondérées.
 - **[Contrôleur d'améliorations de précision](Precision-Upgrade-Controller.md)** : contient les améliorations Mekanism de toute une usine et les installe dans les machines qui l'entourent.
 

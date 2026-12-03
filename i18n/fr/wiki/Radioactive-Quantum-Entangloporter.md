@@ -1,4 +1,4 @@
-<!-- source: 8a3dea53245044a6bb66b52167fae629a74701f3 -->
+<!-- source: 876157c29198959a79f7d4eafea0360cfb2c8371 -->
 # Quantum Entangloporter radioactif
 
 > Le transport quantique blindé des produits chimiques radioactifs : ses propres fréquences, son propre tampon, sa propre énergie.
@@ -12,7 +12,7 @@
 | Taille | 1 bloc |
 | Énergie | Sa propre réserve de 1 000 000 J, qui paie les transferts ; jusqu'à 10 000 000 J avec 8 Mises à niveau énergétiques au multiplicateur d'amélioration par défaut de Mekanism |
 | Améliorations | Mise à niveau énergétique (emplacement standard de Mekanism, dans l'onglet des améliorations en haut à droite) |
-| Configuration des faces | Oui (Mekanism), faces de produits chimiques |
+| Configuration des faces | Oui (Mekanism), faces de produits chimiques et d'énergie (énergie sur toutes les faces par défaut) |
 
 ## Ce qu'il fait
 
@@ -22,9 +22,10 @@ déchets passent jamais par un Entangloporteur ordinaire. Tout le reste (objets,
 travail de l'Entangloporteur quantique de Mekanism.
 
 - **Les fréquences radioactives** forment une famille à part, distincte des fréquences d'inventaire de Mekanism : aucun autre
-  Entangloporter, Receiver ou Controller ne les utilise. Elles fonctionnent comme les fréquences de Mekanism : **Publique**,
+  Entangloporteur, Récepteur ni Contrôleur ne les utilise. Elles fonctionnent comme les fréquences de Mekanism : **Publique**,
   **Confiance** (le propriétaire et les joueurs auxquels il fait confiance) et **Privé**, avec un nom et un propriétaire ; seul le
-  propriétaire peut en supprimer une. On les choisit, les crée et les supprime dans la fenêtre **Fréquences radioactives**, qui est la
+  propriétaire peut en supprimer une (pour une fréquence sans propriétaire, tout joueur qui peut l'utiliser). Un joueur peut posséder au plus
+  64 fréquences radioactives, et une fréquence Privé ne fonctionne que sur un bloc dont son propriétaire est aussi le propriétaire. On les choisit, les crée et les supprime dans la fenêtre **Fréquences radioactives**, qui est la
   fenêtre de fréquences de Mekanism avec ses icônes Publique, Confiance et Privé, ouverte depuis l'onglet de fréquence du bloc. Une
   fréquence qui contient encore des déchets radioactifs ne peut pas être supprimée.
 - **Un tampon local de 64 000 mB** dans chaque bloc, pour **un seul produit chimique à la fois**. La réception est volontairement

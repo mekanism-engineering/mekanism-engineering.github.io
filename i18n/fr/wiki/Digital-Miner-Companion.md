@@ -1,4 +1,4 @@
-<!-- source: 34fbabd2a76a9178f82675d9f3c171c1fae3e408 -->
+<!-- source: 08f0fc1c1803f0ba85132b5466acc995537e4a05 -->
 # Digital Miner Companion
 
 > Lier un Mineur digital, voir ce qu'il minerait, préparer ses filtres, le démarrer, le mettre en pause et le réinitialiser depuis n'importe où.
@@ -103,7 +103,7 @@ chargée évite un passage par un chargeur.
 Non automatisable, c'est un outil à main, mais :
 
 - Il se charge comme n'importe quel objet à énergie de Mekanism, dans les chargeurs et les cubes d'énergie ; rien ne le vide sauf une
-  relocalisation manuelle.
+  relocalisation.
 - Sa liaison, sa configuration en brouillon et son état en cache sont tous stockés dans l'objet lui-même : il les conserve d'un
   inventaire et d'une dimension à l'autre ; rien n'est perdu en le tenant ou en le rangeant simplement.
 

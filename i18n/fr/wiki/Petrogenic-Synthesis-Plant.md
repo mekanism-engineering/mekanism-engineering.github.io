@@ -35,7 +35,7 @@ Deux grands tampons (eau, lave) alimentent toutes les lignes, et chacun peut êt
 - **À la main** : un seau ou un Réservoir de fluide Mekanism du bon fluide, placé dans l'emplacement de fluide de
   l'écran au-dessus de la baie correspondante, complète ce tampon, mais seulement tant qu'aucun module de ce fluide
   n'est installé ; un module installé a toujours la priorité, et le récipient laissé dans l'emplacement n'est alors simplement pas touché.
-- Par les améliorations propres à la Plant : la **Hydro Condenser Upgrade** fabrique de l'eau avec de l'énergie, la
+- Par les améliorations propres à la Plant : l'**Hydro Condenser Upgrade** fabrique de l'eau avec de l'énergie, la
   **Magma Synthesizer Upgrade** fabrique de la lave avec beaucoup d'énergie ; chacune ne complète que ce qui manque
   encore au tampon, jusqu'au plein, et ne paie l'énergie que pour ce qu'elle fabrique réellement.
 
@@ -49,10 +49,10 @@ T A T
 S U S
 ```
 
-- **S**: Petrogenic Synthesizer, ×4
-- **U**: Circuit de contrôle ultime (`c:circuits/ultimate`), ×2
-- **T**: Réservoir de fluide ultime, ×2
-- **A**: Alliage atomique (`mekanism:alloys/atomic`), ×1
+- **S** : Petrogenic Synthesizer, ×4
+- **U** : Circuit de contrôle ultime (`c:circuits/ultimate`), ×2
+- **T** : Réservoir de fluide ultime, ×2
+- **A** : Alliage atomique (`mekanism:alloys/atomic`), ×1
 
 Résultat : 1 Petrogenic Synthesis Plant.
 
@@ -63,7 +63,7 @@ Résultat : 1 Petrogenic Synthesis Plant.
 Fabrique de l'eau avec de l'énergie dans la Plant : jusqu'à 1 000 mB par tick par module (jusqu'à 4 000 mB/t avec les
 quatre), 5 J par mB, en remplissant ce qui manque encore au tampon d'eau, jusqu'au plein : ce qui arrive par les tuyaux passe d'abord.
 
-![Recette de la Hydro Condenser Upgrade](images/hydro_condenser_upgrade-recipe.png)
+![Recette de l'Hydro Condenser Upgrade](images/hydro_condenser_upgrade-recipe.png)
 
 ```
 I E I
@@ -71,10 +71,10 @@ R C R
 I E I
 ```
 
-- **I**: Lingot d'acier (`c:ingots/steel`), ×4
-- **E**: Circuit de contrôle d'élite (`c:circuits/elite`), ×2
-- **R**: Alliage renforcé (`mekanism:alloys/reinforced`), ×2
-- **C**: Condensateur rotatif, ×1
+- **I** : Lingot d'acier (`c:ingots/steel`), ×4
+- **E** : Circuit de contrôle d'élite (`c:circuits/elite`), ×2
+- **R** : Alliage renforcé (`mekanism:alloys/reinforced`), ×2
+- **C** : Condensateur rotatif, ×1
 
 Résultat : 1 Hydro Condenser Upgrade.
 
@@ -93,11 +93,11 @@ H S H
 A   A
 ```
 
-- **U**: Circuit de contrôle ultime (`c:circuits/ultimate`), ×2
-- **P**: Pastille de Polonium, ×1
-- **H**: Élément de surchauffe, ×2
-- **S**: [Stabilisateur de source](Quantum-Fluid-Pump.md), ×1
-- **A**: Alliage atomique (`mekanism:alloys/atomic`), ×2
+- **U** : Circuit de contrôle ultime (`c:circuits/ultimate`), ×2
+- **P** : Pastille de Polonium, ×1
+- **H** : Élément de surchauffe, ×2
+- **S** : [Stabilisateur de source](Quantum-Fluid-Pump.md), ×1
+- **A** : Alliage atomique (`mekanism:alloys/atomic`), ×2
 
 Résultat : 1 Magma Synthesizer Upgrade.
 
@@ -130,7 +130,7 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
   Survoler une jauge affiche la quantité à la manière de Mekanism, puis « Niveau : N % », « Produit par les modules : +N mB/t » (seulement quand un module de ce
   fluide est installé), « Apporté par les tuyaux : +N mB/t » et « Utilisé par les lignes : −N mB/t ».
 - **Emplacement de fluide et baie** sous chaque jauge : l'emplacement au-dessus de la baie prend un seau ou un Réservoir
-  de fluide Mekanism de ce fluide ; la baie prend la Hydro Condenser Upgrade (côté eau) ou la Magma Synthesizer Upgrade
+  de fluide Mekanism de ce fluide ; la baie prend l'Hydro Condenser Upgrade (côté eau) ou la Magma Synthesizer Upgrade
   (côté lave), jusqu'à quatre chacune. Tous deux montrent un objet fantôme grisé quand ils sont vides.
 - **Écran de production** (au milieu) : en haut, « En production · N blocs/s » pendant la marche, ou une icône
   d'avertissement et la raison de l'arrêt (« Manque d'eau », « Manque de lave », « Manque d'énergie » ; les autres états, comme une sortie

@@ -1,4 +1,4 @@
-<!-- source: 79b5890491a571d7fca8491e8503f38d51ccfcd9 -->
+<!-- source: a65b0ea7b062cfb5e7e0bdafd42c4317a9d3fa38 -->
 # FAQ
 
 ## Pourquoi une machine ne répond-elle pas en mon absence, ou indique-t-elle qu'un chunk n'est pas chargé ?
@@ -29,9 +29,9 @@ La Tablette ouvre le même écran que le Contrôleur : la zone des fréquences e
 
 Son rayon cubique est un réglage du serveur, pas quelque chose qui se règle en jeu. Ouvrir l'onglet Visuels sur son écran (le même onglet que celui du Mineur digital) pour voir la zone mise en évidence dans le monde.
 
-## Pourquoi est-il impossible de régler les faces du Quantum Digital Miner, de la Synthesis Plant, de l'Ore Refinery ou du Contrôleur de réseau quantique ?
+## Pourquoi est-il impossible de régler les faces du Quantum Digital Miner, du Quantum Digital Time Overclocker, de la Synthesis Plant, de l'Ore Refinery ou du Contrôleur de réseau quantique ?
 
-Ce sont les machines du mod sans la configuration des faces de Mekanism. Le Quantum Digital Miner et la Petrogenic Synthesis Plant ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
+Ce sont les machines du mod sans la configuration des faces de Mekanism. Le Quantum Digital Miner, le Quantum Digital Time Overclocker et la Petrogenic Synthesis Plant ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
 
 ## Pourquoi le Precision Logistical Distributor n'a-t-il pas livré exactement les pourcentages affichés ?
 
@@ -47,7 +47,7 @@ En grande partie non. Fabriquer un Récepteur dans son palier suivant (Basic →
 
 ## Que signifient Publique, Confiance et Privé sur l'onglet de fréquence ou de sécurité d'une machine ?
 
-Ce sont les réglages de sécurité et de fréquence de Mekanism lui-même, rien de propre à ce mod. Une fréquence ou la sécurité d'une machine peut être Publique (tout le monde peut l'utiliser ou s'y lier), Confiance (les joueurs à qui le propriétaire fait confiance le peuvent) ou Privé (seulement le propriétaire). Les Récepteurs d'énergie quantique, le Quantum Chargepad, le Quantum Digital Miner et le Contrôleur de réseau quantique utilisent la liste de fréquences habituelle de l'Entangloporteur quantique de Mekanism ; le Quantum Entangloporter radioactif a ses propres fréquences radioactives, avec les trois mêmes niveaux.
+Ce sont les réglages de sécurité et de fréquence de Mekanism lui-même, rien de propre à ce mod. Une fréquence ou la sécurité d'une machine peut être Publique (tout le monde peut l'utiliser ou s'y lier), Confiance (les joueurs à qui le propriétaire fait confiance le peuvent) ou Privé (seulement le propriétaire). Les Récepteurs d'énergie quantique, le Quantum Chargepad, le Quantum Digital Miner, la Quantum Digital Pump, le Quantum Digital Time Overclocker et le Contrôleur de réseau quantique utilisent la liste de fréquences habituelle de l'Entangloporteur quantique de Mekanism ; le Quantum Entangloporter radioactif a ses propres fréquences radioactives, avec les trois mêmes niveaux.
 
 ## Pourquoi mon Industrial Fluid Pump ne pompe-t-elle rien ?
 

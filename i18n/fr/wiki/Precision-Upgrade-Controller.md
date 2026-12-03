@@ -1,4 +1,4 @@
-<!-- source: 503805f4841edd82b58812b015e8df4a85655d04 -->
+<!-- source: 27169ddf4ed8f5b06c4b8efa9e01ae4387c83ccd -->
 # Contrôleur d'améliorations de précision
 
 > Stocke les améliorations Mekanism de toute une usine et les pose dans chaque machine autour de lui.
@@ -24,11 +24,11 @@ une. Il ne touche **qu'**aux améliorations : jamais aux entrées, aux sorties, 
   de chaque côté par défaut, soit 17 × 17 × 17 en tout). Les joueurs ne peuvent pas la changer depuis l'écran ; elle s'affiche
   dans le monde avec l'onglet **Visuels** de Mekanism, la même boîte translucide que Mekanism dessine pour la zone du Mineur digital.
 - **Le coffre** contient jusqu'à `vaultCapacityPerType` (1 024 par défaut) de chacun des sept types d'amélioration de Mekanism
-  (Vitesse, Énergie, Chemical, Filtre, Étouffement, Ancrage, Générateur de Roche). Il se remplit en déposant des objets dans
-  l'emplacement Déposer, ou en envoyant par tuyau des améliorations dans n'importe quelle face configurée en entrée d'objets. Si Mekanism Extras (ou un autre
-  addon) ajoute des types d'amélioration, ils apparaissent aussi dans le coffre.
+  (Vitesse, Énergie, Chemical, Filtre, Étouffement, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
+  inventaire, par un clic sur une ligne du coffre avec des améliorations en main, ou en envoyant par tuyau des améliorations dans n'importe quelle face configurée en entrée d'objets. Il n'y a pas d'emplacement où les déposer. Si Mekanism Extras (ou un autre
+  addon) ajoute des types d'amélioration, ils apparaissent aussi dans le coffre, et s'y ajoutent de la même façon.
 - **Une amélioration à la fois.** L'écran montre toujours une seule amélioration, celle sélectionnée dans le coffre. Les nombres réglés,
-  **Toutes les machines au max** et **Appliquer** ne concernent que cette amélioration. Appliquer Vitesse ne déplace jamais les Mises à
+  **Tout au max** et **Appliquer** ne concernent que cette amélioration. Appliquer Vitesse ne déplace jamais les Mises à
   niveau énergétiques, même si une autre amélioration est sélectionnée pendant le travail.
 - **Scanner** lit les entités de bloc des chunks de la zone et regroupe par type de bloc les machines auxquelles on a
   accès ; il faut que les chunks de la zone soient chargés, et le scan indique combien ne le sont pas.
@@ -39,7 +39,7 @@ une. Il ne touche **qu'**aux améliorations : jamais aux entrées, aux sorties, 
   y retourne, en revérifiant chaque machine juste avant d'y toucher, quelques améliorations par tick. Deux Contrôleurs ne
   travaillent jamais sur la même machine en même temps : chacun réserve les machines qu'il doit encore visiter jusqu'à ce qu'il ait fini ou disparu.
 - **Les retraits** (améliorations qu'une application *retirerait* d'une machine) sont affichés en rouge partout où ils apparaissent (les lignes
-  des rangées de machines, le résumé), et le bouton Appliquer lui-même passe au rouge, avec une infobulle qui indique l'amélioration retirée
+  des rangées de machines, le journal), et le bouton Appliquer lui-même passe au rouge, avec une infobulle qui indique l'amélioration retirée
   et combien, qu'elles reviennent au coffre, et l'énergie stockée qui serait perdue. Retirer des Mises à niveau énergétiques
   ramène l'énergie stockée de la machine à son nouveau maximum (plus bas), exactement comme si on les avait retirées à la main ; cette
   perte est affichée avant d'appuyer sur Appliquer.
@@ -55,10 +55,10 @@ TST
 ACA
 ```
 
-- `A`: Alliage infusé ×4
-- `C`: Circuit de contrôle avancé ×2
-- `S`: Boîtier en acier ×1
-- `T`: Transporteur logistique de base ×2
+- `A` : Alliage infusé ×4
+- `C` : Circuit de contrôle avancé ×2
+- `S` : Boîtier en acier ×1
+- `T` : Transporteur logistique de base ×2
 
 ## Premiers pas
 
@@ -67,7 +67,7 @@ ACA
    dans son cube (8 blocs de chaque côté par défaut ; vérifier `upgrade_controller.radius` en cas de doute).
 3. L'alimenter : relier un câble à une face configurée en énergie, ou mettre une batterie dans son emplacement d'énergie. Un
    Contrôleur sans énergie attend et l'indique à l'écran.
-4. Remplir le coffre : déposer des améliorations dans l'emplacement Déposer, ou les envoyer par tuyau dans n'importe quelle face réglée en entrée d'objets.
+4. Remplir le coffre : Maj + clic sur des améliorations de l'inventaire, ou clic sur une ligne du coffre avec des améliorations en main, ou les envoyer par tuyau dans n'importe quelle face réglée en entrée d'objets.
 5. Appuyer sur **Scanner** et attendre la fin ; l'écran indique combien de chunks sont lus.
 6. Choisir une amélioration dans le coffre, inclure les types de machine à gérer, et régler combien de cette amélioration
    chaque type doit porter (ou appuyer sur **Max** sur sa rangée).
@@ -81,33 +81,38 @@ ACA
 L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Taille de l'interface de 3 dans une fenêtre de 1280×720), baisser la Taille de l'interface.
 
 - **Coffre d'améliorations** (à gauche) : une ligne par amélioration, avec son icône, son nom et le nombre que contient le coffre (en gris à
-  0). Cliquer sur une ligne sélectionne cette amélioration ; la ligne sélectionnée est entourée de bleu-vert. Maj + clic sur une ligne met une pile
-  de cette amélioration dans l'inventaire. Le bouton **Retirer une pile** sous le coffre fait de même pour l'amélioration sélectionnée ; si
-  l'inventaire est plein, la pile va dans l'emplacement Récupérer.
+  0). Cliquer sur une ligne sélectionne cette amélioration ; la ligne sélectionnée est entourée de bleu-vert. Maj + clic sur une ligne met une
+  pile de cette amélioration dans l'inventaire, et Maj + double-clic en met tout ce qui tient. Rien n'est jamais jeté au sol : ce que l'inventaire n'a pas la place
+  de recevoir reste dans le coffre. Avec des améliorations en main, un clic sur une ligne du coffre les y met toutes et un clic droit en met une. Dans votre propre inventaire,
+  Maj + clic sur une amélioration (Maj + double-clic pour toutes celles du même type) l'envoie au coffre, quel que soit le mod d'où elle vient.
 - **Liste déroulante pour les améliorations des autres mods.** Quand Mekanism Extras (ou un autre addon) ajoute des types d'amélioration, un
   bouton comme **+3 ▼** (le nombre indique combien sont ajoutés) se trouve sur la ligne de titre du coffre. Il ouvre ces améliorations
-  dans une liste par-dessus le coffre (« Améliorations ajoutées par d'autres mods ») ; cliquer sur l'une d'elles pour l'afficher, cliquer n'importe où ailleurs pour fermer la
+  dans une liste par-dessus le coffre (l'infobulle du bouton dit « Améliorations ajoutées par d'autres mods ») ; cliquer sur l'une d'elles pour l'afficher, cliquer n'importe où ailleurs pour fermer la
   liste. Maj + clic sur une ligne de la liste retire une pile, comme sur le coffre. Sans un tel addon, il n'y a pas de bouton.
 - **Machines de la zone** (en haut au milieu) : les boutons **Scanner** et **Arrêt**. Le scan consomme de l'énergie pendant le travail ; Arrêt
   met fin à un scan ou à une application en cours, et rien n'est jamais laissé à moitié déplacé.
-- **L'amélioration affichée** (au milieu) : son icône et son nom, puis **Toutes les machines au max**, qui règle au maximum qu'il
-  peut porter chaque type de machine *inclus* qui prend cette amélioration. Les colonnes sont **Machines** et **Cible par
+- **L'amélioration affichée** (au milieu) : son icône et son nom, puis les colonnes **Machines** et **Cible par
   machine**.
 - **Une rangée par type de machine** (trois à la fois ; défiler avec la molette, et un compteur comme « 1–3 / 7 » indique
   la position) : un petit carré pour inclure ou exclure le type ; le vrai bloc de la machine comme icône, avec le nombre
   de machines de ce type trouvées par le dernier scan ; son nom ; « N installées » (ou « exclue ») ; et la cible avec − et +
   et **Max**. Une rangée exclue garde son icône en couleur et grise ses mots et ses nombres. Un type de machine resté dans
   l'ancien mode MAX (d'une ancienne sauvegarde) affiche le plafond de l'amélioration jusqu'à ce qu'on le change avec − / + ou Max.
-- **Résumé** (deux lignes sous les rangées, avec le détail complet au survol) : ce que ferait Appliquer pour l'amélioration affichée, en
-  vert pour ce qui est installé (« +N améliorations à installer ») et en rouge pour ce qui est retiré (« −N améliorations à retirer »), puis
-  combien de machines sont touchées (« N machines concernées »). Quand quelque chose bloque, cette ligne prend sa
-  place : « Pas d'énergie : le Contrôleur attend », « Arrêté par la redstone : le Contrôleur attend », « Appuyer sur Scan pour trouver les machines autour »,
-  « Aucune machine à moins de N blocs », « N manquantes : le coffre ne suffit pas », « N chunks non chargés : le scan est
-  partiel », « Dernière application : X améliorations déplacées sur Y », etc. Quand des Mises à niveau énergétiques seraient retirées, « Énergie stockée perdue : jusqu'à ... »
-  apparaît.
-- **Appliquer** : exécute le plan pour l'amélioration affichée. Le bouton passe au rouge quand il retire des améliorations.
-- **Transferts** (en bas à gauche) : l'emplacement **Déposer** (améliorations entrantes) et l'emplacement **Récupérer** (ce que le bouton de retrait
-  n'a pas pu mettre dans l'inventaire), la barre d'énergie et l'emplacement de recharge pour une batterie.
+- **Tout au max** (au milieu de la rangée du bas) : règle au maximum que l'amélioration affichée peut porter
+  chaque type de machine *inclus* qui la prend. Son infobulle précise qu'il ne concerne que l'amélioration sélectionnée ; rien ne bouge tant qu'on
+  n'a pas appuyé sur Appliquer.
+- **Appliquer** (à droite de la rangée du bas) : exécute le plan pour l'amélioration affichée. Le bouton passe au rouge quand il retire des améliorations.
+- **Énergie** (sur une bande collée à l'extérieur du bord gauche de la fenêtre) : la barre d'énergie verticale, l'emplacement de recharge pour une batterie et, en dessous, le carré d'énergie de Mekanism (le survoler pour la consommation).
+- **Journal** (en bas à gauche, sous le coffre, à la hauteur des deux boutons) : une seule ligne qui dit ce que fait le Contrôleur, ou ce
+  que ferait Appliquer pour l'amélioration affichée ; le détail complet apparaît au survol. L'état vient d'abord, en couleur (vert quand tout
+  va bien, orange quand quelque chose bloque, rouge pour les retraits, gris quand il n'y a rien à faire), puis ce qu'il faut faire ou combien.
+  Quand Appliquer installerait ou retirerait des améliorations, il indique « Prêt » et « 12 à ajouter » (en vert) ou « Attention » et
+  « 6 à retirer » (en rouge) ; un plan qui fait les deux indique les deux nombres et laisse tomber « Prêt » quand la ligne est trop longue.
+  Les nombres ne portent ni + ni −. Le nom de l'amélioration n'y est pas répété : le panneau au-dessus l'affiche. Quand quelque chose
+  bloque, l'état prend la place de « Prêt » (par exemple « Sans énergie », « À l'arrêt », « Aucune machine », « Rien », « En rupture »,
+  « Scan partiel »). Pendant le travail : « Scan » avec « 5 / 36 chunks », « En cours » avec « 8 / 20 »,
+  puis « Terminé » avec « 20 / 20 » (déplacées / prévues). Quand des Mises à niveau énergétiques seraient retirées, l'infobulle ajoute « Énergie
+  stockée perdue : jusqu'à ... ».
 - L'onglet **Visuels** de Mekanism, sous les onglets de configuration des faces, dessine le cube de travail dans le monde.
 
 ## Automatisation
@@ -115,8 +120,8 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
 - La configuration des faces fonctionne comme sur n'importe quelle machine Mekanism : faces d'objets (améliorations entrantes, améliorations sortantes) et une face d'énergie. Par
   défaut, chaque face accepte les améliorations dans les deux sens et l'énergie en entrée ; activer l'éjection automatique depuis l'onglet de configuration des faces pour
   que le surplus du coffre soit poussé dehors automatiquement.
-- Un transporteur logistique qui envoie des améliorations dans n'importe quelle face réglée en entrée d'objets remplit le coffre de la même façon que
-  l'emplacement Déposer.
+- Un transporteur logistique qui envoie des améliorations dans n'importe quelle face réglée en entrée d'objets remplit le coffre de la même façon qu'un
+  Maj + clic. Une sauvegarde d'une version antérieure qui avait laissé des améliorations dans les anciens emplacements Déposer ou Récupérer les rend au coffre à son premier chargement.
 - Le rayon de la zone est un réglage valable pour tout le serveur, pas pour chaque bloc.
 - Deux Contrôleurs peuvent sans risque couvrir des zones qui se chevauchent : pendant que l'un travaille sur une machine, l'autre la laisse tranquille, et un
   Contrôleur disparu, déchargé ou arrêté ne bloque jamais rien.
@@ -136,11 +141,11 @@ Section `upgrade_controller` de `mekanismengineering-server.toml` :
 
 ## Conseils et dépannage
 
-- « Scan : N / M chunks » qui ne se termine jamais signifie presque toujours un manque d'énergie : vérifier la barre d'énergie et la ligne « Pas d'énergie » dans
-  le résumé.
+- « Scan » avec « N / M chunks » dans le journal qui ne se termine jamais signifie presque toujours un manque d'énergie : vérifier la barre d'énergie et l'état « Sans énergie » dans
+  le journal.
 - Un type de machine qui demande toujours plus que la valeur réglée, avec l'infobulle du coffre qui indique « Un type resté en ancien mode
   MAX veut toutes les améliorations qu'il accepte », vient d'une sauvegarde antérieure au Max par rangée : un tel type veut le
   plafond de *toutes* les améliorations qu'il accepte, Ancrage et Générateur de Roche compris. Utiliser − / + ou Max sur sa rangée pour donner à sa
   cible un nombre explicite.
-- Après une application, le résultat « Dernière application » affiché est celui de l'application la plus récente, quelle que soit l'amélioration concernée, même
+- Après une application, la ligne « Terminé » du journal (déplacées / prévues) est celle de l'application la plus récente, quelle que soit l'amélioration concernée, même
   si une autre amélioration sans rien à faire a été sélectionnée depuis.

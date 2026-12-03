@@ -3,20 +3,17 @@ title: "Accélération laser"
 description: "Visez l'arrière d'une forge avec un Laser de Mekanism et elle chauffe peu à peu : jusqu'à deux fois plus vite, sans énergie en plus, tant que le faisceau ne s'arrête jamais."
 sidebar:
   order: 3
-  badge:
-    text: Nouveau
-    variant: tip
 machine:
   id: "forge_laser_boost"
   family: "Fabrication"
   quantum: false
   structure: false
   model: "alloy_forge"
-  isNew: true
 ---
 
 Chaque [Alloy Forge](/fr/alloy-forge/) et [Circuit Forge](/fr/circuit-forge/), et chacune de leurs usines, peut
-être accélérée avec les lasers de Mekanism. La vue ci-dessus le montre : choisissez un faisceau et regardez la forge
+être accélérée avec les lasers de Mekanism. Depuis la 1.4.0, la Radiant Forge et l'Exoversal Forge prennent elles aussi
+un laser sur leur face arrière, quand leur add-on est installé. La vue ci-dessus le montre : choisissez un faisceau et regardez la forge
 chauffer.
 
 ## Où va le faisceau
@@ -35,7 +32,7 @@ atteindre son maximum :
 | Faisceau sur la face arrière | Après 4 minutes |
 |---|---|
 | Un Laser | +50 % de vitesse |
-| Un Laser Amplifier alimenté par deux Lasers ou plus | +100 % de vitesse, deux fois plus vite |
+| Un Amplificateur laser alimenté par deux Lasers ou plus | +100 % de vitesse, deux fois plus vite |
 
 - **Toute coupure la remet à zéro.** Au premier instant sans faisceau, l'accélération retombe à zéro et la montée reprend
   depuis le début. Un amplificateur qui ne tire que par salves sur minuterie ne donne donc rien : construisez un faisceau

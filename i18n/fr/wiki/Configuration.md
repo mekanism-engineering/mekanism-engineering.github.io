@@ -1,4 +1,4 @@
-<!-- source: 8fb87a881f647c1eb24187dd1e14f524980cd23a -->
+<!-- source: 92ade07e5d15a16b57177b80ba37fddaeceb0fd1 -->
 # Configuration
 
 Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est propre à chaque monde, ici :
@@ -45,7 +45,7 @@ de réseau quantique](Quantum-Network-Tablet.md).
 | `enabled` | `true` | s. o. | Active ou désactive le Quantum Digital Miner : désactivé, il ne cherche ni ne mine. |
 | `maxRadius` | `128` | 1 – 128 | Plus grand rayon de minage que les joueurs peuvent régler, en blocs. |
 | `speedMultiplier` | `8.0` | 1,0 – 16,0 | Combien de fois plus vite il mine que le Mineur digital de Mekanism avec les mêmes Mises à niveau de la vitesse. Quatre avant la 1.3 : un fichier encore à 4,0 passe à 8,0 une seule fois par monde, au premier démarrage de la 1.3 sur lui. |
-| `speedMultiplierMigrated` | `false` | s. o. | Obsolète, en lecture seule, retiré en 1.4. Le monde enregistre désormais ce passage ; `true` ici indique seulement qu'un monde de la 1.3.0 a déjà été migré. |
+| `speedMultiplierMigrated` | `false` | s. o. | Obsolète, en lecture seule, gardé pour les mondes venant de la 1.3.0. Le monde enregistre désormais ce passage ; `true` ici indique seulement qu'un monde de la 1.3.0 a déjà été migré. |
 | `energyMultiplier` | `4.0` | 0,0 – 64,0 | Consommation d'énergie et stockage de base, en multiple des réglages du Mineur digital de Mekanism. |
 | `maxBlocksPerTick` | `8` | 1 – 64 | Nombre maximal de blocs qu'un Quantum Digital Miner peut miner en une seule exécution de son travail. |
 | `maxBlocksPerGameTick` | `32` | 1 – 1 024 | Nombre maximal de blocs qu'un Quantum Digital Miner peut miner en un tick de jeu entier, toutes exécutions confondues : un Time Overclocker exécute le travail plusieurs fois par tick et ne peut pas dépasser cette limite. |
@@ -108,10 +108,19 @@ de réseau quantique](Quantum-Network-Tablet.md).
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `vaultCapacityPerType` | `1,024` | 1 – 65 536 | Nombre de mises à niveau d'un même type que la réserve du contrôleur peut stocker. |
+| `vaultCapacityPerType` | `1,024` | 1 – 65 536 | Nombre de mises à niveau d'un même type que le coffre du contrôleur peut stocker. |
 | `radius` | `8` | 1 – 64 | Rayon cubique (en blocs) que chaque contrôleur scanne et gère. Fixé par le serveur, non réglable en jeu ; affiché dans son écran avec l'onglet Visuels de Mekanism. |
 | `energyUsage` | `400` J/t | 0 – max | Énergie consommée par le contrôleur à chaque tick pendant qu'il scanne ou déplace des mises à niveau. Augmentée par les Mises à niveau de la vitesse et réduite par les Mises à niveau énergétiques, selon la règle de Mekanism. |
 | `energyStorage` | `200,000` J | 1 – max | Énergie stockée par le contrôleur. |
+
+## Precision Multiblock Constructor `[precision_multiblock_constructor]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `baseBudget` | `4` | 1 – 64 | Emplacements que le [Precision Multiblock Constructor](Precision-Multiblock-Constructor.md) lit ou remplit en un tick sans Mise à niveau de la vitesse. Les Mises à niveau de la vitesse le multiplient par le facteur propre à Mekanism, jusqu'à `budgetCap`. |
+| `budgetCap` | `64` | 1 – 1 024 | Nombre maximal d'emplacements que le Constructor lit ou remplit en un tick, quelles que soient ses Mises à niveau de la vitesse. |
+| `energyUsage` | `5,000` J | 0 – max | Énergie consommée par le Constructor pour chaque bloc qu'il pose, sans mise à niveau. Les Mises à niveau énergétiques la réduisent selon la règle de Mekanism. |
+| `energyStorage` | `4,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
 
 ## Industrial Fluid Pump `[quantum_fluid_pump]`
 
@@ -119,7 +128,7 @@ de réseau quantique](Quantum-Network-Tablet.md).
 |---|---|---|---|
 | `baseRate` | `16,000` mB/t | 1 – 10 000 000 | Eau fournie sans Mise à niveau de la vitesse. Les Mises à niveau de la vitesse la multiplient par le multiplicateur maximal de mise à niveau de Mekanism (×10 par défaut avec huit mises à niveau). |
 | `lavaShare` | `0.75` | 0,0 – 1,0 | Part du débit d'eau utilisée pour pomper de la lave ou un autre fluide dont les blocs source sont prélevés dans le monde. |
-| `stabilizedLavaShare` | `0.75` | 0,0 – 1,0 | Part du débit d'eau utilisée pour la lave maintenue en place par le Stabilisateur de source. |
+| `stabilizedLavaShare` | `0.75` | 0,0 – 1,0 | Part du débit d'eau utilisée pour la lave ou tout autre fluide que l'eau maintenu en place par le Stabilisateur de source. |
 | `heavyWaterShare` | `0.75` | 0,0 – 1,0 | Avec une Mise à niveau du filtre, la production d'eau lourde vaut le débit d'eau multiplié par le taux d'eau lourde de Mekanism, multiplié par cette part. |
 | `maxSourcesPerTick` | `16` | 1 – 64 | Nombre maximal de blocs source que la pompe peut retirer du monde en un seul tick (lave sans le Stabilisateur de source, et autres fluides prélevés). |
 | `sourceRadius` | `32` | 4 – 64 | Rayon autour de la prise, en blocs, dans lequel les blocs source à prélever sont recherchés. |
@@ -127,19 +136,36 @@ de réseau quantique](Quantum-Network-Tablet.md).
 | `energyUsage` | `32,000` J/t | 0 – max | Énergie consommée par tick de travail sans mise à niveau. Modifiée par les Mises à niveau de la vitesse et énergétiques selon la règle de Mekanism. |
 | `energyStorage` | `16,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
 | `stabilizerEnergyMultiplier` | `4.0` | 1,0 – 64,0 | Multiplicateur du coût en énergie pendant que le Stabilisateur de source maintient une source de lave en place. |
+| `stabilizerOtherFluidsMultiplier` | `5.0` | 1,0 – 1 000,0 | Le même multiplicateur pour tout fluide autre que l'eau, l'eau lourde et la lave que le Stabilisateur de source maintient en place. |
+| `stabilizerFluids` | `["minecraft:water=1", "mekanism:heavy_water=2"]` | liste de `fluid_id=multiplicateur` | Multiplicateur propre (1 – 1 000) de fluides précis sous le Stabilisateur de source ; une entrée l'emporte sur les deux multiplicateurs ci-dessus. La liste noire des fluides passe toujours en premier. |
 | `tankCapacity` | `2,000,000` mB | 1 000 – max | Capacité du réservoir tampon de la pompe. |
+| `digitalPumpCapacity` | `1,000,000` mB | 1 000 – max | Ce que la [Quantum Digital Pump](Quantum-Digital-Pump.md) stocke au total, tous les fluides partageant la même capacité (1 000 seaux par défaut) ; la pompe s'arrête quand le total est atteint. Une nouvelle valeur s'applique quand le chunk de la pompe se recharge ; une valeur plus petite retire alors le surplus. |
 | `intakeMaxPipes` | `2,048` | 1 – 65 536 | Plus grand réseau de tuyaux de prise que la pompe suit ; un réseau plus grand est signalé au lieu d'être parcouru. |
 | `intakePipesPerTick` | `64` | 1 – 4 096 | Tuyaux du réseau de prise suivis en un tick. |
 | `intakeRecheckTicks` | `20` | 1 – 1 200 | Ticks entre deux vérifications que la prise est toujours en place. |
 | `fluidloggedPipeIntake` | `true` | s. o. | Permet à un Tuyau mécanique immergé (placé dans une source d'eau ou de lave, ou rempli avec un seau) d'amorcer la pompe. `false` désactive les nouvelles prises de ce type. |
-| `otherFluids` | `true` | s. o. | Autorise le pompage d'autres fluides que l'eau et la lave (venant d'autres mods) : une source qui touche une face libre du dernier tuyau de la ligne d'aspiration amorce la pompe, et ses sources sont prélevées comme celles de la lave. `false` limite la pompe à l'eau et à la lave. |
-| `stabilizedLavaEnergyPerMb` | `50.0` J/mB | 0,0 – 1 000 000,0 | Coût minimal en énergie par mB de lave maintenue par le Stabilisateur de source, quelles que soient les Mises à niveau énergétiques, gardé au-dessus de ce qu'un générateur produirait avec cette lave. |
+| `otherFluids` | `true` | s. o. | Autorise le pompage d'autres fluides que l'eau et la lave (venant d'autres mods) : une source qui touche une face libre du dernier tuyau de la ligne d'aspiration amorce la pompe, et ses sources sont prélevées comme celles de la lave. `false` limite la pompe à l'eau et à la lave. S'applique aussi à la [Quantum Digital Pump](Quantum-Digital-Pump.md). |
+| `stabilizedLavaEnergyPerMb` | `50.0` J/mB | 0,0 – 1 000 000,0 | Coût minimal en énergie par mB de fluide autre que l'eau maintenu par le Stabilisateur de source (la lave et, depuis la 1.4.0, tout autre fluide qu'il maintient), quelles que soient les Mises à niveau énergétiques, gardé au-dessus de ce qu'un générateur produirait avec ce fluide. |
+
+## Quantum Digital Pump `[quantum_digital_pump]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `zoneRadius` | `10` | 1 – 128 | Rayon du cube qu'une [Quantum Digital Pump](Quantum-Digital-Pump.md) scanne autour d'elle quand son joueur n'en a jamais réglé, en blocs ; jamais au-dessus de `maxRadius`. |
+| `maxRadius` | `32` | 1 – 128 | Plus grand rayon qu'un joueur peut régler sur une Quantum Digital Pump, en blocs. Le `maxRadius` du Quantum Digital Miner le plafonne aussi. Le scan lit au plus `scanBudget` blocs par tick quel que soit le rayon : une zone plus grande ne coûte pas plus au serveur par tick, son tour dure seulement plus longtemps. |
+| `scanBudget` | `512` | 16 – 4 096 | Nombre maximal de blocs que la pompe lit en un tick pendant qu'elle cherche des sources. |
+| `emptyZoneRetryTicks` | `600` | 20 – 72 000 | Ticks que la pompe attend avant de scanner à nouveau sa zone après un scan complet qui n'a trouvé aucune source. |
+| `lavaEnergyFactor` | `12.0` | 1,0 – 1 000,0 | Multiplicateur d'énergie pendant que la pompe prélève de la lave (une source qu'elle prélève est toujours retirée, donc la lave n'est jamais gratuite). `1` facture la lave comme l'eau. |
+| `energyUsage` | `32,000` J/t | 0 – max | Énergie consommée par tick de travail sans mise à niveau. Modifiée par les Mises à niveau de la vitesse et énergétiques selon la règle de Mekanism. |
+| `energyStorage` | `16,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
+
+La taille du stock de la pompe est `digitalPumpCapacity`, dans la section Industrial Fluid Pump ci-dessus.
 
 ## Fluides `[fluids]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `fluidBlacklist` | `[]` | liste d'identifiants de fluides | Fluides que le mod ne prélève jamais dans le monde, un identifiant par entrée (par exemple `"minecraft:lava"`). L'eau et la lave peuvent aussi y figurer. S'applique pour l'instant à l'Industrial Fluid Pump : un fluide listé n'amorce jamais la pompe, et une source déjà acceptée n'est plus prélevée dès que son fluide est listé. Les entrées invalides ou inconnues sont ignorées, avec un seul avertissement dans le journal. |
+| `fluidBlacklist` | `[]` | liste d'identifiants de fluides | Fluides que le mod ne prélève jamais dans le monde, un identifiant par entrée (par exemple `"minecraft:lava"`). L'eau et la lave peuvent aussi y figurer. S'applique à l'Industrial Fluid Pump et à la [Quantum Digital Pump](Quantum-Digital-Pump.md) : un fluide listé n'amorce jamais l'Industrial Fluid Pump et n'est jamais prélevé par la Quantum Digital Pump, et une source déjà acceptée n'est plus prélevée dès que son fluide est listé. Les entrées invalides ou inconnues sont ignorées, avec un seul avertissement dans le journal. |
 
 ## Petrogenic Synthesizer et Petrogenic Synthesis Plant `[petrogenic_synthesis]`
 
@@ -162,17 +188,31 @@ de réseau quantique](Quantum-Network-Tablet.md).
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `enabled` | `true` | s. o. | Interrupteur général du [Time Overclocker](Time-Overclocker.md). Désactivé, les Overclockers déjà posés ne font rien et leur écran indique que le serveur les a coupés, et la recette de fabrication du Basic Time Overclocker est retirée (au démarrage du serveur et à chaque `/reload`). |
-| `maxMultiplier` | `1024` | 1 – 1 024 | Vitesse maximale qu'un Time Overclocker peut donner, quoi que son palier permette. |
-| `maxExtraTicksPerServerTick` | `20,000` | 0 – 100 000 | Nombre maximal de ticks de machine supplémentaires que tous les Time Overclockers ensemble peuvent ajouter en un tick serveur. |
-| `blacklist` | les 5 blocs du réacteur à fission et les 3 générateurs sans combustible | liste d'identifiants de blocs | Identifiants de blocs qu'un Time Overclocker n'accélère jamais, un identifiant par entrée (par exemple `"mekanismgenerators:fission_reactor_casing"`). Par défaut : `"mekanismgenerators:fission_reactor_casing"`, `"mekanismgenerators:fission_reactor_port"`, `"mekanismgenerators:fission_reactor_logic_adapter"`, `"mekanismgenerators:fission_fuel_assembly"`, `"mekanismgenerators:control_rod_assembly"`, `"mekanismgenerators:wind_generator"`, `"mekanismgenerators:solar_generator"` et `"mekanismgenerators:advanced_solar_generator"` (ils ne brûlent rien, donc des ticks répétés produiraient de l'énergie gratuite) ; le réacteur à fusion reste accéléré. Un fichier de configuration généré avant ce défaut garde son ancienne valeur (une liste vide) et doit être modifié à la main. Un Overclocker n'est jamais accéléré, quoi que dise cette liste. |
+| `enabled` | `true` | s. o. | Interrupteur général du [Time Overclocker](Time-Overclocker.md) et du [Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md). Désactivé, ils sont masqués dans JEI, EMI et l'onglet créatif, toutes les recettes de fabrication d'Overclocker (celle du Basic, les recettes d'amélioration des paliers supérieurs et celle du Quantum Digital Time Overclocker) sont retirées (au démarrage du serveur et à chaque `/reload`), et les Overclockers déjà posés ne font rien et leur écran indique que le serveur les a coupés. Ceux qu'un joueur possède déjà restent dans son inventaire. |
+| `maxMultiplier` | `1024` | 1 – 1 024 | Vitesse maximale qu'un Time Overclocker peut donner, quoi que son palier permette. Une valeur entre deux paliers de vitesse (16, 32, 64, 256, 1024) est ramenée au palier inférieur : 100 maintient les Overclockers à x64. |
+| `maxExtraTicksPerServerTick` | `20,000` | 0 – 100 000 | Nombre maximal de ticks supplémentaires (ticks de machine, et ticks aléatoires des plantes) que tous les Time Overclockers ensemble, Quantum Digital Time Overclocker compris, peuvent ajouter en un tick serveur. |
+| `blacklist` | les 5 blocs du réacteur à fission, les 3 générateurs sans combustible, le feu et la lave | liste d'identifiants de blocs | Identifiants de blocs qu'un Time Overclocker n'accélère jamais, un identifiant par entrée (par exemple `"mekanismgenerators:fission_reactor_casing"`). Par défaut : `"mekanismgenerators:fission_reactor_casing"`, `"mekanismgenerators:fission_reactor_port"`, `"mekanismgenerators:fission_reactor_logic_adapter"`, `"mekanismgenerators:fission_fuel_assembly"`, `"mekanismgenerators:control_rod_assembly"`, `"mekanismgenerators:wind_generator"`, `"mekanismgenerators:solar_generator"`, `"mekanismgenerators:advanced_solar_generator"` (ils ne brûlent rien, donc des ticks répétés produiraient de l'énergie gratuite), `"minecraft:fire"` et `"minecraft:lava"` (des ticks aléatoires les feraient se propager) ; le réacteur à fusion reste accéléré. Un fichier de configuration généré avant ce défaut garde son ancienne liste (vide, ou sans le feu et la lave) et doit être modifié à la main. Un Overclocker n'est jamais accéléré, quoi que dise cette liste. Ce qui ne fait que transporter ou stocker de l'énergie (Câbles universels, Cubes énergétiques, Entangloporteurs quantiques et Matrice d'induction de Mekanism) ne l'est jamais non plus ; les blocs d'énergie d'un autre mod vont dans le tag de blocs `mekanismengineering:overclocker_blacklist`. |
 
-Le coût en énergie de l'Overclocker par tick supplémentaire (100 J) et son stockage (au moins 2 000 000 J, davantage pour le palier Supraquantum) ne figurent pas dans ce fichier en 1.3.
+Le coût en énergie de l'Overclocker par tick supplémentaire (100 J) et son stockage (au moins 2 000 000 J, davantage pour le palier Supraquantum) ne figurent pas dans ce fichier.
+
+## Quantum Digital Time Overclocker `[quantum_digital_time_overclocker]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `maxRadius` | `18` | 1 – 18 | Plus grand rayon qu'un joueur peut régler sur un [Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md), en blocs : il accélère chaque bloc du cube de ce rayon autour de lui qu'un Time Overclocker pourrait accélérer. Une nouvelle machine démarre à 16 (ou à cette valeur si elle est plus basse). 18 est le plafond : un balayage complet de la zone dure alors environ 10 secondes. |
+| `scanBudget` | `256` | 16 – 4 096 | Nombre maximal de blocs qu'il lit en un tick pendant qu'il cherche des blocs à accélérer. |
+| `targetCap` | `4,096` | 16 – 65 536 | Nombre maximal de blocs qu'une machine garde à accélérer ; quand sa zone en contient plus, les plus proches sont gardés. |
+| `speed` | `16` | 2 – 1 024 | Vitesse qu'il donne, comme celle d'un Time Overclocker : un bloc fait ce nombre de ticks en un tick. `maxMultiplier` et `maxExtraTicksPerServerTick` de la section `[overclocker]` s'appliquent toujours. |
+| `energyPerExtraTick` | `100` J | 1 – 1 000 000 | Énergie prise pour un tick supplémentaire d'un bloc. |
+| `energyStorage` | `20,000,000` J | 1 – max | Énergie stockée par la machine. |
+
+L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appliquent aussi à lui.
 
 ## Alloy Forge `[alloy_forge]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
+| `enabled` | `true` | s. o. | Interrupteur général de l'Alloy Forge et de ses quatre usines. Coupé, ils sont masqués dans JEI, EMI et l'onglet créatif, leurs recettes de fabrication sont retirées (au démarrage du serveur et à chaque `/reload`) et les blocs déjà posés ne font plus rien et indiquent que le serveur les a coupés. Ceux qu'un joueur possède déjà restent dans son inventaire. Les Radiant et Exoversal Forges des deux autres chaînes ne sont pas touchées. |
 | `energyUsage` | `100` J/t | 0 – max | Énergie que l'[Alloy Forge](Alloy-Forge.md) consomme par tick pendant qu'elle travaille. Une usine consomme cette valeur pour chaque ligne qu'elle fait tourner. |
 | `energyStorage` | `80,000` J | 1 – max | Énergie que stocke l'Alloy Forge. Une usine en stocke la moitié par ligne, et jamais moins qu'un tick de sa consommation. |
 
@@ -180,6 +220,7 @@ Le coût en énergie de l'Overclocker par tick supplémentaire (100 J) et son st
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
+| `enabled` | `true` | s. o. | Interrupteur général de la Circuit Forge et de ses quatre usines. Coupé, ils sont masqués dans JEI, EMI et l'onglet créatif, leurs recettes de fabrication sont retirées (au démarrage du serveur et à chaque `/reload`) et les blocs déjà posés ne font plus rien et indiquent que le serveur les a coupés. Ceux qu'un joueur possède déjà restent dans son inventaire. |
 | `energyUsage` | `100` J/t | 0 – max | Énergie que la [Circuit Forge](Circuit-Forge.md) consomme par tick pendant qu'elle travaille. Une usine consomme cette valeur pour chaque ligne. |
 | `energyStorage` | `80,000` J | 1 – max | Énergie que stocke la Circuit Forge. Une usine en stocke la moitié par ligne, et jamais moins qu'un tick de sa consommation. |
 

@@ -111,14 +111,9 @@ const addMc1201 = (md, lng = 'en') => {
     return `| ${T.head} | Minecraft ${mc} | Minecraft ${MC_1201.minecraft} |\n|---|---|---|\n${out.join('\n')}\n\n${T.jar}\n`;
   });
 };
-// The overview of the 1.3.1 tag still names the 1.3 notes as "the current version" and does not list the 1.3.1 ones. Until the
-// mod's own wiki says so, the English sentence is corrected here (the French one, in i18n/fr/wiki/Home.md, already says it);
-// once GitLab has the 1.3.1 notes in that sentence, this finds nothing to change.
-const fixReleaseNotes = md => md.replace(
-  /the \[1\.3 notes\]\(\.\.\/releases\/1\.3\.md\) list what changed in the current version, and the \[1\.2\.1 notes\]\(\.\.\/releases\/1\.2\.1\.md\) and \[1\.2\.0 notes\]\(\.\.\/releases\/1\.2\.md\) the ones before;/,
-  'the [1.3.1 notes](../releases/1.3.1.md) list what changed in the current version, and the [1.3 notes](../releases/1.3.md), the [1.2.1 notes](../releases/1.2.1.md) and the [1.2.0 notes](../releases/1.2.md) the ones before;');
-// edit and source links point to a lasting branch, not to the work branch being imported
-const EDIT_REF = process.env.WIKI_EDIT_REF || 'main';
+// edit and source links point to something lasting, never the work branch being imported: the release tag the site is built
+// from (the mod's main may not have a new version's pages yet), else main
+const EDIT_REF = process.env.WIKI_EDIT_REF || (/^V\d/.test(REF) ? REF : 'main');
 
 // ---------- 1. archive ----------
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'me-wiki-'));
@@ -291,11 +286,11 @@ const PAGES = {
       'ore_refinery_tank_hydrogen_chloride', 'ore_refinery_tank_oxygen', 'ore_refinery_module_dissolution', 'ore_refinery_module_washing',
       'ore_refinery_module_crystallization', 'ore_refinery_module_injection', 'ore_refinery_module_purification', 'ore_refinery_module_enrichment',
       'ore_refinery_module_smelting', 'ore_refinery_module_quantum'] },
-  'Quantum-Digital-Miner': { to: 'quantum-digital-miner', family: 'mining', order: 1, ids: ['quantum_digital_miner'], quantum: true, model: 'quantum_digital_miner', isNew: true },
+  'Quantum-Digital-Miner': { to: 'quantum-digital-miner', family: 'mining', order: 1, ids: ['quantum_digital_miner'], quantum: true, model: 'quantum_digital_miner' },
   'Digital-Miner-Companion': { to: 'digital-miner-companion', family: 'mining', order: 2, ids: ['digital_miner_surveyor'] },
-  'Alloy-Forge': { to: 'alloy-forge', family: 'crafting', order: 1, ids: ['alloy_forge', 'basic_alloy_forge_factory', 'advanced_alloy_forge_factory', 'elite_alloy_forge_factory', 'ultimate_alloy_forge_factory'], model: 'alloy_forge', isNew: true },
-  'Circuit-Forge': { to: 'circuit-forge', family: 'crafting', order: 2, ids: ['circuit_forge', 'basic_circuit_forge_factory', 'advanced_circuit_forge_factory', 'elite_circuit_forge_factory', 'ultimate_circuit_forge_factory'], model: 'circuit_forge', isNew: true },
-  'Time-Overclocker': { to: 'time-overclocker', family: 'acceleration', order: 1, ids: ['basic_time_overclocker', 'advanced_time_overclocker', 'elite_time_overclocker', 'ultimate_time_overclocker', 'supraquantum_time_overclocker'], model: 'basic_time_overclocker', isNew: true },
+  'Alloy-Forge': { to: 'alloy-forge', family: 'crafting', order: 1, ids: ['alloy_forge', 'basic_alloy_forge_factory', 'advanced_alloy_forge_factory', 'elite_alloy_forge_factory', 'ultimate_alloy_forge_factory'], model: 'alloy_forge' },
+  'Circuit-Forge': { to: 'circuit-forge', family: 'crafting', order: 2, ids: ['circuit_forge', 'basic_circuit_forge_factory', 'advanced_circuit_forge_factory', 'elite_circuit_forge_factory', 'ultimate_circuit_forge_factory'], model: 'circuit_forge' },
+  'Time-Overclocker': { to: 'time-overclocker', family: 'acceleration', order: 1, ids: ['basic_time_overclocker', 'advanced_time_overclocker', 'elite_time_overclocker', 'ultimate_time_overclocker', 'supraquantum_time_overclocker'], model: 'basic_time_overclocker' },
   'Quantum-Energy-Receiver': { to: 'quantum-energy-receiver', family: 'quantum-network', order: 1, quantum: true, model: 'ultimate_quantum_energy_receiver',
     ids: ['basic_quantum_energy_receiver', 'advanced_quantum_energy_receiver', 'elite_quantum_energy_receiver', 'ultimate_quantum_energy_receiver'] },
   'Radioactive-Quantum-Entangloporter': { to: 'radioactive-quantum-entangloporter', family: 'quantum-network', order: 2, quantum: true, ids: ['radioactive_quantum_entangloporter'], photo: true },
@@ -304,8 +299,11 @@ const PAGES = {
   'Quantum-Portable-Teleporter': { to: 'quantum-portable-teleporter', family: 'teleportation', order: 1, quantum: true, ids: ['quantum_portable_teleporter'] },
   'Quantum-Chargepad': { to: 'quantum-chargepad', family: 'charging', order: 1, quantum: true, ids: ['quantum_chargepad'], model: 'quantum_chargepad' },
   'Quantum-Fluid-Pump': { to: 'industrial-fluid-pump', family: 'fluids-and-rocks', order: 1, ids: ['quantum_fluid_pump', 'source_stabilizer_upgrade'], model: 'quantum_fluid_pump' },
-  'Petrogenic-Synthesizer': { to: 'petrogenic-synthesizer', family: 'fluids-and-rocks', order: 2, ids: ['petrogenic_synthesizer'], model: 'petrogenic_synthesizer' },
-  'Petrogenic-Synthesis-Plant': { to: 'petrogenic-synthesis-plant', family: 'fluids-and-rocks', order: 3, ids: ['petrogenic_synthesis_plant', 'hydro_condenser_upgrade', 'magma_synthesizer_upgrade'], model: 'petrogenic_synthesis_plant' },
+  'Quantum-Digital-Pump': { to: 'quantum-digital-pump', family: 'fluids-and-rocks', order: 2, ids: ['quantum_digital_pump'], quantum: true, model: 'quantum_digital_pump', isNew: true },
+  'Quantum-Digital-Time-Overclocker': { to: 'quantum-digital-time-overclocker', family: 'acceleration', order: 2, ids: ['quantum_digital_time_overclocker'], quantum: true, model: 'quantum_digital_time_overclocker', isNew: true },
+  'Precision-Multiblock-Constructor': { to: 'precision-multiblock-constructor', family: 'logistics', order: 3, ids: ['precision_multiblock_constructor'], model: 'precision_multiblock_constructor', isNew: true },
+  'Petrogenic-Synthesizer': { to: 'petrogenic-synthesizer', family: 'fluids-and-rocks', order: 3, ids: ['petrogenic_synthesizer'], model: 'petrogenic_synthesizer' },
+  'Petrogenic-Synthesis-Plant': { to: 'petrogenic-synthesis-plant', family: 'fluids-and-rocks', order: 4, ids: ['petrogenic_synthesis_plant', 'hydro_condenser_upgrade', 'magma_synthesizer_upgrade'], model: 'petrogenic_synthesis_plant' },
   'Precision-Logistical-Distributor': { to: 'precision-logistical-distributor', family: 'logistics', order: 1, ids: ['precision_logistical_distributor'], model: 'precision_logistical_distributor' },
   'Precision-Upgrade-Controller': { to: 'precision-upgrade-controller', family: 'logistics', order: 2, ids: ['precision_upgrade_controller'], model: 'precision_upgrade_controller' },
 };
@@ -318,13 +316,17 @@ const GUI = {
     ['basic_alloy_forge_factory', 'Basic Alloy Forge Factory interface', 'Interface de la Basic Alloy Forge Factory']] },
   'Circuit-Forge': { at: ['The interface', "L'interface"], shots: [['circuit_forge', 'Circuit Forge interface', 'Interface de la Circuit Forge'],
     ['basic_circuit_forge_factory', 'Basic Circuit Forge Factory interface', 'Interface de la Basic Circuit Forge Factory']] },
+  'Quantum-Digital-Pump': { x: 2, at: ['The interface', "L'interface"], shots: [['quantum_digital_pump', 'Quantum Digital Pump interface', 'Interface de la Quantum Digital Pump']] },
+  'Quantum-Digital-Time-Overclocker': { x: 2, at: ['The interface', "L'interface"], shots: [['quantum_digital_time_overclocker', 'Quantum Digital Time Overclocker interface', 'Interface du Quantum Digital Time Overclocker']] },
   'Time-Overclocker': { at: ['Faces and speed', 'Faces et vitesse'], shots: [['basic_time_overclocker', 'Basic Time Overclocker interface', 'Interface du Basic Time Overclocker']] },
+  // 1.4.0: the mod's own wiki still carries the old layout of this screen, so the new capture takes its place (`replace`)
+  'Precision-Upgrade-Controller': { replace: /^!\[[^\n]*precision_upgrade_controller-gui\.png\)[ \t]*$/m, shots: [['precision_upgrade_controller', 'Precision Upgrade Controller interface', "Interface du Contrôleur d'améliorations de précision"]] },
 };
 function guiShots(from) {
   const imgs = GUI[from].shots.map(([id, en, fr]) => {
     const file = `screens/gui/${id}-${LNG}.png`, png = fs.readFileSync(path.join(PUB, file));
     // the captures are at 3 screen pixels per pixel of the game; they show at 2, the scale of the wiki's own images
-    const [w, h] = [16, 20].map(at => Math.round(png.readUInt32BE(at) * 2 / 3));
+    const [w, h] = [16, 20].map(at => Math.round(png.readUInt32BE(at) * 2 / (GUI[from].x || 3)));
     return `<img src="${BASE}/${file}" alt="${esc(LNG === 'fr' ? fr : en)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
   });
   return `<p class="me-gui not-content">${imgs.join('')}</p>`;
@@ -337,8 +339,10 @@ const links = () => Object.fromEntries(Object.entries(PAGES).map(([from, p]) => 
 // the text of a page in the language being written: GitLab's for English, i18n/fr/wiki for French (null when it has none)
 const sha1 = t => crypto.createHash('sha1').update(t).digest('hex');
 const stale = [];
+// pages of this site that the mod's wiki does not have yet: wiki-extra/<Page>.md (none since the mod's 1.4.0 wiki)
+const enPath = from => { const w = path.join(SRC, 'docs/wiki', from + '.md'), x = path.join(ROOT, 'wiki-extra', from + '.md'); return fs.existsSync(w) ? w : x; };
 function pageText(from) {
-  const en = path.join(SRC, 'docs/wiki', from + '.md');
+  const en = enPath(from);
   if (!fs.existsSync(en)) return null;
   if (LNG === 'en') return fs.readFileSync(en, 'utf8');
   const fr = path.join(FR_SRC, 'wiki', from + '.md');
@@ -356,7 +360,7 @@ const headingSlugs = md => {
 };
 const ANCHORS = {};
 for (const from of Object.keys(PAGES)) {
-  const en = path.join(SRC, 'docs/wiki', from + '.md'), fr = path.join(FR_SRC, 'wiki', from + '.md');
+  const en = enPath(from), fr = path.join(FR_SRC, 'wiki', from + '.md');
   if (!fs.existsSync(en) || !fs.existsSync(fr)) continue;
   const a = headingSlugs(fs.readFileSync(en, 'utf8')), b = headingSlugs(fs.readFileSync(fr, 'utf8'));
   if (a.length !== b.length) console.warn(`${from}: ${a.length} headings in English, ${b.length} in French; links to its sections may miss`);
@@ -453,7 +457,7 @@ for (const [from, p0] of Object.entries(PAGES)) {
   // the main render of a machine page moves into the page header (3D view or render)
   if (p.ids) md = md.replace(/^!\[[^\]]*\]\(images\/[a-z_]+\.png\)\n+/m, '');
   md = rewrite(md, from, p.ids);
-  if (from === 'Home') md = addMc1201(fixMekanismRange(LNG === 'en' ? fixReleaseNotes(md) : md, LNG), LNG);
+  if (from === 'Home') md = addMc1201(fixMekanismRange(md, LNG), LNG);
   if (from === 'Quantum-Ore-Refinery') {
     // the speed calculator comes after the paragraph that gives the formula
     md = fr ? md.replace(/(^[^\n]*`200 × 50\^\(−n\/8\)`[^\n]*\n(?:[^\n]+\n)*)/m, `$1\n<div class="me-qor-calc not-content"></div>\n`)
@@ -462,7 +466,8 @@ for (const [from, p0] of Object.entries(PAGES)) {
   if (from === 'Quantum-Ore-Refinery-Structure') {
     md = md.replace(/(## (Reading the drawing|Lire le plan))/, `<div class="not-content" data-me3d data-kind="refinery" data-mode="layers"></div>\n\n$1`);
   }
-  if (GUI[from]) md = md.replace(new RegExp(`^(## ${GUI[from].at[fr ? 1 : 0]}\\n+)(?!!\\[)`, 'm'), `$1${guiShots(from)}\n\n`);
+  if (GUI[from]?.replace) md = md.replace(GUI[from].replace, () => guiShots(from));
+  else if (GUI[from]) md = md.replace(new RegExp(`^(## ${GUI[from].at[fr ? 1 : 0]}\\n+)(?!\n|!\\[)`, 'm'), `$1${guiShots(from)}\n\n`);
   if (p.ids) md += gameTexts(p.ids.map(i => `${NS}:${i}`));
   const fm = ['---', `title: ${JSON.stringify(title)}`, description && `description: ${JSON.stringify(description)}`,
     `sidebar:\n  order: ${p.order}${p.isNew ? `\n  badge:\n    text: ${fr ? 'Nouveau' : 'New'}\n    variant: tip` : ''}`,
@@ -597,7 +602,7 @@ if (stale.length) console.warn(`The English text changed since the French was ma
   + ' i18n/fr/wiki, then mark it as made from the current English: I18N_STAMP=<Page>,<Page> node scripts/import-wiki.mjs');
 // I18N_STAMP=Home,FAQ (or "all"): the French of these pages now follows the English being imported
 for (const from of (process.env.I18N_STAMP || '').split(',').filter(Boolean).flatMap(x => (x === 'all' ? Object.keys(PAGES) : [x]))) {
-  const fr = path.join(FR_SRC, 'wiki', from + '.md'), en = path.join(SRC, 'docs/wiki', from + '.md');
+  const fr = path.join(FR_SRC, 'wiki', from + '.md'), en = enPath(from);
   if (!fs.existsSync(fr) || !fs.existsSync(en)) { console.warn('cannot stamp', from); continue; }
   const line = `<!-- source: ${sha1(fs.readFileSync(en, 'utf8'))} -->`, text = fs.readFileSync(fr, 'utf8');
   fs.writeFileSync(fr, /^<!-- source: [0-9a-f]{40} -->/.test(text) ? text.replace(/^<!-- source: [0-9a-f]{40} -->/, line) : `${line}\n${text}`);

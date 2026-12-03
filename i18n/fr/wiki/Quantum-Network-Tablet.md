@@ -1,4 +1,4 @@
-<!-- source: 094627f2c6131a7f8008b65d4b0ca3341df21d78 -->
+<!-- source: 1d8073eea574cdfb12c233cc63a7c8e06df39f9d -->
 # Tablette de réseau quantique
 
 > Le Contrôleur de réseau quantique dans la main : le même écran, les mêmes droits, où que l'on soit.
@@ -17,8 +17,8 @@
 ## Ce qu'elle fait
 
 Faire un clic droit avec la Tablette, dans l'une ou l'autre main : elle ouvre **le même écran que le [Contrôleur de réseau
-quantique](Quantum-Network-Controller.md)**, avec les mêmes droits : les fréquences publiques et privées du joueur, et les fréquences de confiance
-dont le propriétaire lui fait confiance. Rien n'est posé, et elle **ne charge aucun tronçon** pour cela : comme le Contrôleur, elle ne lit que
+quantique](Quantum-Network-Controller.md)**, avec les mêmes droits : toutes les fréquences publiques, les fréquences privées du joueur, et les fréquences de confiance
+dont le propriétaire lui fait confiance. Rien n'est posé, et elle **ne charge aucun chunk** pour cela : comme le Contrôleur, elle ne lit que
 les appareils déjà chargés et auxquels le joueur a accès.
 
 Comme tout objet de Mekanism qui a un propriétaire, la Tablette a la sécurité de Mekanism (Publique, Confiance ou Privé). Le premier joueur qui utilise une
@@ -54,5 +54,5 @@ différence est l'onglet de sécurité, qui appartient à l'objet.
 ## Astuces et dépannage
 
 - Une Tablette fonctionne loin de tout Contrôleur : il n'est pas nécessaire d'en avoir un posé quelque part.
-- Elle ne charge jamais de tronçon, donc un appareil situé dans un tronçon déchargé n'est pas mesuré ; l'écran signale les chiffres qu'il n'a pas pu lire
+- Elle ne charge jamais de chunk, donc un appareil situé dans un chunk non chargé n'est pas mesuré ; l'écran signale les chiffres qu'il n'a pas pu lire
   (« ≥ », « ? », « N appareils non mesurés »).

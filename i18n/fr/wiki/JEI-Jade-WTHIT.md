@@ -1,4 +1,4 @@
-<!-- source: c9043f0a119de18b3f1d0200464e7c361cf9bfae -->
+<!-- source: d66dcc146906079381d531810944f4dbc710d08f -->
 # JEI, EMI, Jade et WTHIT
 
 > Prise en charge facultative de quatre mods d'information : des pages de recettes dans JEI et dans EMI, un affichage des machines dans Jade et dans WTHIT.
@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Type | Intégrations facultatives |
-| Ajouté en | 1.1.0 (lignes de la Quantum Ore Refinery en 1.2.0 ; forges et Overclocker en 1.3 ; EMI en 1.3) |
+| Ajouté en | 1.1.0 (lignes de la Quantum Ore Refinery en 1.2.0 ; forges et Overclocker en 1.3 ; EMI en 1.3 ; Quantum Digital Pump, Quantum Digital Time Overclocker, Precision Multiblock Constructor, Radiant et Exoversal Forges en 1.4.0) |
 | Requis | Non : aucun des quatre n'est nécessaire, et aucun n'est fourni avec l'addon |
 | Versions | En 1.21.1 : JEI 19.25.1.332 ou plus récent ; Jade 15.10 ou plus récent ; WTHIT 12.10.2 ou plus récent. En 1.20.1 : JEI 15.56.0.205 ou plus récent ; Jade 11.12.3 ou plus récent ; WTHIT 8.19.3 ou plus récent. (1.2.1 ; avant, n'importe quelle version se chargeait). EMI : en 1.21.1, aucune version minimale n'est exigée ; en 1.20.1, EMI 1.1.24 ou plus récent (1.3) |
 | Où il tourne | JEI et EMI sur le client ; Jade et WTHIT sur le client et le serveur |
@@ -48,6 +48,7 @@ ne change dans les réglages de l'addon. Chacun des quatre fonctionne seul ; Jad
   [Quantum Ore Refinery](Quantum-Ore-Refinery.md) : une vue 3D orientable, les quatre couches une par une, et la
   liste des pièces, plus une fiche d'aide pour chacun des 22 blocs de la structure. La ligne Jade « Voir JEI : couche N sur M » y renvoie.
 - **Forges et Overclocker (1.3).** Chaque nouveau bloc a une page d'information : l'[Alloy Forge](Alloy-Forge.md), la [Circuit Forge](Circuit-Forge.md), leurs quatre usines chacune, et le [Time Overclocker](Time-Overclocker.md) (page « Time Overclocking » : la vitesse de chaque palier et les trois règles).
+- **Machines de la 1.4.0.** La [Quantum Digital Pump](Quantum-Digital-Pump.md), le [Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md), le [Precision Multiblock Constructor](Precision-Multiblock-Constructor.md), les quatre Radiant Forges et les quatre Exoversal Forges ont chacun une page d'information. Les Radiant et Exoversal Forges sont des catalyseurs de la catégorie Alloy Forging, chacune seulement quand son add-on (Mekanism Extras, Evolved Mekanism) est installé.
 - **Catégories Alloy Forging et Circuit Forging** pour les recettes des deux forges.
 - Les recettes de fabrication, le transfert des ingrédients vers une grille de fabrication et les ingrédients fantômes des filtres sont ceux de JEI et
   de Mekanism, laissés tels quels.
@@ -57,7 +58,7 @@ ne change dans les réglages de l'addon. Chacun des quatre fonctionne seul ; Jad
 *Ajouté en 1.3.* EMI montre les mêmes pages que JEI, avec les mêmes chiffres lus au même endroit (les règles propres à la machine et les
 réglages du serveur), présentées pour l'écran de recettes d'EMI :
 
-- **Catégories Alloy Forging et Circuit Forging**, avec les forges et leurs usines comme postes de travail (les « utilisations » d'EMI sur une forge listent les recettes).
+- **Catégories Alloy Forging et Circuit Forging**, avec les forges et leurs usines comme postes de travail, ainsi que les Radiant et Exoversal Forges quand leur add-on est installé (les « utilisations » d'EMI sur une forge listent les recettes).
 - **Une catégorie pour le [Petrogenic Synthesizer](Petrogenic-Synthesizer.md) et une pour la [Petrogenic Synthesis Plant](Petrogenic-Synthesis-Plant.md)**
   avec toutes les recettes chargées, les deux sélecteurs de Mises à niveau de la vitesse et énergétiques (consultation seulement) et la machine comme poste de travail.
 - **Pages de la Quantum Ore Refinery** : la structure (vue 3D, grille des pièces et fiche de la pièce choisie ; chaque bloc de la structure l'ouvre)
@@ -83,15 +84,17 @@ Une ligne le signale quand il y a plus à voir.
 | [Quantum Entangloporter radioactif](Radioactive-Quantum-Entangloporter.md) | La fréquence, une barre d'énergie, une barre pour le chemical radioactif qu'il contient, et « Démontage verrouillé : gaz ou matière radioactive » quand il est verrouillé | Le mode d'accès de la fréquence |
 | [Contrôleur de réseau quantique](Quantum-Network-Controller.md) | Son nom seulement | |
 | [Quantum Ore Refinery](Quantum-Ore-Refinery.md) (contrôleur) | « Multibloc formé · En marche à x*N* » ou « Multibloc formé · *état* », « Plafond x*N* · *énergie*/t », des jauges pour les quatre stocks ; une structure non formée indique « Bloc attendu : *bloc* en (X, Y, Z) » et « Voir JEI : couche N sur M » | |
-| Ports de raffinerie | « Mode : Objets / Fluides / Gaz » ou « Ne fait pas partie d'une raffinerie formée » ; le Port de sortie ajoute « Éjecte vers : N voisins » | « Configurateur : changer le mode » sur les Ports d'entrée, « Produits en attente : N » sur le Port de sortie |
+| Ports de raffinerie | « Mode : Objets / Fluides / Gaz » ou « Ne fait pas partie d'une raffinerie formée » ; le Port de sortie ajoute « Éjecte vers : N voisins » | « Configurateur, clic droit accroupi : changer le mode » sur les Ports d'entrée, « Produits en attente : N » sur le Port de sortie |
 | [Industrial Fluid Pump](Quantum-Fluid-Pump.md) | Son état, la ligne d'entrée (« Entrée : OK » ou la cause), une barre pour le fluide de son réservoir | « Débit » en mB/t, « Stabilisateur de source installé » ou « Aucun stabilisateur de source » |
+| [Quantum Digital Pump](Quantum-Digital-Pump.md) | Son état et une barre pour le fluide qu'elle contient | « Débit » en mB/t pendant qu'elle pompe |
 | [Petrogenic Synthesizer](Petrogenic-Synthesizer.md) | Le produit choisi, son état, des barres pour l'énergie, l'eau et la lave | « Vitesse : N blocs/s », « Améliorations : Vitesse N, Énergie N » |
 | [Petrogenic Synthesis Plant](Petrogenic-Synthesis-Plant.md) | Son état, « Lignes : N configurées, M en production », jusqu'à trois produits, des barres pour l'énergie, l'eau et la lave | Le nombre de modules, les lignes qui attendent et ce qu'elles attendent, « + N autres produits : voir l'écran » |
 | [Precision Logistical Distributor](Precision-Logistical-Distributor.md) | Son état et une barre « Stock » sur la capacité réelle de ses neuf emplacements, rouge à partir de 90 % avec « Stock presque plein » ou « Stock plein » | Le mode et « Attendre chaque sortie : activé » ou « désactivé », le nombre de sorties |
 | [Contrôleur d'améliorations de précision](Precision-Upgrade-Controller.md) | Les améliorations gardées dans son coffre, ou « Aucune amélioration en réserve » | |
+| [Precision Multiblock Constructor](Precision-Multiblock-Constructor.md) | Son état, « N / M blocs », et « Attend : *bloc* » quand un bloc manque | La structure et sa taille (« *structure*, L x H x P ») |
 | [Quantum Digital Miner](Quantum-Digital-Miner.md) | Son état (« Prêt à rechercher », « Recherche en cours », « Minage », « En pause », ...), la cause quand le minage est bloqué, les trois premiers filtres actifs (ou « Filtres d'exclusion » en mode inversé, ou « Aucun filtre actif » ; un mineur inversé sans filtre n'affiche aucune ligne de filtre), et, une fois une recherche terminée, une barre de progression et « N blocs restants » | Les filtres par nom (« Minerai de fer »), un tag ou un mod par son identifiant (`#c:ores`, `@create`), « Recherche : N blocs trouvés », « Rayon N · Y a à b » (avec « Toucher de soie » quand il est activé) |
 
-L'Alloy Forge, la Circuit Forge et leurs usines affichent leur état, une barre de progression (ou « Lignes en marche : N sur M » sur une usine), le niveau Choix, une barre d'énergie et une barre par réservoir ; la Circuit Forge ajoute la réserve de chaque alliage. Le Time Overclocker affiche ce qu'il fait (accélère N machines, ou pourquoi il ne le fait pas), sa vitesse (« limitée » quand un plafond de machine s'applique) et une barre d'énergie ; l'énergie utilisée par tick apparaît dans la vue détaillée.
+L'Alloy Forge, la Circuit Forge et leurs usines affichent leur état, une barre de progression (ou « Lignes en marche : N sur M » sur une usine), le niveau Choix, une barre d'énergie et une barre par réservoir ; la Circuit Forge ajoute la réserve de chaque alliage. Le Time Overclocker affiche ce qu'il fait (accélère N machines, ou pourquoi il ne le fait pas), sa vitesse (« limitée » quand un plafond de machine s'applique) et une barre d'énergie ; l'énergie utilisée par tick apparaît dans la vue détaillée. Les Radiant et Exoversal Forges affichent les mêmes lignes que l'Alloy Forge, et le Quantum Digital Time Overclocker les mêmes que le Time Overclocker.
 
 Une jauge montre toujours le stock réel sur la capacité réelle, jamais un zéro à la place d'un chiffre manquant : une jauge dont
 la capacité ne peut pas être lue est omise, et le stock du Distributor indique « Indisponible ». Chaque couleur est doublée par des mots.

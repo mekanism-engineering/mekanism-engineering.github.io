@@ -1,4 +1,4 @@
-<!-- source: 1c46bcef766e210e5845a06f2101ed2ec34b2b62 -->
+<!-- source: 4e41b7b307de8a06d3ee2f3248361435619822a4 -->
 # Récepteur d'énergie quantique
 
 > Prélève l'énergie d'une fréquence Quantum existante et l'injecte dans la machine sur sa face de fixation.
@@ -80,21 +80,21 @@ AMA
    fréquence, ou supprimer l'une des siennes.
 5. Dès que la fréquence contient de l'énergie et que la machine derrière la plaque peut l'accepter, le Récepteur commence à
    fournir automatiquement, jusqu'au débit de son palier.
-6. Utiliser l'onglet **Faces** (ou un Configurateur) pour déplacer la plaque sur une autre face du même bloc.
+6. Utiliser l'onglet **Configuration des faces** (ou un Configurateur) pour déplacer la plaque sur une autre face du même bloc.
 
 ## L'interface
 
 ![Interface du Récepteur d'énergie quantique](images/quantum_energy_receiver-gui.png)
 
-- **Écran du haut** : le nom de la fréquence liée (ou « Aucune fréquence liée »), avec son mode de sécurité (Publique / Fiable
-  / Privée) à droite.
+- **Écran du haut** : le nom de la fréquence liée (ou « Aucune fréquence liée »), avec son mode de sécurité (Publique / Confiance
+  / Privé) à droite.
 - **Écran central** : le débit fourni en grand, une barre qui montre ce débit par rapport au maximum du palier (« sur
   X/t · nom du palier » en dessous), une ligne d'état en couleur, et l'énergie totale stockée sur la fréquence en bas.
 - **Onglet Énergie** (à gauche) : l'énergie stockée sur la fréquence, et le débit fourni.
 - **Onglet Fréquence** (à gauche) : la fenêtre de fréquences de Mekanism, la même que sur le Quantum Digital Miner et le Quantum
   Chargepad : les filtres Publique / Confiance / Privé, une liste déroulante, et les commandes pour lier, créer et supprimer une fréquence
   (il n'y a pas de bouton Délier séparé). Une fréquence dont le stock radioactif contient encore quelque chose ne peut être supprimée depuis aucun bloc de ce mod.
-- **Onglet Faces** (à gauche) : la croix des six faces du monde de Mekanism ; chaque bouton de face montre le bloc voisin, et
+- **Onglet Configuration des faces** (à gauche) : ouvre la fenêtre **Sortie d'énergie**, la croix des six faces du monde de Mekanism ; chaque bouton de face montre le bloc voisin, et
   cliquer sur l'un d'eux y déplace la plaque.
 - **La ligne d'état** couvre chaque raison pour laquelle rien ne passe, jamais d'attente silencieuse : « Machine connectée » (en vert, avec
   le nom du bloc alimenté et la face), « Aucune destination énergétique » (rien qui accepte l'énergie derrière la plaque, ou aucune face choisie),
@@ -103,7 +103,7 @@ AMA
 ## Automatisation
 
 - La configuration des faces existe, à la manière de Mekanism, mais ne porte jamais qu'une seule face de type Énergie : celle
-  contre le bloc alimenté. Choisir une autre face dans la fenêtre Faces, ou avec un Configurateur, déplace physiquement la plaque : elle
+  contre le bloc alimenté. Choisir une autre face dans la fenêtre Sortie d'énergie, ou avec un Configurateur, déplace physiquement la plaque : elle
   alimente toujours ce qu'elle touche.
 - Aucune automatisation d'objets, de fluides, de produits chimiques ou de chaleur : ce bloc ne déplace que de l'énergie.
 - Le casser conserve dans l'objet lâché sa face choisie, son mode redstone et toute énergie prise en cours de transfert. Il **ne garde

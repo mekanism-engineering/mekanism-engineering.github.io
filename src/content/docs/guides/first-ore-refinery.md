@@ -29,6 +29,11 @@ The drawing turns with the controller in quarter turns and is never mirrored. Th
 once a second and never loads a chunk to do it.
 :::
 
+:::tip[Let a machine build it]
+Since 1.4.0 the [Precision Multiblock Constructor](../../precision-multiblock-constructor/) can build the refinery
+for you: pick Quantum Ore Refinery in its Config screen, put the blocks in its Supply and press Start.
+:::
+
 ## 2. Give it energy and ore
 
 1. Bring **energy** to an Energy Port (Joules or Forge Energy, from a cable or an energy block).

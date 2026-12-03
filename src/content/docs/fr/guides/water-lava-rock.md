@@ -18,7 +18,15 @@ par l'extrémité d'un réseau de tuyaux mécaniques de Mekanism.
 
 L'eau coule sans fin. Les sources de lave sont consommées, sauf si on installe un **Stabilisateur de source** (Maj +
 clic droit sur la pompe avec celui-ci) : la lave reste alors en place et ne s'épuise jamais, pour quatre fois plus
-d'énergie. Avec une Mise à niveau du filtre, pomper de l'eau donne de l'eau lourde.
+d'énergie. Depuis la 1.4.0, le Stabilisateur garde n'importe quel fluide en place, pas seulement la lave (les fluides des
+autres mods coûtent cinq fois plus d'énergie par défaut). Avec une Mise à niveau du filtre, pomper de l'eau donne de l'eau
+lourde.
+
+:::tip[Tout un lac d'un coup]
+La [Quantum Digital Pump](../../quantum-digital-pump/) (1.4.0) n'a besoin d'aucun tuyau dans le fluide : elle prend toutes
+les sources d'un cube autour d'elle, rayon jusqu'à 32, dans un seul réservoir. Les sources prises ne reviennent pas, même
+dans un océan.
+:::
 
 ## 2. Fabriquer de la roche : le Petrogenic Synthesizer
 
@@ -49,6 +57,6 @@ dix fois moins d'eau et de lave par bloc à pleine vitesse. Quatre Synthesizers 
    les lignes à la fois).
 
 :::tip[Moins de pompes, ou aucune]
-La **Hydro Condenser Upgrade** de la Plant fabrique de l'eau à partir d'énergie et sa **Magma Synthesizer Upgrade**
+L'**Hydro Condenser Upgrade** de la Plant fabrique de l'eau à partir d'énergie et sa **Magma Synthesizer Upgrade**
 fabrique de la lave à partir de beaucoup d'énergie. Jusqu'à quatre de chaque, installées avec Maj + clic droit.
 :::

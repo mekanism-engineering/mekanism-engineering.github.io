@@ -32,8 +32,8 @@ const also = NEWS.alsoItems.map(a => a[lng]);
 const changelog = all.some(d => d.id === pre + NEWS.changelog) ? NEWS.changelog : 'changelog';
 const news = NEWS[lng];
 // the current point release's strip (src/lib/features.mjs): its notes page in this language, otherwise the English one
-const updateNotes = all.some(d => d.id === pre + UPDATE.changelog) ? pre + UPDATE.changelog : all.some(d => d.id === UPDATE.changelog) ? UPDATE.changelog : null;
-const update = UPDATE[lng], updateItems = UPDATE.items.map(i => i[lng]);
+const updateNotes = !UPDATE ? null : all.some(d => d.id === pre + UPDATE.changelog) ? pre + UPDATE.changelog : all.some(d => d.id === UPDATE.changelog) ? UPDATE.changelog : null;
+const update = UPDATE?.[lng], updateItems = UPDATE?.items.map(i => i[lng]) ?? [];
 const short = (s = '') => (s.length > 110 ? s.slice(0, s.lastIndexOf(' ', 106)) + '…' : s);
 ---
 
@@ -84,7 +84,7 @@ const short = (s = '') => (s.length > 110 ? s.slice(0, s.lastIndexOf(' ', 106)) 
       </div>
       <div class="me-news-grid">
         {cards.map(c => (
-          <article class="me-news-card">
+          <article class:list={['me-news-card', { wide: c.wide }]}>
             <a class="me-news-visual me-news-anim" href={`${base}/${c.doc.id}/`} tabindex="-1">
               <picture><source media="(prefers-reduced-motion: reduce)" srcset={`${base}/${c.screens}-${lng}-1.png`} />
                 <img src={`${base}/${c.screens}-${lng}.gif`} alt={c.alt} loading="lazy" width={c.width} height={c.height} /></picture>

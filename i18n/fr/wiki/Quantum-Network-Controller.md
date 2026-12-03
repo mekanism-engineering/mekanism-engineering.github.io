@@ -1,4 +1,4 @@
-<!-- source: 2e19ffbbcf2270788ed0e0011066e30c16c81e8f -->
+<!-- source: b4813200aa03b9c52275abbd6aabed7edfeb5aec -->
 # Contrôleur de réseau quantique
 
 > Vue en lecture seule des fréquences, tampons et appareils quantiques accessibles dans toutes les dimensions.
@@ -16,7 +16,7 @@
 
 ## Ce qu'il fait
 
-Un écran en lecture seule sur chaque fréquence quantique accessible : les fréquences Publique et Privé du joueur, et toute fréquence
+Un écran en lecture seule sur chaque fréquence quantique accessible : toutes les fréquences Publique, les fréquences Privé du joueur, et toute fréquence
 Confiance dont le propriétaire lui fait actuellement confiance. Choisir une fréquence et une ressource (Énergie, Objets, Fluides, Chimiques, Chaleur ou
 Radiation), et l'écran dessine toute la situation d'un coup d'œil : ce qui **entre**, ce que la fréquence **contient**
 (son tampon), ce qui **sort**, et quels types d'appareil la font sortir.
@@ -66,9 +66,9 @@ le haut reste à l'écran et le bas est coupé ; baisser la Taille de l'interfac
   nombre de fréquences, qui liste toutes les fréquences accessibles, sept à la fois, par pages avec ‹ ›. Chaque entrée montre son nom,
   puis son type, son mode et son propriétaire ; un nom trop long pour sa rangée défile, et il figure en entier dans l'infobulle. Cliquer sur une entrée pour la choisir.
 - **Six onglets de ressource**, dans cet ordre : **Énergie**, **Objets**, **Fluides**, **Chimiques**, **Chaleur**, **Radiation**. Chacun porte
-  l'icône de Mekanism pour la ressource ; l'onglet sélectionné est éclairé en bleu-vert. L'onglet Chimiques regroupe tous les chemicals sauf les
-  radioactifs, qui ont leur propre onglet **Radiation** (Spent Nuclear Waste et les autres chemicals radioactifs) ; ils
-  ne sont jamais additionnés. Survoler l'un ou l'autre onglet pour voir quels chemicals il regroupe.
+  l'icône de Mekanism pour la ressource ; l'onglet sélectionné est éclairé en bleu-vert. L'onglet Chimiques regroupe tous les produits chimiques sauf les
+  radioactifs, qui ont leur propre onglet **Radiation** (Spent Nuclear Waste et les autres produits chimiques radioactifs) ; ils
+  ne sont jamais additionnés. Survoler l'un ou l'autre onglet pour voir quels produits chimiques il regroupe.
 - **Ligne de bilan** (une fine bande sous les onglets) : « Bilan : *débit* / Réserve en hausse », « Réserve en baisse » ou « Réserve stable »,
   par exemple « Bilan : +120 J/t / Réserve en hausse ». « Bilan : mesure en cours… » s'affiche pendant les premiers instants après l'ouverture de
   l'écran ou un changement de fréquence ou d'onglet, et « Bilan : ? » quand il n'y a pas de chiffre. Le bilan est mesuré sur le tampon même
@@ -117,8 +117,8 @@ non chargé ; celui d'un autre joueur n'est pas affiché du tout, pour que perso
 
 Limites connues :
 
-- Un appareil quantique posé **sans pose de bloc normale** (une commande comme `/setblock` ou `/fill`, ou un autre mod qui place des blocs directement) n'est catalogué qu'au prochain chargement de son chunk : le Contrôleur ne le liste pas avant.
-- Le Contrôleur ne fixe **aucun plafond** au nombre de fréquences ou d'appareils qu'il liste ; un monde qui en a un très grand nombre rend l'instantané plus gros, et son coût croît avec ce nombre.
+- Le Contrôleur liste au plus **250 appareils** de la fréquence choisie. Au-delà, la ligne du bas l'indique (« N familles · liste coupée à 250 sur N ») et les totaux et débits affichés ne couvrent que les appareils listés.
+- Le Contrôleur ne fixe aucun plafond au nombre de fréquences qu'il liste ; un monde qui en a un très grand nombre rend l'instantané plus gros.
 
 ## Automatisation
 
@@ -135,4 +135,4 @@ Pas de section dédiée dans `mekanismengineering-server.toml`.
 - Un appareil attendu manque : son chunk n'est probablement pas chargé en ce moment, ou il n'est pas accessible au joueur ; le
   Contrôleur ne force jamais le chargement de chunks pour vérifier.
 - Toutes les familles affichent « ? » au lieu d'un pourcentage : au moins un appareil n'a pas pu être mesuré ; lire la ligne ambre au-dessus des cartes.
-- L'onglet **Radiation** est vide sur une fréquence qui ne transporte aucun chemical radioactif ; utiliser l'onglet Chimiques pour tout le reste.
+- L'onglet **Radiation** est vide sur une fréquence qui ne transporte aucun produit chimique radioactif ; utiliser l'onglet Chimiques pour tout le reste.

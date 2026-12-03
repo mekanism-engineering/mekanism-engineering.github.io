@@ -6,7 +6,7 @@ sidebar:
 ---
 
 The [Quantum Digital Miner](../../quantum-digital-miner/) is the Digital Miner's endgame successor:
-the same filters and settings, a radius up to 128 blocks and four times the mining speed (both server settings). The
+the same filters and settings, a radius up to 128 blocks and eight times the mining speed (both server settings). The
 [Digital Miner Companion](../../digital-miner-companion/) is the remote that goes with it.
 
 ## 1. Craft and place the miner
@@ -16,6 +16,8 @@ the same filters and settings, a radius up to 128 blocks and four times the mini
 2. Place it and give it power: its own ports, or a quantum frequency (step 3).
 3. Right-click it, then click **Config** (or shift + right-click the machine): set the radius, the Y range, the
    filters, Silk touch, Auto-eject and Auto-pull, and inverse mode, with the same screen and rules as the Digital Miner.
+   The **New filter** window adds quick ore filters, saved filter lists and, since 1.4.0, a **Search** row over blocks,
+   block tags and mods.
 
 ## 2. Collect what it mines
 

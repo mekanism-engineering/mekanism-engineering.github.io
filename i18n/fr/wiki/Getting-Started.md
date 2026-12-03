@@ -1,18 +1,20 @@
-<!-- source: 5843ffb791145ab90dd7382d4cd58c8ac8b79386 -->
+<!-- source: 64959a3ad59821a5f745501b72f0981bc80a75e3 -->
 # Premiers pas
 
 Les règles qui s'appliquent à toutes les machines de Mekanism: Engineering, pas seulement à l'une d'elles.
 
 ## Configuration des faces
 
-Chaque machine du mod dispose de la configuration des faces de Mekanism (clic droit avec le Configurateur, ou ouvrir l'écran de la machine), **sauf** cinq :
+Chaque machine du mod dispose de la configuration des faces de Mekanism (clic droit avec le Configurateur, ou ouvrir l'écran de la machine), **sauf** sept :
 
 - le **Quantum Digital Miner** et la **Petrogenic Synthesis Plant**, qui ont des ports fixes, comme le Mineur digital de Mekanism ;
-- la **Quantum Ore Refinery**, dont les portes sont les blocs de port de sa structure (huit sur le plan) (accroupi + clic droit sur un Port d'entrée avec un Configurateur le fait passer entre objets, fluides et gaz ; un simple clic droit affiche son mode) ;
+- la **Quantum Ore Refinery**, dont les portes sont les blocs de port de sa structure (sept sur le plan) (accroupi + clic droit sur un Port d'entrée avec un Configurateur le fait passer entre objets, fluides et gaz ; un simple clic droit affiche son mode) ;
 - le **Contrôleur de réseau quantique**, un écran en lecture seule sans aucun port (la Tablette de réseau quantique est un objet) ;
-- le **[Basic Time Overclocker](Time-Overclocker.md)**, dont les six faces sont les faces de son écran : on active ou on coupe chacune depuis cet écran.
+- les **[Time Overclockers](Time-Overclocker.md)** (tous les paliers), dont les six faces sont les faces de leur écran : on active ou on coupe chacune depuis cet écran ;
+- le **[Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md)** (1.4.0), qui agit sur toute une zone autour de lui ;
+- le **[Quantum Chargepad](Quantum-Chargepad.md)**, dont l'énergie n'entre que par l'arrière et par-dessous, faces fixes.
 
-L'[Alloy Forge](Alloy-Forge.md) et la [Circuit Forge](Circuit-Forge.md), avec leurs usines, disposent de la configuration des faces de Mekanism pour les objets et l'énergie ; leurs faces orange sont celles qui prennent les objets des réservoirs.
+L'[Alloy Forge](Alloy-Forge.md) et la [Circuit Forge](Circuit-Forge.md), avec leurs usines, disposent de la configuration des faces de Mekanism pour les objets et l'énergie ; leur face jaune (Extra) est celle qui prend les objets des réservoirs, et la face violette (Entrée / Sortie, 1.4.0) les alimente et les vide par un seul tuyau.
 
 Sur une machine multibloc (par exemple l'Industrial Fluid Pump ou la Petrogenic Synthesis Plant), le Configurateur agit sur **n'importe quelle face visible**, y compris les blocs extérieurs de la structure, pas seulement sur le bloc principal : cliquer sur un bloc de la structure revient à cliquer sur la machine elle-même.
 
@@ -20,11 +22,11 @@ Sur une machine multibloc (par exemple l'Industrial Fluid Pump ou la Petrogenic 
 
 Installer une amélioration Mekanism (vitesse, énergie, filtre, ancrage, etc.) en faisant un **clic droit accroupi** sur la machine, l'amélioration en main : le même geste que pour les machines de Mekanism. Cela fonctionne sur n'importe quel bloc de la machine, y compris les blocs extérieurs d'un multibloc.
 
-Le Basic Time Overclocker n'accepte aucune amélioration. Certains objets s'installent autrement et ne passent **pas** par l'onglet Améliorations : le Stabilisateur de source (Industrial Fluid Pump) et les modules de l'usine (Petrogenic Synthesis Plant) se posent avec le même clic droit accroupi, mais dans leur propre emplacement dédié plutôt que dans la liste générale des améliorations. Voir la page de chaque machine pour les détails.
+Les Time Overclockers (tous les paliers, et le Quantum Digital Time Overclocker) n'acceptent aucune amélioration. Certains objets s'installent autrement et ne passent **pas** par l'onglet Améliorations : le Stabilisateur de source (Industrial Fluid Pump) et les modules de l'usine (Petrogenic Synthesis Plant) se posent avec le même clic droit accroupi, mais dans leur propre emplacement dédié plutôt que dans la liste générale des améliorations. Voir la page de chaque machine pour les détails.
 
 ## Sécurité et fréquences
 
-Les machines qui ont un propriétaire (la plupart des machines du mod) utilisent **le système de sécurité de Mekanism** : Publique, Confiance ou Privé, réglé depuis l'écran de la machine ou depuis le Bureau de sécurité de Mekanism. Les Récepteurs d'énergie quantique, le Quantum Chargepad, le Quantum Digital Miner, le Contrôleur de réseau quantique et le module Quantum de la Quantum Ore Refinery utilisent **les fréquences de l'Entangloporteur quantique (Inventaire) de Mekanism** : la même liste de fréquences et la même visibilité Publique/Confiance/Privé qu'un Entangloporteur ordinaire. Le Quantum Entangloporter radioactif a **ses propres fréquences radioactives**, avec les mêmes règles Publique/Confiance/Privé (voir sa page).
+Les machines qui ont un propriétaire (la plupart des machines du mod) utilisent **le système de sécurité de Mekanism** : Publique, Confiance ou Privé, réglé depuis l'écran de la machine ou depuis le Bureau de sécurité de Mekanism. Les Récepteurs d'énergie quantique, le Quantum Chargepad, le Quantum Digital Miner, la Quantum Digital Pump et le Quantum Digital Time Overclocker (1.4.0), le Contrôleur de réseau quantique et le module Quantum de la Quantum Ore Refinery utilisent **les fréquences de l'Entangloporteur quantique (Inventaire) de Mekanism** : la même liste de fréquences et la même visibilité Publique/Confiance/Privé qu'un Entangloporteur ordinaire. Le Quantum Entangloporter radioactif a **ses propres fréquences radioactives**, avec les mêmes règles Publique/Confiance/Privé (voir sa page).
 
 ## Les machines cassées gardent leurs données
 
