@@ -1,0 +1,20 @@
+# Work on the site with Node 24 in Docker, the working copy mounted in:
+#   docker compose up                                   dev server on http://localhost:4321
+#   docker compose run --rm site npm run build          build into dist/
+#   docker compose run --rm -P site npm run preview -- --host 0.0.0.0   serve dist/ on http://localhost:4321
+# After a change to package-lock.json: docker compose build, then docker volume rm the site's node_modules volume.
+services:
+  site:
+    build: .
+    volumes:
+      - .:/site
+      - node_modules:/site/node_modules
+    ports:
+      - "4321:4321"
+    environment:
+      WIKI_REF: ${WIKI_REF:-}
+      WIKI_ARCHIVE: ${WIKI_ARCHIVE:-}
+      CHOKIDAR_USEPOLLING: "true"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+volumes:
+  node_modules:
