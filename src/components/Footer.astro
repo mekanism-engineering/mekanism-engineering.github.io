@@ -2,19 +2,30 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { SURVEY, BASE, CURSEFORGE } from '../../site.config.mjs';
 import { tr } from '../lib/i18n.js';
-const lng = Astro.locals.starlightRoute?.lang === 'fr' ? 'fr' : 'en';
+const route = Astro.locals.starlightRoute;
+const lng = route?.lang === 'fr' ? 'fr' : 'en';
 const t = (en: string, vars?: Record<string, unknown>) => tr(lng, en, vars);
 const survey = `${BASE}/${lng === 'fr' ? 'fr/' : ''}#survey`;
+const home = ['', 'index', 'fr', 'fr/index'].includes(route?.id ?? '');
+// a machine page (src/lib/rehype-block.mjs): the pages before and after it, then the survey's chip in the page's flow
+const block = !!route?.entry.data.machine;
+const { prev, next } = route?.pagination ?? {};
 ---
 
-<Default><slot /></Default>
-{SURVEY.form && <p class="me-foot-note me-survey-link"><a href={survey}>{t('Do you like the mod? Four quick questions →')}</a></p>}
-{/* the survey's notice, in a corner of every page; on the home page, only while the survey itself (src/components/Survey.astro) is off screen */}
+{block ? (
+  <nav class="pn wrap" aria-label={t('Other pages')}>
+    {prev && <a href={prev.href} rel="prev">← {prev.label}</a>}
+    {next && <a href={next.href} rel="next">{next.label} →</a>}
+  </nav>
+) : <Default><slot /></Default>}
+{SURVEY.form && !home && !block && <p class="me-foot-note me-survey-link"><a href={survey}>{t('Do you like the mod? Four quick questions →')}</a></p>}
+{/* the survey's chip: in the flow of a machine page; elsewhere in a corner, and on the home page only while the survey
+    (src/components/Survey.astro) is off screen; the visitor can close it */}
 {SURVEY.form && (
-  <div class="me-nudge not-content" hidden>
-    <a href={survey}><span class="me-nudge-stars" aria-hidden="true">★★★★★</span><b>{t('Do you like the mod?')}</b><span>{t('Four quick questions, one minute →')}</span></a>
-    <button type="button" aria-label={t('Close')}>×</button>
-  </div>
+  <p class:list={['me-chip', { wrap: block, ask: block }]} hidden={!block || undefined}>
+    <a class="chip" href={survey}><b aria-hidden="true">★★★★★</b><span>{t('Do you like the mod?')}<i> {t('Four quick questions, one minute →').replace(/\s*→$/, '')}</i> →</span></a>
+    {!block && <button type="button" aria-label={t('Close')}>×</button>}
+  </p>
 )}
 <footer class="me-foot not-content"><div class="wrap">
   <img class="px" src={`${BASE}/img/logo_64.png`} width="40" height="40" alt="" />
@@ -23,17 +34,21 @@ const survey = `${BASE}/${lng === 'fr' ? 'fr/' : ''}#survey`;
 </div></footer>
 
 <script>
-  // the notice shows until the visitor answers the survey or closes it; both are remembered in this browser only
+  // the chip shows until the visitor answers the survey or closes it; both are remembered in this browser only
   const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
-  const nudge = document.querySelector<HTMLElement>('.me-nudge');
-  if (get('me-survey')) for (const a of document.querySelectorAll<HTMLElement>('.me-survey-link')) a.hidden = true;
-  else if (nudge && !get('me-survey-nudge')) {
-    // moved to the end of the page: left in the footer, it would sit under the "On this page" column, which takes the clicks
-    document.body.append(nudge); nudge.hidden = false;
-    nudge.querySelector('button')!.addEventListener('click', () => { nudge.hidden = true; try { localStorage.setItem('me-survey-nudge', '1'); } catch {} });
-    const card = document.querySelector('.me-survey');
-    if (card) new IntersectionObserver(([e]) => nudge.classList.toggle('me-off', e.isIntersecting)).observe(card);
+  const chip = document.querySelector<HTMLElement>('.me-chip');
+  if (get('me-survey')) {
+    for (const a of document.querySelectorAll<HTMLElement>('.me-survey-link, .me-chip')) a.hidden = true;
+  } else if (chip?.querySelector('button') && !get('me-survey-nudge')) {
+    // moved to the end of the page: left in the footer, it would sit under the page's columns, which take the clicks
+    document.body.append(chip); chip.hidden = false;
+    chip.querySelector('button')!.addEventListener('click', () => { chip.hidden = true; try { localStorage.setItem('me-survey-nudge', '1'); } catch {} });
+    const card = document.getElementById('survey');
+    if (card) new IntersectionObserver(([e]) => chip.classList.toggle('off', e.isIntersecting)).observe(card);
   }
+  // a link to a section folded under "More" opens its fold
+  const unfold = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('details'); if (d) d.open = true; };
+  addEventListener('hashchange', unfold); unfold();
 </script>
 
 <style>
@@ -49,17 +64,22 @@ const survey = `${BASE}/${lng === 'fr' ? 'fr/' : ''}#survey`;
   .flinks a { color: var(--ink); text-underline-offset: 4px; }
   .flinks a:hover { color: var(--ph); }
   @media (max-width: 860px) { .me-foot .wrap { grid-template-columns: 1fr; } }
-  .me-nudge { position: fixed; right: 1rem; bottom: 1rem; z-index: 9; display: flex; align-items: flex-start; max-width: calc(100vw - 2rem); border-radius: 16px;
-    background: var(--sl-color-bg); border: 1px solid var(--me-teal); box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.55), 0 0 30px -10px var(--me-teal);
-    animation: me-nudge-in 0.5s 0.8s both; }
-  .me-nudge[hidden], .me-nudge.me-off { display: none; }
-  .me-nudge a { display: grid; gap: 0.15rem; padding: 0.75rem 0.3rem 0.8rem 1rem; text-decoration: none; color: var(--sl-color-white); font-size: 0.95rem; }
-  .me-nudge-stars { color: var(--me-g-ink); font-size: 1.3rem; letter-spacing: 0.12em; line-height: 1.1; }
-  .me-nudge a span:last-child { color: var(--sl-color-accent); font-size: 0.84rem; font-weight: 600; }
-  .me-nudge a:hover span:last-child { text-decoration: underline; }
-  .me-nudge button { border: 0; background: none; color: var(--sl-color-gray-3); font-size: 1.4rem; line-height: 1; padding: 0.55rem 0.8rem; cursor: pointer; }
-  .me-nudge button:hover { color: var(--sl-color-white); }
-  @keyframes me-nudge-in { from { opacity: 0; transform: translateY(1.2rem); } }
-  @media (prefers-reduced-motion: reduce) { .me-nudge { animation: none; } }
-  @media print { .me-nudge { display: none; } }
+
+  /* the chip of the mockup, in a corner; its close button sits against it */
+  .me-chip { position: fixed; right: 16px; bottom: 16px; z-index: 7; display: flex; margin: 0; }
+  .chip { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 8px 14px; background: var(--steel); border: 2px solid var(--edge); font: 600 13.5px/1.2 var(--mono); color: var(--hi); text-decoration: none; transition: border-color .15s, transform .09s; }
+  .chip b { color: var(--or); letter-spacing: .08em; }
+  .chip i { font-style: normal; }
+  .chip:hover { border-color: var(--teal); }
+  .chip:active { transform: translateY(2px); }
+  .me-chip button { min-width: 44px; margin-left: -2px; border: 2px solid var(--edge); background: var(--steel); color: var(--mute); font: 600 18px/1 var(--mono); cursor: pointer; }
+  .me-chip button:hover { color: var(--hi); border-color: var(--teal); }
+  /* in the flow of a machine page, under its last section */
+  .me-chip.ask { position: static; display: block; margin-block: 0 44px; }
+  .ask .chip { display: inline-flex; }
+  .me-chip[hidden], .me-chip.off { display: none; }
+  /* room under the footer for the chip in its corner */
+  :global(body:has(.me-chip:not(.ask))) .me-foot { padding-bottom: 92px; }
+  @media (max-width: 860px) { .me-chip { right: 10px; bottom: 10px; } .chip { font-size: 12.5px; } .chip i { display: none; } .ask .chip i { display: inline; } }
+  @media print { .me-chip { display: none; } }
 </style>

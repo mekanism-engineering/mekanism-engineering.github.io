@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
 import rehypeTables from './src/lib/rehype-tables.mjs';
 import rehypeFeatures from './src/lib/rehype-features.mjs';
+import rehypeBlock from './src/lib/rehype-block.mjs';
 import { SITE, BASE } from './site.config.mjs';
 
 const sidebarFile = new URL('./src/data/sidebar.json', import.meta.url);
@@ -21,7 +22,7 @@ export default defineConfig({
     '/industrial-fluid-pump/': '/large-fluid-pump/',
     '/fr/industrial-fluid-pump/': '/fr/large-fluid-pump/',
   },
-  markdown: { rehypePlugins: [rehypeTables, rehypeFeatures] },
+  markdown: { rehypePlugins: [rehypeTables, rehypeFeatures, rehypeBlock] },
   integrations: [
     starlight({
       title: 'Mekanism: Engineering',
@@ -41,8 +42,9 @@ export default defineConfig({
         '@fontsource-variable/jetbrains-mono',
         './src/styles/theme.css',
         './src/styles/motion.css',
+        './src/styles/block.css',
       ],
-      // the refinery's "How to build it" (PageTitle.astro) is listed in "On this page", right after the overview
+      // a machine page has no side menu and no "On this page" (src/lib/rehype-block.mjs lays it out)
       routeMiddleware: './src/routeData.ts',
       components: {
         Head: './src/components/Head.astro',
