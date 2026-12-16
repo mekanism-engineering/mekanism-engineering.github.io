@@ -168,7 +168,7 @@ export const FR = {
   'Mod v{v} for {builds}.': 'Mod v{v} pour {builds}.',
   'Minecraft {mc} ({loader}, Mekanism {mek})': 'Minecraft {mc} ({loader}, Mekanism {mek})',
   ' and ': ' et ',
-  'Block and item pictures are drawn from the game\'s models and textures; Mekanism\'s are under the MIT licence.':
+  'Block and item pictures are drawn from the game’s models and textures; Mekanism’s are under the MIT licence.':
     'Les images des blocs et des objets sont dessinées à partir des modèles et des textures du jeu ; celles de Mekanism sont sous licence MIT.',
   'Not an official Minecraft product, not approved by or associated with Mojang or Microsoft.':
     'Produit non officiel de Minecraft, ni approuvé par Mojang ou Microsoft, ni associé à eux.',

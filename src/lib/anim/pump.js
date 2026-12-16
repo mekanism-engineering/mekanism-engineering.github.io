@@ -1,4 +1,4 @@
-// Industrial Fluid Pump. While it pumps, the game switches to quantum_fluid_pump_active: the LED bands light, the fan spins
+// Large Fluid Pump. While it pumps, the game switches to large_fluid_pump_active: the LED bands light, the fan spins
 // (fan_spin.png.mcmeta) and the slits of the column glow flow upward (column_glow.png.mcmeta), tinted with the colour of the
 // fluid it pumps (ClientSetup.glow: water, lava, heavy water, or teal while it has none).
 import { setTint } from '../mcmodel.js';

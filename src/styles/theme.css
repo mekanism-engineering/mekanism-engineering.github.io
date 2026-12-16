@@ -1,6 +1,21 @@
 /* Mekanism: Engineering wiki: the frozen "hologram" look (dark blueprint, teal light, glass cards).
    Quantum things are navy blue, everything else warm copper (Mekanism's own machines: as bright as the blue, a different family,
    not a lesser one); the pages that are not machines (guides, reference) are teal. */
+/* 2.0 design tokens; the Starlight colours below are drawn from them */
+:root {
+  --night: #101823; --steel: #1c2128; --panel: #22262d; --edge: #3a414c; --frame: #6b7482; --mute: #8f98a7; --hi: #eef3f8;
+  --ph: #96fff0; --teal: #64d1c7; --scr: #12484a; --scan: #104042; --bg: #262b34; --deep: #1b1f26; --ink: #eef1f6; --dim: #b3bcc9;
+  --or: #ff9628; --blue: #5b8cff; --grey: #c6c6c6; --on: #0b1220;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --disp: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --enter: cubic-bezier(.22, 1, .36, 1);
+  --crt: repeating-linear-gradient(var(--scr) 0 3px, var(--scan) 3px 4px);
+}
+html { scrollbar-color: var(--edge) var(--night); }
+::selection { background: var(--or); color: var(--on); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 :root {
   --sl-font: 'Inter Variable', system-ui, sans-serif;
   --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -26,21 +41,22 @@
 @media (min-width: 100rem) { :root { --sl-content-width: 58rem; } }
 @media (min-width: 140rem) { :root { --sl-content-width: 64rem; } html { font-size: 18px; } }
 :root[data-theme='dark'] {
-  --sl-color-accent-low: #0b3532;
-  --sl-color-accent: #64d1c7;
-  --sl-color-accent-high: #c9fbf5;
-  --sl-color-white: #eef4ff;
-  --sl-color-gray-1: #dbe5f5;
-  --sl-color-gray-2: #b9c8df;
-  --sl-color-gray-3: #8796ad;
-  --sl-color-gray-4: #4b5b76;
-  --sl-color-gray-5: #24324b;
-  --sl-color-gray-6: #0e1727;
-  --sl-color-black: #060a11;
-  --sl-color-bg-nav: rgba(8, 13, 22, 0.86);
-  --sl-color-bg-sidebar: #070c15;
-  --sl-color-hairline-light: rgba(120, 170, 255, 0.14);
-  --sl-color-hairline: rgba(120, 170, 255, 0.1);
+  --sl-color-accent-low: var(--scr);
+  --sl-color-accent: var(--teal);
+  --sl-color-accent-high: var(--ph);
+  --sl-color-white: var(--hi);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--dim);
+  --sl-color-gray-3: var(--mute);
+  --sl-color-gray-4: var(--frame);
+  --sl-color-gray-5: var(--edge);
+  --sl-color-gray-6: var(--panel);
+  --sl-color-black: var(--night);
+  --sl-color-bg-nav: var(--steel);
+  --sl-color-bg-sidebar: var(--night);
+  --sl-color-hairline-light: var(--edge);
+  --sl-color-hairline: var(--edge);
+  --sl-color-hairline-shade: var(--edge);
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #d3f4ef;
@@ -69,16 +85,7 @@
   --me-card-text: #3c4c66;
 }
 
-/* blueprint grid behind every page, light glow at the top */
-:root[data-theme='dark'] body {
-  background-color: #060a11;
-  background-image:
-    linear-gradient(rgba(91, 140, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 140, 255, 0.05) 1px, transparent 1px),
-    radial-gradient(80% 40rem at 50% 0%, #13274a 0%, transparent 70%);
-  background-size: 28px 28px, 28px 28px, 100% 100%;
-  background-attachment: fixed, fixed, scroll;
-}
+:root[data-theme='dark'] body { background: var(--night); color: var(--ink); }
 :root[data-theme='light'] body {
   background-image:
     linear-gradient(rgba(40, 80, 150, 0.05) 1px, transparent 1px),
@@ -88,9 +95,6 @@
 
 h1, h2, h3, h4, .site-title, .me-head h1 { font-family: var(--me-head); letter-spacing: -0.02em; }
 .sl-markdown-content h2 { font-weight: 700; }
-.site-title img { image-rendering: pixelated; border-radius: 8px; }
-.site-title { font-size: 1.05rem; gap: 0.6rem; }
-header.header { backdrop-filter: blur(12px); }
 .sl-markdown-content :is(table) { font-size: 0.92em; }
 .sl-markdown-content :is(th) { font-family: var(--sl-font-mono); font-size: 0.82em; letter-spacing: 0.04em; }
 .sl-markdown-content img { image-rendering: pixelated; border-radius: 10px; }
@@ -315,8 +319,7 @@ header.header { backdrop-filter: blur(12px); }
   background: linear-gradient(135deg, var(--me-teal), #4a84ec); color: var(--me-ink); font: 700 0.9rem/2rem var(--sl-font-mono); text-align: center; }
 .me-steps > li:last-child { border-left-color: transparent; }
 
-/* ---------- home ---------- */
-.me-home { padding-bottom: 2rem; }
+/* ---------- home (the home page itself lives in home.css) ---------- */
 .me-hero { display: grid; gap: 1rem; align-items: center; }
 .me-hero h1 { font: 700 clamp(2.6rem, 8vw, 4.6rem)/1 var(--me-head); letter-spacing: -0.04em; margin: 0.6rem 0 0;
   background: linear-gradient(180deg, var(--sl-color-white), #9fc1ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -327,8 +330,6 @@ header.header { backdrop-filter: blur(12px); }
 /* phone: text, buttons, 3D; wider: text and 3D side by side, the two buttons centred under both */
 @media (min-width: 60rem) { .me-hero { grid-template-columns: 1fr 1.35fr; grid-template-areas: 'text stage' 'cta cta'; } .me-hero .me-stage { height: 30rem; }
   .me-hero > .me-hero-text { grid-area: text; } .me-hero > [data-me3d] { grid-area: stage; } .me-hero > .me-cta { grid-area: cta; margin-top: 0; } }
-.me-home h2 { font: 700 1.6rem var(--me-head); margin: 2.6rem 0 0.2rem; color: var(--sl-color-white); }
-.me-home .me-sub { color: var(--sl-color-gray-3); font-size: 0.92rem; margin: 0 0 0.9rem; }
 /* the rail scrolls sideways only: overflow-x alone would make the other axis scrollable too (a card lifting on hover or
    rising into view goes a few pixels past the rail), and a finger could then drag the rail up and down inside the page */
 .me-rail { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
@@ -427,7 +428,6 @@ main:has(.me-head.g) .sl-markdown-content .me-tbl .me-facts td:first-child { col
 }
 
 /* ---------- fixes after the visual check ---------- */
-:root[data-theme='dark'] { --sl-color-bg-nav: #080d16; }
 .me-stage .me-hint { top: calc(100% + 0.35rem); bottom: auto; }
 .me-ref .me-stage, .me-head-visual .me-stage, .me-hero .me-stage { margin-bottom: 2.4rem; }
 .me-texts summary { display: flex; align-items: center; gap: 0.5rem; list-style: none; }
@@ -437,11 +437,8 @@ main:has(.me-head.g) .sl-markdown-content .me-tbl .me-facts td:first-child { col
 .me-card .me-eyebrow { font-size: 0.7rem; }
 .me-texts dt { font-size: 0.72rem; }
 :root[data-theme='light'] .me-slot { background: #c3ccda; }
-@media (max-width: 40rem) { .me-home .me-eyebrow { letter-spacing: 0.1em; } }
 .me-cta .me-btn { padding: 0.65rem 0.95rem; font-size: 0.86rem; }
-/* the home page uses the whole width of large screens */
-body:has(.me-home) .sl-container { max-width: min(96rem, 100%); }
-@media (min-width: 120rem) { .me-home { font-size: 1.12rem; } .me-card { width: 18rem; } .me-hero .me-stage { height: 38rem; } }
+@media (min-width: 120rem) { .me-card { width: 18rem; } .me-hero .me-stage { height: 38rem; } }
 .me-rail-wrap { position: relative; }
 .me-rail { -webkit-mask-image: linear-gradient(to right, #000 92%, transparent); mask-image: linear-gradient(to right, #000 92%, transparent); }
 .me-rail-btn { display: none; }
@@ -454,8 +451,6 @@ body:has(.me-home) .sl-container { max-width: min(96rem, 100%); }
 }
 @media (max-width: 50rem) { .sl-markdown-content .me-stack td + td { margin-top: 0.35rem; } }
 .content-panel:has(> .sl-container:empty) { display: none; }
-body:has(.me-home) .content-panel { border-top: 0; }
-@media (min-width: 72rem) { body:has(.me-home) .sl-container { padding-inline: 1.5rem; } }
 
 /* ---------- the machines on phones: a grid of whole cards instead of a rail of cut ones ---------- */
 /* flat items (tablet, teleporter, companion) at a whole multiple of their 16-pixel texture, like a block's size */
@@ -592,20 +587,6 @@ body:has(.me-home) .content-panel { border-top: 0; }
 
 /* the language menu shows its whole label ("Français" was cut short) */
 starlight-lang-select select { width: 8.4rem; }
-/* phones: the language as a short button in the top bar (src/components/Header.astro); wider screens have the menu */
-.me-lang-phone { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.55rem; border-radius: 10px; border: 1px solid var(--me-line);
-  font: 650 0.8rem var(--sl-font-mono); color: var(--sl-color-gray-2); text-decoration: none; white-space: nowrap; }
-.me-lang-phone:hover { color: var(--sl-color-white); border-color: var(--me-teal); }
-@media (min-width: 50rem) { .me-lang-phone { display: none; } }
-/* on a phone the top bar holds the title, the search, the language and the menu: the language drops its icon and the title
-   gets a little smaller so that "Mekanism: Engineering" is never cut */
-@media (max-width: 30rem) {
-  .me-lang-phone svg { display: none; }
-  .me-lang-phone { padding: 0.35rem 0.5rem; }
-  .site-title { font-size: 1.05rem !important; }
-  .site-title img { height: 1.9rem !important; }
-}
-@media (max-width: 23.5rem) { .site-title { font-size: 0.9rem !important; } .site-title img { height: 1.6rem !important; } }
 
 /* ---------- the big additions of a version (src/lib/features.mjs): Quantum colours, teal light on navy ---------- */
 .me-new, .sl-markdown-content .me-feature, .me-news { --me-f-line: rgba(100, 209, 199, 0.42); --me-f-glow: rgba(100, 209, 199, 0.16); --me-f-card: rgba(6, 10, 17, 0.5); }
@@ -659,7 +640,7 @@ starlight-lang-select select { width: 8.4rem; }
 .me-news { margin-top: 2.6rem; padding: 1.3rem; border-radius: 24px; border: 1px solid var(--me-f-line);
   background: radial-gradient(70% 90% at 0% 0%, var(--me-f-glow), transparent 70%), linear-gradient(160deg, var(--me-q1), var(--me-q2));
   box-shadow: 0 24px 70px -36px rgba(100, 209, 199, 0.55); }
-.me-home .me-news h2 { margin: 0.4rem 0 0; font-size: clamp(1.55rem, 4vw, 2.3rem); line-height: 1.12; letter-spacing: -0.03em; }
+.me-news h2 { margin: 0.4rem 0 0; font-size: clamp(1.55rem, 4vw, 2.3rem); line-height: 1.12; letter-spacing: -0.03em; }
 .me-news-grid { display: grid; gap: 1rem; margin-top: 1.1rem; }
 @media (min-width: 48rem) { .me-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .me-news-card { display: flex; flex-direction: column; min-width: 0; border-radius: 20px; overflow: hidden; background: var(--me-f-card); border: 1px solid var(--me-t-line); }

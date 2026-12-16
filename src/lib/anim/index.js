@@ -10,7 +10,7 @@ import { L } from '../i18n.js';
 
 const MODULES = {
   // block id (the item's name) -> () => import('./<module>.js'), one line per block
-  quantum_fluid_pump: () => import('./pump.js'),
+  large_fluid_pump: () => import('./pump.js'),
   quantum_digital_miner: () => import('./miner.js'),
   precision_logistical_distributor: () => import('./distributor.js'),
   petrogenic_synthesizer: () => import('./synthesizer.js'),

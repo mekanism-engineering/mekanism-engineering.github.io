@@ -16,6 +16,11 @@ export default defineConfig({
   site: SITE,
   base: BASE || '/',
   trailingSlash: 'always',
+  // the pump's old address (links in the changelog, the guides and elsewhere)
+  redirects: {
+    '/industrial-fluid-pump/': '/large-fluid-pump/',
+    '/fr/industrial-fluid-pump/': '/fr/large-fluid-pump/',
+  },
   markdown: { rehypePlugins: [rehypeTables, rehypeFeatures] },
   integrations: [
     starlight({
@@ -44,6 +49,8 @@ export default defineConfig({
         Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
         Footer: './src/components/Footer.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       head: GOATCOUNTER ? [{
         tag: 'script',

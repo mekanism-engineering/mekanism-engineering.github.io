@@ -1,105 +1,72 @@
 ---
-// Starlight's header (@astrojs/starlight/components/Header.astro, 0.42) with one change: on a phone, where Starlight keeps the
-// language menu inside the side menu (and the home page has no side menu at all), a short button to the other language
-// sits in the top bar, next to the search.
-import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+// The 2.0 top bar: the logo and name, the search (Starlight's, opened by its box, Ctrl+K or "/"), the main links and the
+// language. The home page has no search box. On a phone the links and the search take a row each.
 import Search from '@astrojs/starlight/components/Search.astro';
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
-import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
-import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
-import { Icon } from '@astrojs/starlight/components';
+import { CURSEFORGE } from '../../site.config.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const fr = Astro.locals.starlightRoute.lang === 'fr';
+const { lang, id } = Astro.locals.starlightRoute;
+const fr = lang === 'fr';
+const home = ['', 'index', 'fr', 'fr/index'].includes(id);
+const root = `${base}${fr ? '/fr' : ''}/`;
 // the same page in the other language: French pages are the English ones under /fr/
 // (the page-not-found page sends to the other language's home page instead)
-const rest = Astro.locals.starlightRoute.id.endsWith('404') ? '/' : Astro.url.pathname.slice(base.length);
-const other = fr ? base + (rest.replace(/^\/fr(\/|$)/, '/')) : `${base}/fr${rest}`;
+const rest = id.endsWith('404') ? '/' : Astro.url.pathname.slice(base.length);
+const other = fr ? base + rest.replace(/^\/fr(\/|$)/, '/') : `${base}/fr${rest}`;
 ---
 
-<div class="header">
-	<div class="title-wrapper sl-flex">
-		<SiteTitle />
-	</div>
-	<div class="sl-flex print:hidden phone-group">
-		<Search />
-		<a class="me-lang-phone" href={other} hreflang={fr ? 'en' : 'fr'} lang={fr ? 'en' : 'fr'} aria-label={fr ? 'English' : 'Français'}>
-			<Icon name="translate" size="1rem" />{fr ? 'EN' : 'FR'}
-		</a>
-	</div>
-	<div class="sl-hidden md:sl-flex print:hidden right-group">
-		<div class="sl-flex social-icons">
-			<SocialIcons />
-		</div>
-		<ThemeSelect />
-		<LanguageSelect />
-	</div>
+<div class="top" data-home={home || undefined}>
+	<a class="brand" href={root}><img class="px" src={`${base}/img/logo_64.png`} width="32" height="32" alt="" />Mekanism: Engineering</a>
+	{!home && <Search class="find" />}
+	<nav class="nav" aria-label="Main">
+		<a href={`${root}#machines`}>Machines</a><a href={`${root}#new`}>New in 2.0</a><a href={`${root}overview/`}>Wiki</a><a href={CURSEFORGE}>CurseForge</a>
+	</nav>
+	<span class="lang">{fr ? <><a href={other} lang="en" hreflang="en">EN</a> / FR</> : <>EN / <a href={other} lang="fr" hreflang="fr">FR</a></>}</span>
 </div>
 
+<script>
+	// "/" opens the search, as the box shows, unless the visitor is typing somewhere
+	addEventListener('keydown', (e) => {
+		const t = e.target as HTMLElement;
+		if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+		const open = document.querySelector<HTMLButtonElement>('.find button[data-open-modal]');
+		if (open && !open.disabled) { e.preventDefault(); open.click(); }
+	});
+</script>
+
 <style>
-	@layer starlight.core {
-		.header {
-			display: flex;
-			gap: var(--sl-nav-gap);
-			justify-content: space-between;
-			align-items: center;
-			height: 100%;
-		}
+	:global(:root) { --sl-nav-height: 62px; }
+	:global(.header) { padding: 0 !important; background: var(--steel) !important; border-bottom: 2px solid var(--edge) !important; backdrop-filter: none !important; }
+	.top { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 30px; width: min(1240px, 100% - 64px); min-height: 60px; height: 100%; align-content: center; margin-inline: auto; }
+	.brand { display: flex; align-items: center; gap: 12px; font: 700 15px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--hi); text-decoration: none; }
+	.nav { display: flex; gap: 28px; margin-left: auto; font: 500 14px/1 var(--mono); }
+	.nav a { color: var(--ink); text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+	.nav a:hover { color: var(--ph); border-color: var(--teal); }
+	.lang { font: 500 14px/1 var(--mono); color: var(--hi); }
+	.lang a { color: var(--mute); text-underline-offset: 4px; }
+	.lang a:hover { color: var(--ph); }
+	.px { image-rendering: pixelated; }
 
-		.title-wrapper {
-			/* Prevent long titles overflowing and covering the search and menu buttons on narrow viewports. */
-			overflow: clip;
-			/* Avoid clipping focus ring around link inside title wrapper. */
-			padding: 0.25rem;
-			margin: -0.25rem;
-			min-width: 0;
-		}
+	/* Starlight's search button, drawn as the box of the design */
+	.top :global(.find) { display: flex; flex: 0 1 280px; margin-left: auto; }
+	.top :global(.find) + .nav { margin-left: 0; }
+	.top :global(.find button[data-open-modal]) { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px 0 12px; border: 2px solid var(--edge); font: 500 14px/1 var(--mono); color: var(--mute); cursor: pointer; }
+	.top :global(.find button[data-open-modal]:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
+	.top :global(.find button[data-open-modal] > svg), .top :global(.find button[data-open-modal] > kbd) { display: none !important; }
+	.top :global(.find button[data-open-modal] > span) { display: block !important; }
+	.top :global(.find button[data-open-modal])::before { content: '>'; color: var(--teal); }
+	.top :global(.find button[data-open-modal])::after { content: '/'; margin-left: auto; padding: 3px 7px; border: 2px solid var(--edge); font: inherit; }
 
-		.phone-group {
-			gap: 0.5rem;
-			align-items: center;
-		}
-
-		.right-group,
-		.social-icons {
-			gap: 1rem;
-			align-items: center;
-		}
-		.social-icons::after {
-			content: '';
-			height: 2rem;
-			border-inline-end: 1px solid var(--sl-color-gray-5);
-		}
-
-		@media (min-width: 50rem) {
-			:global(:root[data-has-sidebar]) {
-				--__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
-			}
-			:global(:root:not([data-has-toc])) {
-				--__toc-width: 0rem;
-			}
-			.header {
-				--__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
-				--__main-column-fr: calc(
-					(
-							100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
-								(2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
-								var(--sl-content-width)
-						) / 2
-				);
-				display: grid;
-				grid-template-columns:
-        /* 1 (site title): runs up until the main content column’s left edge or the width of the title, whichever is the largest  */
-					minmax(
-						calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
-						auto
-					)
-					/* 2 (search box): all free space that is available. */
-					1fr
-					/* 3 (right items): use the space that these need. */
-					auto;
-				align-content: center;
-			}
-		}
+	@media (max-width: 860px) {
+		:global(:root) { --sl-nav-height: 147px; }
+		:global(:root:has(.top[data-home])) { --sl-nav-height: 83px; }
+		.top { width: calc(100% - 40px); padding: 10px 0; row-gap: 10px; }
+		.top[data-home] { min-height: 0; padding: 10px 0 2px; row-gap: 4px; }
+		.lang { margin-left: auto; }
+		.nav { order: 3; width: 100%; margin: 0; gap: 18px; font-size: 13px; justify-content: space-between; }
+		.top :global(.find) { order: 4; flex: 1 1 100%; margin: 0; }
+		/* Starlight's menu button (pages with a side menu) sits at the end of the first row */
+		:global([data-has-sidebar]) .lang { margin-right: 44px; }
+		:global(.sl-menu-button) { top: 10px !important; inset-inline-end: 20px !important; }
 	}
 </style>

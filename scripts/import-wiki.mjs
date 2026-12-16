@@ -298,7 +298,7 @@ const PAGES = {
   'Quantum-Network-Tablet': { to: 'quantum-network-tablet', family: 'quantum-network', order: 4, quantum: true, ids: ['quantum_network_tablet'] },
   'Quantum-Portable-Teleporter': { to: 'quantum-portable-teleporter', family: 'teleportation', order: 1, quantum: true, ids: ['quantum_portable_teleporter'] },
   'Quantum-Chargepad': { to: 'quantum-chargepad', family: 'charging', order: 1, quantum: true, ids: ['quantum_chargepad'], model: 'quantum_chargepad' },
-  'Quantum-Fluid-Pump': { to: 'industrial-fluid-pump', family: 'fluids-and-rocks', order: 1, ids: ['quantum_fluid_pump', 'source_stabilizer_upgrade'], model: 'quantum_fluid_pump' },
+  'Large-Fluid-Pump': { to: 'large-fluid-pump', family: 'fluids-and-rocks', order: 1, ids: ['large_fluid_pump', 'source_stabilizer_upgrade'], model: 'large_fluid_pump' },
   'Quantum-Digital-Pump': { to: 'quantum-digital-pump', family: 'fluids-and-rocks', order: 2, ids: ['quantum_digital_pump'], quantum: true, model: 'quantum_digital_pump', isNew: true },
   'Quantum-Digital-Time-Overclocker': { to: 'quantum-digital-time-overclocker', family: 'acceleration', order: 2, ids: ['quantum_digital_time_overclocker'], quantum: true, model: 'quantum_digital_time_overclocker', isNew: true },
   'Precision-Multiblock-Constructor': { to: 'precision-multiblock-constructor', family: 'logistics', order: 3, ids: ['precision_multiblock_constructor'], model: 'precision_multiblock_constructor', isNew: true },
