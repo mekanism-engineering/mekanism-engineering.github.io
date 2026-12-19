@@ -175,8 +175,5 @@ export const NEWS = {
 /** The features of a page (its id without the fr/ prefix) in language `lng`, each with its texts merged in. */
 export const featuresOf = (page, lng) => FEATURES.filter(f => f.page === page).map(f => ({ ...f, ...f[lng === 'fr' ? 'fr' : 'en'] }));
 
-/** True when the page's Markdown still has the feature's heading (the import may rename or drop a section). */
-export const hasSection = (body, f) => new RegExp(`^#{2,4} +${f.heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} *$`, 'm').test(body || '');
-
 /** A small funnel, the sign of a filter, drawn in the current text colour. */
 export const FILTER_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17l-6.6 7.6v5.6l-3.8 1.9v-7.5z"/></svg>';
