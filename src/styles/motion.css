@@ -4,11 +4,9 @@
 :root {
   --me-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --me-shine: rgba(100, 209, 199, 0.13);
-  --me-lift: rgba(100, 209, 199, 0.32);
 }
 :root[data-theme='light'] {
   --me-shine: rgba(15, 125, 116, 0.09);
-  --me-lift: rgba(40, 80, 150, 0.24);
 }
 
 @media (prefers-reduced-motion: no-preference) {

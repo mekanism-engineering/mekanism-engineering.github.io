@@ -27,11 +27,12 @@ const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').repl
 const KINDS = {
   crafting: ['crafting', 'fabrication'],
   start: ['getting started', 'premiers pas', 'pour commencer', 'prise en main'],
-  interface: ['the interface', "l'interface", 'l’interface'],
+  interface: ['the interface', "l'interface"],
   tips: ['tips and troubleshooting', 'tips', 'conseils et dépannage', 'astuces et dépannage', 'conseils'],
   more: ['what it does', "ce qu'elle fait", "ce qu'il fait", 'automation', 'automatisation', 'configuration', 'in-game texts', 'textes du jeu'],
 };
-const kindOf = title => Object.keys(KINDS).find(k => KINDS[k].includes(title.trim().toLowerCase())) || 'other';
+// the French pages write the curly apostrophe (’): titles are matched with the straight one
+const kindOf = title => Object.keys(KINDS).find(k => KINDS[k].includes(title.trim().toLowerCase().replace(/’/g, "'"))) || 'other';
 
 // the recipe in the mockup's tags: grid, arrow, output, then a legend with each ingredient's picture
 function recipe(node) {
@@ -103,7 +104,8 @@ export default function rehypeBlock() {
       if (recipes.length === 1 && before.includes(recipes[0])) {
         // the recipe and its notes go in the card; the column keeps only the sub-sections (### ...), without a second heading
         const notes = before.filter(n => n !== recipes[0] && !letters(n));
-        notes.forEach((n, i) => { if (is(n, 'p')) addClass(n, 'note', ...(i ? [] : ['first'])); });
+        let first = true;
+        for (const n of notes) if (is(n, 'p')) { addClass(n, 'note', ...(first ? ['first'] : [])); first = false; }
         aside.push(el('h2', null, crafting.h.children), recipe(recipes[0]), ...notes);
         crafting.body = firstH3 < 0 ? [] : crafting.body.slice(firstH3);
         crafting.carded = true;
