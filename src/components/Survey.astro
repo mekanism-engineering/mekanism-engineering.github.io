@@ -37,7 +37,7 @@ const name = (q: keyof typeof SURVEY) => `entry.${SURVEY[q]}`;
   const form = document.querySelector<HTMLFormElement>('.survey form');
   if (form) {
     const thanks = form.nextElementSibling as HTMLElement;
-    const done = () => { form.hidden = true; thanks.hidden = false; document.querySelector<HTMLElement>('.chip')?.setAttribute('hidden', ''); };
+    const done = () => { form.hidden = true; thanks.hidden = false; document.querySelector<HTMLElement>('.me-chip')?.setAttribute('hidden', ''); };
     // remembered in this browser only, so that the same visitor does not count twice: the next visit shows the thanks
     const seen = { get: () => { try { return localStorage.getItem('me-survey'); } catch { return null; } }, set: () => { try { localStorage.setItem('me-survey', '1'); } catch {} } };
     if (seen.get()) done();

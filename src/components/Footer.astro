@@ -19,8 +19,8 @@ const { prev, next } = route?.pagination ?? {};
   </nav>
 ) : <Default><slot /></Default>}
 {SURVEY.form && !home && !block && <p class="me-foot-note me-survey-link"><a href={survey}>{t('Do you like the mod? Four quick questions →')}</a></p>}
-{/* the survey's chip: in the flow of a machine page; elsewhere in a corner, and on the home page only while the survey
-    (src/components/Survey.astro) is off screen; the visitor can close it */}
+{/* the survey's chip: in the flow of a machine page; elsewhere in a corner, and on the home page except while the survey
+    is the current scene (src/components/Home.astro); the visitor can close it */}
 {SURVEY.form && (
   <p class:list={['me-chip', { wrap: block, ask: block }]} hidden={!block || undefined}>
     <a class="chip" href={survey}><b aria-hidden="true">★★★★★</b><span>{t('Do you like the mod?')}<i> {t('Four quick questions, one minute →').replace(/\s*→$/, '')}</i> →</span></a>
@@ -43,8 +43,6 @@ const { prev, next } = route?.pagination ?? {};
     // moved to the end of the page: left in the footer, it would sit under the page's columns, which take the clicks
     document.body.append(chip); chip.hidden = false;
     chip.querySelector('button')!.addEventListener('click', () => { chip.hidden = true; try { localStorage.setItem('me-survey-nudge', '1'); } catch {} });
-    const card = document.getElementById('survey');
-    if (card) new IntersectionObserver(([e]) => chip.classList.toggle('off', e.isIntersecting)).observe(card);
   }
   // a link to a section folded under "More" opens its fold
   const unfold = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('details'); if (d) d.open = true; };

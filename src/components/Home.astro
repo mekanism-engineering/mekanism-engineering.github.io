@@ -80,7 +80,7 @@ const guide = (title: string) => {
         if (top < vh * 0.5) cur = j;
       });
       dots.forEach((d, j) => (j === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      document.querySelector('.chip')?.classList.toggle('off', scs[cur].id === 'survey');
+      document.querySelector('.me-chip')?.classList.toggle('off', scs[cur].id === 'survey');
     };
     const kick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
     for (const ev of ['scroll', 'resize', 'hashchange', 'load', 'pageshow']) addEventListener(ev, kick, { passive: true });

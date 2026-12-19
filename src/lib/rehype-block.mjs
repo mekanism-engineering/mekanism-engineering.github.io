@@ -1,7 +1,8 @@
 // Lays out a machine page (a page with `machine:` in its front matter) as the 2.0 block page, at build time: an aside with
 // the recipe and the facts, then the page's sections in one column, and the long reference sections folded under "More".
-//   aside.card    h2 Crafting + the recipe (when the page has one recipe), then the facts box as a list
-//   div           the sections in the wiki's order: Crafting (its notes), Getting started (numbered steps), The interface
+//   aside.card    h2 Crafting + the recipe and its notes (when the page has one recipe), then the facts box as a list
+//   div           the sections in the wiki's order: Crafting (only when the card has no recipe; else only its ### parts),
+//                 Getting started (numbered steps), The interface
 //                 (the screen beside its list), Tips and troubleshooting, any other section as it is
 //   section#more  What it does, Automation, Configuration and In-game texts, one fold each
 // The wiki text is not changed: only its tags and classes are. A heading taken into a fold leaves its anchor on the fold's
@@ -100,8 +101,12 @@ export default function rehypeBlock() {
       const before = firstH3 < 0 ? crafting.body : crafting.body.slice(0, firstH3);
       const recipes = crafting.body.filter(n => has(n, 'me-recipe'));
       if (recipes.length === 1 && before.includes(recipes[0])) {
-        aside.push(el('h2', null, crafting.h.children), recipe(recipes[0]));
-        crafting.body = crafting.body.filter(n => n !== recipes[0]);
+        // the recipe and its notes go in the card; the column keeps only the sub-sections (### ...), without a second heading
+        const notes = before.filter(n => n !== recipes[0] && !letters(n));
+        notes.forEach((n, i) => { if (is(n, 'p')) addClass(n, 'note', ...(i ? [] : ['first'])); });
+        aside.push(el('h2', null, crafting.h.children), recipe(recipes[0]), ...notes);
+        crafting.body = firstH3 < 0 ? [] : crafting.body.slice(firstH3);
+        crafting.carded = true;
       }
     }
     const box = intro.find(n => has(n, 'me-tbl-facts'));
@@ -148,7 +153,7 @@ export default function rehypeBlock() {
     if (intro.some(n => n !== box)) column.push(el('section', null, intro.filter(n => n !== box)));
     for (const p of parts.filter(q => q.kind !== 'more')) {
       const body = section(p);
-      if (body) column.push(el('section', null, [el('h2', null, p.h.children), ...body]));
+      if (body) column.push(el('section', null, p.carded ? body : [el('h2', null, p.h.children), ...body]));
     }
     const more = parts.filter(p => p.kind === 'more');
     if (more.length) {
