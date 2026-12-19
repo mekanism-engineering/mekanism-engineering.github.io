@@ -36,6 +36,8 @@ body:has(.me-block) .me-foot .wrap,
 .hd-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 16px; }
 .hd-in > img { width: clamp(92px, 12vw, 164px); height: auto; }
 .hd-in > .me-stage { width: clamp(92px, 12vw, 164px); aspect-ratio: 1; }
+.hd-in > .me-anim-bar { grid-column: 1 / -1; }
+.hd .me-anim-note { color: inherit; }
 .hd-in > .me-stage .me-hint { display: none; }
 .hd h1 { font: 700 clamp(36px, 5.4vw, 72px)/.96 var(--disp); letter-spacing: -.035em; text-transform: none; color: inherit; }
 .hd .lead { margin-top: 14px; max-width: 60ch; font-size: 19px; color: inherit; font-weight: 500; }
