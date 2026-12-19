@@ -2,7 +2,7 @@
 // Transparent background, orthographic camera like an isometric drawing, drag to turn, pinch or wheel to zoom, tap a block.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildBlock, loadModel, JOINED, preloadFiles, textureAnimator } from './mcmodel.js';
+import { buildBlock, loadModel, getJson, JOINED, preloadFiles, textureAnimator } from './mcmodel.js';
 import { buildRefinery, arrange } from './refinery.js';
 import { L, pageUrl, dataUrl } from './i18n.js';
 
@@ -180,7 +180,7 @@ function onTap(canvas, fn) {
 
 /** An item or block of the mod as its inventory model shows it, centred. */
 export async function itemObject(id) {
-  const item = await (await fetch(`${MC}/mekanismengineering/models/item/${id}.json`)).json();
+  const item = await getJson(`${MC}/mekanismengineering/models/item/${id}.json`);
   const model = await loadModel(MC, `mekanismengineering:item/${id}`);
   const obj = await buildBlock(MC, model, { id: JOINED[item.parent] ? item.parent : null });
   return obj;

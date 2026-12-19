@@ -615,7 +615,7 @@ write(path.join(ROOT, 'src/data/sidebar.json'), JSON.stringify(Object.entries(FA
   ({ label, translations: { fr: FAMILIES_FR[f] }, items: [...machinePages.filter(p => p.family === f).map(p => p.to), ...(HAND_PAGES[f] || [])] })), null, 1));
 
 // every model, blockstate and texture the 3D views can use, in one file: online, a hundred small files fetched one after
-// the other take far too long (src/lib/mcmodel.js reads this file first)
+// the other take far too long (src/lib/mcmodel.js reads a page's own part of it first, see split-mc.mjs)
 const bundle = {};
 const walkMc = dir => {
   for (const f of fs.readdirSync(dir)) {
@@ -627,6 +627,7 @@ const walkMc = dir => {
 };
 walkMc(path.join(PUB, 'mc'));
 write(path.join(PUB, 'data/mc.json'), JSON.stringify(bundle));
+execFileSync(process.execPath, [path.join(ROOT, 'scripts/split-mc.mjs')], { stdio: 'inherit' }); // one file per page, from src/data/mc-pages.json
 
 // the version as the mod's release is named (CurseForge notes "1.2" for a jar numbered 1.2.0)
 const shortVersion = props.mod_version.replace(/\.0$/, '');

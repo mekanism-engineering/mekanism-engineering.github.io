@@ -4,7 +4,7 @@
 //   export default async function setup(ctx) { ... }   ctx: { stage, host, obj, focus, base, still, tween, easeOut, easeInOut, easeBack, icon, BASE, active }
 //   `ctx.focus` names what the view is about when the block's animation is shown on another page (data-focus of the view).
 //   `ctx.active` is the switch of the Idle / Running pair: { on, set(bool), onChange(fn) }, `ctx.state()` reads it.
-import { buildBlock, textureAnimator } from '../mcmodel.js';
+import { buildBlock, getJson, textureAnimator } from '../mcmodel.js';
 import { choice } from './ui.js';
 import { L } from '../i18n.js';
 
@@ -30,8 +30,7 @@ const NS = 'mekanismengineering';
 
 /** Whether the game has an `_active` model for the block (the machine looks different while it works). */
 async function activeModel(base, id) {
-  const r = await fetch(`${base}/${NS}/models/block/${id}_active.json`, { method: 'HEAD' }).catch(() => null);
-  return !!(r && r.ok);
+  return !!(await getJson(`${base}/${NS}/models/block/${id}_active.json`, true).catch(() => null));
 }
 
 export async function animate(id, ctx) {

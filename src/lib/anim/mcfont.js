@@ -21,12 +21,14 @@ function pixels(img) {
   return g.getImageData(0, 0, c.width, c.height);
 }
 
+import { bundled } from '../mcmodel.js';
+
 let loading = null;
 /** Loads the three sheets once (plain pictures: nonlatin_european and accented are tall, which getTexture would take for animation strips). */
 export function loadFont(base) {
-  const load = file => new Promise((ok, ko) => {
+  const load = file => new Promise(async (ok, ko) => {
     const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('missing font ' + file));
-    i.src = `${base}/minecraft/textures/font/${file}.png`;
+    i.src = await bundled(`${base}/minecraft/textures/font/${file}.png`);
   });
   return (loading ??= Promise.all(['ascii', 'nonlatin_european', 'accented'].map(load)).then(([ascii, nonlatin, accented]) => {
     sheets.push({ img: ascii, px: pixels(ascii), cw: 8, ch: 8, dy: 0 }, { img: nonlatin, px: pixels(nonlatin), cw: 8, ch: 8, dy: 0 },

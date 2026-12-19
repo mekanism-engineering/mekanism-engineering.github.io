@@ -10,18 +10,24 @@ const loader = new THREE.TextureLoader();
 const split = id => (id.includes(':') ? id.split(':') : ['minecraft', id]);
 const fileUrl = (base, kind, id, ext) => { const [ns, p] = split(id); return `${base}/${ns}/${kind}/${p}${ext}`; };
 
-// all the files in one download when the site has it (data/mc.json, next to the mc folder), else one file at a time
+// all the files of a page in one download (data/mc/<page>.json, made by scripts/split-mc.mjs from what the page really asks
+// for), else the whole of them (data/mc.json), else one file at a time
 const bundles = new Map();
+// the page's name: its path without the site's base and the language, "/" as "__" ("/fr/quantum-digital-pump/" -> "quantum-digital-pump")
+const pageKey = base => (location.pathname.slice(base.length).replace(/^\/fr(?=\/|$)/, '').replace(/^\/|\/$/g, '') || '_home').replace(/\//g, '__');
+const getBundle = async url => { const r = await fetch(url).catch(() => null); return r && r.ok ? r.json() : null; };
 async function fromBundle(url) {
   const m = url.match(/^(.*)\/mc\/(.+)$/);
   if (!m) return undefined;
-  if (!bundles.has(m[1])) bundles.set(m[1], fetch(`${m[1]}/data/mc.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  if (!bundles.has(m[1])) bundles.set(m[1], getBundle(`${m[1]}/data/mc/${pageKey(m[1])}.json`).then(b => b || getBundle(`${m[1]}/data/mc.json`)).then(b => b || {}));
   return (await bundles.get(m[1]))[m[2]];
 }
+/** The address to load a file of mc/ from: its data URL when the page bundle has it (a picture), else its own address. */
+export const bundled = async url => (await fromBundle(url)) || url;
 /** Starts downloading the files of the 3D views before a view needs them. */
 export const preloadFiles = base => fromBundle(`${base}/_`);
 
-async function getJson(url, optional = false) {
+export async function getJson(url, optional = false) {
   if (!jsonCache.has(url)) jsonCache.set(url, fromBundle(url).then(b => b !== undefined ? b : fetch(url).then(r => (r.ok ? r.json() : null))));
   const j = await jsonCache.get(url);
   if (!j && !optional) throw new Error('missing ' + url);
