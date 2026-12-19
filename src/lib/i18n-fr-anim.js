@@ -43,23 +43,15 @@ export const FR_ANIM = {
   'Product on the roof': 'Produit sur le toit',
   'None': 'Aucun',
 
-  // plant.js (the module names stay in English, as in the mod's French names)
-  '{n} Hydro Condenser Upgrade': '{n} Hydro Condenser Upgrade',
-  '{n} Hydro Condenser Upgrades': '{n} Hydro Condenser Upgrades',
-  '{n} Magma Synthesizer Upgrade': '{n} Magma Synthesizer Upgrade',
-  '{n} Magma Synthesizer Upgrades': '{n} Magma Synthesizer Upgrades',
-  'no module': 'aucun module',
+  // plant.js
   'Both towers are empty.': 'Les deux tours sont vides.',
   'The water tower holds water.': "La tour d'eau contient de l'eau.",
   'The lava tower holds lava.': 'La tour de lave contient de la lave.',
   'The towers hold water and lava.': "Les tours contiennent de l'eau et de la lave.",
   'Running: the ports are lit.': 'En marche : les ports sont allumés.',
   'Idle: the ports are dark.': 'Inactif : les ports sont éteints.',
-  'Water tower: {water}. Lava tower: {lava}.': "Tour d'eau : {water}. Tour de lave : {lava}.",
   'Fluids in the towers': 'Fluides dans les tours',
   'Both': 'Les deux',
-  'Water tower modules': "Modules de la tour d'eau",
-  'Lava tower modules': 'Modules de la tour de lave',
 
   // chargepad.js
   'Running: a player with items that can charge is standing on the pad. It glows and gives off teal sparks.':

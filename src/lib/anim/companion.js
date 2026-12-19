@@ -1,19 +1,20 @@
 // The Digital Miner Companion linked to a miner: the mod's item (registry id digital_miner_surveyor) and what its screen shows.
 // Sources, in the mod (src/main/):
-// - resources/assets/mekanismengineering/models/item/digital_miner_surveyor.json: three texture layers (body, screen, LED) and overrides on
-//   two item properties, state and progress, that pick models/item/companion/<reset | running_N | paused_N | done>.json (N = tenths).
+// - resources/assets/mekanismengineering/models/item/digital_miner_surveyor.json: four texture layers (body, screen, LED, the ring of the
+//   linked machine) and overrides on three item properties, state, progress and machine (1 = Quantum Digital Miner, 2 = QDP, 3 = QDTO,
+//   4 = Digital Miner), that pick models/item/companion/<machine>/<reset | running_N | paused_N | done>.json (N = tenths).
 // - java/.../client/ClientSetup.java: state = MinerProgress.Status ordinal (OFFLINE 0, NOT_READY 1, WORKING 2, PAUSED 3, DONE 4),
 //   progress = its decile; java/.../common/survey/MinerProgress.java: percent = (found - left) * 100 / found, never 100 while a block is
 //   left, decile = percent / 10 (at most 9), 10 when done. A searching or mining miner is WORKING (0 % while it searches); a held-up one too.
 // - java/.../item/DigitalMinerCompanionItem.java: the server refreshes that state every STATUS_PERIOD = 20 ticks (once a second).
 // - textures/item/companion/*.png(.mcmeta): 32 x 32 layers; the running screens, the done and reset screens and the running LED are
-//   animated strips (2, 6 and 14/10 ticks a frame). The screen and LED layers glow (neoforge_data block_light 15).
+//   animated strips (2, 6 and 14/10 ticks a frame). The screen, LED and ring layers glow (neoforge_data block_light 15).
 // It is an item (minecraft:item/generated): drawn here as the game builds such a model, the picture on both faces of a slab 1/16 of its
 // width thick, with a side face on every edge of its pixels. It stands next to the machine as an illustration of the player's item.
 import * as THREE from 'three';
 import { getTexture, loadModel, frameAt } from '../mcmodel.js';
 
-const NS = 'mekanismengineering:item/companion/';
+const NS = 'mekanismengineering:item/companion/qdm/';    // the page shows it linked to a Quantum Digital Miner (machine 1)
 const PX = 32;
 
 /** The model of the item for a state and a tenth, as the overrides of digital_miner_surveyor.json choose it. */
@@ -25,10 +26,10 @@ export function companionModel(state, decile = 0) {
 
 /** The item as a 3D object (1 block wide, standing, its picture facing +z) with set(model) and step(ms) -> changed. */
 export async function buildCompanion(base, models = []) {
-  const layers = new Map();                                 // model -> [texture, texture, texture]
+  const layers = new Map();                                 // model -> its layer textures, in order
   for (const m of models) {
     const model = await loadModel(base, NS + m);
-    layers.set(m, await Promise.all([0, 1, 2].map(i => getTexture(base, model.textures['layer' + i]))));
+    layers.set(m, await Promise.all([0, 1, 2, 3].filter(i => model.textures['layer' + i]).map(i => getTexture(base, model.textures['layer' + i]))));
   }
   // the picture, redrawn when the model or a frame of its strips changes
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = PX;
