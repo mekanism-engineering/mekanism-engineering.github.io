@@ -43,7 +43,8 @@ const EMPTY = { textures: {}, elements: null, display: {}, render_type: null, sp
 /** A model with its parents merged in. `special` keeps the data of a custom loader (composite, energy cube, transmitter). */
 export async function loadModel(base, id) {
   const [ns, p] = split(id);
-  if (ns === 'minecraft' && p === 'item/generated') return { ...EMPTY, generated: true };
+  // item/handheld only changes how the item is held: drawn flat, it is item/generated
+  if (ns === 'minecraft' && (p === 'item/generated' || p === 'item/handheld')) return { ...EMPTY, generated: true };
   if (ns === 'minecraft' && p === 'builtin/entity') return { ...EMPTY, entity: true };
   const m = await getJson(fileUrl(base, 'models', id, '.json'), true);
   if (!m) return { ...EMPTY };
