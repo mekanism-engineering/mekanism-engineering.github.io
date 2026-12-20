@@ -17,7 +17,7 @@ frequency. The Receiver, the Chargepad and the miner below draw from that freque
 
 1. With a [Quantum Energy Receiver](../../quantum-energy-receiver/) in hand, right-click any face
    of the machine to power: it sticks to that face like a plate.
-2. Right-click the Receiver, open the **Frequency** tab and link the frequency.
+2. Right-click the Receiver, click the frequency banner under the title and pick the frequency.
 3. It delivers automatically, up to its tier's rate. It only moves energy, and never sends any back.
 
 | Tier | Rate (Mekanism default) |

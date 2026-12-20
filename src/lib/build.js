@@ -50,7 +50,7 @@ function note(s, i, list) {
   if (id.startsWith('module_') && id !== 'module_quantum') return L('The seven process modules sit right of the controller, in this order: Dissolution, Washing, Crystallization, Injection, Purification, Enrichment, Smelting.');
   if (id === 'pillar') return L('A corner post. The four corners are columns of four pillars, which join the ones above and below.');
   if (id === 'input_port' && s.row === 1) return L('At an end of the middle row, an Input Port works on items only: a Configurator will not turn it to fluids or gases there.');
-  if (id === 'input_port') return L('You need at least five Input Ports. Any cell of the back row of layers 1 and 2 takes one. A Configurator turns each one to Items, Fluids or Gases.');
+  if (id === 'input_port') return L('You need at least five Input Ports. They go on the back row of layers 1 and 2, between the corner posts. A Configurator turns each one to Items, Fluids or Gases.');
   if (id === 'energy_port') return L('You need at least one. It goes on the back row of layer 1 or 2, never at an end of the middle row. It takes Joules or Forge Energy.');
   if (id === 'output_port') return L('Optional, at most one. The ingots leave here. Without it, the refinery needs a Quantum Module with a frequency.');
   if (id === 'casing' && s.row === 2 && s.layer < 2) return L('This back cell also takes any port, if you want more Input or Energy Ports.');

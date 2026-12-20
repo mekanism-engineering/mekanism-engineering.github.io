@@ -9,6 +9,24 @@
   "mekanismengineering/textures/block/alloy_forge/body_top.png",
   "minecraft/models/block/block.json"
  ],
+ "antiproton-catalysis-chamber": [
+  "mekanismengineering/blockstates/antiproton_catalysis_chamber_casing.json",
+  "mekanismengineering/blockstates/catalysis_antimatter_port.json",
+  "mekanismengineering/blockstates/catalysis_core_output_port.json",
+  "mekanismengineering/blockstates/catalysis_energy_port.json",
+  "mekanismengineering/blockstates/catalysis_minor_actinides_port.json",
+  "mekanismengineering/models/block/antiproton_catalysis_chamber_casing.json",
+  "mekanismengineering/models/block/catalysis_port_energy.json",
+  "mekanismengineering/models/block/catalysis_port_input.json",
+  "mekanismengineering/models/block/catalysis_port_output.json",
+  "mekanismengineering/textures/block/antiproton_catalysis_chamber_casing.png",
+  "mekanismengineering/textures/block/catalysis_port_energy.png",
+  "mekanismengineering/textures/block/catalysis_port_input.png",
+  "mekanismengineering/textures/block/catalysis_port_output.png",
+  "minecraft/models/block/block.json",
+  "minecraft/models/block/cube.json",
+  "minecraft/models/block/cube_all.json"
+ ],
  "artificial-solar-neutron-activator": [
   "mekanism/textures/block/models/laser_amplifier_side_empty.png",
   "mekanism/textures/block/models/laser_amplifier_side_full.png",
@@ -384,6 +402,23 @@
   "mekanismengineering/textures/block/petrogenic/port_rim.png",
   "minecraft/textures/block/water_still.png",
   "minecraft/textures/block/water_still.png.mcmeta"
+ ],
+ "large-artificial-solar-neutron-activator": [
+  "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_casing.json",
+  "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_gas_input_port.json",
+  "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_gas_output_port.json",
+  "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_heat_port.json",
+  "mekanismengineering/models/block/large_artificial_solar_neutron_activator_casing.json",
+  "mekanismengineering/models/block/large_artificial_solar_neutron_activator_gas_input_port.json",
+  "mekanismengineering/models/block/large_artificial_solar_neutron_activator_gas_output_port.json",
+  "mekanismengineering/models/block/large_artificial_solar_neutron_activator_heat_port.json",
+  "mekanismengineering/textures/block/large_artificial_solar_neutron_activator_casing.png",
+  "mekanismengineering/textures/block/large_artificial_solar_neutron_activator_gas_input_port.png",
+  "mekanismengineering/textures/block/large_artificial_solar_neutron_activator_gas_output_port.png",
+  "mekanismengineering/textures/block/large_artificial_solar_neutron_activator_heat_port.png",
+  "minecraft/models/block/block.json",
+  "minecraft/models/block/cube.json",
+  "minecraft/models/block/cube_all.json"
  ],
  "large-fluid-pump": [
   "mekanismengineering/models/block/large_fluid_pump.json",

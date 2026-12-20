@@ -92,12 +92,12 @@ window.touchBlockstates = async ids => {
     for (const v of all) await buildBlock(base, v.model);
   }
 };
-// the whole refinery (assembled, and each layer alone) for the cards and the layer buttons
-window.renderRefinery = async (only, w, h) => {
-  const { buildRefinery, arrange } = await import('/lib/refinery.js');
+// the whole refinery (assembled, and each layer alone) for the cards and the layer buttons; with a key, one of the 2.0 chambers
+window.renderRefinery = async (only, w, h, key) => {
+  const { buildRefinery, arrange, CHAMBERS } = await import('/lib/refinery.js');
   const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   r.setSize(w, h, false); r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
-  const { root, blocks } = await buildRefinery(base, { accelerators: 8, module: true });
+  const { root, blocks } = await buildRefinery(base, key ? { cells: CHAMBERS[key] } : { accelerators: 8, module: true });
   arrange(blocks, { gap: 0 });
   if (only) for (const b of blocks) if (b.userData.dy + 1 !== only) root.remove(b);
   const scene = new THREE.Scene(); scene.add(root);
@@ -185,7 +185,11 @@ for (const [only, file, w, h] of [[0, '_refinery', 720, 420], [1, '_layer1', 320
   const url = await page.evaluate(([o, w, h]) => window.renderRefinery(o, w, h), [only, w, h]);
   fs.writeFileSync(path.join(PUB, 'icons', NS, file + '.png'), Buffer.from(url.split(',')[1], 'base64'));
 }
-console.log('Refinery pictures: assembled and 4 layers');
+for (const key of ['acc', 'asna']) for (const only of [1, 2, 3]) {
+  const url = await page.evaluate(([o, k]) => window.renderRefinery(o, 320, 140, k), [only, key]);
+  fs.writeFileSync(path.join(PUB, 'icons', NS, `_${key}_layer${only}.png`), Buffer.from(url.split(',')[1], 'base64'));
+}
+console.log('Refinery pictures: assembled and 4 layers; the 3 layers of each 2.0 chamber');
 if (VENDOR) {
   await page.evaluate(ids => window.touchBlockstates(ids), fs.readdirSync(path.join(PUB, 'mc', NS, 'blockstates')).map(f => f.slice(0, -5)));
   for (const rel of served) {

@@ -19,7 +19,7 @@ async function mount3d(el: HTMLElement) {
         [(d: any) => /accelerator/.test(d.id) && d.dx === -4, L('8 Accelerators')],
         [(d: any) => /module_quantum/.test(d.id), L('Quantum Module')],
       ] : null;
-      await viewer.mountRefinery(el, { blocks: await blockNames(), mode: el.dataset.mode || 'exploded', markers: !tags, tags });
+      await viewer.mountRefinery(el, { kind: el.dataset.kind, blocks: await blockNames(), mode: el.dataset.mode || 'exploded', markers: !tags, tags });
     }
   } catch (e) {
     console.warn('3D view', e);

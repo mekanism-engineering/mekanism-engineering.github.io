@@ -150,7 +150,7 @@ export default async function setup(ctx) {
     }
     if (status !== compSaid) {
       compSaid = status;
-      compNote.set(L('Digital Miner Companion linked to this miner: {status}. Its screen shows the share mined, by tenths, refreshed every second.', { status }));
+      compNote.set(L('Quantum Digital Companion linked to this miner: {status}. Its screen shows the share mined, by tenths, refreshed every second.', { status }));
     }
     return comp.set(model, ms);
   }

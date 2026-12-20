@@ -25,8 +25,8 @@ const NS = 'mekanismengineering:block/quantum_digital_time_overclocker/';
 const FRL = {
   'x{m} · {p} %': 'x{m} · {p} %', '{n} target': '{n} cible', '{n} targets': '{n} cibles',
   'Idle: the machine is stopped, and the screen is dark. Nothing grows faster in the zone.': 'Inactif : la machine est à l\'arrêt et l\'écran est éteint. Rien ne pousse plus vite dans la zone.',
-  'Running at x16, the default speed: the sugar cane in the zone stands 3 high at once, while the cane just outside it stays small. The canes are then cut back and the picture starts again.':
-    'En marche à x16, la vitesse par défaut : la canne à sucre de la zone monte d\'un coup à 3 de haut, alors que la canne juste à côté, hors de la zone, reste petite. Les cannes sont ensuite recoupées et l\'image repart.',
+  'Running at x16, an example speed (the server\'s default is x1024): the sugar cane in the zone stands 3 high at once, while the cane just outside it stays small. The canes are then cut back and the picture starts again.':
+    'En marche à x16, une vitesse d\'exemple (le réglage par défaut du serveur est x1024) : la canne à sucre de la zone monte d\'un coup à 3 de haut, alors que la canne juste à côté, hors de la zone, reste petite. Les cannes sont ensuite recoupées et l\'image repart.',
   'The zone here has a radius of 2 so that it fits the view; in the game the radius is a setting from 1 to 18 (16 at first). The screen is the one the machine shows; the figures are examples.':
     'La zone a ici un rayon de 2 pour tenir dans la vue ; dans le jeu, le rayon est un réglage de 1 à 18 (16 au départ). L\'écran est celui de la machine ; les chiffres sont des exemples.',
 };
@@ -244,7 +244,7 @@ export default async function setup(ctx) {
     if (active.on) paintScreen();
     if (active.on + lang() !== said) {
       said = active.on + lang();
-      note.set(active.on ? t('Running at x16, the default speed: the sugar cane in the zone stands 3 high at once, while the cane just outside it stays small. The canes are then cut back and the picture starts again.')
+      note.set(active.on ? t('Running at x16, an example speed (the server\'s default is x1024): the sugar cane in the zone stands 3 high at once, while the cane just outside it stays small. The canes are then cut back and the picture starts again.')
         : t('Idle: the machine is stopped, and the screen is dark. Nothing grows faster in the zone.'));
       more.set(t('The zone here has a radius of 2 so that it fits the view; in the game the radius is a setting from 1 to 18 (16 at first). The screen is the one the machine shows; the figures are examples.'));
     }

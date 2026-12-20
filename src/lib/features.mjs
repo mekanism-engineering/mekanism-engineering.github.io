@@ -70,7 +70,7 @@ export const NEWS = {
         alt: 'The Quantum Digital Time Overclocker speeding up sugar cane in its zone',
         points: [
           ['A zone, not six blocks', 'A cube of 16 blocks at first, up to 18 on each side. Whitelist or Blacklist, with filters on blocks, block tags and whole mods.'],
-          ['Sugar cane 3 high at once', 'Sugar cane and cactus stand 3 high at once at any speed. Other crops only grow faster.'],
+          ['Sugar cane 3 high at once', 'Sugar cane and cactus stand 3 high at once at any speed. Crops, berries, nether wart and cocoa ripen at once, and saplings grow into trees at once.'],
           ['Light on the server', 'It keeps the nearest blocks when the zone holds more than its limit, and sweeps the zone a little at a time.'],
         ],
         open: 'Discover the Quantum Digital Time Overclocker',
@@ -81,7 +81,7 @@ export const NEWS = {
         alt: 'Le Quantum Digital Time Overclocker accélère de la canne à sucre dans sa zone',
         points: [
           ['Une zone, pas six blocs', 'Un cube de 16 blocs au départ, jusqu’à 18 de chaque côté. Liste blanche ou liste noire, avec des filtres sur des blocs, des tags de blocs et des mods entiers.'],
-          ['Canne à sucre à 3 de haut d’un coup', 'La canne à sucre et le cactus atteignent 3 de haut d’un coup, à n’importe quelle vitesse. Les autres cultures ne font que pousser plus vite.'],
+          ['Canne à sucre à 3 de haut d’un coup', 'La canne à sucre et le cactus atteignent 3 de haut d’un coup, à n’importe quelle vitesse. Les cultures, les baies, les verrues du Nether et le cacao mûrissent d’un coup, et les pousses deviennent des arbres d’un coup.'],
           ['Léger pour le serveur', 'Il garde les blocs les plus proches quand la zone en contient plus que sa limite, et balaie la zone petit à petit.'],
         ],
         open: 'Découvrir le Quantum Digital Time Overclocker',
@@ -96,7 +96,7 @@ export const NEWS = {
         lead: 'A pump with no pipe in the fluid. Place it near a lake, an ocean or a lava sea and it takes every source of a cube around it into its own tank.',
         alt: 'The Quantum Digital Pump drawing the water and lava of its zone into its tank',
         points: [
-          ['A whole zone at once', 'Radius 10 at first, up to 32. Min Y and Max Y cut the zone to the levels you want. A source it takes does not come back, even in an ocean.'],
+          ['A whole zone at once', 'Radius 10 at first, up to 128. Min Y and Max Y cut the zone to the levels you want. A source it takes does not come back, even in an ocean.'],
           ['Up to 8 fluids, 1,000 buckets', 'One shared stock that gives one fluid at a time. Export pushes it out of the back port or into a Quantum Entangloporter frequency.'],
           ['Filters and energy', 'Fluid, tag and mod filters with a Search window. Energy is paid for what it takes: lava costs 12 times the energy of water.'],
         ],
@@ -107,7 +107,7 @@ export const NEWS = {
         lead: 'Une pompe sans tuyau dans le fluide. Posez-la près d’un lac, d’un océan ou d’une mer de lave : elle prend toutes les sources d’un cube autour d’elle dans son propre réservoir.',
         alt: 'La Quantum Digital Pump aspire l’eau et la lave de sa zone dans son réservoir',
         points: [
-          ['Toute une zone d’un coup', 'Rayon de 10 au départ, jusqu’à 32. Min Y et Max Y limitent la zone aux niveaux voulus. Une source prise ne revient pas, même dans un océan.'],
+          ['Toute une zone d’un coup', 'Rayon de 10 au départ, jusqu’à 128. Min Y et Max Y limitent la zone aux niveaux voulus. Une source prise ne revient pas, même dans un océan.'],
           ['Jusqu’à 8 fluides, 1 000 seaux', 'Un stock commun qui donne un fluide à la fois. L’Export le pousse par le port arrière ou dans une fréquence d’Entangloporteur quantique.'],
           ['Filtres et énergie', 'Filtres de fluide, de tag et de mod avec une fenêtre de recherche. L’énergie se paie sur ce qui est pris : la lave coûte 12 fois l’énergie de l’eau.'],
         ],
@@ -124,7 +124,7 @@ export const NEWS = {
         lead: 'It builds a Mekanism multiblock for you, layer by layer from the floor up, and shows the structure first as a live 3D hologram behind the machine.',
         alt: 'The Precision Multiblock Constructor projecting a hologram and building a Fission Reactor, a Quantum Ore Refinery and a Thermal Evaporation Plant',
         points: [
-          ['Nine structures', 'Induction Matrix, Dynamic Tank, Thermoelectric Boiler, Thermal Evaporation Plant, Industrial Turbine, Fission Reactor, SPS, Fusion Reactor and this mod’s Quantum Ore Refinery. The Turbine, the Fission Reactor and the Fusion Reactor need Mekanism Generators.'],
+          ['Eleven structures', 'Induction Matrix, Dynamic Tank, Thermoelectric Boiler, Thermal Evaporation Plant, Industrial Turbine, Fission Reactor, SPS, Fusion Reactor, and this mod’s Quantum Ore Refinery, Large ASNA and Antiproton Catalysis Chamber. The Turbine, the Fission Reactor and the Fusion Reactor need Mekanism Generators.'],
           ['A hologram, then the real blocks', 'See-through cubes with the outline and a beam to each corner, then the blocks laid from the floor up, with the master block placed last so the structure forms in one step.'],
           ['It never breaks your blocks', 'A block in the way stops the build and the state line says so. Blocks come from its Supply tab, by hand, hopper or pipe, and nothing can pull them out.'],
         ],
@@ -135,7 +135,7 @@ export const NEWS = {
         lead: 'Il construit un multibloc Mekanism à votre place, couche par couche à partir du sol, et montre d’abord la structure en hologramme 3D en direct derrière la machine.',
         alt: 'Le Precision Multiblock Constructor projette un hologramme et construit un Fission Reactor, une Quantum Ore Refinery et une Thermal Evaporation Plant',
         points: [
-          ['Neuf structures', 'Induction Matrix, Dynamic Tank, Thermoelectric Boiler, Thermal Evaporation Plant, Industrial Turbine, Fission Reactor, SPS, Fusion Reactor et la Quantum Ore Refinery de ce mod. La Turbine, le Fission Reactor et le Fusion Reactor demandent Mekanism Generators.'],
+          ['Onze structures', 'Induction Matrix, Dynamic Tank, Thermoelectric Boiler, Thermal Evaporation Plant, Industrial Turbine, Fission Reactor, SPS, Fusion Reactor, et la Quantum Ore Refinery, la Large ASNA et l’Antiproton Catalysis Chamber de ce mod. La Turbine, le Fission Reactor et le Fusion Reactor demandent Mekanism Generators.'],
           ['Un hologramme, puis les vrais blocs', 'Des cubes translucides avec le contour et un faisceau vers chaque coin, puis les blocs posés à partir du sol, le bloc maître en dernier : la structure se forme d’un seul coup.'],
           ['Il ne casse jamais vos blocs', 'Un bloc en travers arrête la construction et la ligne d’état le dit. Les blocs viennent de son onglet Réserve, à la main, par trémie ou par tuyau, et rien ne peut les en retirer.'],
         ],
@@ -150,8 +150,8 @@ export const NEWS = {
       fr: { badge: 'Nouveau', family: 'Forges', title: 'Radiant et Exoversal Forges', say: 'Deux forges pour les alliages au-dessus de l’atomique, neuf lignes chacune : la Radiant Forge pour Mekanism Extras, l’Exoversal Forge pour Evolved Mekanism. Chacune n’existe que si son add-on est installé.' },
     },
     {
-      en: { badge: 'New', family: 'In game', title: 'Guide Book', say: '15 chapters in the order you build, with animated scenes of each job. Every player is given the book once, the first time they connect. English only for now.' },
-      fr: { badge: 'Nouveau', family: 'Dans le jeu', title: 'Guide Book', say: '15 chapitres dans l’ordre où l’on construit, avec des scènes animées de chaque tâche. Chaque joueur reçoit le livre une fois, à sa première connexion. En anglais seulement pour l’instant.' },
+      en: { badge: 'New', family: 'In game', title: 'Guide Book', say: '16 chapters in the order you build, with animated scenes of each job. Every player is given the book once, the first time they connect. English only for now.' },
+      fr: { badge: 'Nouveau', family: 'Dans le jeu', title: 'Guide Book', say: '16 chapitres dans l’ordre où l’on construit, avec des scènes animées de chaque tâche. Chaque joueur reçoit le livre une fois, à sa première connexion. En anglais seulement pour l’instant.' },
     },
     {
       en: { badge: 'New', family: 'Precision Upgrade Controller', title: 'A new screen', say: 'Shift-click puts a stack of upgrades into the vault or takes one out. Set all machines to max sits in the middle of the bottom row.' },
@@ -166,8 +166,8 @@ export const NEWS = {
       fr: { badge: 'Nouveau', family: 'Quantum Digital Miner', title: 'Chercher', say: 'Une troisième ligne, Chercher, dans la fenêtre Nouveau filtre cherche parmi les blocs, les tags de blocs et les mods et ajoute le résultat comme un filtre Mekanism ordinaire.' },
     },
     {
-      en: { badge: 'Improved', family: 'Industrial Fluid Pump', title: 'Source Stabilizer, any fluid', say: 'The Source Stabilizer Upgrade now keeps any fluid in place, not only lava, and the pump pays its energy at every tick it works.' },
-      fr: { badge: 'Amélioré', family: 'Industrial Fluid Pump', title: 'Stabilisateur de source, tout fluide', say: 'Le Stabilisateur de source garde désormais n’importe quel fluide en place, pas seulement la lave, et la pompe paie son énergie à chaque tick de travail.' },
+      en: { badge: 'Improved', family: 'Large Fluid Pump', title: 'Source Stabilizer, any fluid', say: 'The Source Stabilizer Upgrade now keeps any fluid in place, not only lava, and the pump pays its energy at every tick it works.' },
+      fr: { badge: 'Amélioré', family: 'Large Fluid Pump', title: 'Stabilisateur de source, tout fluide', say: 'Le Stabilisateur de source garde désormais n’importe quel fluide en place, pas seulement la lave, et la pompe paie son énergie à chaque tick de travail.' },
     },
   ],
 };

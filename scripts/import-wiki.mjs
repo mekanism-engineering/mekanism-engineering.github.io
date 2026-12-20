@@ -269,9 +269,7 @@ function gameTexts(ids) {
 const FAMILIES = { 'ore-refining': 'Ore refining', mining: 'Mining', crafting: 'Crafting', acceleration: 'Acceleration', 'quantum-network': 'Quantum network', teleportation: 'Teleportation',
   charging: 'Charging', 'fluids-and-rocks': 'Fluids and rocks', logistics: 'Logistics', supraquantum: 'Radioactive chemistry and Supraquantum' };
 const FAMILIES_FR = { 'ore-refining': 'Raffinage du minerai', mining: 'Minage', crafting: 'Fabrication', acceleration: 'Accélération', 'quantum-network': 'Réseau quantique', teleportation: 'Téléportation',
-  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique',
-  // the French wiki has no heading for the 2.0 family yet: the English one stays until it is translated
-  supraquantum: 'Radioactive chemistry and Supraquantum' };
+  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique', supraquantum: 'Chimie radioactive et Supraquantum' };
 // what the French pages say where the English ones are written by this script
 const FR_PAGE = { Home: { title: 'Présentation' }, 'Getting-Started': { title: 'Premiers pas' },
   FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' }, 'Quantum-Ore-Refinery-Structure': { title: 'Structure et pièces' } };
@@ -310,7 +308,8 @@ const PAGES = {
   'Precision-Logistical-Distributor': { to: 'precision-logistical-distributor', family: 'logistics', order: 1, ids: ['precision_logistical_distributor'], model: 'precision_logistical_distributor' },
   'Precision-Upgrade-Controller': { to: 'precision-upgrade-controller', family: 'logistics', order: 2, ids: ['precision_upgrade_controller'], model: 'precision_upgrade_controller' },
   // 2.0, in the order of the wiki's home page.
-  // The two multiblocks are built from casings and ports the game draws as a whole once formed: like the Quantum Network Controller, they show a picture.
+  // The two multiblocks are built from casings and ports the game draws as a whole once formed: like the Quantum Network Controller, their band shows a
+  // picture; under it, their blocks, unformed, turn in the refinery's 3D view (PageTitle.astro).
   'Spallation-Transmuter': { to: 'spallation-transmuter', family: 'supraquantum', order: 1, ids: ['spallation_transmuter'], model: 'spallation_transmuter', isNew: true },
   'Antiproton-Catalysis-Chamber': { to: 'antiproton-catalysis-chamber', family: 'supraquantum', order: 2, structure: true, photo: true, isNew: true,
     ids: ['antiproton_catalysis_chamber_casing', 'catalysis_minor_actinides_port', 'catalysis_antimatter_port', 'catalysis_energy_port', 'catalysis_core_output_port',

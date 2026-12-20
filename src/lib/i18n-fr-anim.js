@@ -131,8 +131,8 @@ export const FR_ANIM = {
   'Searching · Running': 'Recherche · En marche',
   'Ready · Running': 'Prêt · En marche',
   'Finished': 'Terminé',
-  'Digital Miner Companion linked to this miner: {status}. Its screen shows the share mined, by tenths, refreshed every second.':
-    "Digital Miner Companion relié à ce Miner : {status}. Son écran montre la part minée, par dixièmes, mise à jour chaque seconde.",
+  'Quantum Digital Companion linked to this miner: {status}. Its screen shows the share mined, by tenths, refreshed every second.':
+    "Quantum Digital Companion relié à ce Miner : {status}. Son écran montre la part minée, par dixièmes, mise à jour chaque seconde.",
   'Running: the zone is mined. The screen is back on its resting picture, and the owner gets this notification at the top right of the game screen for 5 seconds. The figures are examples.':
     "En marche : la zone est minée. L'écran revient à son image de repos, et le propriétaire reçoit cette notification en haut à droite de l'écran du jeu pendant 5 secondes. Les chiffres sont des exemples.",
   'End of mining': 'Fin du minage',
@@ -140,7 +140,7 @@ export const FR_ANIM = {
   // overclocker.js (the tier names stay in English, as in the mod's French names)
   'Supraquantum': 'Supraquantum',
   '{name} Time Overclocker: the machine next to it runs {x} times as fast. Every 5 loops of its animation, the view moves to the next tier.':
-    'Time Overclocker {name} : la machine voisine tourne {x} fois plus vite. Toutes les 5 boucles de son animation, la vue passe au palier suivant.',
+    '{name} Time Overclocker : la machine voisine tourne {x} fois plus vite. Toutes les 5 boucles de son animation, la vue passe au palier suivant.',
   // forge-laser.js
   'Laser beam': 'Faisceau laser',
   'No beam': 'Aucun faisceau',
@@ -152,7 +152,7 @@ export const FR_ANIM = {
   'One Laser on the back face: the boost climbs for as long as the beam stays on, up to +50% after 4 minutes.':
     "Un Laser sur la face arrière : l'accélération monte tant que le faisceau reste allumé, jusqu'à +50 % après 4 minutes.",
   'A Laser Amplifier fed by two Lasers or more, aimed at the back face: the boost climbs twice as fast, up to +100% after 4 minutes.':
-    "Un Laser Amplifier alimenté par deux Lasers ou plus, pointé sur la face arrière : l'accélération monte deux fois plus vite, jusqu'à +100 % après 4 minutes.",
+    "Un Amplificateur laser alimenté par deux Lasers ou plus, pointé sur la face arrière : l'accélération monte deux fois plus vite, jusqu'à +100 % après 4 minutes.",
   'Warmed up: +50% speed for as long as the beam stays on. The forge uses no more energy for it.':
     "Chaude : +50 % de vitesse tant que le faisceau reste allumé. La forge ne consomme pas plus d'énergie pour cela.",
   'Warmed up: +100%, twice the speed, for as long as the beam stays on. The forge uses no more energy for it.':

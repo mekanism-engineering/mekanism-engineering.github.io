@@ -18,7 +18,7 @@ dans cette fréquence. Le récepteur, le Chargepad et le mineur ci-dessous puise
 
 1. Avec un [Récepteur d'énergie quantique](../../quantum-energy-receiver/) en main, faire un clic droit sur n'importe
    quelle face de la machine à alimenter : il se fixe sur cette face comme une plaque.
-2. Faire un clic droit sur le récepteur, ouvrir l'onglet **Fréquence** et lier la fréquence.
+2. Faire un clic droit sur le récepteur, cliquer sur le bandeau de fréquence sous le titre et choisir la fréquence.
 3. Il fournit l'énergie automatiquement, jusqu'au débit de son niveau. Il ne fait que transférer l'énergie et n'en
    renvoie jamais.
 

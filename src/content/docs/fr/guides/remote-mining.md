@@ -1,22 +1,23 @@
 ---
 title: Miner à distance avec le Quantum Digital Miner
-description: "Installer un Quantum Digital Miner, préparer ses filtres de n'importe où avec le Digital Miner Companion, et le déplacer vers une nouvelle zone une fois terminé."
+description: "Installer un Quantum Digital Miner, préparer ses filtres de n'importe où avec le Quantum Digital Companion, et le déplacer vers une nouvelle zone une fois terminé."
 sidebar:
   order: 2
 ---
 
 Le [Quantum Digital Miner](../../quantum-digital-miner/) est le successeur de fin de jeu du Mineur digital :
 les mêmes filtres et réglages, un rayon jusqu'à 128 blocs et une vitesse de minage multipliée par huit (deux réglages
-du serveur). Le [Digital Miner Companion](../../digital-miner-companion/) est la télécommande qui l'accompagne.
+du serveur). Le [Quantum Digital Companion](../../digital-miner-companion/) est la télécommande qui l'accompagne.
 
 ## 1. Fabriquer et placer le mineur
 
 1. Réunir les ingrédients ([recette](../../quantum-digital-miner/#fabrication)). Un Mineur digital entre dans la recette :
    ses améliorations et ses objets stockés passent dans la nouvelle machine, ses filtres et ses réglages non.
 2. Le placer et l'alimenter : par ses propres ports, ou par une fréquence quantique (étape 3).
-3. Faire un clic droit dessus, puis cliquer sur **Configuration** (ou Maj + clic droit sur la machine) : régler le rayon,
-   la plage de Y, les filtres, le Toucher de soie, l'Éjection automatique et le Tirage automatique, ainsi que le mode
-   inversé, avec le même écran et les mêmes règles que le Mineur digital. La fenêtre **Nouveau filtre** ajoute des
+3. Faire un clic droit dessus, puis cliquer sur **Configuration** : régler le rayon, la plage de Y, les filtres, le bloc de
+   remplacement et Liste blanche ou Liste noire, avec les mêmes règles que le Mineur digital. Le Toucher de soie est une case de
+   l'écran principal ; l'Éjection et le Tirage automatiques sont les choix **Éjecter vers** et **Tirer depuis** de
+   l'écran principal. La fenêtre **Nouveau filtre** ajoute des
    filtres rapides de minerais, des listes de filtres enregistrées et, depuis la 1.4.0, une ligne **Chercher** parmi les
    blocs, les tags de blocs et les mods.
 
@@ -24,13 +25,14 @@ du serveur). Le [Digital Miner Companion](../../digital-miner-companion/) est la
 
 Les ports ont la disposition fixe du Mineur digital : entrée des objets par le dessus, sortie des objets par le centre
 de la face arrière supérieure, énergie par le dessous (et aussi à gauche et à droite). Pour l'installation la plus
-simple, placer un coffre directement contre le port arrière et régler **Export** sur **Locale** et **Éjection
-automatique** sur Activé.
+simple, placer un coffre directement contre le port arrière et régler **Éjecter vers** sur **Locale**
+(Désactivé coupe l'éjection automatique).
 
 ## 3. Ou passer au quantique
 
-Dans la colonne **Liaison quantique**, choisir séparément la source de l'**Énergie**, de l'**Import** et de
-l'**Export** : Locale, une fréquence Quantique (partagée avec les Entangloporteurs quantiques) ou QIO. Une fréquence
+Dans la colonne **Liaison quantique**, choisir chaque source séparément : l'**Énergie** en Locale ou depuis
+une fréquence Quantique (partagée avec les Entangloporteurs quantiques), et **Tirer depuis** et **Éjecter vers** parmi
+Désactivé, Locale, une fréquence Quantique ou QIO. Une fréquence
 quantique contient un seul type d'objet et une seule réserve d'énergie à la fois. Cliquer ensuite sur **Démarrer**.
 
 :::caution[Chargement des chunks]
@@ -41,11 +43,11 @@ chunk et le chunk qu'il mine, comme le Mineur digital. Sans elle, un chunk non c
 ## 4. Le piloter de n'importe où
 
 1. Faire Maj + clic droit sur le mineur avec le Companion pour le lier.
-2. Faire un clic droit n'importe où pour ouvrir le Companion. Dans l'onglet **Minage**, ajouter des filtres (Maj + clic
-   droit sur des blocs dans le monde) ou récupérer ceux de la machine avec **Pull**, puis **Scanner** pour compter ce
+2. Faire un clic droit n'importe où pour ouvrir le Companion. Ajouter des filtres (Maj + clic droit sur des blocs
+   dans le monde) ou récupérer ceux de la machine avec **Pull**, puis **Scanner** pour compter ce
    qu'ils mineraient actuellement. Un scan ne charge jamais de chunk et ne démarre jamais la machine.
 3. Envoyer le brouillon à la machine avec **Push** (seulement quand elle est arrêtée et réinitialisée), ou utiliser
-   **Démarrer / Arrêt / Réinitialiser** dans l'onglet **Mineur digital**.
+   **Démarrer / Arrêt / Réinitialiser** au centre de l'écran.
 
 Le Companion fonctionne à n'importe quelle distance et dans n'importe quelle dimension, tant que le chunk du mineur est
 déjà chargé et que la sécurité de Mekanism autorise l'accès. Son voyant indique l'état d'un coup d'œil : gris hors

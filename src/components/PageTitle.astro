@@ -14,7 +14,10 @@ const home = `${base}${lang === 'fr' ? '/fr' : ''}/`;
 // the laser boost page shows an Alloy Forge taking a beam on its back face (src/lib/anim/forge-laser.js)
 const scene = m?.id === 'digital_miner_surveyor' ? { item: 'quantum_digital_miner', focus: 'companion' }
   : m?.id === 'forge_laser_boost' ? { item: 'alloy_forge', focus: 'laser' } : null;
-const STARS = ['ore_refinery_controller', 'quantum_digital_miner', 'large_fluid_pump', 'quantum_digital_pump', 'petrogenic_synthesis_plant'];
+// the 2.0 chambers turn in the same 3D view as the refinery (src/lib/viewer.js KINDS)
+const CHAMBER: Record<string, string> = { antiproton_catalysis_chamber_casing: 'acc', large_artificial_solar_neutron_activator_casing: 'asna' };
+// the Quantum Digital Pump and the Large Fluid Pump are 3 x 3 blocks, not structures: they turn in the band, as the frozen design draws them
+const STARS = ['ore_refinery_controller', 'quantum_digital_miner', 'petrogenic_synthesis_plant', ...Object.keys(CHAMBER)];
 const star = !!m && STARS.includes(m.id);
 const block = !!m && !star && !!(m.model || scene);
 const item = m?.model || m?.id;
@@ -63,6 +66,11 @@ const fam = sq ? { c: 'orange', scene: sq[1], name: sq[2] }
                 <p class="me-build-lead">{t('Block by block, in an order that is easy in game. Stand in front of the controller: left and right are yours, and layer 1 is the bottom one. Only the kind of block matters in each cell, not the way it faces.')}</p>
                 <div data-me3d data-kind="build"><div class="me-stage"><div class="me-loading">{t('Loading the 3D view…')}</div></div></div>
               </section>
+              <div data-me-bom />
+            </>
+          ) : CHAMBER[m.id] ? (
+            <>
+              <div data-me3d data-kind={CHAMBER[m.id]} data-mode="exploded" />
               <div data-me-bom />
             </>
           ) : (

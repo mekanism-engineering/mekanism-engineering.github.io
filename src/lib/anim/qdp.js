@@ -27,8 +27,8 @@ const FRL = {
   'Zone empty: the screen goes back to its resting picture. A source the pump took does not come back; the picture then starts again from the beginning.':
     'Zone vide : l\'écran revient à son image de repos. Une source prise ne revient pas ; l\'image repart ensuite du début.',
   'Idle: the pump is stopped until Start is pressed, and the screen is dark.': 'Inactif : la pompe reste à l\'arrêt tant qu\'on n\'appuie pas sur Démarrer, et l\'écran est éteint.',
-  'Water first, then lava (12 times the energy of water). The radius is a setting (10 at first, up to 32); the figures are examples.':
-    'D\'abord de l\'eau, puis de la lave (12 fois l\'énergie de l\'eau). Le rayon est un réglage (10 au départ, jusqu\'à 32) ; les chiffres sont des exemples.',
+  'Water first, then lava (12 times the energy of water). The radius is a setting (10 at first, up to 128); the figures are examples.':
+    'D\'abord de l\'eau, puis de la lave (12 fois l\'énergie de l\'eau). Le rayon est un réglage (10 au départ, jusqu\'à 128) ; les chiffres sont des exemples.',
 };
 const t = (en, vars) => { const f = lang() === 'fr' && FRL[en]; return f ? tr('en', f, vars) : L(en, vars); };
 const group = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
@@ -265,7 +265,7 @@ export default async function setup(ctx) {
       note.set(now === 'idle' ? t('Idle: the pump is stopped until Start is pressed, and the screen is dark.')
         : now === 'done' ? t('Zone empty: the screen goes back to its resting picture. A source the pump took does not come back; the picture then starts again from the beginning.')
           : t('Running: the pump takes the nearest source first, then the next one. The streams are an illustration; the screen is the one the machine shows.'));
-      more.set(t('Water first, then lava (12 times the energy of water). The radius is a setting (10 at first, up to 32); the figures are examples.'));
+      more.set(t('Water first, then lava (12 times the energy of water). The radius is a setting (10 at first, up to 128); the figures are examples.'));
     }
   }
   let held = false;

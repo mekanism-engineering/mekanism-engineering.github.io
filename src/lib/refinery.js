@@ -38,6 +38,22 @@ export const NAMES = {
   module_quantum: 'Ore Refinery Quantum Module', glass: 'Ore Refinery Glass',
 };
 
+// The two 3 x 3 x 3 chambers of the 2.0, as /mekeng build places them (PlanCatalysis, PlanAsna with one port of each kind):
+// a hollow cube of casing with the ports in the middle of faces. Places are the mod's {x, y, z}, z = 0 the face toward the
+// machine (the master port); dx = 2 - x, as the refinery's dx runs against its drawing's columns.
+const cube = (casing, ports) => {
+  const out = [];
+  for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) for (let x = 0; x < 3; x++)
+    if (x !== 1 || y !== 1 || z !== 1) out.push({ dx: 2 - x, dy: y, dz: z, id: ports[`${x},${y},${z}`] || casing });
+  return out;
+};
+const ASNA = 'large_artificial_solar_neutron_activator_';
+export const CHAMBERS = {
+  acc: cube('antiproton_catalysis_chamber_casing', { '1,1,0': 'catalysis_minor_actinides_port', '1,1,2': 'catalysis_antimatter_port',
+    '2,1,1': 'catalysis_core_output_port', '1,2,1': 'catalysis_energy_port' }),
+  asna: cube(ASNA + 'casing', { '1,1,0': ASNA + 'gas_input_port', '2,1,1': ASNA + 'gas_output_port', '1,0,1': ASNA + 'heat_port' }),
+};
+
 /** Cells of the drawing: dx = 1 - x, dy = layer, dz = row (front 0, middle 1, back 2), as in RefineryTemplate. */
 export function cells({ accelerators = 8, module = true, glass = false } = {}) {
   const layers = TEXT.trim().split(/\n\s*\n/).map(l => l.trim().split('\n').map(r => r.trim().split(/\s+/)));
@@ -70,12 +86,13 @@ export function stateOf(cell, all) {
   return props;
 }
 
-/** Builds the structure; returns the group and its blocks (for the exploded view, a single layer and the markers). */
+/** Builds the structure (the refinery, or a chamber given by its `cells`); returns the group and its blocks (for the exploded view, a single layer and the markers). */
 export async function buildRefinery(base, opts) {
-  const all = cells(opts), root = new THREE.Group(), blocks = [];
+  const all = opts.cells || cells(opts), root = new THREE.Group(), blocks = [];
   for (const c of all) {
     if (!c.id) continue;
-    const props = stateOf(c, all), id = `mekanismengineering:${c.id}`;
+    // the chambers' blocks have a single state
+    const props = c.id.startsWith(R) ? stateOf(c, all) : {}, id = `mekanismengineering:${c.id}`;
     const v = await variantFor(base, id, props);
     let obj = await buildBlock(base, v.model, { x: v.x || 0, y: v.y || 0 });
     const data = { ...c, name: NAMES[c.id.replace(R, '')] };

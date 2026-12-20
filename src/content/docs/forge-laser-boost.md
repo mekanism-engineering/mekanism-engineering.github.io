@@ -35,7 +35,7 @@ The boost climbs slowly while the beam stays on, and it needs **4 minutes withou
   amplifier that only fires in bursts on a timer therefore gives nothing: build a beam that never stops.
 - **Weaker beam, lower cap.** If an amplified beam weakens to the strength of one Laser, the boost keeps at most +50%.
 - **No extra energy.** The forge uses the same energy per operation as without a beam; the lasers pay for the beam.
-- **Not saved.** When the forge's chunk is unloaded and loaded again, the boost starts again from zero.
+- **Saved.** The boost is kept when the forge's chunk unloads and loads again, and when the server restarts. The beam must be back right after the chunk loads, or the boost drops to nothing.
 
 ## Watch it in game
 

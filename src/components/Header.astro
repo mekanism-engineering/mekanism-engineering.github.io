@@ -3,10 +3,12 @@
 // language. The home page has no search box. On a phone the links and the search take a row each.
 import Search from '@astrojs/starlight/components/Search.astro';
 import { CURSEFORGE } from '../../site.config.mjs';
+import { tr } from '../lib/i18n.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { lang, id } = Astro.locals.starlightRoute;
 const fr = lang === 'fr';
+const t = (en: string) => tr(lang, en);
 const home = ['', 'index', 'fr', 'fr/index'].includes(id);
 const root = `${base}${fr ? '/fr' : ''}/`;
 // the same page in the other language: French pages are the English ones under /fr/
@@ -18,8 +20,8 @@ const other = fr ? base + rest.replace(/^\/fr(\/|$)/, '/') : `${base}/fr${rest}`
 <div class="top" data-home={home || undefined}>
 	<a class="brand" href={root}><img class="px" src={`${base}/img/logo_64.png`} width="32" height="32" alt="" />Mekanism: Engineering</a>
 	{!home && <Search class="find" />}
-	<nav class="nav" aria-label="Main">
-		<a href={`${root}#machines`}>Machines</a><a href={`${root}#new`}>New in 2.0</a><a href={`${root}overview/`}>Wiki</a><a href={CURSEFORGE}>CurseForge</a>
+	<nav class="nav" aria-label={t('Main')}>
+		<a href={`${root}#machines`}>{t('Machines')}</a><a href={`${root}#new`}>{t('New in 2.0')}</a><a href={`${root}overview/`}>Wiki</a><a href={CURSEFORGE}>CurseForge</a>
 	</nav>
 	<span class="lang">{fr ? <><a href={other} lang="en" hreflang="en">EN</a> / FR</> : <>EN / <a href={other} lang="fr" hreflang="fr">FR</a></>}</span>
 </div>
