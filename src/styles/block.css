@@ -14,6 +14,7 @@ body:has(.me-block) .me-foot .wrap,
 /* the family's colour: the band, and the marks of the page */
 :root:has(.hd.blue) { --c: var(--blue); --f: #a9c2ff; }
 :root:has(.hd.grey) { --c: var(--grey); --f: var(--grey); }
+:root:has(.hd.orange) { --c: var(--or); --f: #ffb05c; }
 
 /* the mockup's base, inside the page only */
 :is(.hd, .me-star, .me-block) { font: 400 17px/1.6 var(--sans); }

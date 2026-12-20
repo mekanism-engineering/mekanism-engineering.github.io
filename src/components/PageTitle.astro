@@ -18,10 +18,22 @@ const STARS = ['ore_refinery_controller', 'quantum_digital_miner', 'large_fluid_
 const star = !!m && STARS.includes(m.id);
 const block = !!m && !star && !!(m.model || scene);
 const item = m?.model || m?.id;
+// the 2.0 Supraquantum pages: the picture the home page shows them with, and the home scene they come from, in orange
+const SUPRA: Record<string, [string, string, string]> = {
+  artificial_solar_neutron_activator: ['sq_artificial_sun.png', 'road', 'Road to Supraquantum'],
+  spallation_transmuter: ['sq_spallation_transmuter.png', 'road', 'Road to Supraquantum'],
+  antiproton_catalysis_chamber_casing: ['sq_antiproton_catalysis_chamber.png', 'road', 'Road to Supraquantum'],
+  large_artificial_solar_neutron_activator_casing: ['sq_large_artificial_sun.png', 'road', 'Road to Supraquantum'],
+  supraquantum_compressor: ['sq_supraquantum_compressor.png', 'road', 'Road to Supraquantum'],
+  supraquantum_universal_cable: ['cable_universal.gif', 'transmitters', 'Supraquantum transmitters'],
+  supraquantum_annihilator: ['sword.gif', 'new', 'Supraquantum Annihilator'],
+};
+const sq = m && SUPRA[m.id];
 // the picture of the home page's machine cards (public/img), else the inventory icon
-const pic = ['b', 'm'].map(p => `img/${p}_${item}.png`).find(f => fs.existsSync(`public/${f}`));
+const pic = sq ? `img/${sq[0]}` : ['b', 'm'].map(p => `img/${p}_${item}.png`).find(f => fs.existsSync(`public/${f}`));
 const src = pic ? `${base}/${pic}` : `${base}/icons/mekanismengineering/${item}.png`;
-const fam = m?.quantum ? { c: 'blue', scene: 'machines', name: 'Quantum machines and tools' } : { c: 'grey', scene: 'mekanism', name: 'Mekanism-style machines' };
+const fam = sq ? { c: 'orange', scene: sq[1], name: sq[2] }
+  : m?.quantum ? { c: 'blue', scene: 'machines', name: 'Quantum machines and tools' } : { c: 'grey', scene: 'mekanism', name: 'Mekanism-style machines' };
 ---
 
 {

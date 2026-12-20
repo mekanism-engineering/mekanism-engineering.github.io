@@ -266,9 +266,11 @@ function gameTexts(ids) {
 // ---------- 5. pages ----------
 // every page is at /wiki/<to>/; the machines are grouped by family in the sidebar (src/data/sidebar.json)
 const FAMILIES = { 'ore-refining': 'Ore refining', mining: 'Mining', crafting: 'Crafting', acceleration: 'Acceleration', 'quantum-network': 'Quantum network', teleportation: 'Teleportation',
-  charging: 'Charging', 'fluids-and-rocks': 'Fluids and rocks', logistics: 'Logistics' };
+  charging: 'Charging', 'fluids-and-rocks': 'Fluids and rocks', logistics: 'Logistics', supraquantum: 'Radioactive chemistry and Supraquantum' };
 const FAMILIES_FR = { 'ore-refining': 'Raffinage du minerai', mining: 'Minage', crafting: 'Fabrication', acceleration: 'Accélération', 'quantum-network': 'Réseau quantique', teleportation: 'Téléportation',
-  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique' };
+  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique',
+  // the French wiki has no heading for the 2.0 family yet: the English one stays until it is translated
+  supraquantum: 'Radioactive chemistry and Supraquantum' };
 // what the French pages say where the English ones are written by this script
 const FR_PAGE = { Home: { title: 'Présentation' }, 'Getting-Started': { title: 'Premiers pas' },
   FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' }, 'Quantum-Ore-Refinery-Structure': { title: 'Structure et pièces' } };
@@ -306,6 +308,21 @@ const PAGES = {
   'Petrogenic-Synthesis-Plant': { to: 'petrogenic-synthesis-plant', family: 'fluids-and-rocks', order: 4, ids: ['petrogenic_synthesis_plant', 'hydro_condenser_upgrade', 'magma_synthesizer_upgrade'], model: 'petrogenic_synthesis_plant' },
   'Precision-Logistical-Distributor': { to: 'precision-logistical-distributor', family: 'logistics', order: 1, ids: ['precision_logistical_distributor'], model: 'precision_logistical_distributor' },
   'Precision-Upgrade-Controller': { to: 'precision-upgrade-controller', family: 'logistics', order: 2, ids: ['precision_upgrade_controller'], model: 'precision_upgrade_controller' },
+  // 2.0, in the order of the wiki's home page.
+  // The two multiblocks are built from casings and ports the game draws as a whole once formed: like the Quantum Network Controller, they show a picture.
+  'Spallation-Transmuter': { to: 'spallation-transmuter', family: 'supraquantum', order: 1, ids: ['spallation_transmuter'], model: 'spallation_transmuter', isNew: true },
+  'Antiproton-Catalysis-Chamber': { to: 'antiproton-catalysis-chamber', family: 'supraquantum', order: 2, structure: true, photo: true, isNew: true,
+    ids: ['antiproton_catalysis_chamber_casing', 'catalysis_minor_actinides_port', 'catalysis_antimatter_port', 'catalysis_energy_port', 'catalysis_core_output_port',
+      'catalyzed_actinide_core', 'penning_trap_cell', 'radiation_stabilizer'] },
+  'Artificial-Solar-Neutron-Activator': { to: 'artificial-solar-neutron-activator', family: 'supraquantum', order: 3, ids: ['artificial_solar_neutron_activator'],
+    model: 'artificial_solar_neutron_activator', isNew: true },
+  'Large-Artificial-Solar-Neutron-Activator': { to: 'large-artificial-solar-neutron-activator', family: 'supraquantum', order: 4, structure: true, photo: true, isNew: true,
+    ids: ['large_artificial_solar_neutron_activator_casing', 'large_artificial_solar_neutron_activator_gas_input_port',
+      'large_artificial_solar_neutron_activator_gas_output_port', 'large_artificial_solar_neutron_activator_heat_port'] },
+  'Supraquantum-Compressor': { to: 'supraquantum-compressor', family: 'supraquantum', order: 5, ids: ['supraquantum_compressor'], model: 'supraquantum_compressor', isNew: true },
+  'Supraquantum-Transmitters': { to: 'supraquantum-transmitters', family: 'supraquantum', order: 6, isNew: true,
+    ids: ['supraquantum_universal_cable', 'supraquantum_mechanical_pipe', 'supraquantum_pressurized_tube', 'supraquantum_logistical_transporter', 'supraquantum_thermodynamic_conductor'] },
+  'Supraquantum-Annihilator': { to: 'supraquantum-annihilator', family: 'supraquantum', order: 7, ids: ['supraquantum_annihilator', 'unstable_supraquantum_annihilator'], isNew: true },
 };
 // The screens of the 1.3 machines, whose wiki text has no picture of them yet: real captures of the game (the client bench of
 // the released commit), cut to the screen and its tabs like the wiki's own <id>-gui.png and kept in public/screens/gui, one
@@ -409,7 +426,8 @@ function rewrite(md, from, pageIds = null) {
   });
   // a pattern block alone: the page's recipes with exactly that pattern (several tiers share one)
   // (the 1.3 pages space the letters and write an empty slot "_": "I _ I"; their legend is "- **I**: ...")
-  md = md.replace(/```\n((?:[A-Z_ ]{1,5}\n){1,3})```\n((?:\n?- (?:`.`|\*\*.\*\*) ?: .*\n)*)/g, (all, block, legend) => {
+  // (the 2.0 pages write some slots in lower case: "l C l", "a H a")
+  md = md.replace(/```\n((?:[A-Za-z_ ]{1,5}\n){1,3})```\n((?:\n?- (?:`.`|\*\*.\*\*) ?: .*\n)*)/g, (all, block, legend) => {
     const lines = block.replace(/\n$/, '').split('\n');
     // ponytail: a spaced block is known by a "_" or a line over 3 characters; a spaced two-column block with no empty slot would be missed
     const spaced = lines.some(l => l.length > 3 || l.includes('_'));
