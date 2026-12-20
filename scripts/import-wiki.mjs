@@ -188,7 +188,7 @@ const TAG_ICON = {
   'c:pellets/antimatter': 'mekanism:pellet_antimatter', 'mekanism:alloys/atomic': 'mekanism:alloy_atomic',
   'mekanism:alloys/infused': 'mekanism:alloy_infused', 'mekanism:alloys/reinforced': 'mekanism:alloy_reinforced',
   'c:gems/diamond': 'minecraft:diamond', 'c:ingots/gold': 'minecraft:gold_ingot', 'c:ingots/iron': 'minecraft:iron_ingot',
-  'c:ingots/osmium': 'mekanism:ingot_osmium', 'c:pellets/polonium': 'mekanism:pellet_polonium',
+  'c:ingots/lead': 'mekanism:ingot_lead', 'c:ingots/osmium': 'mekanism:ingot_osmium', 'c:pellets/polonium': 'mekanism:pellet_polonium',
   // Mekanism's basic alloy tag holds redstone, which is what its own Basic factories take
   'mekanism:alloys/basic': 'minecraft:redstone',
 };
@@ -211,7 +211,8 @@ for (const f of fs.readdirSync(RDIR)) {
   const key = {};
   for (const [k, v] of Object.entries(r.key)) {
     const ing = Array.isArray(v) ? v[0] : v;
-    key[k] = ing.tag ? { tag: ing.tag, show: TAG_ICON[ing.tag] || null, name: anyOf(TAG_ICON[ing.tag] ? nameOf(TAG_ICON[ing.tag]) : ing.tag) }
+    // a filled item (the hohlraum with fusion fuel) carries both: the item is what is drawn
+    key[k] = ing.tag && !ing.item ? { tag: ing.tag, show: TAG_ICON[ing.tag] || null, name: anyOf(TAG_ICON[ing.tag] ? nameOf(TAG_ICON[ing.tag]) : ing.tag) }
       : { item: ing.item, show: ing.item, name: nameOf(ing.item) };
   }
   recipes[f.replace('.json', '')] = { pattern: r.pattern, key, result: r.result.id, count: r.result.count || 1, name: nameOf(r.result.id) };
