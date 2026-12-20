@@ -1,4 +1,4 @@
-<!-- source: 3da7cd62b14e4037498f7d3a1ade1ce872294100 -->
+<!-- source: e7f21ba1de64fd72665eb985f0e04fff90490c36 -->
 # Quantum Digital Miner
 
 > Évolution de fin de jeu du Mineur digital : mêmes filtres et réglages, rayon jusqu'à 128, vitesse de minage octuplée,
@@ -107,7 +107,7 @@ pour lequel la nouvelle machine n'a pas de place. Rien n'est perdu ni dupliqué.
   activés selon les mêmes règles que les boutons du Mineur digital.
 - **Colonne Liaison quantique** : trois ensembles, Énergie, Tirer depuis et Éjecter vers. Chacun affiche sa source, son état et sa
   fréquence. Cliquer sur l'un d'eux l'ouvre pour choisir une source : Locale ou Quantique pour Énergie ; Désactivé, Locale, Quantique ou QIO pour les
-  deux autres. Pour Quantique ou QIO, choisir une fréquence dans la liste ou en créer une avec Nouvelle. Dessous, le panneau Zone minière
+  deux autres. Pour Quantique ou QIO, choisir une fréquence dans la liste ou en créer une avec « + Nouvelle fréquence ». Dessous, le panneau Zone minière
   affiche le numéro de la zone, le rayon, `À miner : n` et la part déjà minée.
 - **Configuration** ouvre l'écran de configuration du Mineur digital. Il est haut : s'il ne tient pas dans la fenêtre
   (par exemple avec une échelle d'interface de 3 dans une fenêtre de 1280×720), baisser l'échelle d'interface. Son panneau de gauche contient, de haut en bas :
