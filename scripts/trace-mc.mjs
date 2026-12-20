@@ -2,6 +2,7 @@
 // Serves dist with no data/mc*.json, so the 3D code falls back to one request per file, and records them while it
 // scrolls the page and presses every button of the 3D views. Run after a build, from the site folder, then import + build again.
 // usage: node scripts/trace-mc.mjs [dist]
+//        PAGES=<page>,<page> node scripts/trace-mc.mjs [dist]   only these pages (as in mc-pages.json), the others kept
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { chromium } from 'playwright';
 const dist = path.resolve(process.argv[2] || 'dist');
@@ -18,8 +19,11 @@ const pages = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') pages.push('/' + path.relative(dist, d).split(path.sep).join('/')); } })(dist);
 const key = u => (u.replace(/^\/fr(?=\/|$)/, '').replace(/^\/|\/$/g, '') || '_home').replace(/\//g, '__');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const browser = await chromium.launch(), found = {};
-for (const u of pages) {
+const only = process.env.PAGES?.split(',').map(s => s.trim());
+const found = only ? JSON.parse(fs.readFileSync('src/data/mc-pages.json', 'utf8')) : {};
+for (const k of only || []) delete found[k];
+const browser = await chromium.launch();
+for (const u of only ? pages.filter(u => only.includes(key(u))) : pages) {
   const p = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const seen = new Set();
   p.on('request', r => { const m = r.url().match(/\/mc\/(.+)$/); if (m && !r.url().includes('/data/mc')) seen.add(m[1]); });

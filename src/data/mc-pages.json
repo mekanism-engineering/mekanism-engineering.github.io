@@ -9,6 +9,17 @@
   "mekanismengineering/textures/block/alloy_forge/body_top.png",
   "minecraft/models/block/block.json"
  ],
+ "artificial-solar-neutron-activator": [
+  "mekanism/textures/block/models/laser_amplifier_side_empty.png",
+  "mekanism/textures/block/models/laser_amplifier_side_full.png",
+  "mekanism/textures/block/models/laser_device_frame.png",
+  "mekanismengineering/models/block/artificial_solar_neutron_activator.json",
+  "mekanismengineering/models/item/artificial_solar_neutron_activator.json",
+  "mekanismengineering/textures/block/artificial_solar_neutron_activator/back.png",
+  "mekanismengineering/textures/block/artificial_solar_neutron_activator/chamber_off.png",
+  "mekanismengineering/textures/block/artificial_solar_neutron_activator/laser_focus_matrix.png",
+  "minecraft/models/block/block.json"
+ ],
  "changelog__1-2": [
   "mekanism/textures/block/models/ports.png",
   "mekanism/textures/block/models/ports_led.png",
@@ -1272,6 +1283,29 @@
   "mekanismengineering/textures/block/ore_refinery/tank_water_top_px-db8284_led_off.png",
   "mekanismengineering/textures/block/ore_refinery/tank_water_top_pz-3d064e.png",
   "mekanismengineering/textures/block/ore_refinery/tank_water_top_pz-3d064e_led_off.png",
+  "minecraft/models/block/block.json"
+ ],
+ "spallation-transmuter": [
+  "mekanism/textures/block/bottom.png",
+  "mekanism/textures/block/glass.png",
+  "mekanism/textures/block/models/laser.png",
+  "mekanism/textures/block/models/ports.png",
+  "mekanism/textures/block/models/ports_led.png",
+  "mekanism/textures/block/models/radioactive_waste_barrel.png",
+  "mekanismengineering/models/block/spallation_transmuter.json",
+  "mekanismengineering/models/item/spallation_transmuter.json",
+  "mekanismengineering/textures/block/spallation_transmuter/window_off.png",
+  "minecraft/models/block/block.json"
+ ],
+ "supraquantum-compressor": [
+  "mekanismengineering/models/block/supraquantum_compressor.json",
+  "mekanismengineering/models/item/supraquantum_compressor.json",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_down.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_east.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_north.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_south.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_up.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/body_west.png",
   "minecraft/models/block/block.json"
  ],
  "time-overclocker": [
