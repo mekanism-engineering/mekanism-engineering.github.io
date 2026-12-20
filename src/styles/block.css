@@ -27,6 +27,8 @@ body:has(.me-block) .me-foot .wrap,
 .me-block code { font: 500 .9em var(--mono); color: var(--ph); background: none; padding: 0; }
 /* Starlight wraps each heading for its anchor link: not on this page */
 .me-block .sl-heading-wrapper { display: contents; }
+/* ...which also sets the heading inline: two headings in a row (Crafting, then a part of the structure) shared a line */
+.me-block .sl-heading-wrapper > :first-child { display: block; }
 .me-block .sl-anchor-link { display: none; }
 
 /* ---------- the band ---------- */
