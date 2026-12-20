@@ -1,9 +1,9 @@
-<!-- source: 4f5013a0be00d17e781d6464920104ad6a0c7f0c -->
+<!-- source: 206dad8a0a9af9356ea234bfbb4a9fc213507061 -->
 # Quantum Digital Pump
 
-> L'Industrial Fluid Pump devenue cousine du Digital Miner : on règle une zone autour d'elle, on choisit quoi prendre
+> La Large Fluid Pump devenue cousine du Digital Miner : on règle une zone autour d'elle, on choisit quoi prendre
 > avec des filtres, on appuie sur Démarrer, et toutes les sources du cube coulent dans un seul réservoir partagé. Rayon
-> jusqu'à 32, stock de 1 000 seaux, énergie et sortie par fréquences quantiques.
+> jusqu'à 128, stock de 1 000 seaux, énergie et sortie par fréquences quantiques.
 
 | | |
 |---|---|
@@ -16,10 +16,10 @@
 ## Ce qu'elle fait
 
 La Quantum Digital Pump aspire dans son propre réservoir toutes les sources de fluide d'un cube autour d'elle. Là où une
-Industrial Fluid Pump travaille un bloc d'eau ou de lave à la fois, cette machine reçoit une zone une seule fois, puis la
+Large Fluid Pump travaille un bloc d'eau ou de lave à la fois, cette machine reçoit une zone une seule fois, puis la
 vide entièrement, source après source, sans tuyau ni tube.
 
-- **Zone** : un cube autour de la machine, rayon de 10 par défaut et jusqu'à 32 blocs (`quantum_digital_pump.maxRadius`,
+- **Zone** : un cube autour de la machine, rayon de 10 par défaut et jusqu'à 128 blocs (`quantum_digital_pump.maxRadius`,
   la limite du Quantum Digital Miner). Min Y et Max Y coupent la zone par le bas et par le haut.
 - **Démarre à l'arrêt** : une pompe neuve ne fait rien tant qu'on n'appuie pas sur **Démarrer**. Le rayon et les niveaux ne
   se changent que pendant l'arrêt.
@@ -52,11 +52,11 @@ ETE
 - **U** (×2) : Circuit de contrôle ultime
 - **T** : Noyau de téléportation
 - **Q** (×2) : Entangloporteur quantique
-- **P** : Industrial Fluid Pump
+- **P** : Large Fluid Pump
 - **E** (×2) : Pompe électrique
 
-Ce n'est pas une recette ordinaire : l'Industrial Fluid Pump transmet son fluide, son énergie et ses améliorations
-compatibles à la nouvelle machine, et le contenu des deux Pompes électriques est rendu. Les réglages de l'Industrial Fluid
+Ce n'est pas une recette ordinaire : la Large Fluid Pump transmet son fluide, son énergie et ses améliorations
+compatibles à la nouvelle machine, et le contenu des deux Pompes électriques est rendu. Les réglages de la Large Fluid
 Pump ne sont pas copiés : il faut régler de nouveau la nouvelle machine.
 
 ## Pour commencer
@@ -73,6 +73,8 @@ Pump ne sont pas copiés : il faut régler de nouveau la nouvelle machine.
 Pour changer le rayon ou les niveaux plus tard, arrêtez d'abord la pompe.
 
 ## L'interface
+
+![Interface de la Quantum Digital Pump](images/quantum_digital_pump-gui.png)
 
 - **État** : l'état de la machine, « À pomper » (les sources en attente et l'avancée dans la zone) et « Sortie » (le
   fluide donné). Une pompe dont la zone est vide le dit au lieu de faire semblant de travailler.
@@ -107,14 +109,14 @@ Configuration serveur, section `quantum_digital_pump` :
 | Clé | Défaut | Rôle |
 |---|---|---|
 | `zoneRadius` | 10 | Rayon d'une pompe neuve |
-| `maxRadius` | 32 | Plus grand rayon réglable par un joueur |
+| `maxRadius` | 128 | Plus grand rayon réglable par un joueur ; un monde qui a encore l'ancienne valeur par défaut de 32 passe à 128 une fois, à son premier démarrage |
 | `scanBudget` | 512 | Positions examinées par tick pendant l'analyse de la zone |
 | `emptyZoneRetryTicks` | 600 | Ticks (30 secondes) entre deux regards sur une zone vide |
 | `lavaEnergyFactor` | 12 | Coût en énergie de la lave par rapport à l'eau |
 | `energyUsage` | 32 000 J | Consommation de base sans amélioration |
 | `energyStorage` | 16 000 000 J | Taille de la batterie de la pompe |
 
-La taille du stock est `digitalPumpCapacity`, dans la section de l'Industrial Fluid Pump : 1 000 000 mB par défaut,
+La taille du stock est `digitalPumpCapacity`, dans la section de la Large Fluid Pump : 1 000 000 mB par défaut,
 1 000 au minimum.
 
 ## Conseils et dépannage
@@ -127,5 +129,5 @@ La taille du stock est `digitalPumpCapacity`, dans la section de l'Industrial Fl
 - **Elle se vide plus vite qu'elle ne se remplit** : la lave coûte 12 fois l'énergie de l'eau. Ajoutez des améliorations
   d'Énergie ou puisez dans une fréquence Quantum.
 - **L'océan n'est pas sans fin ici** : les sources prises ne reviennent pas, même dans un océan.
-- À ne pas confondre avec l'[Industrial Fluid Pump](Quantum-Fluid-Pump.md), la pompe d'un seul bloc à partir de
+- À ne pas confondre avec la [Large Fluid Pump](Large-Fluid-Pump.md), la pompe de 3 × 3 × 3 à partir de
   laquelle celle-ci se fabrique.

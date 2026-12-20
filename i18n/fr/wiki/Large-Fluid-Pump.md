@@ -1,21 +1,21 @@
-<!-- source: 7508ea4a00bc9ee5752e5d359ebbac998579fac0 -->
-# Industrial Fluid Pump
+<!-- source: 8ae7c255e3d6e0460844c8eec40ce12158581ba6 -->
+# Large Fluid Pump
 
 > Une seule pompe endgame de 3 × 3 × 3 au lieu d'une centaine de Pompes électriques.
 
-![Industrial Fluid Pump](images/quantum_fluid_pump.png)
+![Large Fluid Pump](images/quantum_fluid_pump.png)
 
 | | |
 |---|---|
 | Type | Multibloc (3 × 3 × 3, posé en une fois) |
 | Taille | 3 × 3 × 3 blocs (un bloc principal, 26 blocs de structure invisibles posés automatiquement) |
-| Énergie | 32 000 J/t (12 800 FE/t) sans amélioration, selon la formule d'amélioration de Mekanism ; 16 000 000 J (6 400 000 FE) stockés (`quantum_fluid_pump.energyUsage` / `energyStorage`) |
-| Améliorations | Vitesse, Énergie, Filtre, Étouffement, Ancrage (les mises à niveau de Mekanism) ; le Stabilisateur de source dans son propre emplacement |
-| Configuration des faces | oui (Mekanism), fluides et énergie sur chacune de ses trois prises |
+| Énergie | 32 000 J/t (12 800 FE/t) sans amélioration, selon la formule d'amélioration de Mekanism ; 16 000 000 J (6 400 000 FE) stockés (`large_fluid_pump.energyUsage` / `energyStorage`) |
+| Améliorations | Vitesse, Énergie, Filtre, Étouffement, Ancrage (les mises à niveau de Mekanism) ; le Stabilisateur de source, listé dans la fenêtre Améliorations après les mises à niveau de Mekanism |
+| Configuration des faces | faces fixes : fluide en entrée à gauche, en sortie à droite ; énergie à l'arrière et en dessous. L'onglet de configuration ne peut qu'inverser l'entrée et la sortie du fluide. |
 
 ## Ce qu'elle fait
 
-L'Industrial Fluid Pump ne puise pas dans le monde par elle-même : elle pompe par le bout d'un réseau de Tuyaux
+La Large Fluid Pump ne puise pas dans le monde par elle-même : elle pompe par le bout d'un réseau de Tuyaux
 mécaniques de Mekanism branché sur sa prise d'aspiration. Tirer des tuyaux de la pompe jusqu'à une étendue d'eau ou de lave ;
 le bout de cette ligne doit se trouver dans la source de fluide elle-même (le tuyau devient immergé), ou être rempli avec un seau.
 Un tuyau simplement posé à côté ou au-dessus d'une source ne l'amorce pas. Le fluide suit ensuite le réseau de tuyaux
@@ -40,7 +40,7 @@ change alors que le réservoir contient encore l'ancien, la pompe vide ce qu'ell
 
 ## Fabrication
 
-![Recette de l'Industrial Fluid Pump](images/quantum_fluid_pump-recipe.png)
+![Recette de la Large Fluid Pump](images/quantum_fluid_pump-recipe.png)
 
 ```
 U Q U
@@ -54,7 +54,7 @@ U T U
 - **E** : Pompe électrique, ×1
 - **T** : Réservoir de fluide ultime, ×1
 
-Résultat : 1 Industrial Fluid Pump.
+Résultat : 1 Large Fluid Pump.
 
 C'est une recette de fabrication spéciale : la Pompe électrique au centre peut déjà contenir de l'énergie, un fluide et des mises à niveau,
 et ils passent dans la nouvelle pompe. Inutile de vider d'abord l'inventaire de la Pompe électrique : tout objet
@@ -65,7 +65,7 @@ détruit ni copié dans la pompe.
 
 ![Stabilisateur de source](images/source_stabilizer_upgrade.png)
 
-Se place dans l'emplacement Stabilisateur de source de la pompe (clic droit accroupi sur la pompe, l'objet en main) : les sources de lave restent
+S'installe par un clic droit accroupi sur la pompe, l'objet en main, ou en le déposant sur l'emplacement d'entrée de la fenêtre Améliorations : les sources de lave restent
 en place pendant que la pompe les puise, contre davantage d'énergie. Depuis la 1.4.0, il garde n'importe quel fluide, pas seulement la lave, à un prix propre à chaque fluide (voir la configuration plus bas) : eau x1, eau lourde x2, lave x4, tout autre fluide x5 par défaut.
 
 ![Recette du Stabilisateur de source](images/source_stabilizer_upgrade-recipe.png)
@@ -82,7 +82,7 @@ A T A
 
 Résultat : 1 Stabilisateur de source.
 
-## Prise en main
+## Premiers pas
 
 1. Fabriquer la pompe (voir plus haut). Utiliser une Pompe électrique déjà améliorée conserve son énergie, son fluide et ses mises à niveau.
 2. Dégager un espace de 3 × 3 × 3 et poser la pompe. Casser plus tard n'importe lequel de ses 27 blocs donne un seul objet qui garde
@@ -90,7 +90,7 @@ Résultat : 1 Stabilisateur de source.
 3. Depuis la face d'aspiration (à gauche par défaut, vue de face), tirer des Tuyaux mécaniques de Mekanism jusqu'à une source
    d'eau ou de lave. Le dernier tuyau de cette ligne doit être immergé : posé dans la source, ou rempli avec un
    seau.
-4. Alimenter la face arrière en énergie.
+4. Alimenter en énergie la face arrière, ou le dessous du bloc principal.
 5. Brancher un tuyau ou un réservoir sur la face de sortie (à droite par défaut) pour recevoir le fluide ; sans cela, la pompe remplit
    son propre réservoir puis affiche « Sortie bloquée ».
 6. Ouvrir l'écran pour lire ses lignes. Faire un clic droit accroupi sur n'importe lequel des 27 blocs de la pompe avec une Mise à niveau de la vitesse,
@@ -99,48 +99,43 @@ Résultat : 1 Stabilisateur de source.
 
 ## L'interface
 
-![Interface de l'Industrial Fluid Pump](images/quantum_fluid_pump-gui.png)
+![Interface de la Large Fluid Pump](images/quantum_fluid_pump-gui.png)
 
-- **Jauge de fluide** (à gauche) : le réservoir de la pompe et ce qu'il contient (survoler pour la quantité exacte).
-- **Écran intérieur** (au milieu), trois lignes et parfois une quatrième :
-  1. le fluide : ce que contient le réservoir ou, si le réservoir est vide, le fluide que l'aspiration pomperait ensuite (« Pas de fluide » s'il n'y en a aucun) ;
-  2. le débit, par exemple « Pompage · 16 000 mB/t » (en gris quand la pompe ne pompe pas) ;
-  3. l'entrée, toujours : « Entrée : OK », ou la cause quand le problème vient de l'aspiration (en orange) ;
-  4. une quatrième ligne seulement quand l'état en demande une (voir le tableau ci-dessous).
-
-  Le survol de l'écran donne l'état complet, puis « Aspiration : N blocs sous » (ou « au-dessus », « même niveau », « aucune »),
-  « Sortie : branchée » ou « Sortie : rien de branché », « N aspirations trouvées : la plus proche est utilisée » quand il y en a plusieurs, et
-  « Les tuyaux d'aspiration portent N mB/t au plus ».
-- **Barre d'énergie et onglet d'énergie** (à droite) : l'énergie stockée, avec l'avertissement habituel de Mekanism quand il n'y en a pas assez
-  pour un tick.
-- **Ligne du Stabilisateur de source** (sous l'écran) : l'emplacement, son nom, et « Installé » ou « Vide ». Le survoler pour le
-  détail : « Installé : lave préservée », « Installé : attend de la lave » (aucune source de lave n'a encore atteint l'aspiration) ou « Vide :
-  la lave est prise ». Un emplacement vide montre un Stabilisateur de source en filigrane.
+- **Écran**, trois lignes :
+  1. « En marche », ou l'état qui arrête la pompe, dans sa couleur, avec un badge du Stabilisateur à droite (« Stabilisé » ou « Non stabilisé ») ;
+  2. le fluide et son débit en mB par seconde (l'eau à 16 000 mB/t affiche 320 000 mB/s) ;
+  3. ce que contient le réservoir, « stocké / capacité mB ».
+- **Barre du réservoir** sous l'écran.
+- **Emplacement d'énergie et barre d'énergie** à droite, avec l'onglet d'énergie : l'énergie stockée, avec l'avertissement habituel de Mekanism quand il n'y en a pas
+  assez pour un tick.
+- Le Stabilisateur de source est dans la fenêtre Améliorations.
 
 La pompe dit toujours pourquoi elle ne déplace pas de fluide, elle n'attend jamais en silence.
 
-| Ligne | Texte | Signification |
-|---|---|---|
-| Entrée | Entrée : OK | Une aspiration, une source et un fluide accepté sont trouvés ; ce qui arrête la pompe ensuite figure sur la quatrième ligne. |
-| Entrée | Entrée : recherche | Recherche d'un réseau de tuyaux d'aspiration et d'une source valide. |
-| Entrée | Entrée : aucune aspiration | Aucune prise n'est réglée en aspiration, ou aucun tuyau n'y est branché. |
-| Entrée | Entrée : zone déchargée | Un tuyau de la ligne d'aspiration se trouve dans un chunk non chargé. |
-| Entrée | Entrée : source absente | La source utilisée par la pompe a disparu, ou il n'y a plus de source de lave (ou d'un autre fluide) dans le rayon de recherche. |
-| Entrée | Entrée : fluide incompatible | Le débit de ce fluide est réglé à zéro sur le serveur. |
-| Entrée | Entrée : réseau partagé | L'aspiration et l'une des sorties de la pompe partagent le même réseau de tuyaux. |
-| Entrée | Entrée : réseau trop grand | Le réseau de tuyaux de l'aspiration dépasse la limite configurée. |
-| Quatrième ligne | Sortie bloquée | Le réservoir (ou le réseau au-delà) n'a plus de place. |
-| Quatrième ligne | Énergie insuffisante | Pas assez d'énergie pour un tick : rien ne bouge. |
-| Quatrième ligne | Changement de fluide : vidage | Le réservoir ou les tuyaux contiennent encore le fluide précédent ; il sort d'abord. |
-| Quatrième ligne | Arrêtée par la redstone | Le contrôle par redstone maintient la pompe à l'arrêt. |
-| Quatrième ligne | Freinée par les tuyaux | La pompe pompe, mais les tuyaux du réseau d'aspiration portent moins que ce qu'elle pourrait envoyer. |
-| Quatrième ligne | Eau lourde / Lave stabilisée | Information : la Mise à niveau du filtre produit de l'eau lourde, ou le Stabilisateur de source garde une source de lave. |
+La première ligne de l'écran donne l'état. Elle dit « En marche » tant que la pompe travaille. Sinon, elle nomme la cause :
+
+| État | Signification |
+|---|---|
+| Aucune aspiration | Aucun tuyau n'est branché sur la prise d'aspiration. |
+| Recherche | Cherche un réseau de tuyaux d'aspiration et une source valide. |
+| Source perdue | La source que la pompe utilisait a disparu. |
+| Sources épuisées | Il ne reste plus de source du fluide dans le rayon de recherche. |
+| Aspiration déchargée | Un tuyau de la ligne d'aspiration est dans un chunk non chargé. |
+| Aspiration sur un réseau de sortie | L'aspiration et l'une des sorties de la pompe partagent le même réseau de tuyaux. |
+| Réseau d'aspiration trop grand | Le réseau de tuyaux de l'aspiration dépasse la limite configurée. |
+| Fluide refusé par le serveur | Le débit de ce fluide est réglé à zéro sur le serveur. |
+| Sortie bloquée | Le réservoir (ou le réseau au-delà) n'a plus de place. |
+| Énergie insuffisante | Pas assez d'énergie pour un tick : rien ne bouge. |
+| Changement de fluide : vidage | Le réservoir ou les tuyaux contiennent encore le fluide précédent ; il part d'abord. |
+| Arrêtée par la redstone | Le contrôle par redstone retient la pompe à l'arrêt. |
+
+Avec Jade ou WTHIT, l'affichage montre aussi une ligne « Entrée : ... » (OK, recherche, aucune aspiration, zone déchargée, source absente,
+fluide incompatible, réseau partagé, réseau trop grand) et, pendant le pompage, l'état « Freinée par les tuyaux » quand les tuyaux du
+réseau d'aspiration transportent moins que la pompe ne pourrait envoyer.
 
 ## Automatisation
 
-Par défaut, l'aspiration est à gauche, la sortie à droite et l'énergie à l'arrière (toujours vue de
-face) ; l'avant, le dessus et le dessous n'ont aucune prise. Chacune des trois prises se règle autrement dans
-l'onglet de configuration des faces de Mekanism, pour les fluides et pour l'énergie, sur n'importe lequel des 27 blocs de la pompe. Un comparateur
+Par défaut, l'aspiration est à gauche et la sortie à droite. L'énergie entre à l'arrière et sous le bloc principal. L'avant et le dessus n'ont aucune prise. Les faces sont fixes. On peut seulement inverser l'entrée et la sortie du fluide, avec le bouton de l'onglet de configuration ou un clic de Configurateur sur un flanc. Un comparateur
 placé contre la prise de sortie lit le remplissage du réservoir, comme pour tout réservoir de fluide de Mekanism.
 
 Casser la pompe, depuis n'importe lequel de ses blocs, donne un seul objet qui garde son réservoir, son énergie, ses Mises à niveau de la vitesse,
@@ -148,7 +143,7 @@ Casser la pompe, depuis n'importe lequel de ses blocs, donne un seul objet qui g
 
 ## Configuration
 
-Section `quantum_fluid_pump` de `mekanismengineering-server.toml` :
+Section `large_fluid_pump` de `mekanismengineering-server.toml` :
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
@@ -175,21 +170,20 @@ Section `quantum_fluid_pump` de `mekanismengineering-server.toml` :
 
 La configuration serveur a aussi une section `[fluids]` : `fluidBlacklist` (une liste d'identifiants de fluides, vide par défaut) nomme les fluides que le mod ne prélève jamais dans le monde, eau et lave comprises. Elle s'applique à cette pompe et à la [Quantum Digital Pump](Quantum-Digital-Pump.md).
 
-## Astuces et dépannage
+## Conseils et dépannage
 
-- « Entrée : recherche » ou « Entrée : aucune aspiration » : vérifier qu'un réseau de Tuyaux mécaniques va de la face d'aspiration jusqu'à une
+- « Recherche » ou « Aucune aspiration » (dans Jade ou WTHIT, « Entrée : recherche » ou « Entrée : aucune aspiration ») : vérifier qu'un réseau de Tuyaux mécaniques va de la face d'aspiration jusqu'à une
   source. Pour l'eau et la lave, le dernier tuyau doit être posé dans la source (ou rempli avec un seau) : un tuyau sec
   qui touche ou surplombe simplement la source ne compte pas. Pour un fluide d'un autre mod, une source doit toucher une face libre
   du dernier tuyau de la ligne (pas d'un tuyau du milieu). Un fluide que le serveur liste dans `fluidBlacklist` n'amorce jamais la pompe.
-- « Freinée par les tuyaux » : la capacité totale des tuyaux du réseau d'aspiration est inférieure à ce que la pompe pourrait envoyer. Les
+- « Freinée par les tuyaux » (affiché par Jade ou WTHIT ; l'écran indique « En marche ») : la capacité totale des tuyaux du réseau d'aspiration est inférieure à ce que la pompe pourrait envoyer. Les
   niveaux de tuyaux de Mekanism s'additionnent par réseau (de base 2 000 mB, avancé 8 000 mB, d'élite 32 000 mB, ultime 128 000 mB) ; utiliser
   des tuyaux plus grands ou plus nombreux sur cette ligne.
-- « Entrée : réseau partagé » : la ligne de tuyaux d'aspiration et l'une des sorties de la pompe se retrouvent reliées au
+- « Aspiration sur un réseau de sortie » (« Entrée : réseau partagé » dans Jade ou WTHIT) : la ligne de tuyaux d'aspiration et l'une des sorties de la pompe se retrouvent reliées au
   même réseau. Les séparer, sinon la pompe renverrait sa propre sortie dans son aspiration.
 - Les sources de lave sans Stabilisateur de source finissent par s'épuiser (la recherche ne va pas plus loin qu'un certain rayon) ; installer un
   Stabilisateur de source pour un approvisionnement sans fin, pour quatre fois le coût en énergie : et jamais moins de 50 J par mB,
   quelles que soient les Mises à niveau énergétiques installées, si bien que la lave stabilisée ne peut jamais alimenter un générateur gratuitement.
 - L'eau lourde demande la Mise à niveau du filtre pendant que la pompe est sur de l'eau ; elle ne ralentit pas la pompe, elle change
   ce qui en sort.
-- Le Stabilisateur de source a son propre emplacement, pas l'onglet « Améliorations » : faire un clic droit accroupi sur la pompe avec lui, ou
-  le déposer directement dans cet emplacement. La liste des mises à niveau de Mekanism est fermée, donc un addon ne peut pas y ajouter.
+- Installer le Stabilisateur de source par un clic droit accroupi sur la pompe avec lui, ou en le déposant sur l'emplacement d'entrée de la fenêtre Améliorations. La liste des mises à niveau de Mekanism est fermée, donc un addon ne peut pas y ajouter.

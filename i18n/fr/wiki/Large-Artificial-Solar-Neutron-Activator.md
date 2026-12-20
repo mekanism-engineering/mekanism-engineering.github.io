@@ -1,0 +1,114 @@
+<!-- source: 0613834a372dbf2ef38e428aaeba4a21ee6378f3 -->
+# Large Artificial Solar Neutron Activator
+
+> Une étoile multibloc de 3×3×3 qui active des produits chimiques sans plafond propre, et fabrique du Polonium Plasma six fois plus vite que le petit ASNA.
+
+| | |
+|---|---|
+| Type | Machine multibloc |
+| Ajouté en | 2.0 |
+| Taille | Cube creux de 3×3×3 |
+| Énergie | 39 J par opération, pris sur sa propre charge ; la charge contient 8 000 000 J |
+| Améliorations | aucune |
+| Configuration des faces | non |
+
+Le nom dans le jeu est **Large ASNA**, et son écran s'intitule « Large Artificial Sun » ; les pièces utilisent la même forme courte, comme « Large ASNA Casing ». C'est la grande version de l'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md), et elle fonctionne de la même façon : pas de soleil, une charge remplie par un laser, les recettes de l'Activateur à neutrons solaires de Mekanism, et le Polonium Plasma.
+
+## Ce qu'elle fait
+
+- Elle fait **autant d'opérations en un tick que son entrée, la place dans sa sortie et sa charge le permettent**. Contrairement à la petite machine, elle n'a pas de limite de débit propre.
+- Elle prend d'abord les recettes de l'Activateur à neutrons solaires de Mekanism, puis la recette du Polonium Plasma.
+- Sa **charge** est remplie par un **Amplificateur laser** de Mekanism qui tire dans le milieu de son toit. Elle démarre quand la charge est pleine, et s'arrête quand la charge ne peut plus payer une opération.
+- Elle contient 80 000 mB dans chacun de ses deux réservoirs.
+
+Chaque opération coûte 39 J sur la charge, et dégage 1 de chaleur pour chaque joule qu'elle prend (la petite machine en dégage 0,8).
+
+## Construire la structure
+
+Le Large ASNA est un cube creux, de 3 blocs de côté, avec un vide au milieu :
+
+- Les **20 cases des arêtes** (8 coins et 12 milieux d'arête) sont du **Large ASNA Casing**.
+- Les **6 cases au milieu des faces** sont du casing ou des ports.
+- La **case centrale** reste vide.
+
+Le cube a besoin d'**au moins un port de chacun de trois types** : Large ASNA Gas Input Port, Large ASNA Gas Output Port et Large ASNA Heat Port. Un cube auquel il en manque un ne se forme pas, et ne dit pas lequel.
+
+Deux règles sur les faces :
+
+- Le **milieu du toit ne doit pas être un port**. Y laisser du casing : c'est la case dans laquelle tire l'Amplificateur laser.
+- Le **Verre structurel n'est pas accepté** dans cette structure, contrairement à l'[Antiproton Catalysis Chamber](Antiproton-Catalysis-Chamber.md).
+
+## Fabrication
+
+### Large ASNA Casing
+
+```
+H P H
+P X P
+H P H
+```
+
+- **H** : Feuille de PE-HD, ×4
+- **P** : n'importe quelle Pastille de Polonium (`c:pellets/polonium`), ×4
+- **X** : Boîtier en acier, ×1
+
+Résultat : 1 Large ASNA Casing.
+
+### Ports
+
+Chaque port est fait de casing et d'un Circuit de contrôle ultime (`c:circuits/ultimate`, écrit **C** ci-dessous). **K** est le Large ASNA Casing.
+
+| Port | Motif | Ingrédient en plus |
+|---|---|---|
+| Large ASNA Gas Input Port | `T K _` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime |
+| Large ASNA Gas Output Port | `_ K _` / `K C K` / `_ K T` | **T** : Tube pressurisé ultime |
+| Large ASNA Heat Port | `H K _` / `K C K` / `_ K _` | **H** : Conducteur thermodynamique ultime |
+
+(`_` est une case vide.) Chaque recette donne 1 port.
+
+## Premiers pas
+
+1. Construire le cube avec ses trois types de ports, en laissant le milieu du toit en casing.
+2. Placer un **Amplificateur laser** de Mekanism au-dessus du milieu du toit, tourné vers le bas, et l'alimenter. Surveiller la charge sur l'écran. La structure démarre quand la charge est pleine.
+3. Amener par tuyau le produit chimique à traiter dans un **Gas Input Port**. Les produits sortent par les **Gas Output Ports** : le réservoir de sortie les pousse dans ce que touchent les ports de sortie, comme un tube ou un réservoir.
+4. Raccorder un Conducteur thermodynamique à un **Heat Port** pour évacuer la chaleur. La chaleur ne quitte la machine que par les Heat Ports, du côté qui regarde vers l'extérieur.
+
+Ouvrir l'écran par un clic droit sur l'un des quatre types de pièces : casing, ou n'importe quel port.
+
+## L'interface
+
+- **Gauche** : le produit chimique d'entrée. **Droite** : le produit chimique de sortie.
+- **Bord droit** : la barre de charge.
+- **Milieu** : l'étoile et les textes de la machine.
+- **Onglets** : chaleur et énergie à gauche, alerte à droite.
+
+Il n'y a pas de cases de machine, et pas d'onglet de configuration, d'améliorations, de redstone ou de sécurité. Ce sont les ports qui décident de ce qui se connecte.
+
+## Fabriquer du Polonium Plasma
+
+Après toutes les recettes de l'Activateur à neutrons solaires, la machine en connaît une de plus :
+
+| Entrée | Sortie |
+|---|---|
+| 640 mB de Polonium | 64 mB de Polonium Plasma |
+
+Une opération de plasma prend **1 tick**, une à la fois. Pendant ce temps, elle prend **16 fois le débit de Mekanism × 39 J** sur la charge à chaque tick, soit 16 × 64 × 39 = 39 936 J par tick avec la valeur par défaut de Mekanism (64) pour `maxSolarNeutronActivatorRate`. Elle suit ce réglage. L'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md) a besoin de 6 ticks pour la même opération.
+
+Si un produit chimique est aussi l'entrée d'une des recettes d'activation propres à Mekanism, la recette de Mekanism l'emporte.
+
+## Configuration
+
+Section `large_artificial_solar_neutron_activator` de `mekanismengineering-server.toml` :
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `largeArtificialActivatorEnergyPerOperation` | 39 | 1 à max | Joules qu'une opération prend sur la charge. |
+| `largeArtificialActivatorChargeStorage` | 8 000 000 | 1 à max | Charge que la structure contient quand elle est pleine, en Joules. |
+| `largeArtificialActivatorTankCapacity` | 80 000 | 1 000 à max | Capacité de chacun des deux réservoirs, en mB. |
+| `largeArtificialActivatorHeatPerJoule` | 1,0 | 0,0 à 1,0 | Chaleur dégagée pour chaque Joule pris sur la charge. |
+
+## Conseils et dépannage
+
+- Le cube ne se forme pas : vérifier les trois types de ports, qu'aucun port n'est au milieu du toit, qu'aucun Verre structurel n'est utilisé, et que la case centrale est vide.
+- La structure ne fait rien au début : la charge doit avoir été pleine une fois. Vérifier que l'Amplificateur laser a de l'énergie et qu'il est tourné vers le milieu du toit.
+- Comme elle n'a pas de limite de débit, la machine peut prendre beaucoup d'entrée et de chaleur d'un coup. S'assurer que le Heat Port est raccordé à quelque chose qui prend la chaleur.

@@ -1,28 +1,29 @@
-<!-- source: 64959a3ad59821a5f745501b72f0981bc80a75e3 -->
+<!-- source: aa8ded38b22844b1163158c01b1f8fb2dab0f167 -->
 # Premiers pas
 
 Les règles qui s'appliquent à toutes les machines de Mekanism: Engineering, pas seulement à l'une d'elles.
 
 ## Configuration des faces
 
-Chaque machine du mod dispose de la configuration des faces de Mekanism (clic droit avec le Configurateur, ou ouvrir l'écran de la machine), **sauf** sept :
+Chaque machine du mod dispose de la configuration des faces de Mekanism (clic droit avec le Configurateur, ou ouvrir l'écran de la machine), **sauf** neuf :
 
-- le **Quantum Digital Miner** et la **Petrogenic Synthesis Plant**, qui ont des ports fixes, comme le Mineur digital de Mekanism ;
+- le **Quantum Digital Miner** et la **Large Petrogenic Synthesizer**, qui ont des ports fixes, comme le Mineur digital de Mekanism ;
 - la **Quantum Ore Refinery**, dont les portes sont les blocs de port de sa structure (sept sur le plan) (accroupi + clic droit sur un Port d'entrée avec un Configurateur le fait passer entre objets, fluides et gaz ; un simple clic droit affiche son mode) ;
 - le **Contrôleur de réseau quantique**, un écran en lecture seule sans aucun port (la Tablette de réseau quantique est un objet) ;
 - les **[Time Overclockers](Time-Overclocker.md)** (tous les paliers), dont les six faces sont les faces de leur écran : on active ou on coupe chacune depuis cet écran ;
 - le **[Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md)** (1.4.0), qui agit sur toute une zone autour de lui ;
 - le **[Quantum Chargepad](Quantum-Chargepad.md)**, dont l'énergie n'entre que par l'arrière et par-dessous, faces fixes.
+- l'**[Antiproton Catalysis Chamber](Antiproton-Catalysis-Chamber.md)** et le **[Large Artificial Solar Neutron Activator](Large-Artificial-Solar-Neutron-Activator.md)** (2.0), dont les connexions sont les blocs de port de leur structure.
 
 L'[Alloy Forge](Alloy-Forge.md) et la [Circuit Forge](Circuit-Forge.md), avec leurs usines, disposent de la configuration des faces de Mekanism pour les objets et l'énergie ; leur face jaune (Extra) est celle qui prend les objets des réservoirs, et la face violette (Entrée / Sortie, 1.4.0) les alimente et les vide par un seul tuyau.
 
-Sur une machine multibloc (par exemple l'Industrial Fluid Pump ou la Petrogenic Synthesis Plant), le Configurateur agit sur **n'importe quelle face visible**, y compris les blocs extérieurs de la structure, pas seulement sur le bloc principal : cliquer sur un bloc de la structure revient à cliquer sur la machine elle-même.
+Sur une machine multibloc (par exemple la Large Fluid Pump ou la Large Petrogenic Synthesizer), le Configurateur agit sur **n'importe quelle face visible**, y compris les blocs extérieurs de la structure, pas seulement sur le bloc principal : cliquer sur un bloc de la structure revient à cliquer sur la machine elle-même.
 
 ## Installer des améliorations
 
 Installer une amélioration Mekanism (vitesse, énergie, filtre, ancrage, etc.) en faisant un **clic droit accroupi** sur la machine, l'amélioration en main : le même geste que pour les machines de Mekanism. Cela fonctionne sur n'importe quel bloc de la machine, y compris les blocs extérieurs d'un multibloc.
 
-Les Time Overclockers (tous les paliers, et le Quantum Digital Time Overclocker) n'acceptent aucune amélioration. Certains objets s'installent autrement et ne passent **pas** par l'onglet Améliorations : le Stabilisateur de source (Industrial Fluid Pump) et les modules de l'usine (Petrogenic Synthesis Plant) se posent avec le même clic droit accroupi, mais dans leur propre emplacement dédié plutôt que dans la liste générale des améliorations. Voir la page de chaque machine pour les détails.
+Les Time Overclockers (tous les paliers, et le Quantum Digital Time Overclocker) n'acceptent aucune amélioration. Certains objets s'installent autrement et ne passent **pas** par l'onglet Améliorations : le Stabilisateur de source (Large Fluid Pump) se pose avec le même clic droit accroupi, mais dans son propre emplacement dédié plutôt que dans la liste générale des améliorations. Voir la page de chaque machine pour les détails.
 
 ## Sécurité et fréquences
 
@@ -36,7 +37,7 @@ Casser une machine à la pioche (ou par un autre moyen de retrait approuvé) don
 
 ## Pas de chargement de chunks
 
-Aucune machine ne charge de chunks par elle-même. Le Digital Miner Companion, le Contrôleur d'améliorations de précision, le Contrôleur de réseau quantique et la Tablette de réseau quantique ne lisent que des chunks déjà chargés, et l'indiquent quand l'un d'eux ne l'est pas. La Quantum Ore Refinery ne charge jamais de chunk pour vérifier sa structure. Les machines qui acceptent la **Mise à niveau d'ancrage** de Mekanism (le Quantum Digital Miner, l'Industrial Fluid Pump et la Petrogenic Synthesis Plant) ne gardent des chunks chargés que lorsqu'une telle amélioration y est installée, exactement comme les machines de Mekanism.
+Aucune machine ne charge de chunks par elle-même. Le Quantum Digital Companion, le Contrôleur d'améliorations de précision, le Contrôleur de réseau quantique et la Tablette de réseau quantique ne lisent que des chunks déjà chargés, et l'indiquent quand l'un d'eux ne l'est pas. La Quantum Ore Refinery ne charge jamais de chunk pour vérifier sa structure. Les machines qui acceptent la **Mise à niveau d'ancrage** de Mekanism (le Quantum Digital Miner, la Large Fluid Pump et la Large Petrogenic Synthesizer) ne gardent des chunks chargés que lorsqu'une telle amélioration y est installée, exactement comme les machines de Mekanism.
 
 ## Voir aussi
 

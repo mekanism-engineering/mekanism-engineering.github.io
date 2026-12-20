@@ -1,4 +1,4 @@
-<!-- source: 8a88784438202970f596471b1ac43f89490af9aa -->
+<!-- source: e4b8274c71ed01e62444a8eb94512c2da44201a8 -->
 # Precision Logistical Distributor
 
 > Répartit les objets en attente entre ses faces de sortie, en parts équilibrées ou pondérées, exactes dans la durée.
@@ -79,7 +79,7 @@ RSR
 2. Le poser là où il peut recevoir des objets sur une face et atteindre, sur les autres, les inventaires à alimenter.
 3. Faire un clic droit dessus pour ouvrir son écran.
 4. Régler ses faces avec l'onglet de configuration des faces de Mekanism (ou clic droit accroupi avec le Configurateur) : choisir
-   « Entrée », « Sortie » ou « Entrée / Sortie » pour chaque face. Par défaut, l'arrière est en Entrée et l'avant, la gauche et la droite en Sortie.
+   « Entrée », « Sortie » ou « Entrée / Sortie » pour chaque face. Par défaut, l'arrière est en Entrée, et la gauche et la droite en Sortie. L'avant n'a aucun rôle tant qu'on ne lui en donne pas un.
 5. Choisir un mode de distribution : **Équilibré** ou **Pondéré**.
 6. En mode Pondéré, appuyer sur « Configurer la répartition », choisir une face de sortie, et utiliser − / + pour régler combien d'objets du
    lot de référence cette face doit recevoir (Maj-clic pour ±10, Ctrl-clic pour le minimum ou le maximum).
@@ -90,22 +90,23 @@ RSR
 
 ![Interface du Precision Logistical Distributor](images/precision_logistical_distributor-gui.png)
 
-- **État** : « Actif », « Inactif », « Bloqué », « Tampon plein », « Aucune sortie », « Attend chaque sortie », « Désactivé » ou « Arrêté par la redstone ».
-- **Cadence** : « Max. 9 piles / X s », avec une infobulle qui détaille le nombre de ticks et le plafond de 576 objets.
+- **Onglet d'alerte** : quand quelque chose arrête la machine, l'onglet jaune de Mekanism dit quoi : « Bloqué », « Tampon plein », « Aucune sortie »,
+  « Attend chaque sortie » ou « Arrêté par la redstone ».
+- **Panneau d'hologramme** : la machine et ses voisins, avec un faisceau vers chaque face qui a un rôle. Cliquer dessus ouvre
+  « Configurer la répartition ».
 - **Mode** : boutons « Équilibré » / « Pondéré » ; le bouton actif est mis en évidence.
 - **Attendre chaque sortie** : un seul bouton, allumé quand l'option est activée (l'état se lit à la barre allumée, comme pour Équilibré et Pondéré), avec une
   infobulle qui décrit l'état actuel et l'effet du prochain clic. La même option se trouve dans la barre du bas de la fenêtre « Configurer
   la répartition ».
-- **Entrées / Sorties** : un court résumé des faces configurées, par exemple « 1 entrée · 3 sorties ».
 - **Tampon** : une grille de 3×3 (9 emplacements), avec un affichage « nombre / capacité » ; dépôt, retrait et Maj-clic fonctionnent
-  comme dans un conteneur normal.
+  comme dans un conteneur normal. Survoler son libellé ou son compteur affiche « Max. 9 piles / X s ».
 - **Configurer la répartition** : ouvre une vue 3D dimétrique fixe du bloc et de ses six voisins, reliés par
   des lignes droites le long des arêtes du cube. Un bouton ↻ tourne la vue d'un quart de tour (Maj-clic : dans l'autre sens) ; le
-  bloc lui-même ne bouge jamais. « Côté du joueur » marque l'endroit où se tient le joueur. Chaque voisin montre le rôle de sa face dans Mekanism
-  et, pour une sortie, sa part et son nombre d'objets pour le lot ci-dessous ; le survol montre le bloc, son rôle, sa part exacte ou
-  approchée, et son débit en objets/s.
-  - La barre du bas montre Équilibré/Pondéré, Attendre chaque sortie, le bouton de rôle de la face sélectionnée, et − / + autour d'un
-    pourcentage et d'un nombre d'objets (par ex. « 60,00 % · 38 / 64 ») avec une barre de progression. Un clic change le nombre de 1, un Maj-clic
+  bloc lui-même ne bouge jamais. La face qui vous regarde porte une tête après son nom. À droite, une rangée par
+  face : son bouton de rôle (cliquer pour passer de Aucun à Entrée, Sortie, Entrée / Sortie), et, pour une sortie, − / + autour de son nombre
+  d'objets, sa part en pourcentage et une barre de part. Pour les autres faces, la rangée nomme le bloc voisin. Le survol montre
+  le bloc, son rôle, sa part exacte ou approchée, et son débit en objets/s.
+  - La barre du bas montre Équilibré/Pondéré, Attendre chaque sortie, le lot d'aperçu et le débit. Sur une rangée, un clic sur − / + change le nombre de 1, un Maj-clic
     de 10, un Ctrl-clic passe au minimum (1) ou au maximum. La taille du lot elle-même ne change pas : les autres
     sorties absorbent la différence proportionnellement, en commençant par celles qui n'ont pas encore été réglées à la main. Depuis Équilibré,
     changer un nombre fait passer la machine en Pondéré.

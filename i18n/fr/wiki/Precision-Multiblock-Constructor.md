@@ -1,4 +1,4 @@
-<!-- source: b64a6d72727bf5c5e36be9fad15b35b8ff6b5eaa -->
+<!-- source: 27213fe69871d7eda92f18fdb49e440f5200c978 -->
 # Precision Multiblock Constructor
 
 > Construit un multibloc de Mekanism à votre place : choisissez la structure et sa taille, remplissez la Réserve, appuyez sur Démarrer. Il pose les blocs étage par étage derrière lui, montre le plan en hologramme et ne casse jamais un de vos blocs.
@@ -8,8 +8,8 @@
 | Type | Machine |
 | Ajouté en | 1.4.0 |
 | Taille | 1 bloc de large, 2 blocs de haut (un bloc principal et le bloc au-dessus) ; la structure s'élève derrière lui |
-| Énergie | 5 000 J par bloc posé ; stocke 4 000 000 J (réglages serveur `energyUsage` et `energyStorage`) |
-| Améliorations | Vitesse (jusqu'à 64 blocs posés par tick, 4 sans), Énergie (baisse le prix), Étouffement. Aucune autre amélioration. |
+| Énergie | 5 000 J par bloc posé sans amélioration (plus avec des améliorations de Vitesse, moins avec des améliorations d'Énergie) ; stocke 4 000 000 J (réglages serveur `energyUsage` et `energyStorage`) |
+| Améliorations | Vitesse (4 blocs posés par tick sans, 40 avec 8 améliorations de Vitesse avec les réglages par défaut de Mekanism seul ; Mekanism Unleashed change la courbe de vitesse ; jamais plus de 64), Énergie (baisse le prix), Étouffement. Aucune autre amélioration. |
 | Configuration des faces | Oui, pour les objets et l'énergie. Par défaut les objets entrent par les faces gauche et droite et l'énergie par toutes les faces du bloc du bas ; le bloc du haut ne prend rien |
 
 ## Ce qu'il fait
@@ -29,6 +29,8 @@ Il construit ces structures :
 | Déphaseur supercritique (SPS) | 7 × 7 × 7 |
 | Réacteur à fusion | 5 × 5 × 5 |
 | Quantum Ore Refinery | 10 × 4 × 3 |
+| Large ASNA | 3 × 3 × 3 |
+| Antiproton Catalysis Chamber | 3 × 3 × 3 |
 
 La Turbine, le Réacteur à fission et le Réacteur à fusion exigent Mekanism Generators. Le Constructor ne casse jamais un de vos blocs : un bloc qui gêne arrête la construction, et c'est à vous de le retirer.
 
@@ -62,7 +64,7 @@ Tourner la machine avec un Configurateur déplace la structure avec elle ; une c
 
 <p class="me-gui not-content"><img src="/screens/gui/precision_multiblock_constructor-home-fr.png" alt="Interface du Precision Multiblock Constructor" width="600" height="596" loading="lazy" decoding="async"></p>
 
-L'écran principal a les boutons **Démarrer**, **Arrêter**, **Vérifier**, **Retirer** et **Config**, la ligne d'état avec la progression, la liste des blocs (Posés / Requis), la **Réserve** et la jauge d'énergie. Un petit carré sous l'onglet d'énergie, au bord gauche, allume l'hologramme (vert) ou l'éteint (rouge).
+L'écran principal a les boutons **Démarrer**, **Arrêter**, **Vérifier**, **Retirer** et **Config**, la ligne d'état avec la progression, la liste des blocs (Posés / Requis), la **Réserve** et la jauge d'énergie. Un petit carré au bord gauche, sous les onglets de configuration des faces et Transporteurs, allume l'hologramme (vert) ou l'éteint (rouge).
 
 La ligne d'état dit ce que fait la machine : **Construction**, **Contrôle final**, **Pose du bloc maître**, **Terminé**, **En pause**. Quand elle attend, elle dit pourquoi : **Objets manquants**, **Énergie insuffisante**, **Zone non chargée** (elle ne charge jamais un chunk) ou **Un bloc gêne**. **Vous ne pouvez pas construire ici.** signifie que Démarrer a été refusé.
 
@@ -70,7 +72,7 @@ La ligne d'état dit ce que fait la machine : **Construction**, **Contrôle fina
 
 <p class="me-gui not-content"><img src="/screens/gui/precision_multiblock_constructor-config-fr.png" alt="Écran de configuration du Constructor pour un Réacteur à fission" width="600" height="368" loading="lazy" decoding="async"></p>
 
-La **Distance** est dans la barre de titre. La colonne de gauche montre la structure (deux flèches changent le type, faire glisser la tourne) et les tailles permises. La colonne de droite a la **Taille** (flèches de Largeur, de Profondeur et de Hauteur) et les **Modules**, qui comprennent les ports ou les vannes. On peut modifier tant que l'état est Prêt, Terminé, En pause ou Un bloc gêne.
+L'écran de gauche, **Structure**, montre la structure (deux flèches changent le type, faire glisser la tourne). Cliquez sur son nom pour ouvrir **Choisir la structure** et choisir un type parmi les tuiles. La **Distance** se règle sous l'image. Le côté droit a trois écrans : **Taille** (Min, Max, puis Largeur, Profondeur et Hauteur), **Modules**, et **Ports** (ou **Vannes**). On peut modifier tant que l'état est Prêt, Terminé, En pause ou Un bloc gêne.
 
 - **Matrice d'induction** : construisez-la **Vide** (enveloppe et ports) ou **Rempli** (avec des Cellules à induction et une couche de Fournisseurs d'induction). Le niveau est strict : vous choisissez Basique, Avancé, Élite ou Ultime, et seuls les blocs de ce niveau sont affichés, pris et posés.
 - **Ports et vannes** : jusqu'à 16. Le premier est le bloc maître, au milieu de la paroi qui fait face à la machine, jamais sur une arête. Chacun a un bouton de mode : Entrée ou Sortie, et pour le Réacteur à fission et la Chaudière, quelle sortie.
@@ -94,13 +96,13 @@ La Réserve a une case par sorte de bloc, rouge tant que cette sorte n'est pas c
 - **Démarrer** construit le plan. Sur **Terminé**, Démarrer rejoue le plan comme une réparation : un bloc correct ne coûte rien.
 - **Arrêter** met la construction en pause là où elle en est. Démarrer la reprend.
 - **Vérifier** relit la zone et la compare au plan. Il ne pose rien et ne coûte pas d'énergie.
-- **Retirer** ne s'allume que sur **Terminé**. Il relit chaque bloc ; si tout est exactement comme prévu, il enlève la structure (bloc maître d'abord) et remet chaque bloc dans la Réserve. Un seul bloc faux ou manquant, un rotor de turbine auquel il manque une pale, ou un chunk non chargé : rien n'est retiré, et une ligne au-dessus de la barre d'objets dit pourquoi.
+- **Retirer** ne s'allume que sur **Terminé**. Il relit chaque bloc ; si tout est exactement comme prévu, il enlève la structure (bloc maître d'abord) et remet chaque bloc dans la Réserve. Un seul bloc faux ou manquant, un rotor de turbine auquel il manque une pale, un chunk non chargé, ou une structure qui contient encore des objets, des fluides, des produits chimiques ou de l'énergie : rien n'est retiré. Une ligne au-dessus de la barre d'objets dit pourquoi.
 
 <p class="me-gui not-content"><img src="/screens/gui/precision_multiblock_constructor-done-fr.png" alt="Une structure terminée : état Terminé, Retirer allumé" width="600" height="596" loading="lazy" decoding="async"></p>
 
 ## L'hologramme
 
-L'hologramme montre le plan dans le monde : des cubes translucides, le contour de la structure et un faisceau de la machine vers chaque coin du bas. Allumez-le avec le petit carré sous l'onglet d'énergie (côté client : vous seul le voyez). Pendant que la machine construit, tous les joueurs à moins de 64 blocs voient les cubes qui restent à poser et un plan qui monte avec l'étage en cours. Rien dans l'hologramme n'est un vrai bloc.
+L'hologramme montre le plan dans le monde : des cubes translucides, le contour de la structure et un faisceau de la machine vers chaque coin du bas. Allumez-le avec le petit carré au bord gauche de l'écran, sous l'onglet Transporteurs (côté client : vous seul le voyez). Pendant que la machine construit, tous les joueurs à moins de 64 blocs voient les cubes qui restent à poser et un plan qui monte avec l'étage en cours. Rien dans l'hologramme n'est un vrai bloc.
 
 Quand on l'allume, le projecteur imprime la structure de bas en haut.
 
@@ -108,9 +110,9 @@ Si un de vos blocs gêne, l'hologramme le marque d'une boîte rouge (huit au plu
 
 ## Énergie et améliorations
 
-- Le Constructor stocke 4 000 000 J et paie 5 000 J par bloc posé. Lire ou sauter un bloc déjà correct est gratuit.
+- Le Constructor stocke 4 000 000 J. Sans amélioration, il paie 5 000 J par bloc posé. Lire ou sauter un bloc déjà correct est gratuit.
 - L'énergie entre par toutes les faces du bloc du bas (le bloc du haut ne prend pas de câble), ou depuis un Cube énergétique dans la case au-dessus de la jauge d'énergie.
-- Il pose 4 blocs par tick par défaut (environ 80 par seconde). Les améliorations de Vitesse montent jusqu'à 64 par tick (environ 1 280 par seconde). Les améliorations d'Énergie baissent le prix. Il accepte l'Étouffement, aucune autre amélioration.
+- Il pose 4 blocs par tick par défaut (environ 80 par seconde). Huit améliorations de Vitesse montent à 40 par tick (environ 800 par seconde). Le plafond serveur `budgetCap` (64 par défaut) n'est jamais dépassé. Les améliorations de Vitesse augmentent le prix de chaque bloc (avec 8 améliorations de Vitesse, il est 100 fois plus élevé) ; les améliorations d'Énergie le baissent. Il accepte l'Étouffement, aucune autre amélioration.
 - Un comparateur lit la progression ; 15 veut dire Terminé.
 - Cassée, la machine garde dans l'objet son plan, sa Réserve et sa progression, et attend sur **En pause** quand on la repose.
 

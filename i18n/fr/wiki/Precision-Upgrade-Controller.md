@@ -1,4 +1,4 @@
-<!-- source: 27169ddf4ed8f5b06c4b8efa9e01ae4387c83ccd -->
+<!-- source: 75d5171c154f417b80437f48cc5af31e31733453 -->
 # Contrôleur d'améliorations de précision
 
 > Stocke les améliorations Mekanism de toute une usine et les pose dans chaque machine autour de lui.
@@ -9,7 +9,7 @@
 |---|---|
 | Type | Machine |
 | Taille | 1 bloc |
-| Taille de pile | 1 (en 1.21.1 depuis la 1.2.1, comme en 1.20.1 ; les piles déjà présentes dans un monde gardent leur nombre) |
+| Taille de pile | 1 (les piles déjà présentes dans un monde gardent leur nombre) |
 | Énergie | 400 J/t pendant un scan ou une application (`upgrade_controller.energyUsage`) ; stocke 200 000 J (`upgrade_controller.energyStorage`) |
 | Améliorations | Vitesse, Énergie (n'agissent que sur la vitesse de scan et d'application du Contrôleur et sur son coût en énergie) |
 | Configuration des faces | Oui (Mekanism) : objets et énergie |
@@ -117,9 +117,9 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
 
 ## Automatisation
 
-- La configuration des faces fonctionne comme sur n'importe quelle machine Mekanism : faces d'objets (améliorations entrantes, améliorations sortantes) et une face d'énergie. Par
-  défaut, chaque face accepte les améliorations dans les deux sens et l'énergie en entrée ; activer l'éjection automatique depuis l'onglet de configuration des faces pour
-  que le surplus du coffre soit poussé dehors automatiquement.
+- La configuration des faces fonctionne comme sur n'importe quelle machine Mekanism, pour les objets et l'énergie. Par
+  défaut, chaque face accepte les améliorations en entrée et chaque face accepte l'énergie. Les améliorations ne sortent jamais du coffre par une face :
+  les retirer par un Maj + clic sur une ligne du coffre.
 - Un transporteur logistique qui envoie des améliorations dans n'importe quelle face réglée en entrée d'objets remplit le coffre de la même façon qu'un
   Maj + clic. Une sauvegarde d'une version antérieure qui avait laissé des améliorations dans les anciens emplacements Déposer ou Récupérer les rend au coffre à son premier chargement.
 - Le rayon de la zone est un réglage valable pour tout le serveur, pas pour chaque bloc.

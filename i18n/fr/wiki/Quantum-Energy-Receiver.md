@@ -1,4 +1,4 @@
-<!-- source: 4e41b7b307de8a06d3ee2f3248361435619822a4 -->
+<!-- source: b60885625f455e347bafc2de96fb7c4b527b19d7 -->
 # Récepteur d'énergie quantique
 
 > Prélève l'énergie d'une fréquence Quantum existante et l'injecte dans la machine sur sa face de fixation.
@@ -75,9 +75,9 @@ AMA
 2. Le Récepteur en main, faire un clic droit sur n'importe quelle face de la machine à alimenter : il se fixe sur cette face comme
    une plaque.
 3. Faire un clic droit sur le Récepteur lui-même pour ouvrir son écran.
-4. Ouvrir l'onglet **Fréquence** et lier une fréquence d'inventaire accessible (Publique, Confiance ou Privé) : la même fréquence que
-   partagent les Entangloporteurs quantiques. L'onglet ouvre la fenêtre de fréquences de Mekanism, on peut donc aussi y créer une
-   fréquence, ou supprimer l'une des siennes.
+4. Cliquer sur la bannière de fréquence sous le titre et choisir une fréquence d'inventaire accessible (Publique, Confiance ou Privé) :
+   la même fréquence que partagent les Entangloporteurs quantiques. La liste permet aussi de créer une fréquence (« + Nouvelle fréquence ») ou
+   de supprimer l'une des siennes (la croix sur sa ligne).
 5. Dès que la fréquence contient de l'énergie et que la machine derrière la plaque peut l'accepter, le Récepteur commence à
    fournir automatiquement, jusqu'au débit de son palier.
 6. Utiliser l'onglet **Configuration des faces** (ou un Configurateur) pour déplacer la plaque sur une autre face du même bloc.
@@ -86,19 +86,17 @@ AMA
 
 ![Interface du Récepteur d'énergie quantique](images/quantum_energy_receiver-gui.png)
 
-- **Écran du haut** : le nom de la fréquence liée (ou « Aucune fréquence liée »), avec son mode de sécurité (Publique / Confiance
-  / Privé) à droite.
-- **Écran central** : le débit fourni en grand, une barre qui montre ce débit par rapport au maximum du palier (« sur
-  X/t · nom du palier » en dessous), une ligne d'état en couleur, et l'énergie totale stockée sur la fréquence en bas.
-- **Onglet Énergie** (à gauche) : l'énergie stockée sur la fréquence, et le débit fourni.
-- **Onglet Fréquence** (à gauche) : la fenêtre de fréquences de Mekanism, la même que sur le Quantum Digital Miner et le Quantum
-  Chargepad : les filtres Publique / Confiance / Privé, une liste déroulante, et les commandes pour lier, créer et supprimer une fréquence
-  (il n'y a pas de bouton Délier séparé). Une fréquence dont le stock radioactif contient encore quelque chose ne peut être supprimée depuis aucun bloc de ce mod.
+- **Bannière de fréquence** (sous le titre) : le nom de la fréquence liée (ou « Aucune fréquence ») et son mode de sécurité. Cliquer dessus pour
+  ouvrir la liste : onglets Publique / Confiance / Privé, les fréquences accessibles, une croix pour supprimer l'une des siennes et « + Nouvelle
+  fréquence » ; un choix referme la liste. Il n'y a pas de bouton Délier séparé.
+- **Écran central** : le débit fourni en grand, une barre qui montre ce débit par rapport au maximum du palier, avec un petit carré aux couleurs du palier et « sur X/t » en dessous, et le pied d'état.
+- **Onglet Énergie** (à gauche) : le débit fourni (« Injecté : X/t ») et le plafond du palier (« sur Y/t »).
 - **Onglet Configuration des faces** (à gauche) : ouvre la fenêtre **Sortie d'énergie**, la croix des six faces du monde de Mekanism ; chaque bouton de face montre le bloc voisin, et
   cliquer sur l'un d'eux y déplace la plaque.
-- **La ligne d'état** couvre chaque raison pour laquelle rien ne passe, jamais d'attente silencieuse : « Machine connectée » (en vert, avec
-  le nom du bloc alimenté et la face), « Aucune destination énergétique » (rien qui accepte l'énergie derrière la plaque, ou aucune face choisie),
-  « Aucune fréquence liée », « Arrêté par le contrôle redstone », ou « En transit : … » (un reste refusé en cours de nouvel essai).
+- **Le pied d'état** (deux lignes) donne la première raison pour laquelle rien ne passe : « Alimente *bloc* » (en vert) avec « Face *face* ·
+  fréquence *énergie* » dessous ; « Fréquence sans énergie » / « Rien à recevoir » ; « Aucune destination énergétique » (rien qui accepte
+  l'énergie derrière la plaque) ; « Aucune fréquence » / « En choisir une ci-dessus » ; « Arrêté par le contrôle redstone » ; ou « Destination pleine » / « *X* en attente » (énergie
+  refusée, gardée et réessayée).
 
 ## Automatisation
 
@@ -118,12 +116,12 @@ paliers du Cube d'énergie de Mekanism, donc un modpack qui change la sortie des
 
 ## Conseils et dépannage
 
-- **Aucune fréquence liée** : ouvrir l'onglet Fréquence et en lier une, ou en créer une. Un Récepteur démarre toujours délié
+- **Aucune fréquence** : cliquer sur la bannière de fréquence et en choisir une, ou en créer une. Un Récepteur démarre toujours délié
   après avoir été posé ou fabriqué.
 - **Aucune destination énergétique** : la face de la plaque n'a actuellement aucun bloc qui accepte l'énergie derrière elle (ou le chunk
   n'est pas chargé) ; vérifier sur quoi elle est fixée.
 - **Arrêté par le contrôle redstone** : vérifier l'onglet de mode redstone du Récepteur.
-- **En transit : …** : la cible a brièvement refusé une partie de l'énergie ; le Récepteur réessaie de la livrer (d'abord vers la
+- **Destination pleine / X en attente** : la cible a brièvement refusé une partie de l'énergie ; le Récepteur réessaie de la livrer (d'abord vers la
   fréquence source si c'est encore possible, sinon directement vers la cible) au lieu de la perdre. Si le mode de sécurité de la
   fréquence change pendant que de l'énergie est en transit, l'énergie retourne à la fréquence, pas à la machine.
 - Seule l'énergie passe par ce bloc ; il n'affichera jamais de valeurs d'objets, de fluides, de produits chimiques ou de chaleur.

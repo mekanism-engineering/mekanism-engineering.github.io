@@ -1,4 +1,4 @@
-<!-- source: 352cc98aad59bb1f06a9931bd7476910428ffa2f -->
+<!-- source: 3c8a05d44c4841fcb6817b8d0f040b9b1e371a28 -->
 # Quantum Chargepad
 
 > La Plaque de rechargement de Mekanism au rythme de l'endgame : il suffit de monter dessus pour que tous les objets à énergie portés se rechargent en même temps, avec l'énergie d'un câble ou d'une fréquence quantique.
@@ -37,11 +37,11 @@ Depuis la 1.2.0, la plaque a un écran avec deux modes :
   réserve propre de la plaque. Les plaques des versions précédentes se chargent en mode local et ne perdent rien.
 - **Quantum** prend l'énergie sur une **fréquence quantique (d'inventaire)** choisie sur l'écran de la plaque, avec les mêmes
   droits que le [Quantum Digital Miner](Quantum-Digital-Miner.md) : une fréquence Publique, l'une de ses propres fréquences Privé, ou une
-  fréquence Confiance tant que son propriétaire fait confiance au joueur. Dans ce mode, la plaque ne prend **aucune énergie physique** :
-  aucune face ne lui en propose, donc aucun câble, Cube d'énergie ou insertion directe ne peut la remplir. Chaque objet prend son énergie
-  sur la fréquence à ce moment-là ; rien n'est créé et rien n'est perdu.
-- Changer de mode ne convertit ni ne perd jamais d'énergie : ce qu'un câble a laissé dans la réserve de la plaque y reste, inutilisé
-  tant que la plaque est en mode quantum, et sert de nouveau en mode local.
+  fréquence Confiance tant que son propriétaire fait confiance au joueur. Dans ce mode, aucune face ne prend d'énergie : aucun
+  câble ni Cube d'énergie ne peut remplir la plaque. À chaque tick, la fréquence remplit ce qui manque à la réserve de la plaque, et les objets se rechargent depuis
+  la réserve. Rien n'est créé et rien n'est perdu.
+- Changer de mode ne convertit ni ne perd jamais d'énergie. L'énergie qu'un câble a laissée dans la réserve y reste ; en mode quantum, elle sert
+  en premier, avant que la fréquence ne complète la réserve.
 - Une plaque en mode quantum est comptée par le [Contrôleur de réseau quantique](Quantum-Network-Controller.md) comme une famille de
   sorties (Quantum Chargepads), avec un débit exact.
 
@@ -67,7 +67,7 @@ Résultat : 1 Quantum Chargepad. L'énergie stockée dans la Plaque de rechargem
 
 1. Placer la plaque.
 2. **Mode local :** amener l'énergie à l'arrière ou par-dessous (un câble, la face de sortie d'un Cube d'énergie, un Récepteur
-   d'énergie quantique). **Mode quantum :** faire un clic droit sur la plaque, appuyer sur **Quantum**, puis choisir une fréquence avec l'onglet de gauche.
+   d'énergie quantique). **Mode quantum :** faire un clic droit sur la plaque, appuyer sur **Quantum**, puis cliquer sur une fréquence dans la liste à droite (ou en créer une avec « + Nouvelle fréquence »).
 3. Marcher sur la plaque : tout ce qui n'est pas plein commence à se recharger en même temps.
 4. Les faces d'énergie sont fixes : l'arrière et le dessous (mode local).
 
@@ -77,12 +77,11 @@ Résultat : 1 Quantum Chargepad. L'énergie stockée dans la Plaque de rechargem
 
 Faire un clic droit sur la plaque pour ouvrir son écran. Il est volontairement réduit :
 
-- deux boutons, **Local** et **Quantum** ; celui du mode qui n'est pas actif est celui sur lequel on peut appuyer ;
-- **Local :** la ligne « Mode : local », la réserve (« Réserve : … ») et « L'énergie arrive par câble » ;
-- **Quantum :** la ligne « Mode : quantum » et, en dessous, soit « Aucune fréquence liée » avec « Voir l'onglet de gauche », soit le nom
-  de la fréquence avec son mode de sécurité et « Disponible : … » (l'énergie que contient la fréquence), soit « Fréquence sans énergie » ;
-- l'**onglet de fréquence** à gauche ouvre la fenêtre de fréquences de Mekanism (celle qu'utilisent les [Récepteurs d'énergie
-  quantique](Quantum-Energy-Receiver.md)) ;
+- **Carte de gauche :** la plaque, avec des étincelles pendant qu'elle recharge ; l'emplacement du **boîtier** (y mettre un objet énergétique et la plaque le vide dans
+  sa réserve) ; la barre et le chiffre de la réserve ;
+- **Carte de droite :** les boutons **Local** et **Quantum**. Local indique que l'énergie arrive par câble. Quantum montre un champ de recherche, les
+  interrupteurs Publique / Confiance / Privé, la liste des fréquences (cliquer sur une rangée pour la lier, la croix supprime l'une des siennes) et « + Nouvelle
+  fréquence » ; « Disponible », au pied, est ce que contient la fréquence liée ;
 - l'**onglet Énergie** de Mekanism montre la réserve en mode local et l'énergie de la fréquence en mode quantum ;
 - l'**onglet de sécurité** de Mekanism indique qui peut changer le mode et la fréquence. La plaque recharge toute personne qui s'y tient.
 
@@ -91,7 +90,7 @@ Faire un clic droit sur la plaque pour ouvrir son écran. Il est volontairement 
 Son propriétaire, son mode de sécurité et son mode sont conservés dans l'objet. La **fréquence ne l'est pas** : une plaque posée démarre
 toujours déliée, ainsi une plaque cassée ou copiée par quelqu'un d'autre ne peut jamais puiser dans le réseau privé de l'ancien propriétaire. Une Carte
 de configuration ne lie la plaque qu'à une fréquence qui existe encore. En mode local, l'énergie stockée est conservée
-comme avant.
+comme avant. L'objet du boîtier tombe par terre ; il n'est pas conservé dans l'objet de la plaque.
 
 ## Automatisation
 
@@ -113,4 +112,4 @@ Section `quantum_chargepad` de `mekanismengineering-server.toml` :
   c'est l'approvisionnement qui donne le rythme.
 - Plusieurs joueurs peuvent se tenir sur une même plaque ; chacun reçoit sa propre part du débit de transfert.
 - En mode quantum, la plaque va aussi vite que la fréquence est remplie : elle puise à chaque tick où un joueur s'y trouve, et ne charge aucun chunk.
-- Une plaque qui ne recharge rien en mode quantum : vérifier la ligne sous « Mode : quantum » (« Aucune fréquence liée » ou « Fréquence sans énergie »).
+- Une plaque qui ne recharge rien en mode quantum : vérifier qu'une fréquence est choisie dans la liste et que « Disponible » affiche de l'énergie au pied de la carte de droite.
