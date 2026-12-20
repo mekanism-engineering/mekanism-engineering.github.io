@@ -240,7 +240,7 @@ export const FR = {
   "Thermodynamic Conductor": "Conducteur thermodynamique",
   "Every machine screen is redrawn. Quantum machines get a blue screen and Supraquantum machines an orange one.": "Tous les écrans de machine sont redessinés. Les machines quantiques ont un écran bleu, les machines Supraquantum un écran orange.",
   "The Quantum Digital Pump screen": "L’écran de la Quantum Digital Pump",
-  "The Supraquantum Compressor screen": "L’écran du Supraquantum Compressor",
+  "The Artificial Sun screen": "L’écran du Soleil artificiel",
   "Mekanism’s whole ore-processing chain in one multiblock.": "Toute la chaîne de traitement du minerai de Mekanism en un seul multibloc.",
   "The Digital Miner at endgame scale: radius up to 128, eight times the speed.": "Le Mineur digital à l’échelle de fin de jeu : rayon jusqu’à 128, huit fois plus rapide.",
   "Takes every fluid source of a zone into one shared tank.": "Prend toutes les sources de fluide d’une zone dans un seul réservoir partagé.",
