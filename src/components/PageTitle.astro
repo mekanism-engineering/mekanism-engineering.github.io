@@ -16,8 +16,8 @@ const scene = m?.id === 'digital_miner_surveyor' ? { item: 'quantum_digital_mine
   : m?.id === 'forge_laser_boost' ? { item: 'alloy_forge', focus: 'laser' } : null;
 // the 2.0 chambers turn in the same 3D view as the refinery (src/lib/viewer.js KINDS)
 const CHAMBER: Record<string, string> = { antiproton_catalysis_chamber_casing: 'acc', large_artificial_solar_neutron_activator_casing: 'asna' };
-// the Quantum Digital Pump and the Large Fluid Pump are 3 x 3 blocks, not structures: they turn in the band, as the frozen design draws them
-const STARS = ['ore_refinery_controller', 'quantum_digital_miner', 'petrogenic_synthesis_plant', ...Object.keys(CHAMBER)];
+// the pages whose 3D view is large, under the band: structures, and machines whose animation needs the room. The band then shows the machine alone; every other machine turns in the band
+const STARS = ['ore_refinery_controller', 'quantum_digital_miner', 'petrogenic_synthesis_plant', 'quantum_digital_pump', 'quantum_digital_time_overclocker', 'precision_multiblock_constructor', 'forge_laser_boost', ...Object.keys(CHAMBER)];
 const star = !!m && STARS.includes(m.id);
 const block = !!m && !star && !!(m.model || scene);
 const item = m?.model || m?.id;
@@ -74,7 +74,7 @@ const fam = sq ? { c: 'orange', scene: sq[1], name: sq[2] }
               <div data-me-bom />
             </>
           ) : (
-            <div class="me-stage" data-me3d data-kind="block" data-item={item}>
+            <div class="me-stage" data-me3d data-kind="block" data-item={scene?.item ?? item} data-focus={scene?.focus}>
               <img class="px" src={src} alt="" />
               <span class="me-pill me-hint">{t('⟲ Drag to turn')}</span>
             </div>

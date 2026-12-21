@@ -9,16 +9,16 @@
 // - common/overclocker/OverclockerScreenReadout.java + lang gui.mekanismengineering.qdto_screen.*: "x%s · %s %%" (the multiplier, the share of the blocks
 //   that get their extra ticks), "%s target(s)".
 // - The zone box is the Quantum Digital Miner's (RenderQuantumDigitalMiner.zone, OverclockerBox): one translucent white box, a brightness per face, 0.01
-//   inside the zone. The radius is a setting from 1 to 18 (16 at first); the levels shown are a setting too. The box is white on any theme here: it
-//   stands in front of the test world's grass and sky, not of the page.
+//   inside the zone. The radius is a setting from 1 to 18 (16 at first); the levels shown are a setting too.
 // - Sugar cane and cactus stand 3 high at once in the zone, at any speed.
-// The scene is the mod's flat test world, nothing more (as on its captures: flat grass, the sky, the machine on the grass): one straight row of sugar
-// cane planted in the grass, its water in a trench along it. The row crosses the zone's wall: the same cane inside and outside.
+// The scene is a piece of the mod's flat test world (diorama.js), cut close around the zone: a canal along the zone's west wall and a row of sugar cane on
+// each bank, the same cane inside and outside.
 import * as THREE from 'three';
 import { getTexture, frameAt } from '../mcmodel.js';
 import { caption } from './ui.js';
 import { L, lang, tr } from '../i18n.js';
 import { loadFont, width, write as writeAt } from './mcfont.js';
+import { diorama, GRASS } from './diorama.js';
 
 const NS = 'mekanismengineering:block/quantum_digital_time_overclocker/';
 // the game's words (lang/fr_fr.json, gui.mekanismengineering.qdto_screen.*) and the captions, in French
@@ -54,11 +54,10 @@ const trail = behind => (behind === 0 ? 1 : behind === 1 ? 0.85 : behind < 5 ? 0
 const LOOP = 2 * CHEVRONS / WAVE * 1000;                // 6750
 const GROW = 600, CUT = 5700, POP = 140, STILL_AT = 3000;
 const RADIUS = 2;                                       // the drawn zone (a setting: 1 to 18 in the game)
-// the row of sugar cane (cell centres x, on the line z -1.5: the zone's front row, clear of the screen): it starts in the zone and runs out of it through
-// its west wall, at x -2. The first cane is inside, the next one is the same cane outside. Their water is the trench one cell in front of them (z -2.5), as
-// a player digs it
-const CANES = [-1.5, -2.5], ROW_Z = -1.5, WATER_Z = -2.5;
-const GRASS = 0x91BD59;                                 // the plains grass colour, as on the test world
+// a water canal along the zone's west wall (x -2), with a row of sugar cane on each bank: the row inside the zone grows, the one across the water does not
+const BANK = -1.5, CANAL = -2.5, OUTSIDE = -3.5, ROWS = [-1.5, -0.5, 0.5, 1.5, 2.5];     // x of the three lines, z of their cells
+const CANES = [BANK, OUTSIDE].flatMap(x => ROWS.map(z => [x, z])), WATER = ROWS.map(z => [CANAL, z]);
+const PIECE = { x0: -4, x1: 3, z0: -2, z1: 3, y: 0 };    // the piece of ground: the zone and the far bank
 const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 const easeBack = x => { const c = 1.7; x = clamp01(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 
@@ -69,65 +68,6 @@ function blockGeo(frames = 1) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   if (frames > 1) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - (1 - uv.getY(i)) / frames); }
   return g;
-}
-
-/**
- * The mod's flat test world, as its captures show it: flat grass as far as the view goes, and the sky. The grass is one sheet with its top at `y`, each
- * block one tile of the game's texture; its far edge is square to the starting view (`yaw`), `far` blocks behind the origin, so it reads as the horizon.
- * Each of `holes` ([x0, x1, z0, z1], whole blocks) is dug one block deep: its walls are the sides of the grass blocks around it and its floor the dirt under them.
- */
-async function ground(base, scene, y, holes, yaw, far) {
-  const [top, side, over, dirt] = await Promise.all(['grass_block_top', 'grass_block_side', 'grass_block_side_overlay', 'dirt'].map(n => getTexture(base, 'minecraft:block/' + n)));
-  const s = side.image.width, sheetOf = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
-  const game = (c, mips) => {
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    // big on the picture, a texel stays a sharp square; small, the game's mipmaps blend the texels instead of dropping some
-    t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter; t.generateMipmaps = mips;
-    return t;
-  };
-  // the top of the grass, as the game lays it (blockstates/grass_block.json): the same tile on every block, turned 0, 90, 180 or 270 degrees at random.
-  // One sheet of TILES x TILES blocks of the game's own texels, repeated.
-  const TILES = 16, tops = sheetOf(TILES * s), tk = tops.getContext('2d'); tk.imageSmoothingEnabled = false;
-  for (let i = 0; i < TILES; i++) for (let j = 0; j < TILES; j++) {
-    const turn = (Math.imul(i * 73856093 ^ j * 19349663, 83492791) >>> 13) & 3;
-    tk.save(); tk.translate((i + 0.5) * s, (j + 0.5) * s); tk.rotate(turn * Math.PI / 2); tk.drawImage(top.image, 0, 0, s, s, -s / 2, -s / 2, s, s); tk.restore();
-  }
-  const topTex = game(tops, true); topTex.repeat.set(1 / TILES, 1 / TILES);
-  // a grass block's side, as the game draws it: the dirt side, then the overlay multiplied by the grass colour
-  const c = sheetOf(s), o = sheetOf(s), k = o.getContext('2d'); k.drawImage(over.image, 0, 0);
-  k.globalCompositeOperation = 'multiply'; k.fillStyle = '#' + GRASS.toString(16); k.fillRect(0, 0, s, s);
-  k.globalCompositeOperation = 'destination-in'; k.drawImage(over.image, 0, 0);
-  const g = c.getContext('2d'); g.drawImage(side.image, 0, 0); g.drawImage(o, 0, 0);
-  const sideTex = game(c, false);
-  dirt.wrapS = dirt.wrapT = THREE.RepeatWrapping; dirt.needsUpdate = true;
-  const out = new THREE.Group(), cy = Math.cos(yaw), sy = Math.sin(yaw), WIDE = 40;
-  // the sheet: a wide rectangle turned to the view (u across it, v away from it), the holes cut out; a point's texture place is its place in the world
-  const at = (u, v) => new THREE.Vector2(u * cy + v * sy, -u * sy + v * cy);
-  const shape = new THREE.Shape([at(-WIDE, -WIDE), at(WIDE, -WIDE), at(WIDE, far), at(-WIDE, far)]);
-  for (const [x0, x1, z0, z1] of holes) shape.holes.push(new THREE.Path([new THREE.Vector2(x0, z0), new THREE.Vector2(x0, z1), new THREE.Vector2(x1, z1), new THREE.Vector2(x1, z0)]));
-  const sheet = new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: topTex, color: GRASS, side: THREE.DoubleSide }));
-  sheet.position.y = y; out.add(sheet);
-  // each hole's walls (the game's face brightness: 0.6 east and west, 0.8 north and south) and its floor
-  const quad = (w, h, map, shade) => {
-    const q = new THREE.PlaneGeometry(w, h), uv = q.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
-    return new THREE.Mesh(q, new THREE.MeshBasicMaterial({ map, color: new THREE.Color(shade, shade, shade), side: THREE.DoubleSide }));
-  };
-  for (const [x0, x1, z0, z1] of holes) {
-    const w = x1 - x0, d = z1 - z0, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-    for (const [len, px, pz, turn, shade] of [[w, mx, z0, 0, 0.8], [w, mx, z1, 0, 0.8], [d, x0, mz, Math.PI / 2, 0.6], [d, x1, mz, Math.PI / 2, 0.6]]) {
-      const q = quad(len, 1, sideTex, shade); q.position.set(px, y - 0.5, pz); q.rotation.y = turn; out.add(q);
-    }
-    const floor = quad(w, d, dirt, 0.7); floor.rotation.x = -Math.PI / 2; floor.position.set(mx, y - 1, mz); out.add(floor);
-  }
-  // the sky of the test world: the game's day sky, paler towards the horizon
-  const sky = document.createElement('canvas'); sky.width = 2; sky.height = 64;
-  const sk = sky.getContext('2d'), fade = sk.createLinearGradient(0, 0, 0, 64);
-  fade.addColorStop(0, '#78a7ff'); fade.addColorStop(0.6, '#b4d0ff'); fade.addColorStop(1, '#b4d0ff');
-  sk.fillStyle = fade; sk.fillRect(0, 0, 2, 64);
-  scene.background = new THREE.CanvasTexture(sky); scene.background.colorSpace = THREE.SRGBColorSpace;
-  return out;
 }
 
 export default async function setup(ctx) {
@@ -164,7 +104,7 @@ export default async function setup(ctx) {
     return c;
   };
   const write = (text, x, y, colour, s = SCALE) => writeAt(g, text, x, y, hex(colour), s);
-  const targets = CANES.filter(x => x > -RADIUS).length;
+  const targets = CANES.filter(([x]) => x > -RADIUS).length;
   let painted = '';
   function paintScreen() {
     const sec = clock / 1000, step = Math.floor(sec * TURNS * 8) % 8, head = Math.floor(sec * WAVE) % CHEVRONS;
@@ -189,22 +129,22 @@ export default async function setup(ctx) {
     screenTex.needsUpdate = true;
   }
 
-  // ---------------- the test world: the grass, the sky, the water trench, the row of cane
-  // seen a little from the east: the zone's west wall, which the row crosses, is then the box's outline, and the cane outside stands clear of it
-  const yaw = -12 * Math.PI / 180, pitch = 22 * Math.PI / 180;
+  // ---------------- the piece of ground, the canal, the two rows of cane
+  // seen a little from the east: the canal and its two banks stand clear of the machine
+  const yaw = -15 * Math.PI / 180, pitch = 17 * Math.PI / 180;
   const world = new THREE.Group(); stage.root.add(world);
-  world.add(await ground(base, stage.scene, 0, [[Math.min(...CANES) - 0.5, Math.max(...CANES) + 0.5, WATER_Z - 0.5, WATER_Z + 0.5]], yaw, 6));
+  world.add(await diorama(base, PIECE, WATER));
   const wf = waterTex.userData.frames || 1, waterGeo = blockGeo(wf);
   const waterMat = new THREE.MeshBasicMaterial({ map: waterTex, vertexColors: true, color: 0x3F76E4, transparent: true, opacity: 0.9 });
-  for (const x of CANES) { const m = new THREE.Mesh(waterGeo, waterMat); m.scale.set(1, 0.875, 1); m.position.set(x, -1 + 0.4375, WATER_Z); m.renderOrder = 4; world.add(m); }
+  for (const [x, z] of WATER) { const m = new THREE.Mesh(waterGeo, waterMat); m.scale.set(1, 0.875, 1); m.position.set(x, -1 + 0.4375, z); m.renderOrder = 4; world.add(m); }
   // sugar cane: the game's crossed planes, tinted with the grass colour as the game tints it
   const caneMat = new THREE.MeshBasicMaterial({ map: caneTex, color: GRASS, alphaTest: 0.5, side: THREE.DoubleSide });
   const plane = new THREE.PlaneGeometry(1, 1);
-  const canes = CANES.map(x => {
+  const canes = CANES.map(([x, z]) => {
     const segs = [0, 1, 2].map(y => {
       const s = new THREE.Group();
       for (const a of [Math.PI / 4, -Math.PI / 4]) { const p = new THREE.Mesh(plane, caneMat); p.rotation.y = a; p.position.y = 0.5; s.add(p); }
-      s.position.set(x, y, ROW_Z); world.add(s); return s;
+      s.position.set(x, y, z); world.add(s); return s;
     });
     return { segs, control: x < -RADIUS };
   });
@@ -219,15 +159,15 @@ export default async function setup(ctx) {
   const shade = new Float32Array(24 * 3);
   [0.78, 0.78, 0.82, 0.82, 0.8, 0.8].forEach((s, f) => shade.fill(s, f * 12, f * 12 + 12));
   const zoneGeo = new THREE.BoxGeometry(1, 1, 1); zoneGeo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
-  const zone = new THREE.Mesh(zoneGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.15, depthWrite: false, side: THREE.DoubleSide }));
+  const zone = new THREE.Mesh(zoneGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }));
   zone.renderOrder = 6; world.add(zone);
   { const x0 = -RADIUS + 0.01, x1 = RADIUS + 1 - 0.01, y0 = 0.01, y1 = 3 - 0.01;          // levels shown: the ground to the canes' tops
     zone.scale.set(x1 - x0, y1 - y0, x1 - x0); zone.position.set((x0 + x1) / 2, (y0 + y1) / 2, (x0 + x1) / 2); }
 
   // ---------------- the view: nearly from the front, so that the screen reads; a little from above and from the side, so that the zone reads as a box
   stage.dir.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
-  stage.pad = 0.03;
-  stage.fitBox = () => new THREE.Box3(new THREE.Vector3(-3.1, 0, -3), new THREE.Vector3(3.1, 3.1, 3));
+  stage.pad = 0.012;
+  stage.fitBox = () => new THREE.Box3(new THREE.Vector3(-4, -1, -2), new THREE.Vector3(3, 3, 3));
   stage.frame(true, false);
 
   // ---------------- one picture for a time of the loop
