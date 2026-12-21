@@ -47,8 +47,8 @@ export const FR = {
     'Un poteau d’angle. Les quatre angles sont des colonnes de quatre piliers, qui se raccordent à ceux du dessus et du dessous.',
   'At an end of the middle row, an Input Port works on items only: a Configurator will not turn it to fluids or gases there.':
     'À un bout de la rangée du milieu, un Port d’entrée fonctionne avec les objets seulement : un Configurateur ne le fait pas passer aux fluides ni aux gaz à cet endroit.',
-  'You need at least five Input Ports. They go on the back row of layers 1 and 2, between the corner posts. A Configurator turns each one to Items, Fluids or Gases.':
-    'Il faut au moins cinq Ports d’entrée. Ils se posent sur la rangée du fond des couches 1 et 2, entre les poteaux d’angle. Un Configurateur fait passer chacun en Objets, Fluides ou Gaz.',
+  'You need at least five Input Ports. They go on the back row of layers 1 and 2, between the corner posts, or at an end of the middle row of layer 1 (items only there). A Configurator turns each one to Items, Fluids or Gases.':
+    'Il faut au moins cinq Ports d’entrée. Ils se posent sur la rangée du fond des couches 1 et 2, entre les poteaux d’angle, ou à un bout de la rangée du milieu de la couche 1 (là, objets seulement). Un Configurateur fait passer chacun en Objets, Fluides ou Gaz.',
   'You need at least one. It goes on the back row of layer 1 or 2, never at an end of the middle row. It takes Joules or Forge Energy.':
     'Il en faut au moins un. Il se pose sur la rangée du fond de la couche 1 ou 2, jamais à un bout de la rangée du milieu. Il accepte des joules ou du Forge Energy.',
   'Optional, at most one. The ingots leave here. Without it, the refinery needs a Quantum Module with a frequency.':

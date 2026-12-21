@@ -62,6 +62,8 @@
  "mekanismgenerators:laser_focus_matrix": "Laser Focus Matrix",
  "minecraft:diamond": "Diamond",
  "minecraft:glass_pane": "Glass Pane",
+ "minecraft:crafting_table": "Crafting Table",
+ "minecraft:dispenser": "Dispenser",
  "minecraft:gold_ingot": "Gold Ingot",
  "minecraft:iron_ingot": "Iron Ingot",
  "minecraft:redstone": "Redstone Dust"

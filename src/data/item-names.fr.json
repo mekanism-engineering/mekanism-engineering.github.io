@@ -62,6 +62,8 @@
  "mekanismgenerators:laser_focus_matrix": "Matrice de focalisation laser",
  "minecraft:diamond": "Diamant",
  "minecraft:glass_pane": "Vitre",
+ "minecraft:crafting_table": "Établi",
+ "minecraft:dispenser": "Distributeur",
  "minecraft:gold_ingot": "Lingot d'or",
  "minecraft:iron_ingot": "Lingot de fer",
  "minecraft:redstone": "Poudre de redstone"

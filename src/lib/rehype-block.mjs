@@ -68,16 +68,18 @@ function recipe(node) {
 }
 
 // the facts box (a table without a header) as a list of label and value
-// the machine's screen as the block mockup shows it, cropped from the game, where the wiki has a whole-window capture
-const SCREENS = { quantum_digital_pump: '/img/screen_quantum_blue.png' };
-
 const facts = box => el('dl', 'facts', box.children.find(n => is(n, 'table')).children
   .flatMap(n => (is(n, 'tbody') ? n.children : []))
   .filter(tr => is(tr, 'tr'))
   .map(tr => { const [k, v] = tr.children.filter(td => is(td, 'td')); return el('div', null, [el('dt', null, k.children), el('dd', null, v.children)]); }));
 
-// "**U** (×2): Ultimate Control Circuit": the letters of the recipe grid, which the legend's pictures replace
-const letters = n => is(n, 'ul') && solid(n.children).every(li => is(li, 'li') && is(solid(li.children)[0], 'strong') && text(solid(li.children)[0]).trim().length === 1);
+const plain = n => {
+  // a table keeps its scroll box but not the wiki's card around it; a recipe outside the card is drawn as in it
+  if (has(n, 'me-tbl')) setClass(n, 'tbl');
+  else if (has(n, 'me-recipe')) recipe(n);
+};
+// "**U** (×2): Ultimate Control Circuit" or "`U` : Ultimate Control Circuit ×2": the letters of the recipe grid, which the legend's pictures replace
+const letters = n => is(n, 'ul') && solid(n.children).every(li => { const c = is(li, 'li') && solid(li.children)[0]; return c && (is(c, 'strong') || is(c, 'code')) && text(c).trim().length === 1; });
 
 export default function rehypeBlock() {
   return (tree, file) => {
@@ -103,12 +105,15 @@ export default function rehypeBlock() {
       const recipes = crafting.body.filter(n => has(n, 'me-recipe'));
       if (recipes.length === 1 && before.includes(recipes[0])) {
         // the recipe and its notes go in the card; the column keeps only the sub-sections (### ...), without a second heading
-        const notes = before.filter(n => n !== recipes[0] && !letters(n));
+        const all = before.filter(n => n !== recipes[0] && !letters(n));
+        const long = all.map(text).join('').length > 500;   // too long for the narrow card: a section of the column
+        const notes = long ? [] : all;
         let first = true;
+        notes.forEach(plain);
         for (const n of notes) if (is(n, 'p')) { addClass(n, 'note', ...(first ? ['first'] : [])); first = false; }
         aside.push(el('h2', null, crafting.h.children), recipe(recipes[0]), ...notes);
-        crafting.body = firstH3 < 0 ? [] : crafting.body.slice(firstH3);
-        crafting.carded = true;
+        crafting.body = [...(long ? all : []), ...(firstH3 < 0 ? [] : crafting.body.slice(firstH3))];
+        crafting.carded = !long;
       }
     }
     const box = intro.find(n => has(n, 'me-tbl-facts'));
@@ -118,6 +123,7 @@ export default function rehypeBlock() {
     const section = p => {
       let body = p.body;
       body = body.filter((n, i) => !(letters(n) && (has(body[i - 1], 'me-recipe') || (p.kind === 'crafting' && aside.length && i === 0))));
+      body.forEach(plain);
       if (p.kind === 'crafting') {
         let first = true;
         for (const n of body) if (is(n, 'p')) { addClass(n, 'note', ...(first ? ['first'] : [])); first = false; }
@@ -128,7 +134,6 @@ export default function rehypeBlock() {
         const at = body.findIndex(n => is(n, 'p') && solid(n.children).length === 1 && is(solid(n.children)[0], 'img'));
         if (at >= 0) {
           const img = addClass(solid(body[at].children)[0], 'px');
-          if (SCREENS[id]) img.properties.src = SCREENS[id];
           const list = is(body[at + 1], 'ul') ? body[at + 1] : null;
           if (list) addClass(list, 'rows');
           const scr = el('div', list ? 'scr' : ['scr', 'alone'], list ? [img, list] : [img]);
@@ -170,8 +175,6 @@ export default function rehypeBlock() {
             const dl = det.children.find(c => is(c, 'dl'));
             if (dl) body.splice(body.indexOf(texts[0]), 1, setClass(dl, 'game'));
           }
-          // a table keeps its scroll box but not the wiki's card around it
-          for (const n of body) if (has(n, 'me-tbl')) setClass(n, 'tbl');
           return el('details', 'fold', [el('summary', null, p.h.children), el('div', null, body, { id: slug(p.title) })]);
         }),
       ], { id: 'more' }));

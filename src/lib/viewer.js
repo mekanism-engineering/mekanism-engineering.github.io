@@ -188,7 +188,7 @@ export async function itemObject(id) {
 }
 
 export async function mountBlock(host) {
-  const stage = new Stage(host, { yaw: 35, pitch: 28, pad: 0.08 });
+  const stage = new Stage(host, { yaw: 35, pitch: 28, pad: 0.02 });
   const id = host.dataset.item, focus = host.dataset.focus || null;
   const obj = await itemObject(id);
   stage.root.add(obj);
@@ -279,7 +279,7 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
        <div class="me-layers" hidden></div>`;
   if (tags) host.querySelector('.me-ref-bar').style.display = 'none'; // the home page shows the structure only
   const stageEl = host.querySelector('.me-stage');
-  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.05 });
+  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02 });
   const { root, blocks } = await K.build();
   stage.root.add(root);
   stageEl.querySelector('.me-loading')?.remove();

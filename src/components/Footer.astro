@@ -44,6 +44,9 @@ const { prev, next } = route?.pagination ?? {};
     document.body.append(chip); chip.hidden = false;
     chip.querySelector('button')!.addEventListener('click', () => { chip.hidden = true; try { localStorage.setItem('me-survey-nudge', '1'); } catch {} });
   }
+  // the height of a machine page's card, for its place while the page scrolls (block.css)
+  const card = document.querySelector<HTMLElement>('.two aside');
+  if (card) new ResizeObserver(() => card.style.setProperty('--h', `${card.offsetHeight}px`)).observe(card);
   // a link to a section folded under "More" opens its fold
   const unfold = () => { const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('details'); if (d) d.open = true; };
   addEventListener('hashchange', unfold); unfold();

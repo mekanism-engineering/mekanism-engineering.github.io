@@ -50,7 +50,7 @@ function note(s, i, list) {
   if (id.startsWith('module_') && id !== 'module_quantum') return L('The seven process modules sit right of the controller, in this order: Dissolution, Washing, Crystallization, Injection, Purification, Enrichment, Smelting.');
   if (id === 'pillar') return L('A corner post. The four corners are columns of four pillars, which join the ones above and below.');
   if (id === 'input_port' && s.row === 1) return L('At an end of the middle row, an Input Port works on items only: a Configurator will not turn it to fluids or gases there.');
-  if (id === 'input_port') return L('You need at least five Input Ports. They go on the back row of layers 1 and 2, between the corner posts. A Configurator turns each one to Items, Fluids or Gases.');
+  if (id === 'input_port') return L('You need at least five Input Ports. They go on the back row of layers 1 and 2, between the corner posts, or at an end of the middle row of layer 1 (items only there). A Configurator turns each one to Items, Fluids or Gases.');
   if (id === 'energy_port') return L('You need at least one. It goes on the back row of layer 1 or 2, never at an end of the middle row. It takes Joules or Forge Energy.');
   if (id === 'output_port') return L('Optional, at most one. The ingots leave here. Without it, the refinery needs a Quantum Module with a frequency.');
   if (id === 'casing' && s.row === 2 && s.layer < 2) return L('This back cell also takes any port, if you want more Input or Energy Ports.');
@@ -88,7 +88,7 @@ export async function mountBuild(host, { blocks: names = {} } = {}) {
     + '<div class="me-build-side"><div class="me-build-step" aria-live="polite"></div><div class="me-build-plan"></div></div></div>';
   const $ = s => host.querySelector(s);
   const stageEl = $('.me-stage');
-  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.06 });
+  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02 });
   const { root, blocks } = await buildRefinery(MC, { accelerators: 8, module: true });
   stage.root.add(root);
   // the footprint of the structure on the ground: 10 by 3 cells
@@ -108,7 +108,7 @@ export async function mountBuild(host, { blocks: names = {} } = {}) {
   const order = list.map(s => byCell.get(key(s.cell)));
   const rank = new Map(order.map((b, i) => [b, i]));
 
-  const state = { i: 0, playing: 0 };
+  const state = { i: 0, playing: 0, top: 0 };
   function show(i, drop = true) {
     i = Math.max(0, Math.min(list.length - 1, i));
     const was = state.i; state.i = i;
@@ -128,6 +128,12 @@ export async function mountBuild(host, { blocks: names = {} } = {}) {
       b.traverse(m => m.material && m.material.color.setScalar(1));
     }
     const cur = order[i], s = list[i];
+    // the view fits what is built so far, layer by layer; a view the reader has turned keeps its angle
+    if (state.top !== s.layer + 1) {
+      state.top = s.layer + 1;
+      stage.fitBox = () => new THREE.Box3(new THREE.Vector3(-8, 0, 0), new THREE.Vector3(2, state.top, 3));
+      stage.frame(!stageEl.classList.contains('touched'), false);
+    }
     cur.traverse(m => m.material && m.material.color.setRGB(0.75, 1.15, 1.1));
     box.position.set(cur.userData.dx + 0.5, cur.userData.dy + 0.5, cur.userData.dz + 0.5);
     if (drop && i === was + 1) tween(320, t => { cur.position.y = cur.userData.dy + (1 - easeOut(t)) * 1.4; stage.draw(); });
@@ -177,7 +183,7 @@ export async function mountBuild(host, { blocks: names = {} } = {}) {
     if (e.key === 'ArrowRight') { e.preventDefault(); stop(); show(state.i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); show(state.i - 1); }
   });
-  stage.resize(); stage.frame();
+  stage.resize();
   show(0, false);
   host.__stage = stage; host.__show = show; // for the checks of the page
   return stage;
