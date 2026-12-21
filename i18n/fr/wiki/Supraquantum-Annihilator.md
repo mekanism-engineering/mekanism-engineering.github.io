@@ -1,4 +1,4 @@
-<!-- source: 709cc064ad3108f21ab4821bd408158df61ede0e -->
+<!-- source: 5949b0d66be6f9a41e0737d387b6a2136ff1b6bb -->
 # Supraquantum Annihilator
 
 > Une épée qui tue tout ce qu'elle frappe, tant que sa batterie tient la charge, et qui lance une Singularité d'antimatière qui attire et tue tout ce qui vit autour du point où elle s'ouvre.
@@ -8,7 +8,7 @@
 | Type | Objet (épée) |
 | Ajouté en | 2.0 |
 | Taille | 1 objet, ne s'empile pas |
-| Énergie | 50 000 J par coup chargé ; batterie de 250 000 000 J |
+| Énergie | 2 500 000 J (1 million de FE) par coup chargé ; batterie de 250 000 000 J |
 | Améliorations | aucune |
 | Configuration des faces | non |
 
@@ -16,11 +16,11 @@
 
 Le Supraquantum Annihilator a deux pouvoirs.
 
-**La lame.** Un coup porté par un joueur, l'épée dans la main principale, **prend 50 000 J à sa batterie** (20 000 FE) et inflige la plus grande quantité de dégâts que le jeu puisse contenir. L'épée a besoin d'au moins 50 000 J dans la batterie pour cela. La batterie contient 250 000 000 J (100 millions de FE), soit 5 000 coups chargés. Quand la batterie est trop basse, l'épée n'est qu'une arme à 8 de dégâts (7 pour l'épée et 1 pour la main), avec la vitesse d'attaque affichée 1,6. Tout ce qui n'est pas un coup du joueur lui-même avec l'épée dans la main principale est un coup ordinaire, et l'épée ne prend rien à sa batterie pour lui.
+**La lame.** Un coup porté par un joueur, l'épée dans la main principale, **prend 2 500 000 J à sa batterie** (1 million de FE) et inflige la plus grande quantité de dégâts que le jeu puisse contenir. L'épée a besoin d'au moins 2 500 000 J dans la batterie pour cela. La batterie contient 250 000 000 J (100 millions de FE), soit 100 coups chargés. Quand la batterie est trop basse, l'épée n'est qu'une arme à 8 de dégâts (7 pour l'épée et 1 pour la main), avec la vitesse d'attaque affichée 1,6. Tout ce qui n'est pas un coup du joueur lui-même avec l'épée dans la main principale est un coup ordinaire, et l'épée ne prend rien à sa batterie pour lui.
 
 Les règles du jeu s'appliquent toujours à un coup chargé : un Totem d'immortalité, un bouclier, l'armure, l'immunité des joueurs en mode Créatif, et les règles du serveur pour frapper d'autres joueurs.
 
-**La Singularité d'antimatière.** Un clic droit lance une Singularité, qui attire les êtres vivants vers son centre puis implose (voir plus bas).
+**La Singularité d'antimatière.** Maintenir le clic droit charge une Singularité, et le relâcher la lance. La Singularité attire les êtres vivants vers son centre puis implose (voir plus bas). Plus on maintient longtemps, plus elle coûte de carburant, plus elle porte loin, et plus l'épée met de temps à se recharger.
 
 L'épée s'empile par 1, a la rareté Épique, ne peut pas se casser et ne peut pas être enchantée. L'objet lui-même ne prend aucune énergie à la batterie du simple fait d'être utilisé : l'énergie part seulement quand un coup chargé touche.
 
@@ -49,6 +49,8 @@ Les recettes de la Penning Trap Cell, du Radiation Stabilizer et du Catalyzed Ac
 
 ### 2. Supraquantum Annihilator
 
+L'Unstable Supraquantum Annihilator demande deux Radiation Stabilizer et un Catalyzed Actinide Core, et chaque Stabilizer prend un Catalyzed Actinide Core dans sa propre recette : trois cœurs en tout.
+
 Mettre l'Unstable Supraquantum Annihilator dans le **Nucléosynthétiseur antiprotonique** de Mekanism avec **3 000 mB d'Antimatière**. L'opération dure 1 000 ticks (50 secondes), et donne le Supraquantum Annihilator.
 
 ## La batterie
@@ -59,11 +61,11 @@ La batterie se charge comme n'importe quel objet à énergie de Mekanism, par ex
 
 La Singularité a besoin de carburant, gardé dans un petit réservoir de l'épée. Le carburant est choisi par le serveur (voir Configuration), et par défaut c'est l'**Antimatière** :
 
-| Carburant | Coût d'un lancer | Réservoir |
+| Carburant | Coût d'un lancer (du clic court à la pleine charge) | Réservoir |
 |---|---|---|
-| Antimatière (défaut) | 50 mB | 1 000 mB (20 lancers) |
-| Polonium | 1 000 mB | 20 000 mB |
-| Carburant D-T | 1 000 mB | 20 000 mB (demande Mekanism: Generators) |
+| Antimatière (défaut) | 100 à 1 000 mB | 10 000 mB |
+| Polonium | 2 000 à 20 000 mB | 200 000 mB |
+| Carburant D-T | 2 000 à 20 000 mB | 200 000 mB (demande Mekanism: Generators) |
 
 Sans Mekanism: Generators, le réglage Carburant D-T (`DT_FUEL`) désactive la Singularité, et un seul avertissement est écrit dans le journal. Le réservoir n'accepte que le carburant que le serveur a choisi. Un réservoir qui contient déjà un autre produit chimique le garde. L'épée ne peut pas lancer avec lui, et rien ne peut le vider. Remettre le serveur sur ce carburant pour l'utiliser.
 
@@ -71,18 +73,27 @@ Le carburant se remplit de l'extérieur, par exemple depuis l'emplacement d'obje
 
 ### Le lancer
 
-Faire un clic droit pour lancer. Un clic sur un bloc garde l'utilisation de ce bloc (un coffre s'ouvre encore).
+Maintenir le clic droit pour charger, relâcher pour lancer. On marche plus lentement pendant la charge, et on ne peut pas frapper, comme avec un arc. Pendant la charge, un anneau au sol, là où l'on vise, montre la portée qu'aurait le lancer à cet instant ; il s'élargit avec la charge. Un clic sur un bloc garde l'utilisation de ce bloc (un coffre s'ouvre encore).
+
+Le serveur lit la charge d'après le temps de maintien : sous 5 ticks elle est nulle (le lancer coûte le minimum), puis elle monte jusqu'à son maximum à 60 ticks (3 secondes). Si le réservoir ne peut pas payer la charge atteinte, le lancer se fait à la plus forte charge qu'il peut payer. Sous le coût minimum, rien n'est lancé.
+
+| Charge | Carburant (antimatière) | Portée de l'attraction | Recharge |
+|---|---|---|---|
+| Nulle (clic court) | 100 mB | 8 blocs | 10 secondes (200 ticks) |
+| Pleine (3 secondes de maintien) | 1 000 mB | 16 blocs | 30 secondes (600 ticks) |
+
+Entre les deux, le coût, la portée et la recharge montent en ligne droite avec la charge.
 
 Un lancer ne marche que si :
 
 - le carburant existe dans ce jeu ;
 - le joueur a le droit de construire (donc pas en mode Aventure) ;
-- l'épée n'est pas en recharge : **10 secondes** (200 ticks) après un lancer ;
+- l'épée n'est pas en recharge : **10 à 30 secondes** (200 à 600 ticks) après un lancer, selon la charge ;
 - le réservoir contient assez de carburant du genre configuré.
 
 La Singularité vole jusqu'au point visé, à **8 blocs** au plus, en environ une demi-seconde. Si on ne vise rien, elle continue de voler jusqu'à toucher un bloc ou un être vivant, pendant 100 ticks (5 secondes) au plus avant de s'ouvrir là où elle est.
 
-Ensuite, pendant **2 secondes** (40 ticks), elle **attire tout être vivant à moins de 8 blocs** vers son centre. À la fin elle **implose** et tue ce qu'elle tient. Les butins et l'expérience de ce qui meurt tombent au centre.
+Ensuite, pendant **2 secondes** (40 ticks), elle **attire tout être vivant à sa portée** (8 à 16 blocs, selon la charge) vers son centre. À la fin elle **implose** et tue ce qu'elle tient. Les butins et l'expérience de ce qui meurt tombent au centre.
 
 Ce qu'elle touche et ne touche pas :
 
@@ -105,6 +116,6 @@ Section `supraquantum_annihilator` de `mekanismengineering-server.toml` :
 
 ## Conseils et dépannage
 
-- Un coup qui ne tue pas : vérifier la batterie. Sous 50 000 J, l'épée n'inflige que 8 de dégâts.
-- Le clic droit ne fait rien : vérifier le réservoir, la recharge de 10 secondes, et que vous n'êtes pas en mode Aventure.
+- Un coup qui ne tue pas : vérifier la batterie. Sous 2 500 000 J, l'épée n'inflige que 8 de dégâts.
+- Le clic droit ne fait rien : vérifier le réservoir, la recharge (10 à 30 secondes), et que vous n'êtes pas en mode Aventure.
 - On ne peut pas blesser un autre joueur avec elle là où le serveur interdit le PvP, et cela comprend la Singularité.

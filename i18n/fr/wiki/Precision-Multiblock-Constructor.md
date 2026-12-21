@@ -1,4 +1,4 @@
-<!-- source: 27213fe69871d7eda92f18fdb49e440f5200c978 -->
+<!-- source: e6fb76acd1dd2b2d70685dd41378efd9e04bc6ab -->
 # Precision Multiblock Constructor
 
 > Construit un multibloc de Mekanism à votre place : choisissez la structure et sa taille, remplissez la Réserve, appuyez sur Démarrer. Il pose les blocs étage par étage derrière lui, montre le plan en hologramme et ne casse jamais un de vos blocs.
@@ -84,7 +84,7 @@ L'écran de gauche, **Structure**, montre la structure (deux flèches changent l
 
 <p class="me-gui not-content"><img src="/screens/gui/precision_multiblock_constructor-supply-fr.png" alt="La Réserve pour un plan de Réacteur à fission, tous les blocs présents" width="600" height="596" loading="lazy" decoding="async"></p>
 
-La Réserve a une case par sorte de bloc, rouge tant que cette sorte n'est pas complète, puis verte. Une case ne prend jamais plus que ce que le plan demande, et refuse les objets renommés ou enchantés.
+La Réserve a une case par sorte de bloc, rouge tant que cette sorte n'est pas complète, puis verte. Une case ne prend jamais plus que ce que le plan demande, et refuse les objets renommés ou enchantés. Quand la structure demande plus de sortes de blocs que la grille n'en montre, une barre de défilement à sa gauche (ou la molette au-dessus) les fait défiler.
 
 - Avec une pile en main, le clic gauche en met toute la pile et le clic droit un seul exemplaire.
 - Avec la main vide, le clic gauche prend une pile et le clic droit la moitié.

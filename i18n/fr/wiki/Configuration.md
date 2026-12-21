@@ -1,4 +1,4 @@
-<!-- source: cc23a6a74b8f94cf9ca22606caaa0e1d38cbd70e -->
+<!-- source: 2035c2894870b407fb098a87541a62c6fdcd8d4d -->
 # Configuration
 
 Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est propre à chaque monde, ici :
@@ -264,7 +264,7 @@ L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appli
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que le [Supraquantum Annihilator](Supraquantum-Annihilator.md) brûle pour lancer sa Singularité d'antimatière. `ANTIMATTER` : 50 mB par lancer, réservoir de 1 000 mB. `POLONIUM` : 1 000 mB par lancer, réservoir de 20 000 mB. `DT_FUEL` : 1 000 mB par lancer, réservoir de 20 000 mB, demande Mekanism: Generators (sans lui, la singularité est désactivée). Un réservoir qui contient déjà un autre produit chimique le garde et ne peut pas lancer avec lui : remettre ce réglage sur ce produit chimique pour l'épuiser. |
+| `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que le [Supraquantum Annihilator](Supraquantum-Annihilator.md) brûle pour lancer sa Singularité d'antimatière. `ANTIMATTER` : 100 à 1 000 mB par lancer selon la charge, réservoir de 10 000 mB. `POLONIUM` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB. `DT_FUEL` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB, demande Mekanism: Generators (sans lui, la singularité est désactivée). Un réservoir qui contient déjà un autre produit chimique le garde et ne peut pas lancer avec lui : remettre ce réglage sur ce produit chimique pour l'épuiser. |
 
 ## Antiproton Catalysis Chamber `[antiproton_catalysis_chamber]`
 

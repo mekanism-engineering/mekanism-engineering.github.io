@@ -1,4 +1,4 @@
-<!-- source: fb9c99340c8e15269e96a43ae580adafba12134a -->
+<!-- source: f68292b12ff4bf0ba1d7e6845331aad4270f63bb -->
 # Antiproton Catalysis Chamber
 
 > Un multibloc de 3×3×3 qui combine des Minor Actinides et de l'Antimatter en un Catalyzed Actinide Core, le cœur du Supraquantum Annihilator.
@@ -113,9 +113,9 @@ l H l
 
 - **l** : n'importe quel lingot de plomb (`c:ingots/lead`), ×4
 - **H** : Feuille de PE-HD, ×4
-- **a** : n'importe quel Alliage atomique (`mekanism:alloys/atomic`), ×1
+- **a** : Catalyzed Actinide Core, ×1
 
-Résultat : 1 Radiation Stabilizer.
+Résultat : 1 Radiation Stabilizer. L'Unstable Supraquantum Annihilator en demande deux et un cœur à lui, donc trois cœurs en tout.
 
 ## Configuration
 
