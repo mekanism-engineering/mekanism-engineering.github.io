@@ -4,7 +4,6 @@ import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
 import rehypeTables from './src/lib/rehype-tables.mjs';
 import rehypeFeatures from './src/lib/rehype-features.mjs';
-import rehypeBlock from './src/lib/rehype-block.mjs';
 import { SITE, BASE } from './site.config.mjs';
 
 const sidebarFile = new URL('./src/data/sidebar.json', import.meta.url);
@@ -17,12 +16,14 @@ export default defineConfig({
   site: SITE,
   base: BASE || '/',
   trailingSlash: 'always',
-  // the pump's old address (links in the changelog, the guides and elsewhere)
+  // old addresses (links in the changelog, the guides and elsewhere)
   redirects: {
     '/industrial-fluid-pump/': '/large-fluid-pump/',
     '/fr/industrial-fluid-pump/': '/fr/large-fluid-pump/',
+    '/quantum-ore-refinery/structure/': '/quantum-ore-refinery/',
+    '/fr/quantum-ore-refinery/structure/': '/fr/quantum-ore-refinery/',
   },
-  markdown: { rehypePlugins: [rehypeTables, rehypeFeatures, rehypeBlock] },
+  markdown: { rehypePlugins: [rehypeTables, rehypeFeatures] },
   integrations: [
     starlight({
       title: 'Mekanism: Engineering',
@@ -43,13 +44,16 @@ export default defineConfig({
         './src/styles/theme.css',
         './src/styles/motion.css',
         './src/styles/block.css',
+        './src/styles/sheet.css',
+        './src/styles/wiki.css',
       ],
-      // a machine page has no side menu and no "On this page" (src/lib/rehype-block.mjs lays it out)
+      // a machine page has no side menu and no "On this page" (src/lib/item-page.mjs lays it out)
       routeMiddleware: './src/routeData.ts',
       components: {
         Head: './src/components/Head.astro',
         Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
         Footer: './src/components/Footer.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
@@ -62,6 +66,8 @@ export default defineConfig({
       // code blocks keep their lines (the refinery's layer drawing is a grid): a long line scrolls sideways
       expressiveCode: { defaultProps: { wrap: false } },
       pagination: true,
+      // the search is the site's own (src/components/SearchDialog.astro)
+      pagefind: false,
       sidebar: [
         {
           label: 'Start here', translations: { fr: 'Commencer ici' },

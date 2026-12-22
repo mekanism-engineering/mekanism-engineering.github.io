@@ -1,0 +1,11 @@
+---
+// The content of a page. An item's page is not written in Markdown: its craft comes from the recipes and its text from
+// src/items/<slug>.mjs (src/lib/item-page.mjs). The other pages keep Starlight's own.
+import { getCollection } from 'astro:content';
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { itemOf, wiki } from '../lib/item-page.mjs';
+const { id, lang } = Astro.locals.starlightRoute;
+const item = itemOf(id.replace(/^fr\//, ''));
+---
+
+{item ? <Fragment set:html={wiki(lang, await getCollection('docs')).body(item)} /> : <Default><slot /></Default>}

@@ -22,3 +22,7 @@ public/gallery/
 public/data/
 public/mc/mekanismengineering/
 public/icons/mekanismengineering/
+# every small picture in one image, made by scripts/sheet.mjs at every build
+src/styles/icons.webp
+src/styles/sheet.css
+src/data/sheet.json

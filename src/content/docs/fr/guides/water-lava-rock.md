@@ -42,7 +42,7 @@ l'une ou l'autre), l'énergie entre par n'importe quelle face, et les blocs fini
 | Basalte | 500 mB | 500 mB |
 | Ardoise des abîmes | 250 mB | 500 mB |
 
-La liste complète, avec les durées et l'énergie, est sur [sa page](../../petrogenic-synthesizer/#ce-quil-fait).
+La liste complète, avec les durées et l'énergie, est sur [sa page](../../petrogenic-synthesizer/#more).
 
 ## 3. Passer à l'échelle : la Large Petrogenic Synthesizer
 

@@ -98,7 +98,7 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .sl-markdown-content :is(table) { font-size: 0.92em; }
 .sl-markdown-content :is(th) { font-family: var(--sl-font-mono); font-size: 0.82em; letter-spacing: 0.04em; }
 .sl-markdown-content img { image-rendering: pixelated; border-radius: 10px; }
-.sl-markdown-content :not(pre) > code { border-radius: 6px; }
+.sl-markdown-content :not(pre) > code { border-radius: 6px; overflow-wrap: anywhere; }
 .sidebar-content a[aria-current='page'] { background: linear-gradient(90deg, rgba(100, 209, 199, 0.22), transparent); color: var(--sl-color-white); border-left: 2px solid var(--me-teal); border-radius: 0 8px 8px 0; }
 
 /* ---------- small pieces shared by the components ---------- */
@@ -170,9 +170,7 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .me-info a { font-size: 0.82rem; }
 
 /* ---------- how to build the refinery, block by block (src/lib/build.js) ---------- */
-.me-build { container-type: inline-size; margin: 2rem 0 0.5rem; scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem); }
-.me-build h2 { margin: 0; font-size: 1.6rem; color: var(--sl-color-white); }
-.me-build-lead { margin: 0.4rem 0 1rem; color: var(--sl-color-gray-2); font-size: 0.95rem; line-height: 1.55; max-width: 46rem; }
+.me-build-live { container-type: inline-size; margin: 2rem 0 0.5rem; scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem); }
 .me-build-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.8rem; }
 @container (min-width: 44rem) { .me-build-parts { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .me-build-parts button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.45rem; align-items: center;
@@ -188,10 +186,10 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .me-build-parts span { font: 600 0.6rem var(--sl-font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--sl-color-accent); }
 .me-build-main { display: grid; gap: 0.8rem; }
 @container (min-width: 44rem) { .me-build-main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
-.me-build .me-stage .me-hint { top: auto; bottom: 0.5rem; }
-.me-build .me-stage { height: 18rem; border-radius: 18px; border: 1px solid var(--me-line); background: rgba(6, 10, 17, 0.25); }
-:root[data-theme='light'] .me-build .me-stage { background: rgba(255, 255, 255, 0.5); }
-@container (min-width: 44rem) { .me-build .me-stage { height: 25rem; } }
+.me-build-live .me-stage .me-hint { top: auto; bottom: 0.5rem; }
+.me-build-live .me-stage { height: 18rem; border-radius: 18px; border: 1px solid var(--me-line); background: rgba(6, 10, 17, 0.25); }
+:root[data-theme='light'] .me-build-live .me-stage { background: rgba(255, 255, 255, 0.5); }
+@container (min-width: 44rem) { .me-build-live .me-stage { height: 25rem; } }
 .me-build-side { display: grid; gap: 0.8rem; }
 .me-build-step { border-radius: 18px; border: 1px solid var(--me-teal); background: rgba(6, 10, 17, 0.55); padding: 0.85rem; display: flex; gap: 0.75rem; align-items: flex-start; box-sizing: border-box; }
 :root[data-theme='light'] .me-build-step { background: rgba(255, 255, 255, 0.85); }
@@ -358,7 +356,7 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .sl-markdown-content .me-tbl .me-scroll :is(td, th):first-child { min-width: 7.5rem; }
 .sl-markdown-content .me-tbl .me-scroll.me-narrow :is(td, th):not(:first-child) { min-width: 2.6rem; }
 .sl-markdown-content :is(h1, h2, h3) code { white-space: nowrap; }
-@media (max-width: 40rem) { .sl-markdown-content :is(h2, h3) code { font-size: 0.8em; } .me-stack td:empty { display: none; } }
+@media (max-width: 40rem) { .sl-markdown-content :is(h2, h3) code { font-size: 0.8em; white-space: normal; overflow-wrap: anywhere; } .me-stack td:empty { display: none; } }
 .sl-markdown-content td:empty::after { content: '—'; color: var(--sl-color-gray-4); }
 .me-foot-note a { color: var(--sl-color-accent); }
 

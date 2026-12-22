@@ -98,7 +98,6 @@
 .me-home .survey{max-width:760px}
 .me-home .eyebrow{font:600 14px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ph)}
 .me-home .eyebrow+h2{margin-top:10px}
-.me-home .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .me-home fieldset{margin:0;padding:0;border:0;min-width:0}
 .me-home .stars{display:flex;gap:6px;margin-top:22px}
 .me-home .stars label{cursor:pointer;font-size:clamp(46px,8vh,64px);line-height:1;color:var(--frame);transition:color .15s,transform .09s}

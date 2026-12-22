@@ -11,7 +11,7 @@ du serveur). Le [Quantum Digital Companion](../../digital-miner-companion/) est 
 
 ## 1. Fabriquer et placer le mineur
 
-1. Réunir les ingrédients ([recette](../../quantum-digital-miner/#fabrication)). Un Mineur digital entre dans la recette :
+1. Réunir les ingrédients ([recette](../../quantum-digital-miner/)). Un Mineur digital entre dans la recette :
    ses améliorations et ses objets stockés passent dans la nouvelle machine, ses filtres et ses réglages non.
 2. Le placer et l'alimenter : par ses propres ports, ou par une fréquence quantique (étape 3).
 3. Faire un clic droit dessus, puis cliquer sur **Configuration** : régler le rayon, la plage de Y, les filtres, le bloc de
@@ -66,5 +66,5 @@ n'importe quel chargeur ou cube énergétique de Mekanism. Le mineur atterrit su
 ## Ensuite
 
 - [Construire sa première Quantum Ore Refinery](../../guides/first-ore-refinery/) : transformer le minerai en jusqu'à cinq lingots chacun.
-- [Notifications](../../quantum-digital-miner/#notifications) et
-  [filtres rapides](../../quantum-digital-miner/#filtres-rapides-et-listes-de-filtres-enregistrées) du mineur.
+- [Notifications](../../quantum-digital-miner/#more) et
+  [filtres rapides](../../quantum-digital-miner/#more) du mineur.

@@ -3,6 +3,31 @@
 import { FR_ANIM } from './i18n-fr-anim.js';
 
 export const FR = {
+  // the search, the crafts and the item pages
+  'Search': 'Rechercher',
+  'Search the wiki': 'Chercher dans le wiki',
+  'Search a machine, an item, a guide': 'Chercher une machine, un objet, un guide',
+  'The wiki': 'Le wiki',
+  'Guides': 'Guides',
+  'First steps': 'Pour commencer',
+  'Used to craft': 'Sert à fabriquer',
+  'Its craft': 'Sa fabrication',
+  'Open its wiki page': 'Voir sa page du wiki',
+  'Nothing found. Try a shorter word.': 'Aucun résultat. Essayez un mot plus court.',
+  'or': 'ou',
+  'Other pages of this family': 'Les autres pages de cette famille',
+  '{n} seconds': '{n} secondes',
+  'Without Mekanism: Generators': 'Sans Mekanism: Generators',
+  'Pages': 'Pages',
+  'Pick a part': 'Choisir une pièce',
+  'FAQ': 'FAQ',
+  'Its screen': 'Son écran',
+  'In the game': 'En jeu',
+  'At a glance': 'En bref',
+  'Server settings': 'Réglages du serveur',
+  'Setting': 'Réglage',
+  'Default': 'Défaut',
+  'What it does': 'Effet',
   ...FR_ANIM,
   // how to build the refinery, block by block (src/lib/build.js, PageTitle.astro)
   'How to build it': 'Comment la construire',

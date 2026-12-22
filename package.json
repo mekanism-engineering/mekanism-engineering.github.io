@@ -6,8 +6,9 @@
   "scripts": {
     "import": "node scripts/import-wiki.mjs",
     "icons": "node scripts/render-icons.mjs",
-    "dev": "astro dev",
-    "build": "astro build",
+    "sheet": "node scripts/sheet.mjs",
+    "dev": "node scripts/sheet.mjs && astro dev",
+    "build": "node scripts/sheet.mjs && astro build",
     "preview": "astro preview",
     "check-links": "node scripts/check-links.mjs"
   },

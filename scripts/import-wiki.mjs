@@ -208,6 +208,8 @@ for (const f of fs.readdirSync(RDIR)) {
   if (!f.endsWith('.json')) continue;
   const r = JSON.parse(fs.readFileSync(path.join(RDIR, f), 'utf8'));
   if (!r.pattern || !r.key) continue;
+  // a recipe that only exists with another addon (its ingredients have no name or picture here)
+  if ((r['neoforge:conditions'] || []).some(c => c.modid && c.modid !== 'mekanismgenerators')) continue;
   const key = {};
   for (const [k, v] of Object.entries(r.key)) {
     const ing = Array.isArray(v) ? v[0] : v;
@@ -272,7 +274,7 @@ const FAMILIES_FR = { 'ore-refining': 'Raffinage du minerai', mining: 'Minage', 
   charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique', supraquantum: 'Chimie radioactive et Supraquantum' };
 // what the French pages say where the English ones are written by this script
 const FR_PAGE = { Home: { title: 'Présentation' }, 'Getting-Started': { title: 'Premiers pas' },
-  FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' }, 'Quantum-Ore-Refinery-Structure': { title: 'Structure et pièces' } };
+  FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' } };
 const FR_SRC = path.join(ROOT, 'i18n/fr');
 const PAGES = {
   'Home': { to: 'overview', order: 1, title: 'Overview' },
@@ -281,7 +283,7 @@ const PAGES = {
   'Configuration': { to: 'configuration', order: 1 },
   'JEI-Jade-WTHIT': { to: 'jei-jade-wthit', order: 2 },
   'Quantum-Ore-Refinery': { to: 'quantum-ore-refinery', family: 'ore-refining', order: 1, ids: ['ore_refinery_controller'], structure: true, quantum: true },
-  'Quantum-Ore-Refinery-Structure': { to: 'quantum-ore-refinery/structure', family: 'ore-refining', order: 2, title: 'Structure and parts', structure: true,
+  'Quantum-Ore-Refinery-Structure': { to: 'quantum-ore-refinery', part: true, // no page of its own: its parts are on the refinery's
     ids: ['ore_refinery_casing', 'ore_refinery_pillar', 'ore_refinery_girder', 'ore_refinery_conveyor', 'ore_refinery_glass', 'ore_refinery_input_port',
       'ore_refinery_output_port', 'ore_refinery_energy_port', 'ore_refinery_accelerator', 'ore_refinery_tank_sulfuric_acid', 'ore_refinery_tank_water',
       'ore_refinery_tank_hydrogen_chloride', 'ore_refinery_tank_oxygen', 'ore_refinery_module_dissolution', 'ore_refinery_module_washing',
@@ -324,47 +326,6 @@ const PAGES = {
     ids: ['supraquantum_universal_cable', 'supraquantum_mechanical_pipe', 'supraquantum_pressurized_tube', 'supraquantum_logistical_transporter', 'supraquantum_thermodynamic_conductor'] },
   'Supraquantum-Annihilator': { to: 'supraquantum-annihilator', family: 'supraquantum', order: 7, ids: ['supraquantum_annihilator', 'unstable_supraquantum_annihilator'], isNew: true },
 };
-// The screens of the machines: real captures of the 2.0 game (the client bench), cut to the screen and its tabs like the
-// wiki's own <id>-gui.png and kept in public/screens/gui, one per language, at 2 screen pixels per pixel of the game.
-// A capture that has no French version is shown in English on the French page.
-// 1. An image of the wiki (images/<id>-gui.png, -config, -done, -frequencies) that has such a capture is replaced by it: the
-//    wiki's own images show the screens of the versions before (`screenOf`).
-const SCREEN_ID = { 'precision_multiblock_constructor-gui': 'precision_multiblock_constructor-home' };
-const ONLY_EN = /^(precision_multiblock_constructor-|quantum_digital_miner$)/; // its French captures are of an older layout, or do not exist
-function screenFile(id) {
-  const lng = LNG === 'fr' && !ONLY_EN.test(id) && fs.existsSync(path.join(PUB, `screens/gui/${id}-fr.png`)) ? 'fr' : 'en';
-  const file = `screens/gui/${id}-${lng}.png`;
-  return fs.existsSync(path.join(PUB, file)) ? file : null;
-}
-function screenImg(file, alt, scale = 2) {
-  const png = fs.readFileSync(path.join(PUB, file));
-  const [w, h] = [16, 20].map(at => Math.round(png.readUInt32BE(at) * 2 / scale));
-  return `<img src="${BASE}/${file}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
-}
-function screenOf(name, alt) {
-  const id = SCREEN_ID[name] || name.replace(/-gui$/, ''), file = screenFile(id);
-  return file && `<p class="me-gui not-content">${screenImg(file, alt)}</p>`;
-}
-// 2. A page whose section on the screen has no image in the wiki: the captures go at the top of that section (`at`, English then French).
-const AT = ['The interface', "L'interface"];
-const one = (id, en, fr) => ({ at: AT, shots: [[id, `${en} interface`, `Interface : ${fr || en}`]] });
-const GUI = {
-  'Alloy-Forge': { at: AT, shots: [['alloy_forge', 'Alloy Forge interface', "Interface de l'Alloy Forge"],
-    ['basic_alloy_forge_factory', 'Basic Alloy Forge Factory interface', 'Interface de la Basic Alloy Forge Factory']] },
-  'Circuit-Forge': { at: AT, shots: [['circuit_forge', 'Circuit Forge interface', 'Interface de la Circuit Forge'],
-    ['basic_circuit_forge_factory', 'Basic Circuit Forge Factory interface', 'Interface de la Basic Circuit Forge Factory']] },
-  'Spallation-Transmuter': one('spallation_transmuter', 'Spallation Transmuter'),
-  'Supraquantum-Compressor': one('supraquantum_compressor', 'Supraquantum Compressor'),
-  'Antiproton-Catalysis-Chamber': one('antiproton_catalysis_chamber', 'Antiproton Catalysis Chamber'),
-  'Artificial-Solar-Neutron-Activator': one('artificial_solar_neutron_activator', 'Artificial Solar Neutron Activator'),
-  'Large-Artificial-Solar-Neutron-Activator': one('large_artificial_solar_neutron_activator', 'Large Artificial Solar Neutron Activator'),
-  'Quantum-Network-Tablet': one('quantum_network_tablet', 'Quantum Network Tablet'),
-  // this capture is at 3 screen pixels per pixel of the game
-  'Time-Overclocker': { scale: 3, at: ['Faces and speed', 'Faces et vitesse'], shots: [['basic_time_overclocker', 'Basic Time Overclocker interface', 'Interface du Basic Time Overclocker']] },
-};
-const guiShots = from => `<p class="me-gui not-content">${GUI[from].shots.map(([id, en, fr]) => screenImg(screenFile(id), LNG === 'fr' ? fr : en, GUI[from].scale)).join('')}</p>`;
-// the recipe of each item, by the id the wiki uses for its recipe image (images/<id>-recipe.png)
-const RECIPE_FOR_IMAGE = { digital_miner_companion: 'digital_miner_companion', quantum_energy_receiver: 'basic_quantum_energy_receiver', quantum_fluid_pump: 'large_fluid_pump' };
 let link = {};
 const links = () => Object.fromEntries(Object.entries(PAGES).map(([from, p]) => [from + '.md', `${BASE}${pre()}/${p.to}/`]));
 
@@ -397,8 +358,6 @@ for (const from of Object.keys(PAGES)) {
   const a = headingSlugs(fs.readFileSync(en, 'utf8')), b = headingSlugs(fs.readFileSync(fr, 'utf8'));
   if (a.length !== b.length) console.warn(`${from}: ${a.length} headings in English, ${b.length} in French; links to its sections may miss`);
   ANCHORS[from] = Object.fromEntries(a.map((x, i) => [x, b[i] || x]));
-  // the in-game texts that every machine page ends with
-  ANCHORS[from]['in-game-texts'] = 'textes-du-jeu';
 }
 const anchorIn = (from, anchor) => (LNG === 'fr' && anchor && ANCHORS[from] && ANCHORS[from][anchor]) || anchor;
 const pageOfFile = name => Object.keys(PAGES).find(f => f + '.md' === name);
@@ -421,62 +380,20 @@ const published = changelogs.map(ver).filter(v => cmp(v, '1.0.0') >= 0 && (!isDr
 // every version that has a page: the published notes and the visual pages, newest first
 const shown = [...new Set([...published, ...visual])].sort(cmp).reverse();
 
-const shape = pattern => pattern.map(l => l.padEnd(3)).join('|');
-function rewrite(md, from, pageIds = null) {
+function rewrite(md, from) {
   // links between pages, to anchors and to files of the GitLab repository
   md = md.replace(/\]\(([^)\s]+?)\)/g, (all, href) => {
     if (href.startsWith('#')) return `](#${anchorIn(from, href.slice(1))})`;
     if (/^(https?:|mailto:)/.test(href)) return all;
     const [file, anchor] = href.split('#');
     const name = path.basename(file);
-    if (link[name]) { const a = anchorIn(pageOfFile(name), anchor); return `](${link[name]}${a ? '#' + a : ''})`; }
+    // an item's page has none of the wiki's sections: the link goes to its top
+    if (link[name]) { const a = PAGES[pageOfFile(name)].ids ? '' : anchorIn(pageOfFile(name), anchor); return `](${link[name]}${a ? '#' + a : ''})`; }
     if (file.startsWith('images/')) return `](${BASE}/wiki-images/${file.slice(7)})`;
     const rel = file.match(/releases\/(\d[\d.]*)\.md$/);
     if (rel) { const v = shown.find(x => x === rel[1] || x === rel[1] + '.0'); return `](${BASE}${pre()}/changelog/${v ? v.replace(/\./g, '-') + '/' : ''})`; }
     return `](${GITLAB}/-/blob/${EDIT_REF}/docs/wiki/${href})`;
   });
-  // the image of a screen becomes the capture of the current version
-  md = md.replace(/^!\[([^\]]*)\]\([^)]*\/wiki-images\/([a-z_]+-(?:gui|config|done|frequencies))\.png\)[ \t]*$/gm, (all, alt, name) => screenOf(name, alt) || all);
-  // the lone picture of an upgrade above its recipe: the grid shows it already
-  if (pageIds) md = md.replace(/^!\[[^\]]*\]\([^)]*\/wiki-images\/([a-z_]+)\.png\)\n+/gm, (all, id) => (pageIds.includes(id) && recipes[id] ? '' : all));
-  // a recipe image followed by its pattern block becomes a crafting grid made from the mod's recipe file
-  md = md.replace(/!\[[^\]]*\]\([^)]*\/wiki-images\/([a-z_]+)-recipe\.png\)\s*\n+```\n[\s\S]*?```\n((?:\n?- `.`: .*\n)*)/g, (all, id) => {
-    const rid = recipes[id] ? id : RECIPE_FOR_IMAGE[id];
-    return recipes[rid] ? recipeHtml(rid) + '\n' : all;
-  });
-  // a pattern block alone: the page's recipes with exactly that pattern (several tiers share one)
-  // (the 1.3 pages space the letters and write an empty slot "_": "I _ I"; their legend is "- **I**: ...")
-  // (the 2.0 pages write some slots in lower case: "l C l", "a H a")
-  md = md.replace(/```\n((?:[A-Za-z_ ]{1,5}\n){1,3})```\n((?:\n?- (?:`.`|\*\*.\*\*)(?: \([^)\n]*\))? ?: .*\n)*)/g, (all, block, legend) => {
-    const lines = block.replace(/\n$/, '').split('\n').map(l => l.padEnd(3)); // the wiki leaves out the empty slots at the end of a line
-    // ponytail: a spaced block is known by a "_" or a line over 3 characters; a spaced two-column block with no empty slot would be missed
-    const spaced = lines.some(l => l.length > 3 || l.includes('_'));
-    const pattern = shape(lines.map(l => (spaced ? l.replace(/ /g, '').replace(/_/g, ' ') : l)));
-    const ids = (pageIds || []).filter(i => recipes[i] && shape(recipes[i].pattern) === pattern);
-    if (!ids.length) return all;
-    if (ids.length === 1) return recipeHtml(ids[0]) + '\n';
-    return ids.map(i => `**${nameOf(recipes[i].result)}**\n\n${recipeHtml(i)}\n`).join('\n') + legend;
-  });
-  // a table with one recipe per row, its pattern written `ATA / UXU / ATA` or `A T A` / `U X _`: one crafting grid per row (kept as a table if a row has no recipe)
-  md = md.replace(/((?:^\|.*\|\n)+)/gm, table => {
-    const LINE = /^(?:[A-Z_ ]{1,3}|[A-Z_] [A-Z_] [A-Z_])$/;
-    const rows = table.trim().split('\n').slice(2).map(row => [row, ...(row.split('|').filter(c => c.includes('`') && c.includes(' / '))
-      .map(c => c.trim().replace(/`/g, '').split(' / ')).find(ls => ls.every(l => LINE.test(l))) || [])
-      .map(l => (l.length > 3 ? l.replace(/ /g, '') : l).replace(/_/g, ' '))]);
-    if (!rows.length || rows.some(r => r.length === 1)) return table;
-    // an item with two recipes (one of them for when another mod is installed) shows the one whose ingredients the row names
-    const named = (i, row) => Object.values(recipes[i].key).filter(k => row.toLowerCase().includes(k.name.toLowerCase())).length;
-    const ids = rows.map(r => {
-      const id = (pageIds || []).find(i => recipes[i] && shape(recipes[i].pattern) === shape(r.slice(1)));
-      const same = Object.keys(recipes).filter(i => id && recipes[i].result === recipes[id].result && recipes[i].pattern.join('|') === recipes[id].pattern.join('|'));
-      return same.sort((x, y) => named(y, r[0]) - named(x, r[0]))[0] ?? id;
-    });
-    return ids.every(Boolean) ? '\n' + ids.map(i => `**${nameOf(recipes[i].result)}**\n\n${recipeHtml(i)}\n`).join('\n') : table;
-  });
-  // the sentence above those grids no longer points at a letter of the pattern: "... in the middle of the grid (`X`):"
-  md = md.replace(/ \(`[A-Z]`\)( ?:\n+\*\*[^\n]+\*\*\n\n<div class="me-recipe)/g, '$1');
-  // nor does a line explain the empty cell "_" of a pattern that is now a grid
-  if (!/^```\n[^`]*_/m.test(md)) md = md.replace(/^\(`_`[^)\n]*\) /gm, '');
   return md;
 }
 
@@ -485,6 +402,7 @@ for (LNG of ['en', 'fr']) {
 recipes = RECIPES[LNG]; link = links();
 const fr = LNG === 'fr', OUT = fr ? path.join(OUT_DOCS, 'fr') : OUT_DOCS;
 for (const [from, p0] of Object.entries(PAGES)) {
+  if (p0.part) continue;
   const text = pageText(from);
   if (text === null) { console.warn('missing', LNG, from); continue; }
   const p = fr ? { ...p0, ...FR_PAGE[from] } : p0;
@@ -496,21 +414,9 @@ for (const [from, p0] of Object.entries(PAGES)) {
   const plain = t => t.replace(/\n> /g, ' ').replace(/\n/g, ' ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim();
   const para = md.match(/^(?!#|>|\||-|!|\d|```|<)([^\n]+(?:\n(?!\n)[^\n]+)*)/m);
   const description = p.description || (lead ? plain(lead[1]) : para ? plain(para[1]).replace(/^(.{40,}?\.)\s.*$/, '$1') : '');
-  if (lead && p.ids) md = md.replace(lead[0], '');
-  // the main render of a machine page moves into the page header (3D view or render)
-  if (p.ids) md = md.replace(/^!\[[^\]]*\]\(images\/[a-z_]+\.png\)\n+/m, '');
-  md = rewrite(md, from, p.ids);
+  // an item's page is made by the site (src/lib/item-page.mjs, its text in src/items): only its title and description come from here
+  md = p.ids ? '' : rewrite(md, from);
   if (from === 'Home') md = addMc1201(fixMekanismRange(md, LNG), LNG);
-  if (from === 'Quantum-Ore-Refinery') {
-    // the speed calculator comes after the paragraph that gives the formula
-    md = fr ? md.replace(/(^[^\n]*`200 × 50\^\(−n\/8\)`[^\n]*\n(?:[^\n]+\n)*)/m, `$1\n<div class="me-qor-calc not-content"></div>\n`)
-      : md.replace(/(The time is `200 × 50\^\(−n\/8\)`[^\n]*\n[^\n]*\n)/, `$1\n<div class="me-qor-calc not-content"></div>\n`);
-  }
-  if (from === 'Quantum-Ore-Refinery-Structure') {
-    md = md.replace(/(## (Reading the drawing|Lire le plan))/, `<div class="not-content" data-me3d data-kind="refinery" data-mode="layers"></div>\n\n$1`);
-  }
-  if (GUI[from]) md = md.replace(new RegExp(`^(## ${GUI[from].at[fr ? 1 : 0]}\\n+)(?!\n|!\\[)`, 'm'), `$1${guiShots(from)}\n\n`);
-  if (p.ids) md += gameTexts(p.ids.map(i => `${NS}:${i}`));
   const fm = ['---', `title: ${JSON.stringify(title)}`, description && `description: ${JSON.stringify(description)}`,
     `sidebar:\n  order: ${p.order}${p.isNew ? `\n  badge:\n    text: ${fr ? 'Nouveau' : 'New'}\n    variant: tip` : ''}`,
     p.ids && `machine:\n  id: ${JSON.stringify(p.ids[0])}\n  family: ${JSON.stringify((fr ? FAMILIES_FR : FAMILIES)[p.family])}\n  quantum: ${!!p.quantum}\n  structure: ${!!p.structure}${p.model ? `\n  model: ${JSON.stringify(p.model)}` : ''}${p.isNew ? '\n  isNew: true' : ''}${p.photo ? '\n  photo: true' : ''}`,
@@ -652,7 +558,7 @@ for (const from of (process.env.I18N_STAMP || '').split(',').filter(Boolean).fla
 }
 
 // the sidebar of the machines: one group per family, in the order above, named in both languages
-const machinePages = Object.values(PAGES).filter(p => p.family).sort((a, b) => a.order - b.order);
+const machinePages = Object.values(PAGES).filter(p => p.family && !p.part).sort((a, b) => a.order - b.order);
 write(path.join(ROOT, 'src/data/sidebar.json'), JSON.stringify(Object.entries(FAMILIES).map(([f, label]) =>
   ({ label, translations: { fr: FAMILIES_FR[f] }, items: [...machinePages.filter(p => p.family === f).map(p => p.to), ...(HAND_PAGES[f] || [])] })), null, 1));
 

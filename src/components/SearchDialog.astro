@@ -1,0 +1,11 @@
+---
+// The search window: every page of the wiki is already in it, src/scripts/wiki.js only hides the lines that do not match.
+import { getCollection } from 'astro:content';
+import { wiki } from '../lib/item-page.mjs';
+const { t, results } = wiki(Astro.locals.starlightRoute.lang, await getCollection('docs'));
+---
+
+<dialog class="srch not-content" aria-label={t('Search the wiki')}>
+	<form method="dialog"><label><span class="vh">{t('Search the wiki')}</span><input type="search" autocomplete="off" spellcheck="false" placeholder={t('Search a machine, an item, a guide')} /></label><button aria-label={t('Close')}>×</button></form>
+	<div class="res"><Fragment set:html={results()} /><p class="none" role="status" hidden>{t('Nothing found. Try a shorter word.')}</p></div>
+</dialog>

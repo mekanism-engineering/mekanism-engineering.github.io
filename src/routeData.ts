@@ -1,4 +1,4 @@
-// A machine page is laid out as the 2.0 block page (src/lib/rehype-block.mjs): no side menu and no "On this page" there.
+// A machine page is laid out as the 2.0 block page (src/lib/item-page.mjs): no side menu and no "On this page" there.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 
 export const onRequest = defineRouteMiddleware(context => {

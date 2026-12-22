@@ -15,7 +15,7 @@ renvoie à la page complète.
 
 La structure suit un plan fixe qui se construit couche par couche : toucher **Couche par couche** ci-dessus pour voir
 chacune d'elles, et toucher un bloc pour voir son nom. Le plan complet, le nombre de blocs et toutes les recettes sont sur
-[Structure et pièces](../../quantum-ore-refinery/structure/).
+[Structure et pièces](../../quantum-ore-refinery/#how-to-build-it).
 
 1. Placer d'abord le **Contrôleur de la Quantum Ore Refinery**. Il se trouve sur la rangée avant du bas, deuxième bloc
    en partant de la gauche quand on lui fait face, et se tourne vers le joueur au moment où on le pose : la structure se
@@ -53,7 +53,7 @@ montre comment la faire travailler tout de suite.
 
 ## 3. Choisir son fonctionnement
 
-L'écran Accueil propose trois réglages ([détails](../../quantum-ore-refinery/#choisir-le-niveau)) :
+L'écran Accueil propose trois réglages ([détails](../../quantum-ore-refinery/#more)) :
 
 - **Plafond de niveau** (x1 à x5, x5 tant qu'on n'a pas cliqué) : le niveau maximal auquel la machine peut travailler.
 - **Tourner quand même**, une case, décochée par défaut. **Décochée** : elle attend que les réservoirs contiennent tout
@@ -93,10 +93,10 @@ sont plus rapides. Essayer :
 
 Ajouter le **Module quantique de raffinerie de minerai** à l'extrémité de sortie de la structure, dans **l'une de deux
 cellules seulement** : la place du port de sortie, ou la cellule juste au-dessus. Ne le poser nulle part ailleurs, et
-n'en mettre qu'un (voir [Structure et pièces](../../quantum-ore-refinery/structure/#ports)). Ensuite, sur son écran
+n'en mettre qu'un (voir [Structure et pièces](../../quantum-ore-refinery/#how-to-build-it)). Ensuite, sur son écran
 Sortie, choisir **Quantum** ou **QIO** sous **Envoyer les produits vers**, puis une fréquence : les lingots partent vers une fréquence quantique (d'inventaire) ou dans un
 réseau QIO, toutes les demi-secondes, en passant par un tampon de 64 piles. Rien n'est perdu quand la destination est
-pleine. Voir [Le module quantique](../../quantum-ore-refinery/#le-module-quantique). Si la structure garde aussi son port de
+pleine. Voir [Le module quantique](../../quantum-ore-refinery/#more). Si la structure garde aussi son port de
 sortie, celui-ci sert de tampon de secours : ce que le tampon du module ne peut pas contenir sort par le port.
 
 ## Ensuite

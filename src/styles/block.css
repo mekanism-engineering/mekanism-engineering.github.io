@@ -1,5 +1,5 @@
 /* The 2.0 block page: the coloured band (src/components/PageTitle.astro), then the recipe and facts on the left and the
-   sections on the right (src/lib/rehype-block.mjs), then the pages before and after it (src/components/Footer.astro).
+   sections on the right (src/lib/item-page.mjs).
    Ported from the frozen mockup of the block page; Starlight's frame around the content is taken off, as on the home page. */
 
 /* ---------- Starlight's frame ---------- */
@@ -9,7 +9,9 @@ body:has(.me-block) .content-panel { padding: 0; border: 0; }
 body:has(.me-block) .sl-container { max-width: none; margin: 0; padding: 0; }
 body:has(.me-block) .me-foot { margin-top: 0; }
 body:has(.me-block) .me-foot .wrap,
-.hd .wrap, .me-star .wrap, .me-block .wrap, .pn.wrap, .me-chip.ask { width: min(1240px, 100% - 64px); margin-inline: auto; }
+.hd .wrap,
+.me-block .wrap,
+.me-chip.ask { width: min(1240px, 100% - 64px); margin-inline: auto; }
 
 /* the family's colour: the band, and the marks of the page */
 :root:has(.hd.blue) { --c: var(--blue); --f: #a9c2ff; }
@@ -17,7 +19,7 @@ body:has(.me-block) .me-foot .wrap,
 :root:has(.hd.orange) { --c: var(--or); --f: #ffb05c; }
 
 /* the mockup's base, inside the page only */
-:is(.hd, .me-star, .me-block) { font: 400 17px/1.6 var(--sans); }
+:is(.hd, .me-block) { font: 400 17px/1.6 var(--sans); }
 :is(.hd, .me-block) :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
 :is(.hd, .me-block) :is(ul, ol) { list-style: none; }
 :is(.hd, .me-block) a { color: inherit; }
@@ -46,12 +48,7 @@ body:has(.me-block) .me-foot .wrap,
 .hd .lead { margin-top: 14px; max-width: 60ch; font-size: 19px; color: inherit; font-weight: 500; }
 
 /* a multiblock: its 3D view takes the whole width under the band */
-.me-star { padding-top: 34px; }
-.me-star .wrap > .me-stage { height: clamp(360px, 62vh, 640px); background: var(--steel); border: 2px solid var(--edge); }
 /* the switches of the view start under its "Drag to turn" */
-.me-star .me-stage ~ .me-anim-bar { margin-top: 2.6rem; }
-.me-star .me-stage ~ .me-anim-bar ~ .me-anim-bar { margin-top: 0.5rem; }
-.me-star .me-anim-note { font-size: 14px; color: var(--dim); }
 
 /* ---------- the columns ---------- */
 /* the mockup's 64px under the columns go under the pages before and after, which the footer adds after them */
@@ -90,10 +87,7 @@ body:has(.me-block) .me-foot .wrap,
 .steps li { position: relative; min-height: 68px; padding: 14px 0 14px 62px; border-top: 2px solid var(--edge); counter-increment: s; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 12px; display: grid; place-items: center; width: 42px; height: 42px; background: var(--f); color: var(--on); font: 700 21px/1 var(--disp); }
 .steps :is(b, strong), .probs :is(b, strong) { color: var(--hi); }
-
-.scr { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 18px; }
-.scr.alone { grid-template-columns: minmax(0, 1fr); }
-.scr img, .me-block .me-gui img { box-sizing: content-box; max-width: calc(100% - 4px); border: 2px solid var(--edge); background: var(--steel); image-rendering: auto; }
+.me-block .me-gui img { box-sizing: content-box; max-width: calc(100% - 4px); border: 2px solid var(--edge); background: var(--steel); image-rendering: auto; }
 .rows { max-width: 80ch; }
 .rows li { padding: 11px 0; border-top: 2px solid var(--edge); }
 .rows :is(b, strong) { color: var(--f); }
@@ -125,30 +119,23 @@ body:has(.me-block) .me-foot .wrap,
 .two .facts:not(:first-child) { margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--edge); }
 .two .facts > div { grid-template-columns: 1fr; gap: 0; }
 .two .note.first { margin-top: 14px; }
-.two .scr { grid-template-columns: 1fr; }
 
 /* ---------- the pages before and after, in the right column ---------- */
-.pn { display: flex; justify-content: space-between; gap: 16px; margin-top: 46px; font: 600 15px/1.3 var(--mono); }
-body:has(.me-block) .pn { padding-bottom: 64px; }
-body:has(.me-block .two) .pn { padding-left: calc(372px + 46px); }
-.pn a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 2px solid var(--edge); color: var(--ink); text-decoration: none; transition: border-color .15s, color .15s; }
-.pn a:hover { border-color: var(--f); color: var(--f); }
-.pn a[rel='next'] { margin-left: auto; }
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
   body:has(.me-block) .me-foot .wrap,
-  .hd .wrap, .me-star .wrap, .me-block .wrap, .pn.wrap, .me-chip.ask { width: calc(100% - 40px); }
-  :is(.hd, .me-star, .me-block) { font-size: 16px; }
+.hd .wrap,
+.me-block .wrap,
+.me-chip.ask { width: calc(100% - 40px); }
+  :is(.hd, .me-block) { font-size: 16px; }
   .hd { padding: 16px 0 22px; }
   .hd-in { gap: 16px; margin-top: 12px; }
   .hd-in > img, .hd-in > .me-stage { width: 84px; }
   .hd h1 { font-size: clamp(30px, 9vw, 40px); }
   .hd .lead { margin-top: 8px; font-size: 16px; line-height: 1.45; }
-  .me-star { padding-top: 22px; }
-  .me-star .wrap > .me-stage { height: 340px; }
   .pg section { padding-top: 32px; }
-  .scr, .two { grid-template-columns: 1fr; }
+  .two { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 18px 16px; }
   .rec { grid-template-columns: auto auto auto; justify-content: start; gap: 14px 12px; }
   .legend { grid-column: 1 / -1; }
@@ -158,7 +145,4 @@ body:has(.me-block .two) .pn { padding-left: calc(372px + 46px); }
   .fold > div { padding-left: 0; }
   .me-block table { font-size: 14px; }
   .two aside { position: static; margin-top: 28px; }
-  .pn { flex-direction: column; }
-  .pn a[rel='next'] { margin-left: 0; }
-  body:has(.me-block .two) .pn { padding-left: 0; }
 }

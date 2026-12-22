@@ -7,17 +7,11 @@ const lng = route?.lang === 'fr' ? 'fr' : 'en';
 const t = (en: string, vars?: Record<string, unknown>) => tr(lng, en, vars);
 const survey = `${BASE}/${lng === 'fr' ? 'fr/' : ''}#survey`;
 const home = ['', 'index', 'fr', 'fr/index'].includes(route?.id ?? '');
-// a machine page (src/lib/rehype-block.mjs): the pages before and after it, then the survey's chip in the page's flow
+// an item's page (src/lib/item-page.mjs) has no previous and next page: its family's pictures are at its top
 const block = !!route?.entry.data.machine;
-const { prev, next } = route?.pagination ?? {};
 ---
 
-{block ? (
-  <nav class="pn wrap" aria-label={t('Other pages')}>
-    {prev && <a href={prev.href} rel="prev">← {prev.label}</a>}
-    {next && <a href={next.href} rel="next">{next.label} →</a>}
-  </nav>
-) : <Default><slot /></Default>}
+{!block && !home && <Default><slot /></Default>}
 {SURVEY.form && !home && !block && <p class="me-foot-note me-survey-link"><a href={survey}>{t('Do you like the mod? Four quick questions →')}</a></p>}
 {/* the survey's chip: in the flow of a machine page; elsewhere in a corner, and on the home page except while the survey
     is the current scene (src/components/Home.astro); the visitor can close it */}
@@ -30,7 +24,7 @@ const { prev, next } = route?.pagination ?? {};
 <footer class="me-foot not-content"><div class="wrap">
   <img class="px" src={`${BASE}/img/logo_64.png`} width="40" height="40" alt="" />
   <div class="small"><p>{t('Not an official Minecraft product, not approved by or associated with Mojang or Microsoft.')}</p><p>{t('Block and item pictures are drawn from the game’s models and textures; Mekanism’s are under the MIT licence.')}</p></div>
-  <nav class="flinks" aria-label="Footer"><a href={CURSEFORGE}>CurseForge</a><a href={`${BASE}/${lng === 'fr' ? 'fr/' : ''}overview/`}>Wiki</a>{lng === 'fr' ? <a href={`${BASE}/`} lang="en">English</a> : <a href={`${BASE}/fr/`} lang="fr">Français</a>}</nav>
+  <nav class="flinks" aria-label="Footer"><a href={CURSEFORGE}>CurseForge</a><a href={`${BASE}/${lng === 'fr' ? 'fr/' : ''}#start`}>Wiki</a>{lng === 'fr' ? <a href={`${BASE}/`} lang="en">English</a> : <a href={`${BASE}/fr/`} lang="fr">Français</a>}</nav>
 </div></footer>
 
 <script>
@@ -54,6 +48,7 @@ const { prev, next } = route?.pagination ?? {};
 
 <style>
   /* the steel band reaches both edges of the window, whatever column the page puts the footer in */
+  :global(:is(main, .content-panel):has(.me-foot)) { padding-bottom: 0; }
   .me-foot { position: relative; z-index: 1; margin-top: 3rem; padding: 38px 0 46px; background: var(--steel); box-shadow: 0 0 0 100vmax var(--steel); clip-path: inset(0 -100vmax);
     border-top: 2px solid; border-image: linear-gradient(var(--edge), var(--edge)) 1 / 2px 0 0 / 0 100vmax; }
   .me-foot .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 28px; align-items: start; width: min(1240px, 100%); margin-inline: auto; }

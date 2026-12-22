@@ -39,7 +39,7 @@ energy comes in on any face, and finished blocks leave by the front. Pick the pr
 | Basalt | 500 mB | 500 mB |
 | Deepslate | 250 mB | 500 mB |
 
-The full list, with times and energy, is on [its page](../../petrogenic-synthesizer/#what-it-does).
+The full list, with times and energy, is on [its page](../../petrogenic-synthesizer/#more).
 
 ## 3. Scale up: the Large Petrogenic Synthesizer
 

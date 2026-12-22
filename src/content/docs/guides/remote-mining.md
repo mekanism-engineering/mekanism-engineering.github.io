@@ -11,7 +11,7 @@ the same filters and settings, a radius up to 128 blocks and eight times the min
 
 ## 1. Craft and place the miner
 
-1. Gather the ingredients ([recipe](../../quantum-digital-miner/#crafting)). A Digital Miner goes into
+1. Gather the ingredients ([recipe](../../quantum-digital-miner/)). A Digital Miner goes into
    it: its upgrades and stored items travel into the new machine, its filters and settings do not.
 2. Place it and give it power: its own ports, or a quantum frequency (step 3).
 3. Right-click it, then click **Config**: set the radius, the Y range, the filters, the replacement block and
@@ -62,5 +62,5 @@ energy cube first. The miner lands on a free 5 × 5 stone platform.
 ## Next
 
 - [Your first Quantum Ore Refinery](../../guides/first-ore-refinery/): turn the ore into up to five ingots each.
-- [Notifications](../../quantum-digital-miner/#notifications) and
-  [quick filters](../../quantum-digital-miner/#quick-filters-and-saved-filter-lists) of the miner.
+- [Notifications](../../quantum-digital-miner/#more) and
+  [quick filters](../../quantum-digital-miner/#more) of the miner.
