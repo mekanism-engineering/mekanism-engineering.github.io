@@ -5,13 +5,14 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildBlock, loadModel, getJson, JOINED, preloadFiles, textureAnimator } from './mcmodel.js';
 import { buildRefinery, arrange, CHAMBERS } from './refinery.js';
+import { starLight, catalysisLight } from './anim/light.js';
 import { L, pageUrl, dataUrl } from './i18n.js';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const MC = `${BASE}/mc`;
 /** Downloads the 3D code and files as soon as a page has a 3D view, while the reader is still at the top. */
 export const preload = () => preloadFiles(MC);
-export const icon = id => `${BASE}/icons/mekanismengineering/${id}.png`;
+export const icon = id => `${BASE}/icons/${id.includes(':') ? id.replace(':', '/') : `mekanismengineering/${id}`}.png`;
 
 /** A canvas with a camera that turns around its content; it draws only when something changes. */
 export class Stage {
@@ -223,13 +224,14 @@ const MARKS = [
 ];
 
 // a 2.0 chamber: a marker for each kind of block (the casing on the front top corner), named as in game; its bill of
-// materials notes are the wiki's words (Building the structure)
-const chamber = (key, casing, ports, short, notes) => ({
+// materials notes are the wiki's words (Building the structure). `light` draws what works inside, in the assembled view
+const chamber = (key, casing, ports, short, notes, light, view) => ({
+  light, view, out: d => new THREE.Vector3(d.dx - 1, d.dy - 1, d.dz - 1),
   build: () => buildRefinery(MC, { cells: CHAMBERS[key] }),
   layers: 3, layerIcon: n => icon(`_${key}_layer${n}`),
   marks: [casing, ...ports].map(id => [d => d.id === id && (id !== casing || (d.dx === 0 && d.dy === 2 && d.dz === 0)), n => (n[id] || {}).name || id]),
   delay: d => d.dy * 0.16 + (d.dx + d.dz) * 0.05,
-  bom: { order: [casing, ...ports], rule: id => id !== casing && (/gas_port$/.test(id) ? 'at least 2' : /laser_receiver$/.test(id) ? 'exactly 1' : 'at least 1'), optional: () => false, short, notes,
+  bom: { order: [casing, ...ports], rule: id => id !== casing && (id.includes(':') ? 'optional' : /gas_port$/.test(id) ? 'at least 2' : /laser_receiver$/.test(id) ? 'exactly 1' : 'at least 1'), optional: () => false, short, notes,
     lead: '<b>{n}</b> blocks to place. Tap a block to see its craft.' },
 });
 const KINDS = {
@@ -253,12 +255,14 @@ const KINDS = {
   acc: chamber('acc', 'antiproton_catalysis_chamber_casing', ['catalysis_gas_port', 'catalysis_energy_port', 'catalysis_core_output_port'],
     name => name.replace(/^(Antiproton Catalysis Chamber |Catalysis )/, '').replace(/ (de chambre )?de catalyse( antiprotonique)?$/, ''),
     ['The 6 cells in the middle of the faces are casing, a port, or Mekanism\'s Structural Glass. The glass is optional.',
-      'You may put a port on any of the six faces, and more than one of a kind is fine.', 'The centre cell stays empty.']),
+      'You may put a port on any of the six faces, and more than one of a kind is fine.', 'The centre cell stays empty.'],
+    stage => catalysisLight(stage, MC, ['actinides', 'antimatter', 'glass', 'energy', 'glass', 'output']), { yaw: 14, pitch: 9 }),
   asna: chamber('asna', 'large_artificial_solar_neutron_activator_casing', ['large_artificial_solar_neutron_activator_laser_receiver',
     'large_artificial_solar_neutron_activator_gas_port', 'large_artificial_solar_neutron_activator_heat_port'],
   name => name.replace(/^Large ASNA /, '').replace(/ de grand ASNA$/, ''),
   ['The Laser Focus Matrix goes in the middle of the roof: the Laser Amplifier fires into it. No other block is accepted there.',
-    'Structural Glass is not accepted in this structure.', 'The centre cell stays empty.']),
+    'Structural Glass is not accepted in this structure.', 'The centre cell stays empty.'],
+  stage => starLight(stage, MC, [null, null, 'in', 'out', null]), { yaw: 20, pitch: 18 }),
 };
 
 /**
@@ -267,6 +271,7 @@ const KINDS = {
  */
 export async function mountRefinery(host, { kind = 'refinery', blocks: names = {}, mode = 'exploded', markers = true, tags = null } = {}) {
   const K = KINDS[kind];
+  names = { 'mekanism:structural_glass': { name: L('Structural Glass') }, ...names };
   host.classList.add('me-ref');
   // the home page shows nothing until the structure comes in with its intro
   host.innerHTML = `<div class="me-stage"><span class="me-pill me-hint">${L('⟲ Drag to turn · tap a block')}</span>${tags ? '' : `<div class="me-loading">${L('Loading the 3D view…')}</div>`}</div>`
@@ -279,8 +284,8 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
        <div class="me-layers" hidden></div>`;
   if (tags) host.querySelector('.me-ref-bar').style.display = 'none'; // the home page shows the structure only
   const stageEl = host.querySelector('.me-stage');
-  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02 });
-  const { root, blocks } = await K.build();
+  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02, ...K.view });
+  const [{ root, blocks }, light] = await Promise.all([K.build(), K.light?.(stage)]);
   stage.root.add(root);
   stageEl.querySelector('.me-loading')?.remove();
   stageEl.classList.add('me-intro');
@@ -289,7 +294,9 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
 
   // markers follow their block as the view turns
   const marks = markers ? K.marks.map(([f, label], i) => {
-    const b = blocks.find(x => f(x.userData)); const el = document.createElement('span');
+    // of a chamber's blocks of one kind, the one that faces the starting view
+    const all = blocks.filter(x => f(x.userData)), facing = x => K.out(x.userData).dot(stage.dir);
+    const b = K.out ? all.reduce((a, x) => (facing(x) > facing(a) ? x : a)) : all[0]; const el = document.createElement('span');
     el.className = 'me-mk'; el.textContent = i + 1; stageEl.appendChild(el);
     return { b, el, label: typeof label === 'function' ? label(names) : L(label) };
   }) : [];
@@ -303,9 +310,12 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
   const centre = b => new THREE.Vector3(0.5, 0.5, 0.5).applyMatrix4(b.matrixWorld);
   stage.onDraw(() => {
     for (const m of marks) {
-      const p = stage.toScreen(centre(m.b));
+      const at = centre(m.b), out = state.mode === 'assembled' && K.out?.(m.b.userData);
+      // on a closed chamber a marker sits on the outside of its block, and fades when that side is turned away
+      const away = out && out.dot(stage.cam.position.clone().sub(stage.controls.target)) <= 0;
+      const p = stage.toScreen(out ? at.addScaledVector(out, 0.5) : at);
       m.el.style.left = p.x + 'px'; m.el.style.top = p.y + 'px';
-      m.el.style.opacity = state.mode === 'layers' && m.b.userData.dy + 1 !== state.only ? 0.25 : 1;
+      m.el.style.opacity = away || (state.mode === 'layers' && m.b.userData.dy + 1 !== state.only) ? 0.25 : 1;
     }
     for (const t of tagEls) {
       const p = stage.toScreen(centre(t.b));
@@ -320,12 +330,16 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
   layersEl.innerHTML = Array.from({ length: K.layers }, (_, i) => i + 1).map(n => `<button type="button" data-layer="${n}" aria-pressed="false"><img src="${K.layerIcon(n)}" alt="" loading="lazy">${L('Layer {n}', { n })}</button>`).join('');
   layersEl.style.gridTemplateColumns = `repeat(${K.layers}, 1fr)`;
   let gliding = 0;
+  const layout = () => ({ gap: state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 });
+  // while blocks move, each has its own look; once in place they take the structure's, and what works inside shows
+  const settle = moving => {
+    arrange(blocks, moving ? { ...layout(), apart: true } : layout());
+    if (light) light.visible = !moving && state.mode === 'assembled';
+  };
   function apply(reframe, glide = false) {
-    const gap = state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6;
     const was = glide ? blocks.map(b => b.position.y) : null, cam = glide && reframe ? camState(stage) : null;
     const fade = glide ? meshes.map(m => m.material.opacity) : null;
-    const opts = { gap, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 };
-    arrange(blocks, opts);
+    settle(glide);
     root.updateMatrixWorld(true);
     for (const b of host.querySelectorAll('.me-seg button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
     layersEl.hidden = state.mode !== 'layers';
@@ -348,7 +362,7 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
       blocks.forEach((b, i) => { b.position.y = was[i] + (to[i] - was[i]) * k; });
       meshes.forEach((m, i) => { if (moving[i]) m.material.opacity = fade[i] + (target[i] - fade[i]) * k; });
       if (cam) setCam(stage, cam, end, t);
-      if (t === 1) arrange(blocks, opts);
+      if (t === 1) settle(false);
       stage.draw();
     });
   }
@@ -377,16 +391,16 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
     const where = b.userData.dy === K.layers - 1 ? L('top layer') : L('layer {n}', { n: b.userData.dy + 1 });
     info.innerHTML = `<img src="${icon(id)}" alt=""><div><em>${L('Selected · {many} · {where}', { many, where })}</em><b>${n.name || b.userData.name}</b>`
       + (n.text ? `<p>${n.text.replace(/</g, '&lt;')}</p>` : '')
-      + '<span class="me-info-links">' + (markers ? `<button type="button" class="me-info-craft">${L('See its craft')}</button>` : '')
+      + '<span class="me-info-links">' + (markers && !id.includes(':') ? `<button type="button" class="me-info-craft">${L('See its craft')}</button>` : '')
       + (n.page ? `<a href="${pageUrl(n.page)}">${L('Open its page →')}</a>` : '') + '</span></div>';
     const craftBtn = info.querySelector('.me-info-craft');
-    if (craftBtn) craftBtn.onclick = () => openCraft(id, { ids: bomOrder(Object.keys(counts), K.bom.order), count: counts, names });
+    if (craftBtn) craftBtn.onclick = () => openCraft(id, { ids: bomOrder(Object.keys(counts), K.bom.order).filter(x => !x.includes(':')), count: counts, names });
     info.hidden = false; stage.draw();
     const r = info.getBoundingClientRect();
     if (r.bottom > innerHeight || r.top < 0) info.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 
-  stage.resize(); apply(true);
+  stage.resize(); apply(true); settle(true);
   // the structure builds itself: the blocks fall into place, bottom layer first
   host.classList.add('me-live');
   const rest = blocks.map(b => b.position.y);
@@ -398,13 +412,14 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
     stage.draw();
   });
   blocks.forEach((b, i) => { b.position.y = rest[i]; b.visible = true; });
+  settle(false);
   stageEl.classList.remove('me-intro'); stage.draw();
   if (tags) sway(stage, stageEl);
   // the see-through blocks of the layer view need their own shaders: compiled now, while nothing moves, so the first
   // change of view does not stall
   else (window.requestIdleCallback || setTimeout)(() => {
     arrange(blocks, { gap: 0, only: 1, ghost: 0.15 }); stage.renderer.compile(stage.scene, stage.cam);
-    arrange(blocks, { gap: state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 });
+    settle(false);
     root.updateMatrixWorld(true); stage.draw();
   });
   return stage;
@@ -421,13 +436,13 @@ function billOfMaterials(blocks, names, { order, optional, rule: ruleOf, short: 
   el.className = 'me-bom';
   const short = id => shorten((names[id] || {}).name || id);
   el.innerHTML = `<h3>${L('Bill of materials')}</h3><p>${L(lead, { n: required })}</p><ul>`
-    + ids.map(id => `<li${optional(id) ? ' class="opt"' : ''}><button type="button" data-id="${id}" aria-label="${L('{name}: see its craft', { name: (names[id] || {}).name || id })}"><img src="${icon(id)}" alt="" loading="lazy">`
+    + ids.map(id => `<li${optional(id) ? ' class="opt"' : ''}><button type="button" data-id="${id}"${id.includes(':') ? ' disabled' : ''} aria-label="${L('{name}: see its craft', { name: (names[id] || {}).name || id })}"><img src="${icon(id)}" alt="" loading="lazy">`
       + `<b>×${count[id]}</b><span>${short(id)}${rule(id) ? `<em>${rule(id)}</em>` : ''}</span>`
       + '<i class="me-bom-go" aria-hidden="true"></i></button></li>').join('')
     + '</ul><ul class="me-bom-notes">' + notes.map(t => `<li>${L(t)}</li>`).join('') + '</ul>';
   el.addEventListener('click', e => {
     const id = e.target.closest('button[data-id]')?.dataset.id;
-    if (id) openCraft(id, { ids, count, names });
+    if (id) openCraft(id, { ids: ids.filter(x => !x.includes(':')), count, names });
   });
   loadRecipes();
   return el;

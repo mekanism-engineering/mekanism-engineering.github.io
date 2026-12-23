@@ -98,7 +98,8 @@ window.renderRefinery = async (only, w, h, key) => {
   const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   r.setSize(w, h, false); r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
   const { root, blocks } = await buildRefinery(base, key ? { cells: CHAMBERS[key] } : { accelerators: 8, module: true });
-  arrange(blocks, { gap: 0 });
+  arrange(blocks, { gap: 0, apart: !!key });
+  for (const b of blocks) if (key && b.userData.alone) b.remove(b.userData.joined); // hidden here, and it would count in the framing
   if (only) for (const b of blocks) if (b.userData.dy + 1 !== only) root.remove(b);
   const scene = new THREE.Scene(); scene.add(root);
   const yaw = 35 * Math.PI / 180, pitch = 32 * Math.PI / 180;

@@ -94,7 +94,7 @@ export function wiki(lang, docs) {
   };
   const stage = v => (v.kind === 'block'
     ? `<div class="me-stage" data-me3d data-kind="block" data-item="${v.item}"${v.focus ? ` data-focus="${v.focus}"` : ''}><img class="px" src="${BASE}/img/${v.img}" alt=""><span class="me-pill me-hint">${t('⟲ Drag to turn')}</span></div>`
-    : `<div data-me3d data-kind="${v.kind}" data-mode="exploded"></div>`);
+    : `<div data-me3d data-kind="${v.kind}" data-mode="${v.kind === 'refinery' ? 'exploded' : 'assembled'}"></div>`);
   const build = v => (v?.build ? sec('how-to-build-it', t('How to build it'), `<div data-me3d data-kind="build"><div class="me-stage"><div class="me-loading">${t('Loading the 3D view…')}</div></div></div>`) : '');
   const bom = v => (v?.bom ? '<div data-me-bom></div>' : '');
   const screen = S => {

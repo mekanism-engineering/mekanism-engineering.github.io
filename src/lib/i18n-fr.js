@@ -146,6 +146,7 @@ export const FR = {
   'The centre cell stays empty.': 'La case du centre reste vide.',
   'The Laser Focus Matrix goes in the middle of the roof: the Laser Amplifier fires into it. No other block is accepted there.':
     'La Matrice de focalisation laser va au milieu du toit : l’Amplificateur laser tire dedans. Aucun autre bloc n’est accepté à cet endroit.',
+  'Structural Glass': 'Verre structurel',
   'Structural Glass is not accepted in this structure.': 'Le Verre structurel n’est pas accepté dans cette structure.',
   // crafting card
   'No crafting table recipe for this block.': 'Aucune recette d’établi pour ce bloc.',

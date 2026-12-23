@@ -426,6 +426,8 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .me-bom li button:focus-visible { outline: 2px solid var(--me-teal); outline-offset: 2px; }
 .me-bom-go { position: absolute; right: 0.5rem; top: 50%; width: 0.45rem; height: 0.45rem; border: solid var(--sl-color-gray-3); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); transition: border-color 0.15s, right 0.15s; }
 .me-bom li button:hover .me-bom-go { border-color: var(--me-teal); right: 0.35rem; }
+.me-bom li button:disabled { pointer-events: none; }
+.me-bom li button:disabled .me-bom-go { display: none; }
 .me-bom img { width: 2rem; height: 2rem; flex: none; image-rendering: pixelated; margin: 0; border-radius: 0; }
 .me-bom b { flex: none; min-width: 2.2rem; font: 700 0.9rem var(--sl-font-mono); color: var(--sl-color-white); }
 .me-bom span { font-size: 0.8rem; line-height: 1.25; color: var(--sl-color-gray-2); }
