@@ -19,11 +19,11 @@ export default {
     [['Fluid out', 'Sortie du fluide'], ['Blue port at the back, one block up. Put a tank or a pipe on it. With <b>Export</b> on, the pump pushes by itself.', "Port bleu à l'arrière, un bloc plus haut. Posez-y un réservoir ou un tuyau. Avec <b>Export</b> activé, la pompe pousse seule."]],
     [['Energy', 'Énergie'], ['The two sides and underneath.', 'Les deux côtés et le dessous.']],
   ] },
-  screen: { img: 'quantum_digital_pump', alt: ['The Quantum Digital Pump screen, running', "L'écran de la Quantum Digital Pump, arrêtée par un réservoir plein"],
+  screen: { img: 'quantum_digital_pump', alt: ['The Quantum Digital Pump screen, running', "L'écran de la Quantum Digital Pump, en marche"],
     marks: [
       [[66, 37, 350, 134], ['<b>State</b> of the pump and the fluid it gives out.', "<b>État</b> de la pompe et fluide qu'elle donne."]],
       [[66, 138, 350, 170], ['<b>Start</b> or <b>Pause, Config, Reset.</b> Reset stops the pump: press Start to scan the zone from the beginning.', '<b>Démarrer</b> ou <b>Pause, Configuration, Réinitialiser.</b> Réinitialiser arrête la pompe : cliquez sur Démarrer pour analyser la zone depuis le début.']],
-      [[354, 38, 390, 176], ['<b>Energy</b> left in the pump.', '<b>Énergie</b> qui reste dans la pompe.'], true],
+      [[366, 38, 390, 122], ['<b>Energy</b> left in the pump.', '<b>Énergie</b> qui reste dans la pompe.'], true],
       [[66, 182, 394, 266], ['<b>Stored.</b> The tank, one segment for each fluid.', '<b>Stocké.</b> Le réservoir, avec un segment par fluide.']],
       [[412, 32, 636, 142], ['<b>Quantum link.</b> Power the pump and send its fluid through a frequency.', '<b>Liaison quantique.</b> Alimentez la pompe et envoyez son fluide par une fréquence.']],
       [[412, 332, 636, 448], ['<b>Pump zone.</b> Its radius and the sources left to pump.', '<b>Zone de pompage.</b> Son rayon et les sources à pomper.']],

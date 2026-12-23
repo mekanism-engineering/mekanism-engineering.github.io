@@ -19,7 +19,7 @@ export default {
     [['Blocks in', 'Entrée des blocs'], ['Left and right faces of the lower block, by pipe or hopper, or by hand on the screen.', "Faces gauche et droite du bloc du bas, par tuyau ou Entonnoir, ou à la main dans l'écran."]],
     [['Energy', 'Énergie'], ['Any face of the lower block, or an Energy Cube in the slot above the energy bar. The top block takes nothing.', "N'importe quelle face du bloc du bas, ou un Cube énergétique dans l'emplacement au-dessus de la jauge. Le bloc du haut ne prend rien."]],
   ] },
-  screen: { img: 'precision_multiblock_constructor-home', enOnly: true, alt: ['The Precision Multiblock Constructor screen, a Fission Reactor build paused', "L'écran du Precision Multiblock Constructor, construction d'un Réacteur à fission en pause"],
+  screen: { img: 'precision_multiblock_constructor-home', alt: ['The Precision Multiblock Constructor screen, a Fission Reactor build paused', "L'écran du Precision Multiblock Constructor, construction d'un Réacteur à fission en pause"],
     // [x0, y0, x1, y1] on the 776 × 524 capture
     marks: [
       [[2, 125, 52, 176], ['<b>Hologram.</b> Shows the plan in the world. Green is on, red is off.', '<b>Hologramme.</b> Montre le plan dans le monde. Vert : allumé. Rouge : éteint.']],

@@ -96,7 +96,7 @@ pour lequel la nouvelle machine n'a pas de place. Rien n'est perdu ni dupliqué.
 
 ![Interface du Quantum Digital Miner](images/quantum_digital_miner-gui.png)
 
-- **Écran d'état** (en haut à gauche) : l'état de la machine (`En marche`, `Peu d'énergie`, `Idle`, ou `Bloqué` avec la raison
+- **Écran d'état** (en haut à gauche) : l'état de la machine (`En marche`, `Faible`, `Inactif`, ou `Bloqué` avec la raison
   dessous, comme une sortie pleine ou la redstone) et l'état de la recherche.
 - Case **Toucher de soie**, sur la ligne du bas de l'écran d'état. L'éjection automatique et le tirage automatique se règlent dans les
   ensembles Éjecter vers et Tirer depuis (choisir Désactivé pour les arrêter).

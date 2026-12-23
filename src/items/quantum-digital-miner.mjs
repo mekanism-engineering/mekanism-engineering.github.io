@@ -20,10 +20,10 @@ export default {
     [['Items in', 'Entrée des objets'], ['Centre of the top face.', 'Au centre de la face du dessus.']],
     [['Energy', 'Énergie'], ['Centre of the bottom, left and right faces.', 'Au centre des faces du dessous, de gauche et de droite.']],
   ] },
-  screen: { img: 'quantum_digital_miner', alt: ['The Quantum Digital Miner screen, stopped', "L'écran du Quantum Digital Miner, à l'arrêt"],
+  screen: { img: 'quantum_digital_miner', alt: ['The Quantum Digital Miner screen, stopped', "L'écran du Quantum Digital Miner, en marche"],
     // [x0, y0, x1, y1] on the 704 × 484 capture
     marks: [
-      [[66, 37, 350, 134], ['<b>State.</b> Running, Low power, Idle or Blocked, with the reason.', "<b>État.</b> En marche, Peu d'énergie, Idle ou Bloqué, avec la raison."]],
+      [[66, 37, 350, 134], ['<b>State.</b> Running, Low power, Idle or Blocked, with the reason.', "<b>État.</b> En marche, Faible, Inactif ou Bloqué, avec la raison."]],
       [[66, 138, 350, 170], ['<b>Start, Config, Reset.</b> Start turns into Pause while it mines.', '<b>Démarrer, Configuration, Réinitialiser.</b> Démarrer devient Pause pendant le minage.']],
       [[366, 78, 378, 176], ['<b>Energy</b> left in the miner.', "<b>Énergie</b> qui reste dans le mineur."], true],
       [[66, 182, 390, 290], ['<b>Storage.</b> The mined blocks wait here until they are ejected.', "<b>Stockage.</b> Les blocs minés attendent ici d'être éjectés."]],
@@ -31,7 +31,7 @@ export default {
       [[412, 320, 636, 472], ['<b>Mining zone.</b> Its number, its radius and the blocks left to mine.', '<b>Zone minière.</b> Son numéro, son rayon et le nombre de blocs à miner.']],
     ] },
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
-    ['<b>Low power.</b> Add Energy Upgrades, or set Energy to Quantum to draw from a frequency.', "<b>Peu d'énergie.</b> Ajoutez des Mises à niveau énergétiques, ou réglez Énergie sur Quantique pour puiser dans une fréquence."],
+    ['<b>Low power.</b> Add Energy Upgrades, or set Energy to Quantum to draw from a frequency.', "<b>Faible.</b> L'énergie manque. Ajoutez des Mises à niveau énergétiques, ou réglez Énergie sur Quantique pour puiser dans une fréquence."],
     ['<b>Amber warning.</b> Nothing was mined for three checks in a row. The reason is written next to it: energy, full output, redstone or missing replacement block.', "<b>Avertissement orange.</b> Rien n'a été miné pendant trois contrôles de suite. La raison est écrite à côté : énergie, sortie pleine, redstone ou bloc de remplacement manquant."],
     ['<b>Zone finished.</b> Move the miner with the <a href="@digital-miner-companion">Quantum Digital Companion</a>.', '<b>Zone terminée.</b> Déplacez le mineur avec le <a href="@digital-miner-companion">Quantum Digital Companion</a>.'],
   ] },
