@@ -7,7 +7,7 @@ export default {
     [['Products', 'Produits'], ['13 rocks, one at a time', '13 roches, une à la fois']],
     [['Energy', 'Énergie'], ['40 RF/t on Cobblestone, stores 64,000 RF (no upgrades)', '40 RF/t pour les Pierres, réserve de 64 000 RF (sans mise à niveau)']],
     [['Tanks', 'Réservoirs'], ['16,000 mB of water and 16,000 mB of lava', "16 000 mB d'eau et 16 000 mB de lave"]],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, sourdine']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
     ['<b>Place it.</b>', '<b>Posez-le.</b>'],

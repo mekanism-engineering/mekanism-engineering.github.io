@@ -13,7 +13,7 @@ Les anciennes versions appelaient cette machine Petrogenic Synthesis Plant. Cett
 | Type | Multibloc (3 × 3 × 3, posé en une fois) |
 | Taille | 3 × 3 × 3 blocs (un bloc principal, 26 blocs de structure invisibles posés automatiquement) |
 | Énergie | 1 280 J/t (512 FE/t) pour les huit lignes réunies, sur des Pierres sans amélioration ; 64 000 000 J (25 600 000 FE) stockés (`petrogenic_synthesis.plantEnergyUsage` / `plantEnergyStorage`) |
-| Améliorations | Vitesse, Énergie, Étouffement, Ancrage (Mekanism) |
+| Améliorations | Vitesse, Énergie, Sourdine, Ancrage (Mekanism) |
 | Configuration des faces | non, ports fixes (comme le Quantum Digital Miner) |
 
 ## Ce qu'elle fait

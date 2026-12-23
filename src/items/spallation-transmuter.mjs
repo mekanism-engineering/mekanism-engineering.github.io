@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['1 block', '1 bloc']],
     [['Energy', 'Énergie'], ['4,000 RF/t while it works, stores 800,000 RF', "4 000 RF/t pendant qu'il travaille, réserve de 800 000 RF"]],
     [['Tanks', 'Réservoirs'], ['10,000 mB each', '10 000 mB chacun']],
-    [['Upgrades', 'Mises à niveau'], ['Speed doubles the operations per tick. Also Energy and Muffling.', "La vitesse double les opérations par tick. Aussi l'énergie et l'étouffement."]],
+    [['Upgrades', 'Mises à niveau'], ['Speed doubles the operations per tick. Also Energy and Muffling.', "La vitesse double les opérations par tick. Aussi l'énergie et la sourdine."]],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
     ['<b>Place it</b> and find its front face. The back and right faces count from there.', '<b>Posez-le</b> et repérez sa face avant. Les faces arrière et droite se comptent à partir d\'elle.'],

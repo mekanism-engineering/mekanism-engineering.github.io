@@ -10,7 +10,7 @@
 | Type | Multibloc (3 × 3 × 3, posé en une fois) |
 | Taille | 3 × 3 × 3 blocs (un bloc principal, 26 blocs de structure invisibles posés automatiquement) |
 | Énergie | 32 000 J/t (12 800 FE/t) sans amélioration, selon la formule d'amélioration de Mekanism ; 16 000 000 J (6 400 000 FE) stockés (`large_fluid_pump.energyUsage` / `energyStorage`) |
-| Améliorations | Vitesse, Énergie, Filtre, Étouffement, Ancrage (les mises à niveau de Mekanism) ; le Stabilisateur de source, listé dans la fenêtre Améliorations après les mises à niveau de Mekanism |
+| Améliorations | Vitesse, Énergie, Filtre, Sourdine, Ancrage (les mises à niveau de Mekanism) ; le Stabilisateur de source, listé dans la fenêtre Améliorations après les mises à niveau de Mekanism |
 | Configuration des faces | faces fixes : fluide en entrée à gauche, en sortie à droite ; énergie à l'arrière et en dessous. L'onglet de configuration ne peut qu'inverser l'entrée et la sortie du fluide. |
 
 ## Ce qu'elle fait

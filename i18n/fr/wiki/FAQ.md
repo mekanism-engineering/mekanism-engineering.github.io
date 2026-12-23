@@ -1,4 +1,4 @@
-<!-- source: 4ebf4088a1a709505567948475bee446ff771c04 -->
+<!-- source: a78d9809117a1977c82430f6aedadd5b6c16e462 -->
 # FAQ
 
 ## Pourquoi une machine ne répond-elle pas en mon absence, ou indique-t-elle qu'un chunk n'est pas chargé ?

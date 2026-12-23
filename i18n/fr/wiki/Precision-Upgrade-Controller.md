@@ -24,7 +24,7 @@ une. Il ne touche **qu'**aux améliorations : jamais aux entrées, aux sorties, 
   de chaque côté par défaut, soit 17 × 17 × 17 en tout). Les joueurs ne peuvent pas la changer depuis l'écran ; elle s'affiche
   dans le monde avec l'onglet **Visuels** de Mekanism, la même boîte translucide que Mekanism dessine pour la zone du Mineur digital.
 - **Le coffre** contient jusqu'à `vaultCapacityPerType` (1 024 par défaut) de chacun des sept types d'amélioration de Mekanism
-  (Vitesse, Énergie, Chemical, Filtre, Étouffement, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
+  (Vitesse, Énergie, Chemical, Filtre, Sourdine, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
   inventaire, par un clic sur une ligne du coffre avec des améliorations en main, ou en envoyant par tuyau des améliorations dans n'importe quelle face configurée en entrée d'objets. Il n'y a pas d'emplacement où les déposer. Si Mekanism Extras (ou un autre
   addon) ajoute des types d'amélioration, ils apparaissent aussi dans le coffre, et s'y ajoutent de la même façon.
   Le Stabilisateur de source de la [Large Fluid Pump](Large-Fluid-Pump.md) est aussi dans la liste ; une pompe en prend un.

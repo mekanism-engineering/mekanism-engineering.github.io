@@ -9,7 +9,7 @@
 | Ajouté en | 1.4.0 |
 | Taille | 1 bloc de large, 2 blocs de haut (un bloc principal et le bloc au-dessus) ; la structure s'élève derrière lui |
 | Énergie | 5 000 J par bloc posé sans amélioration (plus avec des améliorations de Vitesse, moins avec des améliorations d'Énergie) ; stocke 4 000 000 J (réglages serveur `energyUsage` et `energyStorage`) |
-| Améliorations | Vitesse (4 blocs posés par tick sans, 40 avec 8 améliorations de Vitesse avec les réglages par défaut de Mekanism seul ; Mekanism Unleashed change la courbe de vitesse ; jamais plus de 64), Énergie (baisse le prix), Étouffement. Aucune autre amélioration. |
+| Améliorations | Vitesse (4 blocs posés par tick sans, 40 avec 8 améliorations de Vitesse avec les réglages par défaut de Mekanism seul ; Mekanism Unleashed change la courbe de vitesse ; jamais plus de 64), Énergie (baisse le prix), Sourdine. Aucune autre amélioration. |
 | Configuration des faces | Oui, pour les objets et l'énergie. Par défaut les objets entrent par les faces gauche et droite et l'énergie par toutes les faces du bloc du bas ; le bloc du haut ne prend rien |
 
 ## Ce qu'il fait
@@ -112,7 +112,7 @@ Si un de vos blocs gêne, l'hologramme le marque d'une boîte rouge (huit au plu
 
 - Le Constructor stocke 4 000 000 J. Sans amélioration, il paie 5 000 J par bloc posé. Lire ou sauter un bloc déjà correct est gratuit.
 - L'énergie entre par toutes les faces du bloc du bas (le bloc du haut ne prend pas de câble), ou depuis un Cube énergétique dans la case au-dessus de la jauge d'énergie.
-- Il pose 4 blocs par tick par défaut (environ 80 par seconde). Huit améliorations de Vitesse montent à 40 par tick (environ 800 par seconde). Le plafond serveur `budgetCap` (64 par défaut) n'est jamais dépassé. Les améliorations de Vitesse augmentent le prix de chaque bloc (avec 8 améliorations de Vitesse, il est 100 fois plus élevé) ; les améliorations d'Énergie le baissent. Il accepte l'Étouffement, aucune autre amélioration.
+- Il pose 4 blocs par tick par défaut (environ 80 par seconde). Huit améliorations de Vitesse montent à 40 par tick (environ 800 par seconde). Le plafond serveur `budgetCap` (64 par défaut) n'est jamais dépassé. Les améliorations de Vitesse augmentent le prix de chaque bloc (avec 8 améliorations de Vitesse, il est 100 fois plus élevé) ; les améliorations d'Énergie le baissent. Il accepte la Sourdine, aucune autre amélioration.
 - Un comparateur lit la progression ; 15 veut dire Terminé.
 - Cassée, la machine garde dans l'objet son plan, sa Réserve et sa progression, et attend sur **En pause** quand on la repose.
 

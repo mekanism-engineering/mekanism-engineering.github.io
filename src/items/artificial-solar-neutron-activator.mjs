@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['1 block', '1 bloc']],
     [['Speed', 'Vitesse'], ["128 operations per tick with Mekanism's default settings", '128 opérations par tick avec les réglages par défaut de Mekanism']],
     [['Charge', 'Charge'], ['Holds 800,000 RF. One operation costs 31.2 RF.', 'Contient 800 000 RF. Une opération coûte 31,2 RF.']],
-    [['Upgrades', 'Mises à niveau'], ['Speed doubles the rate and Energy lowers the cost, for activation only. Neither changes Polonium Plasma. Muffling changes nothing.', "La vitesse double le débit et l'énergie baisse le coût, pour l'activation seulement. Aucune des deux ne change le plasma de polonium. L'étouffement ne change rien."]],
+    [['Upgrades', 'Mises à niveau'], ['Speed doubles the rate and Energy lowers the cost, for activation only. Neither changes Polonium Plasma. Muffling changes nothing.', "La vitesse double le débit et l'énergie baisse le coût, pour l'activation seulement. Aucune des deux ne change le plasma de polonium. La sourdine ne change rien."]],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
     ['<b>Place it</b> and leave room above the roof.', '<b>Posez-le</b> et laissez de la place au-dessus du toit.'],

@@ -1,4 +1,4 @@
-<!-- source: 1652dc54eb90bc79b12333b2ecf7db568b91511f -->
+<!-- source: 17608d89d49731a91982c8d2e56bf0ce5d10bfee -->
 # Configuration
 
 Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est un seul fichier, partagé par tous les mondes du jeu ou du serveur, ici :

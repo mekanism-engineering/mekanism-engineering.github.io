@@ -1,4 +1,4 @@
-<!-- source: e7f21ba1de64fd72665eb985f0e04fff90490c36 -->
+<!-- source: 822142485348e3e2e24c6be5a2d3863ab017f3ef -->
 # Quantum Digital Miner
 
 > Évolution de fin de jeu du Mineur digital : mêmes filtres et réglages, rayon jusqu'à 128, vitesse de minage octuplée,

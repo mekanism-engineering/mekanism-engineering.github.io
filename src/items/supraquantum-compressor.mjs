@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['1 block', '1 bloc']],
     [['Energy', 'Énergie'], ['40 RF/t while it works, stores 32,000 RF (no upgrades)', '40 RF/t pendant le travail, réserve de 32 000 RF (sans mise à niveau)']],
     [['Plasma tank', 'Réservoir de plasma'], ['1,050 mB, enough for one operation', '1 050 mB, assez pour une opération']],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, sourdine']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
     ['<b>Place it</b> and give it energy on any face.', "<b>Posez-le</b> et amenez de l'énergie par n'importe quelle face."],

@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['3 × 3 × 3 blocks, placed in one go', '3 × 3 × 3 blocs, posés en une fois']],
     [['Energy', 'Énergie'], ['12,800 RF/t, stores 6,400,000 RF (no upgrades)', '12 800 RF/t, réserve de 6 400 000 RF (sans mise à niveau)']],
     [['Tank', 'Réservoir'], ['2,000,000 mB, one fluid at a time', '2 000 000 mB, un seul fluide à la fois']],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Filter, Muffling, Anchor, Source Stabilizer', 'Vitesse, énergie, filtre, étouffement, ancrage, Stabilisateur de source']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Filter, Muffling, Anchor, Source Stabilizer', 'Vitesse, énergie, filtre, sourdine, ancrage, Stabilisateur de source']],
   ],
   steps: { h: ['Get it running', 'La mettre en marche'], li: [
     ['<b>Place it</b> in a free 3 × 3 × 3 space.', '<b>Posez-la</b> dans un espace libre de 3 × 3 × 3.'],

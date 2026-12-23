@@ -1,4 +1,4 @@
-<!-- source: 206dad8a0a9af9356ea234bfbb4a9fc213507061 -->
+<!-- source: 89666b51929f87a1d57223cb00418bcf98d4ee30 -->
 # Quantum Digital Pump
 
 > La Large Fluid Pump devenue cousine du Digital Miner : on règle une zone autour d'elle, on choisit quoi prendre
@@ -10,7 +10,7 @@
 | Type | Machine |
 | Taille | Emprise de 3 × 3, 2,5 blocs de haut (celle du Quantum Digital Miner, avec une tourelle sur le toit) : bloc principal + 26 blocs de délimitation sur trois couches |
 | Énergie | Consommation de base de 32 000 J (`quantum_digital_pump.energyUsage`), 16 000 000 J de stockage (`quantum_digital_pump.energyStorage`). L'énergie se paie à chaque tick de travail, en proportion de ce que la pompe prend |
-| Améliorations | Vitesse, Énergie et Étouffement |
+| Améliorations | Vitesse, Énergie et Sourdine |
 | Configuration des faces | Oui : l'énergie et le fluide se règlent face par face dans l'écran de configuration des côtés. Par défaut l'énergie entre par les deux côtés et par le dessous, et le fluide sort à l'arrière (voir [Automatisation](#automatisation)) |
 
 ## Ce qu'elle fait
@@ -33,7 +33,7 @@ vide entièrement, source après source, sans tuyau ni tube.
 - **Zone vide** : quand il ne reste rien à prendre, l'écran l'indique et la pompe regarde de nouveau toutes les
   30 secondes.
 - **La lave coûte plus cher** : pomper de la lave coûte 12 fois l'énergie de l'eau (`quantum_digital_pump.lavaEnergyFactor`).
-- **Améliorations de Vitesse et d'Énergie acceptées**, et d'Étouffement pour le bruit. Pas d'amélioration de Filtre,
+- **Améliorations de Vitesse et d'Énergie acceptées**, et de Sourdine pour le bruit. Pas d'amélioration de Filtre,
   d'Ancrage ni de Stabilisateur de source.
 - **Chargement de chunks** : elle ne charge jamais de chunk d'elle-même.
 

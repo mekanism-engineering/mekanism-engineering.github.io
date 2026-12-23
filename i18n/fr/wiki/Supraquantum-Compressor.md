@@ -9,7 +9,7 @@
 | Ajouté en | 2.0 |
 | Taille | 1 bloc |
 | Énergie | 100 J par tick pendant qu'il travaille (40 FE/t) ; stocke 80 000 J |
-| Améliorations | Vitesse, Énergie, Étouffement |
+| Améliorations | Vitesse, Énergie, Sourdine |
 | Configuration des faces | Oui (objets, produits chimiques et énergie) |
 
 ## Ce qu'il fait

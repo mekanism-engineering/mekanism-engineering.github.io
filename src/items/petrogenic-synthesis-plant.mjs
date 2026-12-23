@@ -7,7 +7,7 @@ export default {
     [['Speed', 'Vitesse'], ['32 Cobblestone a second, 320 with 8 Speed Upgrades', '32 Pierres par seconde, 320 avec 8 Mises à niveau de la vitesse']],
     [['Energy', 'Énergie'], ['512 RF/t on Cobblestone, stores 25,600,000 RF (no upgrades)', '512 RF/t pour les Pierres, réserve de 25 600 000 RF (sans mise à niveau)']],
     [['Buffers', 'Tampons'], ['2,000,000 mB of water and 2,000,000 mB of lava', "2 000 000 mB d'eau et 2 000 000 mB de lave"]],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling, Anchor', 'Vitesse, énergie, étouffement, ancrage']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling, Anchor', 'Vitesse, énergie, sourdine, ancrage']],
   ],
   steps: { h: ['Get it running', 'La mettre en marche'], li: [
     ['<b>Clear a 3 × 3 × 3 space</b> and place the block at the centre of its bottom layer. Any occupied position refuses it.', '<b>Dégagez un espace de 3 × 3 × 3</b> et posez le bloc au centre de la couche du bas. Une seule position occupée empêche la pose.'],

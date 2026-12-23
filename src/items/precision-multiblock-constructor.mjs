@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['1 block wide, 2 blocks tall', '1 bloc de large, 2 blocs de haut']],
     [['Speed', 'Vitesse'], ['4 blocks per tick, 40 with 8 Speed Upgrades (Mekanism alone)', '4 blocs par tick, 40 avec 8 Mises à niveau de la vitesse (Mekanism seul)']],
     [['Energy', 'Énergie'], ['2,000 RF per block placed, stores 1,600,000 RF (no upgrades)', '2 000 RF par bloc posé, réserve de 1 600 000 RF (sans mise à niveau)']],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, sourdine']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
     ['<b>Place it</b> with its back to the free space. The structure rises behind it.', "<b>Posez-le</b> le dos vers l'espace libre. La structure s'élève derrière lui."],

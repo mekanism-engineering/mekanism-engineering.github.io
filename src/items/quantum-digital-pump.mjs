@@ -6,7 +6,7 @@ export default {
     [['Size', 'Taille'], ['3 × 3 blocks on the ground, 2.5 blocks tall', '3 × 3 blocs au sol, 2,5 blocs de haut']],
     [['Tank', 'Réservoir'], ['Up to 8 different fluids share it', "Jusqu'à 8 fluides différents s'y partagent la place"]],
     [['Energy', 'Énergie'], ['12,800 RF/t, stores 6,400,000 RF (no upgrades). Lava costs 12 times more than water.', "12 800 RF/t, réserve de 6 400 000 RF (sans mise à niveau). La lave coûte 12 fois plus que l'eau."]],
-    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
+    [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, sourdine']],
   ],
   steps: { h: ['Get it running', 'La mettre en marche'], li: [
     ['<b>Place it</b> with the screen toward you.', "<b>Posez-la</b> avec l'écran tourné vers vous."],

@@ -10,7 +10,7 @@
 | Taille | 1 bloc |
 | Lignes | Alloy Forge 1 ; Basic Alloy Forge Factory 3 ; Advanced 5 ; Elite 7 ; Ultimate 9 |
 | Énergie | 100 J/t (40 FE/t) par ligne pendant qu'elle travaille ; 80 000 J (32 000 FE) stockés par l'Alloy Forge (`alloy_forge.energyUsage` / `energyStorage`) |
-| Améliorations | Vitesse, Énergie, Étouffement (Mekanism) |
+| Améliorations | Vitesse, Énergie, Sourdine (Mekanism) |
 | Configuration des faces | Oui (Mekanism) : objets et énergie |
 
 ## Ce qu'elle fait
