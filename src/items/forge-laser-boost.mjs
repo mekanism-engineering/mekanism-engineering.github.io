@@ -13,11 +13,11 @@ export default {
     ['<b>Keep the beam on.</b> The boost climbs to its top in 4 minutes.', "<b>Laissez le faisceau allumé.</b> L'accélération atteint son maximum en 4 minutes."],
     ['Open the forge and <b>hover the red laser tab</b> to read the speed added.', "Ouvrez la forge et <b>survolez l'onglet laser rouge</b> pour lire la vitesse ajoutée."],
   ] },
-  screen: { img: 'alloy_forge-laser', enOnly: true, alt: ['The laser tab of the Alloy Forge, hovered, with no beam', "L'onglet laser de l'Alloy Forge survolé, sans faisceau"],
+  screen: { img: 'alloy_forge-laser', alt: ['The laser tab of the Alloy Forge, hovered, with no beam', "L'onglet laser de l'Alloy Forge survolé, sans faisceau"],
     marks: [
       [[417, 137, 439, 159], ['<b>Laser tab</b>, on the right side.', '<b>Onglet laser</b>, sur le côté droit.']],
       [[415, 161, 441, 244], ['<b>Gauge.</b> 8 notches of 12.5% each. One Laser stops at half.', '<b>Jauge.</b> 8 crans de 12,5 % chacun. Un seul Laser s\'arrête à la moitié.']],
-      [[465, 141, 621, 196], ['<b>Tooltip.</b> The beam and the speed it adds now.', '<b>Infobulle.</b> Le faisceau et la vitesse qu\'il ajoute en ce moment.']],
+      [[465, 141, 621, 196], ['<b>Tooltip.</b> The beam and the speed it adds now.', '<b>Infobulle.</b> Le faisceau et la vitesse qu\'il ajoute en ce moment.'], false, [465, 141, 693, 196]],
     ] },
   probs: { h: ['If the boost drops', "Si l'accélération retombe"], li: [
     ['<b>Any break</b> resets it to zero. An amplifier firing in timed bursts gives nothing.', "<b>Toute coupure</b> la remet à zéro. Un amplificateur qui tire par salves sur minuterie ne donne rien."],

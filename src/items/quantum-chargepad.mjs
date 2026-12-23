@@ -16,21 +16,21 @@ export default {
     ['<b>Walk onto it.</b> It lights up while it charges.', "<b>Montez dessus.</b> Elle s'allume pendant la recharge."],
   ] },
   ports: { h: ['Where to connect it', 'Où la brancher'], rows: [
-    [['Energy', 'Énergie'], ['Back and bottom faces, in Local mode only. In Quantum mode no face takes energy.', "Faces arrière et dessous, en mode Local seulement. En mode Quantum, aucune face ne prend d'énergie."]],
+    [['Energy', 'Énergie'], ['Back and bottom faces, in Local mode only. In Quantum mode no face takes energy.', "Faces arrière et dessous, en mode Locale seulement. En mode Quantique, aucune face ne prend d'énergie."]],
   ] },
-  screen: { img: 'quantum_chargepad', alt: ['The Quantum Chargepad screen in Quantum mode', "L'écran du Quantum Chargepad en mode Quantum"],
+  screen: { img: 'quantum_chargepad', alt: ['The Quantum Chargepad screen in Quantum mode', "L'écran du Quantum Chargepad en mode Quantique"],
     // [x0, y0, x1, y1] on the 552 × 456 capture
     marks: [
       [[73, 47, 88, 258], ['<b>Reserve</b> of the pad.', '<b>Réserve</b> de la plaque.'], true],
       [[224, 48, 260, 84], ['<b>Item slot.</b> The pad empties an energy item into its reserve.', '<b>Emplacement.</b> La plaque vide dans sa réserve un objet à énergie.']],
-      [[281, 47, 479, 74], ['<b>Local</b> or <b>Quantum</b> mode.', '<b>Mode Local</b> ou <b>Quantum</b>.']],
+      [[281, 47, 479, 74], ['<b>Local</b> or <b>Quantum</b> mode.', 'Mode <b>Locale</b> ou <b>Quantique</b>.']],
       [[281, 80, 479, 194], ['<b>Frequencies.</b> Search, filter and click one to link it.', '<b>Fréquences.</b> Cherchez, filtrez et cliquez pour en lier une.']],
       [[281, 198, 479, 220], ['<b>New frequency.</b>', '<b>Nouvelle fréquence.</b>']],
       [[281, 223, 479, 262], ['<b>Available.</b> Energy held by the linked frequency.', '<b>Disponible.</b> Énergie que contient la fréquence liée.']],
       [[501, 69, 551, 119], ['<b>Security.</b> Who may change the mode and frequency.', '<b>Sécurité.</b> Qui peut changer le mode et la fréquence.']],
     ] },
   probs: { h: ['If it stops', "Si elle s'arrête"], li: [
-    ['<b>Nothing charges in Quantum mode.</b> Select a frequency and check that <b>Available</b> shows energy.', "<b>Rien ne se recharge en mode Quantum.</b> Choisissez une fréquence et vérifiez que <b>Disponible</b> affiche de l'énergie."],
+    ['<b>Nothing charges in Quantum mode.</b> Select a frequency and check that <b>Available</b> shows energy.', "<b>Rien ne se recharge en mode Quantique.</b> Choisissez une fréquence et vérifiez que <b>Disponible</b> affiche de l'énergie."],
     ['<b>Charging is slow.</b> The pad is only as fast as its supply. Each item also keeps its own charge rate.', '<b>La recharge est lente.</b> La plaque ne va pas plus vite que son alimentation. Chaque objet garde aussi son propre débit.'],
     ['<b>A stored item does not charge.</b> Take it out of the backpack or shulker box.', '<b>Un objet rangé ne se recharge pas.</b> Sortez-le du sac à dos ou de la boîte de Shulker.'],
   ] },

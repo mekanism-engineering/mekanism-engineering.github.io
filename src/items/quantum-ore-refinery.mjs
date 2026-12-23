@@ -21,7 +21,7 @@ export default {
     [['Ingots out', 'Sortie des lingots'], ['Output Port with a pipe, hopper or chest against it.', 'Port de sortie avec un tuyau, un entonnoir ou un coffre contre lui.']],
     [['Port places', 'Place des ports'], ['Any port fits the back row of layers 1 and 2. At both ends of the middle row of layer 1, only an Output Port or an Input Port for items.', "Tout port va sur la rangée du fond des couches 1 et 2. Aux deux bouts de la rangée du milieu de la couche 1, seulement un Port de sortie ou un Port d'entrée pour les objets."]],
   ] },
-  screen: { img: 'quantum_ore_refinery', alt: ['The Quantum Ore Refinery screen, running at x2', "L'écran de la Quantum Ore Refinery, en marche à x2"],
+  screen: { img: 'quantum_ore_refinery', alt: ['The Quantum Ore Refinery screen, running at x2', "L'écran de la Quantum Ore Refinery, formée, en attente de minerai"],
     // [x0, y0, x1, y1] on the 584 × 480 capture
     marks: [
       [[84, 48, 192, 156], ['<b>Level</b> now running and progress of the job.', '<b>Niveau</b> en cours et avancement du travail.']],

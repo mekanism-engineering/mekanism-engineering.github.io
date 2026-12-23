@@ -18,7 +18,7 @@ export default {
   ports: { h: ['Where to connect it', 'Où le brancher'], rows: [
     [['Energy', 'Énergie'], ['A cable on any face.', "Un câble sur n'importe quelle face."]],
   ] },
-  screen: { img: 'basic_time_overclocker', enOnly: true, alt: ['The Basic Time Overclocker screen, at x16', "L'écran du Basic Time Overclocker, à x16"],
+  screen: { img: 'basic_time_overclocker', alt: ['The Basic Time Overclocker screen, at x16', "L'écran du Basic Time Overclocker, à x16"],
     marks: [
       [[14, 188, 54, 324], ['<b>Energy</b> stored, and the battery slot.', "<b>Énergie</b> en réserve, et l'emplacement de batterie."], true],
       [[78, 42, 292, 214], ['<b>Six faces.</b> The tooltip says why a face cannot be sped up.', "<b>Six faces.</b> L'infobulle dit pourquoi une face ne peut pas être accélérée."]],
