@@ -9,7 +9,9 @@ const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/mc.json'), '
 const out = path.join(ROOT, 'public/data/mc'); fs.mkdirSync(out, { recursive: true });
 let bytes = 0;
 for (const [page, keys] of Object.entries(JSON.parse(fs.readFileSync(listFile, 'utf8')))) {
-  const part = {}; for (const k of keys) if (k in all) part[k] = all[k]; else console.warn(page, 'lists a file that is not in mc.json:', k);
+  const part = {}; for (const k of keys) if (k in all) part[k] = all[k];
+    else if (k.endsWith('.mcmeta')) part[k] = null; // a tall texture that is not animated: says so, instead of a request for nothing
+    else console.warn(page, 'lists a file that is not in mc.json:', k);
   const s = JSON.stringify(part); bytes += s.length; fs.writeFileSync(path.join(out, page + '.json'), s);
 }
 console.log('data/mc/: one file per page,', bytes, 'bytes in all');
