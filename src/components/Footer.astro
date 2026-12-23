@@ -12,13 +12,12 @@ const block = !!route?.entry.data.machine;
 ---
 
 {!block && !home && <Default><slot /></Default>}
-{SURVEY.form && !home && !block && <p class="me-foot-note me-survey-link"><a href={survey}>{t('Do you like the mod? Four quick questions →')}</a></p>}
-{/* the survey's chip: in the flow of a machine page; elsewhere in a corner, and on the home page except while the survey
-    is the current scene (src/components/Home.astro); the visitor can close it */}
+{/* the survey's chip: at the end of a page; on the home page it stays in a corner, except while the survey is the current
+    scene (src/components/Home.astro), and the visitor can close it */}
 {SURVEY.form && (
-  <p class:list={['me-chip', { wrap: block, ask: block }]} hidden={!block || undefined}>
+  <p class:list={['me-chip', { ask: !home }]} hidden={home || undefined}>
     <a class="chip" href={survey}><b aria-hidden="true">★★★★★</b><span>{t('Do you like the mod?')}<i> {t('Four quick questions, one minute →').replace(/\s*→$/, '')}</i> →</span></a>
-    {!block && <button type="button" aria-label={t('Close')}>×</button>}
+    {home && <button type="button" aria-label={t('Close')}>×</button>}
   </p>
 )}
 <footer class="me-foot not-content"><div class="wrap">
@@ -32,7 +31,7 @@ const block = !!route?.entry.data.machine;
   const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
   const chip = document.querySelector<HTMLElement>('.me-chip');
   if (get('me-survey')) {
-    for (const a of document.querySelectorAll<HTMLElement>('.me-survey-link, .me-chip')) a.hidden = true;
+    for (const a of document.querySelectorAll<HTMLElement>('.me-chip')) a.hidden = true;
   } else if (chip?.querySelector('button') && !get('me-survey-nudge')) {
     // moved to the end of the page: left in the footer, it would sit under the page's columns, which take the clicks
     document.body.append(chip); chip.hidden = false;
@@ -69,7 +68,7 @@ const block = !!route?.entry.data.machine;
   .chip:active { transform: translateY(2px); }
   .me-chip button { min-width: 44px; margin-left: -2px; border: 2px solid var(--edge); background: var(--steel); color: var(--mute); font: 600 18px/1 var(--mono); cursor: pointer; }
   .me-chip button:hover { color: var(--hi); border-color: var(--teal); }
-  /* in the flow of a machine page, under its last section */
+  /* in the flow, under the last section of a page */
   .me-chip.ask { position: static; display: block; margin-block: 0 44px; }
   .ask .chip { display: inline-flex; }
   .me-chip[hidden], .me-chip.off { display: none; }

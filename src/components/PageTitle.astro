@@ -1,11 +1,14 @@
 ---
-// The top of a page. An item's page has the 2.0 band in its family's colour (its picture, its name, one line), then the
-// pictures of its family (src/lib/item-page.mjs). The home page draws its own title.
+// The top of a page (src/lib/item-page.mjs). An item's page has the 2.0 band in its family's colour (its picture, its name,
+// one line), then the pictures of its family; a page of text has a steel band, then the pages of its group. The home page
+// draws its own title.
 import { getCollection } from 'astro:content';
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { itemOf, wiki } from '../lib/item-page.mjs';
-const { id, lang } = Astro.locals.starlightRoute;
-const item = itemOf(id.replace(/^fr\//, ''));
+const { id, lang, entry } = Astro.locals.starlightRoute;
+const slug = id.replace(/^fr\//, ''), item = itemOf(slug);
+const home = ['', 'index', 'fr'].includes(slug);
+const w = home || slug.endsWith('404') ? null : wiki(lang, await getCollection('docs'));
 ---
 
-{['', 'index', 'fr', 'fr/index'].includes(id) ? null : item ? <Fragment set:html={wiki(lang, await getCollection('docs')).band(item)} /> : <Default />}
+{home ? null : w ? <Fragment set:html={item ? w.band(item) : w.docBand(slug, entry.data.title)} /> : <Default />}

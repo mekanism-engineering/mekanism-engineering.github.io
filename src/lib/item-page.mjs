@@ -77,6 +77,14 @@ export function wiki(lang, docs) {
     const strip = `<nav class="strip ${i.fam}" aria-label="${t('Other pages of this family')}"><ul class="wrap">${ITEMS.filter(x => x.fam === i.fam).map(x => `<li><a href="${href(x.slug)}"${x === i ? ' aria-current="page"' : ''} aria-label="${esc(title(x.slug))}" data-tip="${esc(title(x.slug))}">${pic(x)}</a></li>`).join('')}</ul></nav>`;
     return glue(`<header class="hd not-content ${{ or: 'orange', blue: 'blue', grey: 'grey' }[i.fam]}" id="band"><div class="wrap"><p class="crumb"><a href="${root}#${i.scene ?? f.scene}">${esc(t(i.scene === 'new' ? 'Road to Supraquantum' : f.name))}</a></p><div class="hd-in"><img class="px" src="${BASE}/img/${i.img}" width="512" height="512" alt="" data-pic="${i.slug}"><div><h1 id="_top">${esc(name)}</h1>${i.nick && t(i.nick) !== name ? `<p class="nick">${esc(t(i.nick))}</p>` : ''}<p class="lead">${text(T.lead[k])}</p></div></div></div></header>${strip}`);
   };
+  // a page of text: a steel band, then the pages of its group, or the versions of the mod
+  const G = { start: 'First steps', guide: 'Guides', ref: 'Reference' };
+  const docBand = (slug, h1) => {
+    const g = slug.startsWith('changelog') ? '' : PAGES.find(p => p[1] === slug)?.[0];
+    const tabs = g ? PAGES.filter(p => p[0] === g).map(p => [p[1], title(p[1])])
+      : [['changelog', t('All versions')], ...docs.map(d => d.id).filter(id => id.startsWith('changelog/')).sort().reverse().map(id => [id, id.slice(10).replaceAll('-', '.')])];
+    return glue(`<header class="hd doc not-content" id="band"><div class="wrap"><p class="crumb"><a href="${root}#start">Wiki</a>${g ? ` / ${t(G[g])}` : slug === 'changelog' ? '' : ` / ${esc(title('changelog'))}`}</p><h1 id="_top">${esc(h1)}</h1></div></header><nav class="strip txt not-content" aria-label="${t(g ? G[g] : 'All versions')}"><ul>${tabs.map(([s, n]) => `<li><a href="${href(s)}"${s === slug ? ' aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></nav>`);
+  };
   const stage = v => (v.kind === 'block'
     ? `<div class="me-stage" data-me3d data-kind="block" data-item="${v.item}"${v.focus ? ` data-focus="${v.focus}"` : ''}><img class="px" src="${BASE}/img/${v.img}" alt=""><span class="me-pill me-hint">${t('⟲ Drag to turn')}</span></div>`
     : `<div data-me3d data-kind="${v.kind}" data-mode="exploded"></div>`);
@@ -102,11 +110,10 @@ export function wiki(lang, docs) {
   };
 
   // ---------- search: every page, already in the document ----------
-  const G = { start: 'First steps', guide: 'Guides', ref: 'Reference' };
   const row = (slug, p, line, words) => `<li data-w="${esc(`${title(slug, fr ? 'en' : 'fr')} ${words}`)}"><a href="${href(slug)}">${p}<b>${esc(title(slug))}</b><span>${esc(line)}</span></a></li>`;
   const results = () => glue([
     ...FAMS.map(f => `<section class="${f.key}"><h2>${esc(t(f.name))}</h2><ul>${ITEMS.filter(i => i.fam === f.key).map(i => row(i.slug, pic(i), t(i.line), `${i.nick ? `${i.nick} ${t(i.nick)}` : ''} ${i.alias}`)).join('')}</ul></section>`),
     `<section class="pgs"><h2>${t('Pages')}</h2><ul>${PAGES.map(([g, s]) => row(s, '', t(G[g]), '')).join('')}</ul></section>`,
   ].join(''));
-  return { t, title, href, root, band, body, results, pic, pages: g => PAGES.filter(p => p[0] === g).map(p => p[1]) };
+  return { t, title, href, root, band, docBand, body, results, pic, pages: g => PAGES.filter(p => p[0] === g).map(p => p[1]) };
 }

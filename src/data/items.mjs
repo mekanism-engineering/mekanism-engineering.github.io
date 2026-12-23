@@ -41,7 +41,7 @@ export const EXTRA = [it('grey', 'forge-laser-boost', 'b_alloy_forge.png', '', [
 export const PAGES = [
   ['start', 'overview'], ['start', 'getting-started'], ['start', 'faq'],
   ['guide', 'guides/first-ore-refinery'], ['guide', 'guides/remote-mining'], ['guide', 'guides/quantum-energy'], ['guide', 'guides/water-lava-rock'],
-  ['ref', 'crafting'], ['ref', 'forge-laser-boost'], ['ref', 'configuration'], ['ref', 'jei-jade-wthit'], ['ref', 'in-game-texts'],
+  ['ref', 'crafting'], ['ref', 'forge-laser-boost'], ['ref', 'configuration'], ['ref', 'jei-jade-wthit'], ['ref', 'in-game-texts'], ['ref', 'changelog'],
 ];
 // what a machine makes, not a crafting table: input, fluid, machine, time, output
 export const MACHINE = {

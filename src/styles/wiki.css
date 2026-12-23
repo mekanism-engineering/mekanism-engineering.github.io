@@ -8,7 +8,7 @@ header.header{padding:0!important;background:var(--steel)!important;border-botto
 .brand{display:flex;align-items:center;gap:12px;font:700 15px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--hi);text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:28px;font:500 14px/1 var(--mono);white-space:nowrap}
 .nav a{color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
-.nav a:hover{color:var(--ph);border-color:var(--teal)}
+.nav a:is(:hover,[aria-current]){color:var(--ph);border-color:var(--teal)}
 .lang{font:500 14px/1 var(--mono);color:var(--hi);white-space:nowrap}
 .lang a{color:var(--mute);text-underline-offset:4px}
 .lang a:hover{color:var(--ph)}
@@ -118,6 +118,27 @@ header.header{padding:0!important;background:var(--steel)!important;border-botto
 .strip .ic{width:44px;height:44px;opacity:.72;transition:transform .2s var(--ease),opacity .15s}
 .strip a:is(:hover,[aria-current]) .ic{opacity:1}
 .strip a[aria-current]{border-color:var(--c)}
+/* a page of text: the same top, in steel, with the names of its group's pages; "On this page" sits under it */
+.hd.doc{padding-bottom:26px;background:var(--panel);color:var(--hi);border-bottom:2px solid var(--edge)}
+.hd.doc .crumb{color:var(--dim)}
+.hd.doc h1{margin-top:14px;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.025em}
+.strip.txt ul{flex-wrap:wrap;gap:0 26px}
+.strip.txt a{display:block;width:auto;padding:14px 0 11px;font:500 14px/1.3 var(--mono);color:var(--ink);text-decoration:none}
+.strip.txt a:hover{color:var(--ph);border-color:var(--edge)}
+.strip.txt a[aria-current]{color:var(--hi);border-color:var(--teal)}
+body:has(.hd.doc) .content-panel{padding:0;border:0}
+body:has(.hd.doc) .sl-container{max-width:none;margin:0}
+body:has(.hd.doc) .content-panel:not(:has(.hd)){width:min(1240px,100% - 64px);margin-inline:auto;padding-top:34px}
+body:has(.hd.doc) .me-chip.ask{width:auto;margin-block:32px 0}
+@media (min-width:72rem){
+/* the band crosses the page; the text and "On this page" share the row under it */
+[data-has-toc] :has(>.main-pane .hd.doc){display:grid;grid-template-columns:minmax(32px,1fr) minmax(0,850px) minmax(0,390px) minmax(32px,1fr)}
+[data-has-toc] :is(.main-pane,main):has(.hd.doc){display:contents}
+[data-has-toc] .content-panel:has(.hd.doc){grid-area:1/1/2/-1}
+[data-has-toc] body:has(.hd.doc) .content-panel:not(:has(.hd)){grid-area:2/2;width:auto;margin:0}
+[data-has-toc] body:has(.hd.doc) .right-sidebar-container{grid-area:2/3;width:auto;margin:0;padding:34px 0 0 56px}
+[data-has-toc] body:has(.hd.doc) .right-sidebar{position:sticky;top:calc(var(--sl-nav-height) + 24px);width:auto;height:auto;max-height:calc(100vh - var(--sl-nav-height) - 48px);padding:0;border:0}
+}
 .hd .nick{margin-top:8px;font:600 16px/1.3 var(--mono)}
 .hd-in>img{view-transition-name:pic}
 .me-block{padding-bottom:56px}
@@ -224,6 +245,7 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .res h2{padding-left:8px}
 .strip ul{width:100%;padding:0 14px;overflow-x:auto;scrollbar-width:none}
 .strip a{width:56px}.strip .ic{width:40px;height:40px}
+.strip.txt ul{flex-wrap:nowrap;padding:0 20px}body:has(.hd.doc) .content-panel:not(:has(.hd)){width:calc(100% - 40px)}.strip.txt a{width:auto;white-space:nowrap}
 .strip [data-tip]::after{display:none}
 .wide.facts>div{grid-template-columns:1fr}
 .view .me-stage{height:300px}
@@ -233,12 +255,6 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .me-home .grid{gap:20px 12px}
 .me-home .grid a{grid-template-columns:58px minmax(0,1fr);min-height:64px}
 .me-home .grid img{width:58px}
-}
-/* the guides' menu button sits in the "On this page" bar: in the header it covered the language link */
-@media (max-width:49.99rem){
-.sl-menu-button{top:calc(var(--sl-nav-height) + (var(--sl-mobile-toc-height) - var(--sl-menu-button-size)) / 2)}
-.sidebar-pane{top:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height))}
-mobile-starlight-toc summary{padding-inline-end:calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + .5rem)}
 }
 /* the language link stays on the first row: wrapped, it pushed the menu out of the fixed-height bar */
 @media (max-width:389px){

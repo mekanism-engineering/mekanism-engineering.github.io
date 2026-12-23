@@ -47,7 +47,7 @@ export default defineConfig({
         './src/styles/sheet.css',
         './src/styles/wiki.css',
       ],
-      // a machine page has no side menu and no "On this page" (src/lib/item-page.mjs lays it out)
+      // no side menu anywhere, and no "On this page" on a machine page
       routeMiddleware: './src/routeData.ts',
       components: {
         Head: './src/components/Head.astro',

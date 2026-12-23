@@ -200,6 +200,7 @@ export const FR = {
   'Basics': 'Bases',
   'Guide': 'Guide',
   'Reference': 'Référence',
+  'All versions': 'Toutes les versions',
   'Help': 'Aide',
   'Written from the mod\'s own wiki and data files': 'Rédigé à partir du wiki et des fichiers de données du mod',
   'Mod v{v} for {builds}.': 'Mod v{v} pour {builds}.',
@@ -223,7 +224,6 @@ export const FR = {
   'The answers could not be sent. Check your connection or your content blocker, then try again.': 'Les réponses n’ont pas pu être envoyées. Vérifiez votre connexion ou votre bloqueur de contenu, puis réessayez.',
   'Thank you!': 'Merci !',
   'Your answers are recorded. They help decide what comes next in the mod.': 'Vos réponses sont enregistrées. Elles aident à choisir la suite du mod.',
-  'Do you like the mod? Four quick questions →': 'Vous aimez le mod ? Quatre questions rapides →',
   'Four quick questions, one minute →': 'Quatre questions rapides, une minute →',
   // top bar, footer, the folded sections of a machine page and the families of the home page (also the pages' crumbs)
   'Main': 'Principal',

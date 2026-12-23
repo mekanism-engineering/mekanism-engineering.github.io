@@ -10,22 +10,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ---------- page to page: the header and the sidebar stay, only the page fades and rises ---------- */
+  /* ---------- page to page: the header stays, only the page fades and rises ---------- */
   @view-transition { navigation: auto; }
   header.header { view-transition-name: me-header; }
-  .sl-menu-button { view-transition-name: me-menu; }
-  .sidebar-pane { view-transition-name: me-sidebar; }
   main { view-transition-name: me-main; }
   /* set by motion.ts when the page is left: the old page fades out where it is, even scrolled down */
   .me-vt-old main { view-transition-name: me-main-old; }
   @media (max-width: 71.99rem) { mobile-starlight-toc nav { view-transition-name: me-toc; } }
   @media (min-width: 72rem) { .right-sidebar { view-transition-name: me-toc; } }
 
-  ::view-transition-group(me-header), ::view-transition-group(me-menu), ::view-transition-group(me-sidebar) { animation: none; }
-  ::view-transition-old(me-header), ::view-transition-old(me-menu) { display: none; }
-  ::view-transition-new(me-header), ::view-transition-new(me-menu) { animation: none; }
-  /* the sidebar cross-fades, so the current page highlight moves softly */
-  ::view-transition-old(me-sidebar), ::view-transition-new(me-sidebar),
+  ::view-transition-group(me-header) { animation: none; }
+  ::view-transition-old(me-header) { display: none; }
+  ::view-transition-new(me-header) { animation: none; }
   ::view-transition-old(me-toc), ::view-transition-new(me-toc),
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
   ::view-transition-group(me-main) { animation-duration: 380ms; animation-timing-function: var(--me-ease); }
@@ -64,7 +60,7 @@
   @keyframes me-tip { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
   .me-seg button { transition: background-color 0.25s, color 0.25s; }
-  .sidebar-content a, starlight-toc a, mobile-starlight-toc a { transition: color 0.25s, background-color 0.25s; }
+  starlight-toc a, mobile-starlight-toc a { transition: color 0.25s, background-color 0.25s; }
 
   /* refinery speed calculator: the gauge arc glides, motion.ts counts the number */
   .me-arc { transition: stroke-dashoffset 0.6s var(--me-ease); }

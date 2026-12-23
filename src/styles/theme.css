@@ -99,7 +99,6 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .sl-markdown-content :is(th) { font-family: var(--sl-font-mono); font-size: 0.82em; letter-spacing: 0.04em; }
 .sl-markdown-content img { image-rendering: pixelated; border-radius: 10px; }
 .sl-markdown-content :not(pre) > code { border-radius: 6px; overflow-wrap: anywhere; }
-.sidebar-content a[aria-current='page'] { background: linear-gradient(90deg, rgba(100, 209, 199, 0.22), transparent); color: var(--sl-color-white); border-left: 2px solid var(--me-teal); border-radius: 0 8px 8px 0; }
 
 /* ---------- small pieces shared by the components ---------- */
 .me-eyebrow { font: 600 0.72rem var(--sl-font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sl-color-accent); }
@@ -317,7 +316,6 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .me-stats div { border-radius: 16px; padding: 0.8rem 1rem; background: var(--me-glass); border: 1px solid var(--me-line); }
 .me-stats b { display: block; font: 700 1.7rem var(--me-head); color: var(--sl-color-white); }
 .me-stats span { font-size: 0.8rem; color: var(--sl-color-gray-3); }
-.me-foot-note { font-size: 0.78rem; color: var(--sl-color-gray-3); margin-top: 1.2rem; }
 
 @media (prefers-reduced-motion: reduce) { .me-card, .me-btn, .me-slot { transition: none; } }
 .me-layers[hidden], .me-info[hidden] { display: none; }
@@ -358,7 +356,6 @@ h1, h2, h3, h4, .site-title { font-family: var(--me-head); letter-spacing: -0.02
 .sl-markdown-content :is(h1, h2, h3) code { white-space: nowrap; }
 @media (max-width: 40rem) { .sl-markdown-content :is(h2, h3) code { font-size: 0.8em; white-space: normal; overflow-wrap: anywhere; } .me-stack td:empty { display: none; } }
 .sl-markdown-content td:empty::after { content: '—'; color: var(--sl-color-gray-4); }
-.me-foot-note a { color: var(--sl-color-accent); }
 
 /* facts box: the label column is as wide as its longest label (never cut in two), its small capitals sit on the baseline of
    the value's first line */

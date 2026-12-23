@@ -4,6 +4,7 @@
 import { CURSEFORGE } from '../../site.config.mjs';
 import SearchDialog from './SearchDialog.astro';
 import { tr } from '../lib/i18n.js';
+import { itemOf } from '../lib/item-page.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { lang, id } = Astro.locals.starlightRoute;
@@ -13,6 +14,9 @@ const home = ['', 'index', 'fr', 'fr/index'].includes(id);
 const root = `${base}${fr ? '/fr' : ''}/`;
 // on the home page a link to a scene only moves the page
 const scenes = home ? '' : root;
+// where the reader is: a machine's page or a page of text
+const here = home || id.endsWith('404') ? '' : itemOf(id.replace(/^fr\//, '')) ? 'machines' : 'wiki';
+const on = (k: string) => (here === k ? 'true' : undefined);
 // the same page in the other language: French pages are the English ones under /fr/
 // (the page-not-found page sends to the other language's home page instead)
 const rest = id.endsWith('404') ? '/' : Astro.url.pathname.slice(base.length);
@@ -23,7 +27,7 @@ const other = fr ? base + rest.replace(/^\/fr(\/|$)/, '/') : `${base}/fr${rest}`
 	<a class="brand" href={root}><img class="px" src={`${base}/img/logo_64.png`} width="32" height="32" alt="" /><span>Mekanism: Engineering</span></a>
 	<button class="find" type="button" data-search aria-label={t('Search the wiki')}><span>{t('Search')}</span></button>
 	<nav class="nav" aria-label={t('Main')}>
-		<a href={`${scenes}#machines`}>{t('Machines')}</a><a href={`${scenes}#new`}>{t('New in 2.0')}</a><a href={`${scenes}#start`}>Wiki</a><a href={CURSEFORGE}>CurseForge</a>
+		<a href={`${scenes}#machines`} aria-current={on('machines')}>{t('Machines')}</a><a href={`${scenes}#new`}>{t('New in 2.0')}</a><a href={`${scenes}#start`} aria-current={on('wiki')}>Wiki</a><a href={CURSEFORGE}>CurseForge</a>
 	</nav>
 	<span class="lang">{fr ? <><a href={other} lang="en" hreflang="en">EN</a> / FR</> : <>EN / <a href={other} lang="fr" hreflang="fr">FR</a></>}</span>
 </div>
