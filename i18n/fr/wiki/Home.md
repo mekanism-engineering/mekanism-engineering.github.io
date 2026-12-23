@@ -93,5 +93,5 @@ Nouveau sur le mod ? [Règles pour toutes les machines](Getting-Started.md) pré
 
 ## Assistance
 
-- Aide aux joueurs et façon de signaler un problème : [SUPPORT.md](https://gitlab.com/enzodr/mekanism-engineering/-/blob/main/SUPPORT.md).
+- Aide aux joueurs et façon de signaler un problème : [SUPPORT.md](https://gitlab.com/enzodr/mekanism-engineering/-/blob/main/docs/SUPPORT.md).
 - Suivi des tickets (rapports de bugs, questions, demandes de fonctionnalités) : [work items GitLab](https://gitlab.com/enzodr/mekanism-engineering/-/work_items).
