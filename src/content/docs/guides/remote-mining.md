@@ -56,7 +56,7 @@ Once its zone is fully mined, a Quantum Digital Miner can move to a neighbouring
 - **Automatic**: drawn at random among up to 8 free neighbouring zones.
 - **Manual**: placed in front of you, past a safety margin of 1 to 8 blocks (3 by default).
 
-The move costs 80 MJ by default, taken from the **Companion's own battery**: charge it in any Mekanism charger or
+The move costs 32,000,000 RF by default, taken from the **Companion's own battery**: charge it in any Mekanism charger or
 energy cube first. The miner lands on a free 5 × 5 stone platform.
 
 ## Next

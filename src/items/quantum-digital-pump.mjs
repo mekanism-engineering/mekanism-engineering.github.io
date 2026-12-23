@@ -5,7 +5,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['3 × 3 blocks on the ground, 2.5 blocks tall', '3 × 3 blocs au sol, 2,5 blocs de haut']],
     [['Tank', 'Réservoir'], ['Up to 8 different fluids share it', "Jusqu'à 8 fluides différents s'y partagent la place"]],
-    [['Energy', 'Énergie'], ['32,000 J/t, stores 16,000,000 J (no upgrades). Lava costs 12 times more than water.', "32 000 J/t, réserve de 16 000 000 J (sans mise à niveau). La lave coûte 12 fois plus que l'eau."]],
+    [['Energy', 'Énergie'], ['12,800 RF/t, stores 6,400,000 RF (no upgrades). Lava costs 12 times more than water.', "12 800 RF/t, réserve de 6 400 000 RF (sans mise à niveau). La lave coûte 12 fois plus que l'eau."]],
     [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
   ],
   steps: { h: ['Get it running', 'La mettre en marche'], li: [
@@ -19,10 +19,10 @@ export default {
     [['Fluid out', 'Sortie du fluide'], ['Blue port at the back, one block up. Put a tank or a pipe on it. With <b>Export</b> on, the pump pushes by itself.', "Port bleu à l'arrière, un bloc plus haut. Posez-y un réservoir ou un tuyau. Avec <b>Export</b> activé, la pompe pousse seule."]],
     [['Energy', 'Énergie'], ['The two sides and underneath.', 'Les deux côtés et le dessous.']],
   ] },
-  screen: { img: 'quantum_digital_pump', alt: ['The Quantum Digital Pump screen, stopped', "L'écran de la Quantum Digital Pump, à l'arrêt"],
+  screen: { img: 'quantum_digital_pump', enOnly: true, alt: ['The Quantum Digital Pump screen, running', "L'écran de la Quantum Digital Pump, en marche"],
     marks: [
       [[66, 37, 350, 134], ['<b>State</b> of the pump and the fluid it gives out.', "<b>État</b> de la pompe et fluide qu'elle donne."]],
-      [[66, 138, 350, 170], ['<b>Start, Config, Reset.</b> Reset scans the zone again.', '<b>Démarrer, Configuration, Réinitialiser.</b> Réinitialiser analyse de nouveau la zone.']],
+      [[66, 138, 350, 170], ['<b>Start</b> or <b>Pause, Config, Reset.</b> Reset scans the zone again.', '<b>Démarrer</b> ou <b>Pause, Configuration, Réinitialiser.</b> Réinitialiser analyse de nouveau la zone.']],
       [[354, 38, 390, 176], ['<b>Energy</b> left in the pump.', '<b>Énergie</b> qui reste dans la pompe.'], true],
       [[66, 182, 394, 266], ['<b>Stored.</b> The tank, one segment for each fluid.', '<b>Stocké.</b> Le réservoir, avec un segment par fluide.']],
       [[412, 32, 636, 142], ['<b>Quantum link.</b> Power the pump and send its fluid through a frequency.', '<b>Liaison quantique.</b> Alimentez la pompe et envoyez son fluide par une fréquence.']],

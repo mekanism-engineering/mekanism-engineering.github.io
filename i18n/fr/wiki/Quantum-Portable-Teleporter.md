@@ -1,4 +1,4 @@
-<!-- source: 875ff75304b726d70bb49a32805b6a2171c33948 -->
+<!-- source: 2532bc2a84f751ea79ee2be7a47c8b403f547f05 -->
 # Quantum Portable Teleporter
 
 > Le Téléporteur portable, en version adulte : sauter vers un Téléporteur de Mekanism, vers des coordonnées ou vers un endroit sûr au hasard.
@@ -79,7 +79,7 @@ et déjà réglé pour gagner une étape.
 1. Fabriquer l'objet avec la recette ci-dessus (voir Fabrication) : un Téléporteur portable déjà réglé et déjà chargé garde sa
    fréquence et son énergie dans le résultat, mais un neuf fonctionne aussi.
 2. Faire un clic droit avec le Quantum Portable Teleporter, dans l'une ou l'autre main, pour ouvrir son écran.
-3. Le recharger : mettre un cube d'énergie, une batterie ou n'importe quel objet énergétique dans l'emplacement au bout droit de la bande d'énergie, ou
+3. Le recharger : mettre un cube d'énergie, une batterie ou n'importe quel objet énergétique dans l'emplacement à côté de la barre de batterie, ou
    le recharger au préalable dans n'importe quel chargeur ou cube d'énergie de Mekanism, comme tout autre objet énergétique de Mekanism.
 4. Choisir un mode en haut : « Teleporter » pour sauter vers l'une des fréquences de Téléporteur existantes, « Coordonnées » pour taper
    une destination et la vérifier, ou « Aléatoire » pour chercher un endroit sûr à au moins 1 000 blocs.
@@ -89,9 +89,15 @@ et déjà réglé pour gagner une étape.
 
 ![Interface du Quantum Portable Teleporter](images/quantum_portable_teleporter-gui.png)
 
+L'écran montre à gauche un radar logarithmique, teinté par la dimension de la destination, avec à droite le panneau de l'onglet ouvert
+et la dernière destination à côté de la fenêtre.
+
 - **Onglets** (en haut) : « Teleporter », « Coordonnées », « Aléatoire » ; changer d'onglet annule ce que l'autre onglet était en train
   de vérifier ou de chercher, sans aucun coût.
-- **Anneau de distance** (à gauche) : la direction de la destination et sa distance en blocs.
+- **Radar** (à gauche) : vous êtes au centre et le nord est en haut. Les anneaux sont à 10, 100 et 1 000 blocs : les destinations proches
+  et lointaines tiennent sur la même image. Le grand nombre est la distance en blocs, avec les X, Y et Z de la destination en dessous.
+  Une destination dans une autre dimension n'a pas de distance : le radar dit « autre dimension ». La couleur de tout l'écran suit la
+  dimension de la destination ; une dimension ajoutée par un autre mod garde le bleu Quantum.
 - **Panneau** (à droite), selon l'onglet :
   - **Teleporter** : un champ de recherche au-dessus de la liste des fréquences de Téléporteur du joueur (tous les modes de sécurité ensemble), chacune marquée
     « prêt » ou « inactif » ; cliquer sur l'une pour la choisir.
@@ -100,13 +106,12 @@ et déjà réglé pour gagner une étape.
     Y fixe, et « Vérifier ».
   - **Aléatoire** : une barre de portée pour la distance maximale (la faire glisser, ou tourner la molette dessus), « Chercher », puis la dimension, le biome
     et X / Z / Y de l'endroit trouvé.
-- **Bande d'énergie** : la charge de la batterie en fine bande sur l'écran, avec le coût de ce saut en ambre ; l'emplacement de recharge
-  est à son bout droit.
-- **Téléporter** : un large bouton ; le maintenir enfoncé 2,5 secondes (il se remplit depuis la gauche, et quitter le bouton annule). Le survoler pour
-  voir pourquoi il n'est pas prêt.
-- **Affichage de la batterie et du coût** (en bas) : à gauche, l'énergie stockée en pourcentage et en unités d'énergie ; à droite, le coût
-  de ce saut en pourcentage, son coût en énergie, et combien d'autres sauts identiques la batterie peut encore payer.
-- **Dernière destination** (panneau latéral, intitulé « DERNIÈRE DESTINATION ») : pour des coordonnées, la dimension, les coordonnées et la distance
+- **Batterie et coût** (sous le radar) : l'énergie stockée en pourcentage et en unités d'énergie, puis la part de batterie que prend ce saut,
+  son coût en énergie et combien d'autres sauts identiques la batterie peut encore payer. La barre en dessous montre la charge, avec
+  le coût de ce saut en orange ; l'emplacement de recharge est à côté.
+- **Téléporter** : maintenir le bouton 2,5 secondes (il se remplit depuis la gauche, et quitter le bouton annule). Quand le saut n'est pas
+  possible, la raison est écrite en rouge à la place du coût.
+- **Dernière destination** (à côté de la fenêtre, intitulée « DERNIÈRE DESTINATION ») : pour des coordonnées, la dimension, les coordonnées et la distance
   qui les sépare du joueur ; pour un Téléporteur, « Fréquence » avec son nom et son mode de sécurité ; « Aucune pour l'instant » avant le premier
   saut ; et le bouton **Reprendre**.
 

@@ -127,6 +127,8 @@ export const FR = {
   '{name}: see its craft': '{name} : voir son craft',
   'at least 5': 'au moins 5',
   'at least 1': 'au moins 1',
+  'at least 2': 'au moins 2',
+  'exactly 1': 'exactement 1',
   'optional': 'facultatif',
   'Ports go on the back of the two lower floors, between the corner posts, or at the two ends of the bottom middle row (input or output port only): at least 5 input ports and 1 energy port. A port you leave out is a casing.':
     'Les ports se placent au dos des deux étages du bas, entre les poteaux d’angle, ou aux deux bouts de la rangée du milieu du bas (port d’entrée ou de sortie seulement) : au moins 5 ports d’entrée et 1 port d’énergie. Un port non posé est remplacé par une carcasse.',
@@ -140,8 +142,8 @@ export const FR = {
   'You may put a port on any of the six faces, and more than one of a kind is fine.':
     'Un port peut aller sur n’importe laquelle des six faces, et plusieurs ports d’une même sorte sont acceptés.',
   'The centre cell stays empty.': 'La case du centre reste vide.',
-  'The middle of the roof must not be a port. Leave casing there: that is the cell the Laser Amplifier fires into.':
-    'Le milieu du toit ne doit pas être un port. Il faut y laisser une carcasse : c’est la case où tire l’Amplificateur laser.',
+  'The Laser Focus Matrix goes in the middle of the roof: the Laser Amplifier fires into it. No other block is accepted there.':
+    'La Matrice de focalisation laser va au milieu du toit : l’Amplificateur laser tire dedans. Aucun autre bloc n’est accepté à cet endroit.',
   'Structural Glass is not accepted in this structure.': 'Le Verre structurel n’est pas accepté dans cette structure.',
   // crafting card
   'No crafting table recipe for this block.': 'Aucune recette d’établi pour ce bloc.',
@@ -241,7 +243,7 @@ export const FR = {
   "Read the wiki": "Lire le wiki",
   "A Mekanism addon for Minecraft 1.21.1 on NeoForge. Version 2.0 adds the road to Supraquantum: five machines, five Supraquantum transmitters and a sword. Every machine screen is redrawn.": "Un addon de Mekanism pour Minecraft 1.21.1 sous NeoForge. La version 2.0 ajoute la route vers le Supraquantum : cinq machines, cinq transmetteurs Supraquantum et une épée. Tous les écrans de machine sont redessinés.",
   "The Supraquantum Annihilator, a sword with a plasma blade": "Le Supraquantum Annihilator, une épée à lame de plasma",
-  "A sword with a battery and no durability. A hit with 2,500,000 J stored takes that energy and deals huge damage.": "Une épée avec une batterie et sans durabilité. Un coup porté avec 2 500 000 J en réserve prend cette énergie et inflige d’énormes dégâts.",
+  "A sword with a battery and no durability. A hit with 1,000,000 RF stored takes that energy and deals huge damage.": "Une épée avec une batterie et sans durabilité. Un coup porté avec 1 000 000 RF en réserve prend cette énergie et inflige d’énormes dégâts.",
   "Unbreakable": "Incassable",
   "Cannot be enchanted": "Impossible à enchanter",
   "Charged like a Mekanism tool": "Se recharge comme un outil Mekanism",
@@ -257,7 +259,7 @@ export const FR = {
   "Large Artificial Sun": "Grand soleil artificiel",
   "A 3 × 3 × 3 multiblock. It turns Polonium into Polonium Plasma six times as fast as the Artificial Sun.": "Un multibloc de 3 × 3 × 3. Il transforme le Polonium en Polonium Plasma six fois plus vite que le Soleil artificiel.",
   "Presses Polonium Plasma into Ultimate transmitters to turn them Supraquantum.": "Presse du Polonium Plasma dans des transmetteurs ultimes pour les rendre Supraquantum.",
-  "The Compressor turns an Ultimate transmitter into a Supraquantum one, in 10 seconds and 200 mB of Polonium Plasma. In game, their capacity reads Nearly Infinite.": "Le Compressor change un transmetteur ultime en transmetteur Supraquantum, en 10 secondes et avec 200 mB de Polonium Plasma. En jeu, leur capacité s’affiche Presque infini.",
+  "The Compressor turns an Ultimate transmitter into a Supraquantum one, in 10 seconds and 1,000 mB of Polonium Plasma. In game, their capacity reads Nearly Infinite.": "Le Compressor change un transmetteur ultime en transmetteur Supraquantum, en 10 secondes et avec 1 000 mB de Polonium Plasma. En jeu, leur capacité s’affiche Presque infini.",
   "Universal Cable": "Câble universel",
   "Mechanical Pipe": "Tuyau mécanique",
   "Pressurized Tube": "Tube pressurisé",

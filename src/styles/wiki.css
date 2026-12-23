@@ -234,6 +234,12 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .me-home .grid a{grid-template-columns:58px minmax(0,1fr);min-height:64px}
 .me-home .grid img{width:58px}
 }
+/* the guides' menu button sits in the "On this page" bar: in the header it covered the language link */
+@media (max-width:49.99rem){
+.sl-menu-button{top:calc(var(--sl-nav-height) + (var(--sl-mobile-toc-height) - var(--sl-menu-button-size)) / 2)}
+.sidebar-pane{top:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height))}
+mobile-starlight-toc summary{padding-inline-end:calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + .5rem)}
+}
 @media (max-width:374px){
 .slot{width:46px;height:46px}.slot .ic{width:34px;height:34px}
 .two .rec{gap:12px 10px}

@@ -4,7 +4,7 @@ export default {
   lead: ['Turns 10 mB of Spent Nuclear Waste into 1 mB of Minor Actinides every tick.', "Transforme 10 mB de déchets nucléaires usés en 1 mB d'actinides mineurs à chaque tick."],
   facts: [
     [['Size', 'Taille'], ['1 block', '1 bloc']],
-    [['Energy', 'Énergie'], ['10,000 J/t while it works, stores 2,000,000 J', "10 000 J/t pendant qu'il travaille, réserve de 2 000 000 J"]],
+    [['Energy', 'Énergie'], ['4,000 RF/t while it works, stores 800,000 RF', "4 000 RF/t pendant qu'il travaille, réserve de 800 000 RF"]],
     [['Tanks', 'Réservoirs'], ['10,000 mB each', '10 000 mB chacun']],
     [['Upgrades', 'Mises à niveau'], ['Speed doubles the operations per tick. Also Energy and Muffling.', "La vitesse double les opérations par tick. Aussi l'énergie et l'étouffement."]],
   ],
@@ -26,6 +26,7 @@ export default {
       [[74, 176, 110, 212], ['<b>Minus slot.</b> A Chemical Tank item here empties into the waste tank.', '<b>Emplacement moins.</b> Un Réservoir chimique se vide ici dans le réservoir de déchets.']],
       [[346, 48, 382, 160], ['<b>Minor Actinides</b> tank.', "Réservoir <b>d'actinides mineurs</b>."], true],
       [[346, 176, 382, 212], ['<b>Plus slot.</b> An empty Chemical Tank item here gets filled.', '<b>Emplacement plus.</b> Un Réservoir chimique vide se remplit ici.']],
+      [[168, 180, 292, 204], ['<b>Target.</b> How full the Minor Actinides tank is.', "<b>Cible.</b> Le remplissage du réservoir d'actinides mineurs."]],
       [[344, 8, 392, 30], ['<b>Lamp.</b> ON or OFF.', '<b>Lampe.</b> ON ou OFF.']],
       [[16, 190, 52, 322], ['<b>Energy</b> stored, and a slot to charge from an item.', "<b>Énergie</b> stockée, et un emplacement pour la charger avec un objet."], true],
     ] },

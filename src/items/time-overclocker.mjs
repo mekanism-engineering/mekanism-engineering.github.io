@@ -5,8 +5,8 @@ export default {
   carry: ['The Supraquantum craft destroys the Time-Dilating QIO Drive and everything on it. <b>Use an empty drive.</b> A configured Quantum Entangloporter is consumed too.', 'La fabrication du Supraquantum détruit le Disque OQO dilateur de temps et tout son contenu. <b>Utilisez un disque vide.</b> Un Entangloporteur quantique déjà configuré est consommé aussi.'],
   facts: [
     [['Reach', 'Portée'], ['The 6 blocks touching it: machines and plants', 'Les 6 blocs qui le touchent : machines et plantes']],
-    [['Energy', 'Énergie'], ['100 J per extra tick. One machine at x16 costs 1,500 J/t.', '100 J par tick ajouté. Une machine à x16 coûte 1 500 J/t.']],
-    [['Buffer', 'Tampon'], ['2,000,000 J, or 6.14 MJ for the Supraquantum', '2 000 000 J, ou 6,14 MJ pour le Supraquantum']],
+    [['Energy', 'Énergie'], ['40 RF per extra tick. One machine at x16 costs 600 RF/t.', '40 RF par tick ajouté. Une machine à x16 coûte 600 RF/t.']],
+    [['Buffer', 'Tampon'], ['800,000 RF, or 2,455,200 RF for the Supraquantum', '800 000 RF, ou 2 455 200 RF pour le Supraquantum']],
     [['Upgrades', 'Mises à niveau'], ['None', 'Aucune']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
@@ -18,13 +18,12 @@ export default {
   ports: { h: ['Where to connect it', 'Où le brancher'], rows: [
     [['Energy', 'Énergie'], ['A cable on any face.', "Un câble sur n'importe quelle face."]],
   ] },
-  screen: { img: 'basic_time_overclocker', alt: ['The Basic Time Overclocker screen, speeding up one block', "L'écran du Basic Time Overclocker, qui accélère un bloc"],
+  screen: { img: 'basic_time_overclocker', enOnly: true, alt: ['The Basic Time Overclocker screen, at x16', "L'écran du Basic Time Overclocker, à x16"],
     marks: [
-      [[97, 46, 587, 89], ['<b>State.</b> What it speeds up and the energy paid per tick.', "<b>État.</b> Ce qu'il accélère et l'énergie payée par tick."]],
-      [[97, 100, 155, 298], ['<b>Energy</b> stored, and the battery slot.', "<b>Énergie</b> en réserve, et l'emplacement de batterie."], true],
-      [[225, 121, 404, 299], ['<b>Six faces.</b> The tooltip says why a face cannot be sped up.', "<b>Six faces.</b> L'infobulle dit pourquoi une face ne peut pas être accélérée."]],
-      [[475, 122, 581, 278], ['<b>Speed.</b> Up to the limit of the tier.', "<b>Vitesse.</b> Jusqu'à la limite du palier."]],
-      [[608, 411, 683, 488], ['<b>Redstone tab.</b> A signal can stop it.', "<b>Onglet redstone.</b> Un signal peut l'arrêter."]],
+      [[14, 188, 54, 324], ['<b>Energy</b> stored, and the battery slot.', "<b>Énergie</b> en réserve, et l'emplacement de batterie."], true],
+      [[78, 42, 292, 214], ['<b>Six faces.</b> The tooltip says why a face cannot be sped up.', "<b>Six faces.</b> L'infobulle dit pourquoi une face ne peut pas être accélérée."]],
+      [[284, 48, 428, 212], ['<b>Speed.</b> Up to the limit of the tier.', "<b>Vitesse.</b> Jusqu'à la limite du palier."]],
+      [[444, 274, 496, 326], ['<b>Redstone tab.</b> A signal can stop it.', "<b>Onglet redstone.</b> Un signal peut l'arrêter."]],
     ] },
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
     ['<b>Nothing to accelerate.</b> Put it against a machine that is working, and check the faces switched off.', '<b>Rien à accélérer.</b> Placez-le contre une machine qui travaille et vérifiez les faces coupées.'],

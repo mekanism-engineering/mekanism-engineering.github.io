@@ -1,4 +1,4 @@
-<!-- source: 8ae7c255e3d6e0460844c8eec40ce12158581ba6 -->
+<!-- source: 0967f6430d140d463cf8ab755106eef3259b060c -->
 # Large Fluid Pump
 
 > Une seule pompe endgame de 3 × 3 × 3 au lieu d'une centaine de Pompes électriques.
@@ -71,12 +71,13 @@ en place pendant que la pompe les puise, contre davantage d'énergie. Depuis la 
 ![Recette du Stabilisateur de source](images/source_stabilizer_upgrade-recipe.png)
 
 ```
-  P
+U P U
 A T A
-  P
+U P U
 ```
 
-- **P** : Pastille de Polonium, ×2
+- **U** : Circuit de contrôle ultime (`c:circuits/ultimate`), ×4
+- **P** : Pastille d'antimatière (`mekanism:pellet_antimatter`), ×2
 - **A** : Alliage atomique (`mekanism:alloys/atomic`), ×2
 - **T** : Noyau de téléportation, ×1
 

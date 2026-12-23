@@ -154,10 +154,6 @@ async function draw(ids) {
 const modItems = fs.readdirSync(path.join(PUB, 'mc', NS, 'models/item')).filter(f => f.endsWith('.json')).map(f => `${NS}:${f.slice(0, -5)}`);
 fs.rmSync(path.join(PUB, 'icons', NS), { recursive: true, force: true });
 console.log(`Mod icons: ${await draw(modItems)} / ${modItems.length}`);
-// blocks the game draws with more than their model shows (their screens and armoured ports): their picture is the
-// in-game render of the mod's wiki
-const IN_GAME = ['quantum_network_controller', 'radioactive_quantum_entangloporter'];
-for (const id of IN_GAME) fs.copyFileSync(path.join(PUB, 'wiki-images', id + '.png'), path.join(PUB, 'icons', NS, id + '.png'));
 // whole-screen captures of an interface (the game's 1920 x 1080 window): cropped to the interface, so it reads at the page's width
 for (const f of fs.readdirSync(path.join(PUB, 'wiki-images')).filter(f => f.endsWith('.png'))) {
   const file = path.join(PUB, 'wiki-images', f);

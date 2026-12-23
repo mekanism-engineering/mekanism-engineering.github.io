@@ -44,14 +44,14 @@ l'une ou l'autre), l'énergie entre par n'importe quelle face, et les blocs fini
 
 La liste complète, avec les durées et l'énergie, est sur [sa page](../../petrogenic-synthesizer/#more).
 
-## 3. Passer à l'échelle : la Large Petrogenic Synthesizer
+## 3. Passer à l'échelle : le Large Petrogenic Synthesizer
 
 Le [Large Petrogenic Synthesizer](../../petrogenic-synthesis-plant/) est le Synthesizer à l'échelle industrielle :
 **huit lignes de production indépendantes**, une production seize fois plus grande pour les mêmes améliorations, et
 dix fois moins d'eau et de lave par bloc à pleine vitesse. Quatre Synthesizers entrent dans sa recette.
 
 1. Placer le bloc principal au centre de la couche du bas d'un espace dégagé de 3 × 3 × 3.
-2. Tuyau d'eau en haut du côté gauche (vu de face), tuyau de lave en haut du côté droit.
+2. Tuyaux d'eau et de lave en haut du côté gauche et en haut du côté droit, dans l'ordre voulu : chaque port prend les deux.
 3. L'énergie en bas de l'arrière ; un tuyau d'objets ou un inventaire contre le bas de l'avant, la seule sortie d'objets.
 4. Cliquer sur l'une des huit cellules de produit pour choisir son produit (Maj + clic sur un produit pour régler toutes
    les lignes à la fois).

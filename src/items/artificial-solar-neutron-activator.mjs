@@ -5,7 +5,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['1 block', '1 bloc']],
     [['Speed', 'Vitesse'], ["128 operations per tick with Mekanism's default settings", '128 opérations par tick avec les réglages par défaut de Mekanism']],
-    [['Charge', 'Charge'], ['Holds 2,000,000 J. One operation costs 78 J.', 'Contient 2 000 000 J. Une opération coûte 78 J.']],
+    [['Charge', 'Charge'], ['Holds 800,000 RF. One operation costs 31.2 RF.', 'Contient 800 000 RF. Une opération coûte 31,2 RF.']],
     [['Upgrades', 'Mises à niveau'], ['Speed doubles the rate. Energy lowers the cost. Muffling changes nothing.', "La vitesse double le débit. L'énergie baisse le coût. L'étouffement ne change rien."]],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
@@ -20,14 +20,14 @@ export default {
     [['Chemical out', 'Sortie chimique'], ['Front face. It pushes the product out on its own.', 'Face avant. Le produit est poussé automatiquement.']],
     [['Heat out', 'Sortie de chaleur'], ['Left, right, back and bottom faces.', 'Faces de gauche, de droite, arrière et dessous.']],
   ] },
-  screen: { img: 'artificial_solar_neutron_activator', alt: ['The Artificial Solar Neutron Activator screen, charging', "L'écran de l'Artificial Solar Neutron Activator, en charge"],
+  screen: { img: 'artificial_solar_neutron_activator', alt: ['The Artificial Solar Neutron Activator screen, lit by the Laser', "L'écran de l'Artificial Solar Neutron Activator, éclairé par le Laser"],
     // [x0, y0, x1, y1] on the 456 × 410 capture
     marks: [
-      [[74, 48, 110, 202], ['<b>Input</b> tank and its slot for a Chemical Tank item.', "Réservoir <b>d'entrée</b> et son emplacement pour un Réservoir chimique."], true],
-      [[180, 44, 278, 162], ['<b>Artificial star</b> that replaces the sun.', '<b>Étoile artificielle</b> qui remplace le soleil.']],
-      [[164, 170, 294, 198], ['<b>Charge.</b> It grows while the Laser fires.', '<b>Charge.</b> Elle monte pendant que le Laser tire.']],
-      [[340, 8, 392, 30], ['<b>Lamp.</b> ON while the beam reaches the machine.', '<b>Lampe.</b> ON tant que le faisceau atteint la machine.']],
-      [[346, 48, 382, 202], ['<b>Output</b> tank and its slot.', 'Réservoir de <b>sortie</b> et son emplacement.'], true],
+      [[64, 46, 104, 210], ['<b>Input</b> tank and its slot for a Chemical Tank item.', "Réservoir <b>d'entrée</b> et son emplacement pour un Réservoir chimique."], true],
+      [[180, 60, 294, 202], ['<b>Artificial star</b> that replaces the sun. Its <b>charge</b> grows while the Laser fires.', '<b>Étoile artificielle</b> qui remplace le soleil. Sa <b>charge</b> monte pendant que le Laser tire.']],
+      [[340, 8, 394, 30], ['<b>Lamp.</b> ON while the beam reaches the machine.', '<b>Lampe.</b> ON tant que le faisceau atteint la machine.']],
+      [[352, 46, 392, 210], ['<b>Output</b> tank and its slot.', 'Réservoir de <b>sortie</b> et son emplacement.'], true],
+      [[26, 188, 44, 296], ['<b>Charge</b> bar.', 'Barre de <b>charge</b>.'], true],
     ] },
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
     ['<b>Lamp OFF.</b> Aim the Laser at the roof and check that it has energy.', '<b>Lampe OFF.</b> Visez le toit avec le Laser et vérifiez son alimentation.'],
@@ -35,11 +35,11 @@ export default {
     ['<b>Chemical refused.</b> The input tank only takes what one of its recipes uses.', "<b>Produit refusé.</b> Le réservoir d'entrée n'accepte que ce qu'une de ses recettes utilise."],
   ] },
   more: { folds: [
-    [['Making Polonium Plasma', 'Fabriquer du plasma de polonium'], ['<p>It turns 640 mB of Polonium into 64 mB of Polonium Plasma in 6 ticks. It takes 9,984 J from the charge each tick at default settings.</p><p>The <a href="@supraquantum-compressor">Supraquantum Compressor</a> uses this plasma. The <a href="@large-artificial-solar-neutron-activator">large version</a> makes it 6 times faster.</p>', '<p>Il transforme 640 mB de polonium en 64 mB de plasma de polonium en 6 ticks. Il prend 9 984 J sur la charge à chaque tick avec les réglages par défaut.</p><p>Le <a href="@supraquantum-compressor">Supraquantum Compressor</a> utilise ce plasma. La <a href="@large-artificial-solar-neutron-activator">grande version</a> le fabrique 6 fois plus vite.</p>']],
-    [['Using the heat', 'Utiliser la chaleur'], ['<p>Each joule taken from the charge gives 0.8 heat. Put a Thermodynamic Conductor on a heat face to carry it to a machine that uses heat.</p>', '<p>Chaque joule pris sur la charge donne 0,8 de chaleur. Placez un Conducteur thermodynamique sur une face de chaleur pour la mener à une machine qui en utilise.</p>']],
+    [['Making Polonium Plasma', 'Fabriquer du plasma de polonium'], ['<p>It turns 640 mB of Polonium into 64 mB of Polonium Plasma in 6 ticks. It takes about 3,994 RF from the charge each tick at default settings.</p><p>The <a href="@supraquantum-compressor">Supraquantum Compressor</a> uses this plasma. The <a href="@large-artificial-solar-neutron-activator">large version</a> makes it 6 times faster.</p>', '<p>Il transforme 640 mB de polonium en 64 mB de plasma de polonium en 6 ticks. Il prend environ 3 994 RF sur la charge à chaque tick avec les réglages par défaut.</p><p>Le <a href="@supraquantum-compressor">Supraquantum Compressor</a> utilise ce plasma. La <a href="@large-artificial-solar-neutron-activator">grande version</a> le fabrique 6 fois plus vite.</p>']],
+    [['Using the heat', 'Utiliser la chaleur'], ['<p>Each RF taken from the charge gives 2 heat. Put a Thermodynamic Conductor on a heat face to carry it to a machine that uses heat.</p>', '<p>Chaque RF prélevé sur la charge donne 2 de chaleur. Placez un Conducteur thermodynamique sur une face de chaleur pour la mener à une machine qui en utilise.</p>']],
   ] },
   config: [
-    ['artificialActivatorEnergyPerOperation', '78', ['Joules one operation takes', "Joules pris par une opération"]],
+    ['artificialActivatorEnergyPerOperation', '78', ['Joules one operation takes (2.5 J = 1 RF)', 'Joules pris par une opération (2,5 J = 1 RF)']],
     ['artificialActivatorChargeStorage', '2,000,000', ['Charge held when full, in joules', 'Charge contenue, en joules']],
     ['artificialActivatorTankCapacity', '10,000', ['Size of each tank, in mB', 'Taille de chaque réservoir, en mB']],
     ['artificialActivatorHeatPerJoule', '0.8', ['Heat per joule taken', 'Chaleur par joule pris']],

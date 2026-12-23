@@ -22,10 +22,10 @@ frequency. The Receiver, the Chargepad and the miner below draw from that freque
 
 | Tier | Rate (Mekanism default) |
 |---|---|
-| Basic | 4,000 J/t |
-| Advanced | 16,000 J/t |
-| Elite | 64,000 J/t |
-| Ultimate | 256,000 J/t |
+| Basic | 1,600 RF/t |
+| Advanced | 6,400 RF/t |
+| Elite | 25,600 RF/t |
+| Ultimate | 102,400 RF/t |
 
 ## 3. Charge your gear from the same frequency
 

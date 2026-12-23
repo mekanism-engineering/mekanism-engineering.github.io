@@ -1,6 +1,6 @@
 export default {
   view: { kind: 'block', item: 'ultimate_quantum_energy_receiver' },
-  lead: ['Feeds the block it sticks to with energy from a Quantum frequency, up to 256,000 J/t.', "Alimente le bloc sur lequel il est fixé depuis une fréquence Quantum, jusqu'à 256 000 J/t."],
+  lead: ['Feeds the block it sticks to with energy from a Quantum frequency, up to 102,400 RF/t.', "Alimente le bloc sur lequel il est fixé depuis une fréquence Quantum, jusqu'à 102 400 RF/t."],
   carry: ['A higher tier is crafted from the one below. It keeps its face, redstone mode and energy in transit, but not its frequency.', "Un palier se fabrique à partir du précédent. Il garde sa face, son mode redstone et l'énergie en transit, mais pas sa fréquence."],
   facts: [
     [['Size', 'Taille'], ['A plate 4 px thick, on any face of a block', "Une plaque de 4 px d'épaisseur, sur n'importe quelle face d'un bloc"]],
@@ -29,7 +29,7 @@ export default {
     ['<b>Stopped by redstone control.</b> Check the redstone mode of the Receiver.', '<b>Arrêté par le contrôle redstone.</b> Vérifiez le mode redstone du Récepteur.'],
   ] },
   more: { folds: [
-    [['Rate of each tier', 'Débit de chaque palier'], [[['Tier', 'Rate'], ['Basic', '4,000 J/t'], ['Advanced', '16,000 J/t'], ['Elite', '64,000 J/t'], ['Ultimate', '256,000 J/t']], [['Palier', 'Débit'], ['Basic', '4 000 J/t'], ['Advanced', '16 000 J/t'], ['Elite', '64 000 J/t'], ['Ultimate', '256 000 J/t']]]],
+    [['Rate of each tier', 'Débit de chaque palier'], [[['Tier', 'Rate'], ['Basic', '1,600 RF/t'], ['Advanced', '6,400 RF/t'], ['Elite', '25,600 RF/t'], ['Ultimate', '102,400 RF/t']], [['Palier', 'Débit'], ['Basic', '1 600 RF/t'], ['Advanced', '6 400 RF/t'], ['Elite', '25 600 RF/t'], ['Ultimate', '102 400 RF/t']]]],
     [['Server rates', 'Débits du serveur'], ['<p>Each rate follows the output of the Mekanism Energy Cube of the same tier. A modpack that changes the Cubes changes the Receivers too.</p>', "<p>Chaque débit suit la sortie du Cube d'énergie Mekanism du même palier. Un modpack qui modifie les Cubes modifie aussi les Récepteurs.</p>"]],
     [['Breaking and moving it', 'Le casser et le déplacer'], ['<p>A broken Receiver never keeps its frequency, whoever breaks it. Choose it again after placing. A Configuration Card links only to a frequency that still exists.</p>', "<p>Un Récepteur cassé ne garde jamais sa fréquence, quel que soit celui qui le casse. Choisissez-la de nouveau après la pose. Une Carte de configuration ne lie qu'à une fréquence qui existe encore.</p>"]],
   ] },

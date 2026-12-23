@@ -6,11 +6,11 @@ export default {
   facts: [
     [['Links to', 'Se lie à'], ['One Digital Miner, Quantum Digital Miner, <a href="@quantum-digital-pump">Quantum Digital Pump</a> or <a href="@quantum-digital-time-overclocker">Quantum Digital Time Overclocker</a>', 'Un Mineur digital, un Quantum Digital Miner, une <a href="@quantum-digital-pump">Quantum Digital Pump</a> ou un <a href="@quantum-digital-time-overclocker">Quantum Digital Time Overclocker</a>']],
     [['Range', 'Portée'], ['Unlimited, if the chunk is already loaded. It loads none.', "Illimitée, si le chunk est déjà chargé. Il n'en charge aucun."]],
-    [['Battery', 'Batterie'], ['256 MJ, charged at up to 1 MJ/t in a Mekanism charger or energy cube', "256 MJ, rechargée jusqu'à 1 MJ/t dans un chargeur ou un cube d'énergie de Mekanism"]],
-    [['Energy use', 'Énergie utilisée'], ['Only to relocate a Quantum Digital Miner: 80 MJ', 'Seulement pour relocaliser un Quantum Digital Miner : 80 MJ']],
+    [['Battery', 'Batterie'], ['102,400,000 RF, charged at up to 400,000 RF/t in a Mekanism charger or energy cube', "102 400 000 RF, rechargée jusqu'à 400 000 RF/t dans un chargeur ou un cube d'énergie de Mekanism"]],
+    [['Energy use', 'Énergie utilisée'], ['Only to relocate a Quantum Digital Miner: 32,000,000 RF', 'Seulement pour relocaliser un Quantum Digital Miner : 32 000 000 RF']],
   ],
   steps: { h: ['Use it', "L'utiliser"], li: [
-    ['<b>Shift + right-click</b> a placed miner to link it. A new link replaces the old one.', '<b>Maj + clic droit</b> sur un mineur posé pour le lier. Une nouvelle liaison remplace l\'ancienne.'],
+    ['<b>Shift + right-click</b> a placed machine to link it. A new link replaces the old one.', '<b>Maj + clic droit</b> sur une machine posée pour la lier. Une nouvelle liaison remplace l\'ancienne.'],
     ['<b>Right-click</b> anywhere to open its screen.', '<b>Clic droit</b> n\'importe où pour ouvrir son écran.'],
     ['Press <b>Pull</b> to copy the miner\'s filters, then <b>Scan</b> to count the blocks they would mine.', 'Cliquez sur <b>Pull</b> pour copier les filtres du mineur, puis sur <b>Scanner</b> pour compter les blocs visés.'],
     ['To change filters, stop and reset the miner, edit them, then press <b>Push</b>.', 'Pour changer les filtres, arrêtez et réinitialisez le mineur, modifiez-les, puis cliquez sur <b>Push</b>.'],
@@ -30,13 +30,17 @@ export default {
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
     ['<b>Offline.</b> The header says why: chunk not loaded or access denied by Mekanism security.', "<b>Hors ligne.</b> L'en-tête dit pourquoi : chunk non chargé ou accès refusé par la sécurité de Mekanism."],
     ['<b>Unlinked.</b> The machine was broken or replaced. Link it again.', '<b>Non lié.</b> La machine a été cassée ou remplacée. Liez-la de nouveau.'],
-    ['<b>Push refused.</b> Reset the machine first.', "<b>Envoi refusé.</b> Réinitialisez d'abord la machine."],
+    ['<b>Push refused.</b> Reset the miner first. A pump or a Time Overclocker only has to be stopped.', "<b>Envoi refusé.</b> Réinitialisez d'abord le mineur. Une pompe ou un Time Overclocker doit seulement être à l'arrêt."],
     ['<b>No Relocate.</b> It needs a Quantum Digital Miner with 0 blocks left and a charged battery.', '<b>Pas de Relocaliser.</b> Il faut un Quantum Digital Miner à 0 bloc restant et une batterie chargée.'],
   ] },
   more: { folds: [
     [['Relocating a finished miner', 'Relocaliser un mineur qui a fini'], [
       '<p>A finished Quantum Digital Miner can move to a neighbouring zone it never mined. <b>Automatic</b> draws one of up to 8 free zones. <b>Manual</b> places it in front of you, at the height of your feet. You can turn it before confirming.</p><p><b>Blocks in its way are destroyed, not dropped.</b> A free 5 × 5 stone platform appears under it.</p><p><b>No valid neighbouring zone:</b> try again later or lower <code>gap</code>.</p>',
       "<p>Un Quantum Digital Miner qui a fini peut passer dans une zone voisine jamais minée. <b>Automatique</b> en tire une parmi 8 zones libres au plus. <b>Manuel</b> le place devant vous, à la hauteur de vos pieds. Vous pouvez le tourner avant de confirmer.</p><p><b>Les blocs sur son chemin sont détruits, pas lâchés.</b> Une plateforme de pierre de 5 × 5 apparaît gratuitement sous lui.</p><p><b>Aucune zone voisine valide :</b> réessayez plus tard ou baissez <code>gap</code>.</p>",
+    ]],
+    [['With a pump or a Time Overclocker', 'Avec une pompe ou un Time Overclocker'], [
+      '<p>The <b>Configuration</b> tab sets the radius and the lowest and highest levels of the zone. On a pump, it also sets Inverse and where the fluid is exported.</p><p>Stop the machine, then press <b>Push</b>.</p>',
+      "<p>L'onglet <b>Configuration</b> règle le rayon et les niveaux le plus bas et le plus haut de la zone. Sur une pompe, il règle aussi Inverse et la destination du fluide.</p><p>Arrêtez la machine, puis cliquez sur <b>Push</b>.</p>",
     ]],
     [['Filters from the world', 'Filtres pris dans le monde'], [
       '<p>Shift + right-click any other block to <b>Add a filter</b>: that block or one of its tags.</p><p>If the machine changed since your last Pull, Push asks for a second click before overwriting.</p><p>A Scan that meets unloaded chunks is marked partial.</p>',

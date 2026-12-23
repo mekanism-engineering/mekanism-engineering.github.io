@@ -48,6 +48,6 @@ industrial scale: **eight independent production lines**, sixteen times the outp
 times less water and lava per block at full speed. Four Synthesizers go into its recipe.
 
 1. Place the main block at the centre of the bottom layer of a clear 3 × 3 × 3 space.
-2. Water pipe to the top of the left side (seen from the front), lava pipe to the top of the right side.
+2. Water and lava pipes to the top of the left side and the top of the right side, either way round: each port takes both.
 3. Energy into the bottom of the back; an item pipe or inventory against the bottom of the front, the one item output.
 4. Click one of the eight product cells to choose its product (shift-click a product to set every line at once).

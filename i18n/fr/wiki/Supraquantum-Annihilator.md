@@ -1,4 +1,4 @@
-<!-- source: 5949b0d66be6f9a41e0737d387b6a2136ff1b6bb -->
+<!-- source: 6e78002c2eed31682c43cd7948a17a5e0bee59b2 -->
 # Supraquantum Annihilator
 
 > Une épée qui tue tout ce qu'elle frappe, tant que sa batterie tient la charge, et qui lance une Singularité d'antimatière qui attire et tue tout ce qui vit autour du point où elle s'ouvre.
@@ -91,7 +91,7 @@ Un lancer ne marche que si :
 - l'épée n'est pas en recharge : **10 à 30 secondes** (200 à 600 ticks) après un lancer, selon la charge ;
 - le réservoir contient assez de carburant du genre configuré.
 
-La Singularité vole jusqu'au point visé, à **8 blocs** au plus, en environ une demi-seconde. Si on ne vise rien, elle continue de voler jusqu'à toucher un bloc ou un être vivant, pendant 100 ticks (5 secondes) au plus avant de s'ouvrir là où elle est.
+La Singularité vole jusqu'au point visé, à **8 blocs** au plus, en environ une demi-seconde. Si on ne vise rien, elle continue de voler jusqu'à toucher un bloc ou un être vivant, et elle tombe : presque droit au début, puis de plus en plus. Lancée à l'horizontale par un joueur debout, elle touche un sol plat à environ **50 blocs**, et s'ouvre là. Elle s'ouvre aussi au bord de la zone chargée et active, et après 600 ticks (30 secondes) au plus. Si elle tombe hors du monde, elle est perdue.
 
 Ensuite, pendant **2 secondes** (40 ticks), elle **attire tout être vivant à sa portée** (8 à 16 blocs, selon la charge) vers son centre. À la fin elle **implose** et tue ce qu'elle tient. Les butins et l'expérience de ce qui meurt tombent au centre.
 
@@ -113,6 +113,7 @@ Section `supraquantum_annihilator` de `mekanismengineering-server.toml` :
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
 | `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que l'épée brûle pour lancer sa Singularité. |
+| `singularityFallDistance` | `50` | 10 à 100 | Distance, en blocs, que parcourt une Singularité lancée à l'horizontale par un joueur debout avant de toucher un sol plat. Un nombre plus petit la rend plus lourde. Un lancer sur un bloc à moins de 8 blocs ne change pas. |
 
 ## Conseils et dépannage
 

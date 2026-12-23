@@ -1,4 +1,4 @@
-<!-- source: f68292b12ff4bf0ba1d7e6845331aad4270f63bb -->
+<!-- source: 2091f739225d50dcf3419a2c61c355d2034eedc1 -->
 # Antiproton Catalysis Chamber
 
 > Un multibloc de 3×3×3 qui combine des Minor Actinides et de l'Antimatter en un Catalyzed Actinide Core, le cœur du Supraquantum Annihilator.
@@ -26,9 +26,9 @@ La chambre est un cube creux, de 3 blocs de côté, avec un vide au milieu :
 - Les **6 cases au milieu des faces** sont du casing, un port ou du **Verre structurel** de Mekanism. Le verre est facultatif.
 - La **case centrale** reste vide.
 
-La chambre a besoin d'**au moins un port de chacun des quatre types** : Catalysis Minor Actinides Port, Catalysis Antimatter Port, Catalysis Energy Port et Catalysis Core Output Port. On peut mettre un port sur n'importe laquelle des six faces, et plus d'un port du même type est permis.
+La chambre a besoin d'**au moins deux Catalysis Gas Ports**, d'**un Catalysis Energy Port** et d'**un Catalysis Core Output Port**. On peut mettre un port sur n'importe laquelle des six faces, et en mettre plus que le minimum.
 
-Si le cube ne se forme pas faute de port, le message d'échec dit « Couldn't form, the chamber needs at least one », suivi du nom du premier port manquant. Elle vérifie dans l'ordre Minor Actinides, Antimatter, Energy, Core Output.
+Si le cube ne se forme pas faute de port, le message d'échec dit « Formation impossible : il faut au moins deux … à la chambre » (Gas Ports) ou « au moins un … » (les autres ports), avec le nom du premier port manquant. Elle vérifie dans l'ordre Gas, Energy, Core Output.
 
 ## Fabrication
 
@@ -52,8 +52,7 @@ Chaque port est fait de casing et d'un Circuit de contrôle ultime (`c:circuits/
 
 | Port | Motif | Ingrédient en plus |
 |---|---|---|
-| Catalysis Minor Actinides Port | `T K _` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime |
-| Catalysis Antimatter Port | `T K T` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime, ×2 |
+| Catalysis Gas Port | `T K _` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime |
 | Catalysis Energy Port | `U K _` / `K C K` / `_ K _` | **U** : Câble universel ultime |
 | Catalysis Core Output Port | `_ K _` / `K C K` / `_ K L` | **L** : Transporteur logistique ultime |
 
@@ -61,12 +60,12 @@ Chaque port est fait de casing et d'un Circuit de contrôle ultime (`c:circuits/
 
 ## Premiers pas
 
-1. Construire le cube avec du casing, en laissant le centre vide, et mettre les quatre ports sur les faces.
+1. Construire le cube avec du casing, en laissant le centre vide, et mettre au moins quatre ports sur les faces : deux Gas Ports, un Energy Port et un Core Output Port.
 2. Faire un clic droit sur n'importe quel casing ou port : l'écran s'ouvre une fois la chambre formée.
-3. Raccorder un tuyau de Minor Actinides au Minor Actinides Port, un tuyau d'Antimatter à l'Antimatter Port, et le courant à l'Energy Port.
+3. Raccorder un tuyau de Minor Actinides à un Gas Port, un tuyau d'Antimatter à l'autre, et le courant à l'Energy Port.
 4. Sortir les Cores par le Core Output Port, par exemple avec l'un des transporteurs logistiques de Mekanism, ou depuis la case de sortie de l'écran.
 
-Chaque port ne sert **qu'à sa propre tâche** : les ports de Minor Actinides et d'Antimatter atteignent leur réservoir, le port d'énergie atteint le tampon d'énergie, le port de sortie des Cores atteint la case de sortie. Aucun ne fait quoi que ce soit tant que le cube n'est pas formé. On ne peut pas ressortir l'énergie de la chambre depuis l'extérieur.
+Chaque port ne sert **qu'à sa propre tâche** : un Gas Port prend les Minor Actinides et l'Antimatter, chacun dans son réservoir, et ne laisse rien sortir ; le port d'énergie atteint le tampon d'énergie, le port de sortie des Cores atteint la case de sortie. Aucun ne fait quoi que ce soit tant que le cube n'est pas formé. On ne peut pas ressortir l'énergie de la chambre depuis l'extérieur.
 
 Les deux réservoirs n'acceptent que les produits chimiques que la recette de la chambre utilise, donc un tuyau ne peut pas les remplir avec autre chose.
 
@@ -74,7 +73,7 @@ Les deux réservoirs n'acceptent que les produits chimiques que la recette de la
 
 - **Gauche** : le réservoir de Minor Actinides.
 - **Droite** : le réservoir d'Antimatter.
-- **Centre** : le cœur, avec la progression (« Core: N% ») et un texte « Antimatter: OK » ou « Antimatter: LOW ».
+- **Centre** : le cœur, avec la progression (« Core: N% »).
 - **Case de sortie** : le Core apparaît ici, sous le réservoir de droite.
 - **Extension de gauche** : la barre d'énergie et un carré.
 
@@ -129,5 +128,5 @@ Section `antiproton_catalysis_chamber` de `mekanismengineering-server.toml` :
 
 ## Conseils et dépannage
 
-- Si la chambre ne démarre jamais, vérifier que l'Energy Port est alimenté, que la case de sortie a de la place et que l'écran affiche « Antimatter: OK ».
+- Si la chambre ne démarre jamais, vérifier que l'Energy Port est alimenté, que la case de sortie a de la place et que la jauge d'Antimatter ne montre aucun avertissement. L'avertissement apparaît quand le réservoir contient moins que ce que prend un cycle (3 000 mB).
 - Si un cube refuse de se former et que le message ne parle pas d'un port, vérifier que les 20 cases des arêtes sont du casing et que la case centrale est vide.

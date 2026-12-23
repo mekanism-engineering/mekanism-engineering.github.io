@@ -1,4 +1,4 @@
-<!-- source: 2035c2894870b407fb098a87541a62c6fdcd8d4d -->
+<!-- source: 9cc75bd99b3fc0417fc1798e6e5bb1c86ffd9e32 -->
 # Configuration
 
 Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est propre à chaque monde, ici :
@@ -258,13 +258,14 @@ L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appli
 |---|---|---|---|
 | `supraquantumCompressorEnergyUsage` | `100` J/t | 0 – max | Énergie que le [Supraquantum Compressor](Supraquantum-Compressor.md) consomme par tick pendant qu'il travaille, sans amélioration. Les Mises à niveau de la vitesse et énergétiques la changent selon la règle de Mekanism. |
 | `supraquantumCompressorEnergyStorage` | `80,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
-| `supraquantumCompressorTankCapacity` | `210` mB | 1 – max | Capacité de son réservoir de produit chimique (Polonium Plasma). |
+| `supraquantumCompressorTankCapacity` | `1,050` mB | 1 000 – max | Capacité de son réservoir de produit chimique (Polonium Plasma). |
 
 ## Supraquantum Annihilator `[supraquantum_annihilator]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
 | `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que le [Supraquantum Annihilator](Supraquantum-Annihilator.md) brûle pour lancer sa Singularité d'antimatière. `ANTIMATTER` : 100 à 1 000 mB par lancer selon la charge, réservoir de 10 000 mB. `POLONIUM` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB. `DT_FUEL` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB, demande Mekanism: Generators (sans lui, la singularité est désactivée). Un réservoir qui contient déjà un autre produit chimique le garde et ne peut pas lancer avec lui : remettre ce réglage sur ce produit chimique pour l'épuiser. |
+| `singularityFallDistance` | `50` | 10 – 100 | Distance, en blocs, que parcourt une Singularité lancée à l'horizontale par un joueur debout avant de toucher un sol plat. Un nombre plus petit la rend plus lourde. Un lancer sur un bloc à moins de 8 blocs ne change pas. |
 
 ## Antiproton Catalysis Chamber `[antiproton_catalysis_chamber]`
 

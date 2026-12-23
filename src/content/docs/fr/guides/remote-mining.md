@@ -60,7 +60,7 @@ Une fois sa zone entièrement minée, un Quantum Digital Miner peut se déplacer
 - **Automatique** : tirée au hasard parmi jusqu'à 8 zones voisines libres.
 - **Manuel** : placée devant le joueur, au-delà d'une marge de sécurité de 1 à 8 blocs (3 par défaut).
 
-Le déplacement coûte 80 MJ par défaut, prélevés sur la **batterie du Companion lui-même** : le recharger d'abord dans
+Le déplacement coûte 32 000 000 RF par défaut, prélevés sur la **batterie du Companion lui-même** : le recharger d'abord dans
 n'importe quel chargeur ou cube énergétique de Mekanism. Le mineur atterrit sur une plateforme de pierre libre de 5 × 5.
 
 ## Ensuite

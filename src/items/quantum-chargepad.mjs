@@ -1,11 +1,11 @@
 // Quantum Chargepad page, short version. Every text is [English, French].
 export default {
   view: { kind: 'block', item: 'quantum_chargepad' },
-  lead: ['Step on it and every energy item you carry charges at once, up to 256,000,000 J per tick.', "Montez dessus : tous vos objets à énergie se rechargent en même temps, jusqu'à 256 000 000 J par tick."],
+  lead: ['Step on it and every energy item you carry charges at once, up to 102,400,000 RF per tick.', "Montez dessus : tous vos objets à énergie se rechargent en même temps, jusqu'à 102 400 000 RF par tick."],
   carry: ['The energy stored in the Chargepad and the Energy Cube you use goes into it.', "L'énergie stockée dans la Plaque de rechargement et le Cube d'énergie utilisés passe dans la nouvelle plaque."],
   facts: [
     [['Size', 'Taille'], ['1 block, a flat plate', '1 bloc, une plaque plate']],
-    [['Energy', 'Énergie'], ['Stores 1,000,000,000 J', 'Réserve de 1 000 000 000 J']],
+    [['Energy', 'Énergie'], ['Stores 400,000,000 RF', 'Réserve de 400 000 000 RF']],
     [['Charges', 'Recharge'], ['Armour, hands, inventory and Curios slots, plus Robits', 'Armure, mains, inventaire et emplacements Curios, plus les Robits']],
     [['Upgrades', 'Mises à niveau'], ['None', 'Aucune']],
   ],

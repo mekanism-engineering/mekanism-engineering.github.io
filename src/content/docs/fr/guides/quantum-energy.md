@@ -24,10 +24,10 @@ dans cette fréquence. Le récepteur, le Chargepad et le mineur ci-dessous puise
 
 | Niveau | Débit (valeur par défaut de Mekanism) |
 |---|---|
-| Basic | 4 000 J/t |
-| Advanced | 16 000 J/t |
-| Elite | 64 000 J/t |
-| Ultimate | 256 000 J/t |
+| Basic | 1 600 RF/t |
+| Advanced | 6 400 RF/t |
+| Elite | 25 600 RF/t |
+| Ultimate | 102 400 RF/t |
 
 ## 3. Recharger son équipement sur la même fréquence
 

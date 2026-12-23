@@ -5,7 +5,7 @@ export default {
   carry: ['The energy and upgrades of the Electric Pump you put in pass to the new machine.', "L'énergie et les mises à niveau de la Pompe électrique utilisée passent dans la nouvelle machine."],
   facts: [
     [['Products', 'Produits'], ['13 rocks, one at a time', '13 roches, une à la fois']],
-    [['Energy', 'Énergie'], ['100 J/t on Cobblestone, stores 160,000 J (no upgrades)', '100 J/t pour les Pierres, réserve de 160 000 J (sans mise à niveau)']],
+    [['Energy', 'Énergie'], ['40 RF/t on Cobblestone, stores 64,000 RF (no upgrades)', '40 RF/t pour les Pierres, réserve de 64 000 RF (sans mise à niveau)']],
     [['Tanks', 'Réservoirs'], ['16,000 mB of water and 16,000 mB of lava', "16 000 mB d'eau et 16 000 mB de lave"]],
     [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
   ],
@@ -42,8 +42,8 @@ export default {
       [['Produit', 'Eau par bloc', 'Lave par bloc', 'Temps', 'Énergie'], ['Pierres', '250 mB', '250 mB', '×1', '×1'], ['Roche', '250 mB', '250 mB', '×1', '×1,25'], ['Roche lisse', '250 mB', '500 mB', '×2', '×2'], ['Obsidienne', '1 000 mB', '1 000 mB', '×4', '×2'], ['Basalte', '500 mB', '500 mB', '×2', '×1,5'], ['Granite', '250 mB', '500 mB', '×2', '×2'], ['Diorite', '250 mB', '500 mB', '×2', '×2'], ['Andésite', '250 mB', '500 mB', '×2', '×2'], ['Pierres des abîmes', '250 mB', '375 mB', '×1,5', '×1,5'], ['Ardoise des abîmes', '250 mB', '500 mB', '×2', '×2'], ['Tuf', '500 mB', '500 mB', '×2', '×1,5'], ['Roche noire', '250 mB', '500 mB', '×2', '×2'], ['Basalte lisse', '500 mB', '750 mB', '×3', '×3']],
     ]],
     [['Speed Upgrades', 'Mises à niveau de la vitesse'], [
-      '<p>They raise water and lava use far more than speed. Figures for Cobblestone:</p><div class="tbl"><table><thead><tr><th>Upgrades</th><th>Speed</th><th>Energy</th><th>Water and lava, each</th></tr></thead><tbody><tr><td>0</td><td>2 blocks/s</td><td>100 J/t</td><td>25 mB/t</td></tr><tr><td>4</td><td>6.3 blocks/s</td><td>1,000 J/t</td><td>250 mB/t</td></tr><tr><td>8</td><td>20 blocks/s</td><td>10,000 J/t</td><td>2,500 mB/t</td></tr></tbody></table></div>',
-      '<p>Elles augmentent la consommation d\'eau et de lave bien plus que la vitesse. Chiffres pour les Pierres :</p><div class="tbl"><table><thead><tr><th>Mises à niveau</th><th>Vitesse</th><th>Énergie</th><th>Eau et lave, chacune</th></tr></thead><tbody><tr><td>0</td><td>2 blocs/s</td><td>100 J/t</td><td>25 mB/t</td></tr><tr><td>4</td><td>6,3 blocs/s</td><td>1 000 J/t</td><td>250 mB/t</td></tr><tr><td>8</td><td>20 blocs/s</td><td>10 000 J/t</td><td>2 500 mB/t</td></tr></tbody></table></div>',
+      '<p>They raise water and lava use far more than speed. Figures for Cobblestone:</p><div class="tbl"><table><thead><tr><th>Upgrades</th><th>Speed</th><th>Energy</th><th>Water and lava, each</th></tr></thead><tbody><tr><td>0</td><td>2 blocks/s</td><td>40 RF/t</td><td>25 mB/t</td></tr><tr><td>4</td><td>6.3 blocks/s</td><td>400 RF/t</td><td>250 mB/t</td></tr><tr><td>8</td><td>20 blocks/s</td><td>4,000 RF/t</td><td>2,500 mB/t</td></tr></tbody></table></div>',
+      '<p>Elles augmentent la consommation d\'eau et de lave bien plus que la vitesse. Chiffres pour les Pierres :</p><div class="tbl"><table><thead><tr><th>Mises à niveau</th><th>Vitesse</th><th>Énergie</th><th>Eau et lave, chacune</th></tr></thead><tbody><tr><td>0</td><td>2 blocs/s</td><td>40 RF/t</td><td>25 mB/t</td></tr><tr><td>4</td><td>6,3 blocs/s</td><td>400 RF/t</td><td>250 mB/t</td></tr><tr><td>8</td><td>20 blocs/s</td><td>4 000 RF/t</td><td>2 500 mB/t</td></tr></tbody></table></div>',
     ]],
     [['Changing product and breaking it', 'Changer de produit et le casser'], [
       '<p>Changing product abandons the block in progress. Broken, the machine keeps both tanks, its energy, its upgrades and the chosen product.</p><p>For more output, see the <a href="@petrogenic-synthesis-plant">Large Petrogenic Synthesizer</a>.</p>',

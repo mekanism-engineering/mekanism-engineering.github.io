@@ -229,7 +229,7 @@ const chamber = (key, casing, ports, short, notes) => ({
   layers: 3, layerIcon: n => icon(`_${key}_layer${n}`),
   marks: [casing, ...ports].map(id => [d => d.id === id && (id !== casing || (d.dx === 0 && d.dy === 2 && d.dz === 0)), n => (n[id] || {}).name || id]),
   delay: d => d.dy * 0.16 + (d.dx + d.dz) * 0.05,
-  bom: { order: [casing, ...ports], rule: id => id !== casing && 'at least 1', optional: () => false, short, notes,
+  bom: { order: [casing, ...ports], rule: id => id !== casing && (/gas_port$/.test(id) ? 'at least 2' : /laser_receiver$/.test(id) ? 'exactly 1' : 'at least 1'), optional: () => false, short, notes,
     lead: '<b>{n}</b> blocks to place. Tap a block to see its craft.' },
 });
 const KINDS = {
@@ -250,14 +250,14 @@ const KINDS = {
         'Each accelerator place can hold a casing instead.'],
     },
   },
-  acc: chamber('acc', 'antiproton_catalysis_chamber_casing', ['catalysis_minor_actinides_port', 'catalysis_antimatter_port', 'catalysis_energy_port', 'catalysis_core_output_port'],
+  acc: chamber('acc', 'antiproton_catalysis_chamber_casing', ['catalysis_gas_port', 'catalysis_energy_port', 'catalysis_core_output_port'],
     name => name.replace(/^(Antiproton Catalysis Chamber |Catalysis )/, '').replace(/ (de chambre )?de catalyse( antiprotonique)?$/, ''),
     ['The 6 cells in the middle of the faces are casing, a port, or Mekanism\'s Structural Glass. The glass is optional.',
       'You may put a port on any of the six faces, and more than one of a kind is fine.', 'The centre cell stays empty.']),
-  asna: chamber('asna', 'large_artificial_solar_neutron_activator_casing', ['large_artificial_solar_neutron_activator_gas_input_port',
-    'large_artificial_solar_neutron_activator_gas_output_port', 'large_artificial_solar_neutron_activator_heat_port'],
+  asna: chamber('asna', 'large_artificial_solar_neutron_activator_casing', ['large_artificial_solar_neutron_activator_laser_receiver',
+    'large_artificial_solar_neutron_activator_gas_port', 'large_artificial_solar_neutron_activator_heat_port'],
   name => name.replace(/^Large ASNA /, '').replace(/ de grand ASNA$/, ''),
-  ['The middle of the roof must not be a port. Leave casing there: that is the cell the Laser Amplifier fires into.',
+  ['The Laser Focus Matrix goes in the middle of the roof: the Laser Amplifier fires into it. No other block is accepted there.',
     'Structural Glass is not accepted in this structure.', 'The centre cell stays empty.']),
 };
 

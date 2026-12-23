@@ -1,4 +1,4 @@
-<!-- source: 2ee28bf3d4a2284bdace62e549b5209fe0a6e0e9 -->
+<!-- source: 607955ca3b1db682d1b77f82e3b704248ab8bb28 -->
 # Supraquantum Transmitters
 
 > Cinq transmetteurs de Mekanism un palier au-dessus de l'Ultimate : un câble, un tuyau et un tube au débit pratiquement illimité, un conducteur au transfert de chaleur le plus rapide, et un transporteur qui livre aussitôt.
@@ -33,7 +33,7 @@ C'est le Transporteur logistique ultime de Mekanism sans le temps de trajet : l'
 
 ## Fabrication
 
-Les transmetteurs Supraquantum se fabriquent uniquement dans le [Supraquantum Compressor](Supraquantum-Compressor.md), à partir de la version ultime du même transmetteur et de 200 mB de Polonium Plasma. Ils n'ont pas de recette à l'établi.
+Les transmetteurs Supraquantum se fabriquent uniquement dans le [Supraquantum Compressor](Supraquantum-Compressor.md), à partir de la version ultime du même transmetteur et de 1 000 mB de Polonium Plasma. Ils n'ont pas de recette à l'établi.
 
 ## Conseils et dépannage
 

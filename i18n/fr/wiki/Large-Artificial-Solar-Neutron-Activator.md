@@ -1,4 +1,4 @@
-<!-- source: 0613834a372dbf2ef38e428aaeba4a21ee6378f3 -->
+<!-- source: a88e04823fbb0f5b65a7bea74d9e3e5402ffae8e -->
 # Large Artificial Solar Neutron Activator
 
 > Une étoile multibloc de 3×3×3 qui active des produits chimiques sans plafond propre, et fabrique du Polonium Plasma six fois plus vite que le petit ASNA.
@@ -28,14 +28,17 @@ Chaque opération coûte 39 J sur la charge, et dégage 1 de chaleur pour chaque
 Le Large ASNA est un cube creux, de 3 blocs de côté, avec un vide au milieu :
 
 - Les **20 cases des arêtes** (8 coins et 12 milieux d'arête) sont du **Large ASNA Casing**.
-- Les **6 cases au milieu des faces** sont du casing ou des ports.
+- Le **milieu du toit** est la **Large ASNA Laser Focus Matrix**, le bloc qui reçoit le laser.
+- Les **5 autres cases au milieu des faces** sont du casing ou des ports.
 - La **case centrale** reste vide.
 
-Le cube a besoin d'**au moins un port de chacun de trois types** : Large ASNA Gas Input Port, Large ASNA Gas Output Port et Large ASNA Heat Port. Un cube auquel il en manque un ne se forme pas, et ne dit pas lequel.
+Le cube a besoin d'**au moins deux Large ASNA Gas Ports** et d'**un Large ASNA Heat Port**. Un cube auquel il en manque un ne se forme pas, et ne dit pas lequel.
+
+Un Gas Port est une entrée ou une sortie. Faire Maj + clic droit dessus avec un **Configurateur** de Mekanism pour changer. Un Gas Port qu'on vient de poser est une entrée : en régler au moins un en sortie.
 
 Deux règles sur les faces :
 
-- Le **milieu du toit ne doit pas être un port**. Y laisser du casing : c'est la case dans laquelle tire l'Amplificateur laser.
+- Le **milieu du toit doit être la Large ASNA Laser Focus Matrix**, jamais du casing ni un port : c'est le bloc dans lequel tire l'Amplificateur laser. Elle ne va nulle part ailleurs dans le cube.
 - Le **Verre structurel n'est pas accepté** dans cette structure, contrairement à l'[Antiproton Catalysis Chamber](Antiproton-Catalysis-Chamber.md).
 
 ## Fabrication
@@ -60,20 +63,33 @@ Chaque port est fait de casing et d'un Circuit de contrôle ultime (`c:circuits/
 
 | Port | Motif | Ingrédient en plus |
 |---|---|---|
-| Large ASNA Gas Input Port | `T K _` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime |
-| Large ASNA Gas Output Port | `_ K _` / `K C K` / `_ K T` | **T** : Tube pressurisé ultime |
+| Large ASNA Gas Port | `T K _` / `K C K` / `_ K _` | **T** : Tube pressurisé ultime |
 | Large ASNA Heat Port | `H K _` / `K C K` / `_ K _` | **H** : Conducteur thermodynamique ultime |
 
 (`_` est une case vide.) Chaque recette donne 1 port.
 
+### Large ASNA Laser Focus Matrix
+
+```
+_ G _
+K R K
+_ G _
+```
+
+- **G** : Verre structurel, ×2
+- **K** : Large ASNA Casing, ×2
+- **R** : Bloc de redstone (`c:storage_blocks/redstone`), ×1
+
+Résultat : 1 Large ASNA Laser Focus Matrix.
+
 ## Premiers pas
 
-1. Construire le cube avec ses trois types de ports, en laissant le milieu du toit en casing.
-2. Placer un **Amplificateur laser** de Mekanism au-dessus du milieu du toit, tourné vers le bas, et l'alimenter. Surveiller la charge sur l'écran. La structure démarre quand la charge est pleine.
-3. Amener par tuyau le produit chimique à traiter dans un **Gas Input Port**. Les produits sortent par les **Gas Output Ports** : le réservoir de sortie les pousse dans ce que touchent les ports de sortie, comme un tube ou un réservoir.
+1. Construire le cube avec ses Gas Ports et son Heat Port, et la Large ASNA Laser Focus Matrix au milieu du toit. Régler les Gas Ports avec un Configurateur : au moins une entrée et une sortie.
+2. Placer un **Amplificateur laser** de Mekanism au-dessus du milieu du toit, tourné vers le bas, et l'alimenter. La matrice s'allume tant que le laser l'atteint. Surveiller la charge sur l'écran. La structure démarre quand la charge est pleine.
+3. Amener par tuyau le produit chimique à traiter dans un Gas Port réglé en **entrée**. Les produits sortent par les Gas Ports réglés en **sortie** : le réservoir de sortie les pousse dans ce que touchent ces ports, comme un tube ou un réservoir.
 4. Raccorder un Conducteur thermodynamique à un **Heat Port** pour évacuer la chaleur. La chaleur ne quitte la machine que par les Heat Ports, du côté qui regarde vers l'extérieur.
 
-Ouvrir l'écran par un clic droit sur l'un des quatre types de pièces : casing, ou n'importe quel port.
+Ouvrir l'écran par un clic droit sur n'importe quelle pièce : casing, matrice ou port.
 
 ## L'interface
 
@@ -109,6 +125,6 @@ Section `large_artificial_solar_neutron_activator` de `mekanismengineering-serve
 
 ## Conseils et dépannage
 
-- Le cube ne se forme pas : vérifier les trois types de ports, qu'aucun port n'est au milieu du toit, qu'aucun Verre structurel n'est utilisé, et que la case centrale est vide.
+- Le cube ne se forme pas : vérifier qu'il y a deux Gas Ports et un Heat Port, que la Large ASNA Laser Focus Matrix est au milieu du toit (avec du casing ou un port à cette place, un message nomme le bloc qu'il faut), qu'aucun Verre structurel n'est utilisé, et que la case centrale est vide.
 - La structure ne fait rien au début : la charge doit avoir été pleine une fois. Vérifier que l'Amplificateur laser a de l'énergie et qu'il est tourné vers le milieu du toit.
 - Comme elle n'a pas de limite de débit, la machine peut prendre beaucoup d'entrée et de chaleur d'un coup. S'assurer que le Heat Port est raccordé à quelque chose qui prend la chaleur.

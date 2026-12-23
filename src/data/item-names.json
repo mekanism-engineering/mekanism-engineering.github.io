@@ -66,5 +66,6 @@
  "minecraft:dispenser": "Dispenser",
  "minecraft:gold_ingot": "Gold Ingot",
  "minecraft:iron_ingot": "Iron Ingot",
- "minecraft:redstone": "Redstone Dust"
+ "minecraft:redstone": "Redstone Dust",
+ "minecraft:redstone_block": "Block of Redstone"
 }

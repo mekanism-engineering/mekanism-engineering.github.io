@@ -1,4 +1,4 @@
-<!-- source: 8e163fb03516825c75dc5e66f0ed89c8b582437d -->
+<!-- source: 0a699431de1b673869c3780b3bb3e7c799758090 -->
 # Large Petrogenic Synthesizer
 
 > Usine endgame de 3 × 3 × 3 blocs, posée en une fois : huit lignes de production côte à côte, chacune avec son
@@ -33,7 +33,7 @@ n'importe quelle machine Mekanism.
 
 Deux grands tampons (eau, lave) alimentent toutes les lignes. Chacun se remplit de deux façons :
 
-- **Par tuyau**, à son port fixe propre.
+- **Par tuyau**, à l'un ou l'autre des deux ports de fluide fixes : chacun prend les deux fluides et envoie chacun dans son tampon.
 - **À la main** : un seau ou un Réservoir de fluide Mekanism du bon fluide, placé dans l'emplacement de fluide de
   l'écran sous la jauge de ce tampon, le complète.
 
@@ -63,8 +63,8 @@ Résultat : 1 Large Petrogenic Synthesizer.
 2. Dégager un espace de 3 × 3 × 3 et poser le bloc principal au centre de la couche du bas de cet espace ; les 26
    blocs de structure invisibles remplissent le reste automatiquement. La pose est refusée si l'une de ces 27 positions
    est occupée.
-3. Relier un tuyau d'eau au port en haut du côté gauche et un tuyau de lave au port en haut du côté droit
-   (vus de face) ; chaque port ne prend que son propre fluide. Un seau ou un Réservoir de fluide Mekanism du bon
+3. Relier un tuyau d'eau et un tuyau de lave aux deux ports de fluide, en haut du côté gauche et en haut du côté droit
+   (vus de face). Chaque port prend les deux fluides : chaque tuyau peut aller d'un côté ou de l'autre. Un seau ou un Réservoir de fluide Mekanism du bon
    fluide fonctionne aussi, dans l'emplacement de fluide correspondant de l'écran.
 4. Amener l'énergie au port en bas du dos.
 5. Relier un tuyau d'objets ou un inventaire au port de sortie en bas de l'avant ; sinon, laisser les blocs finis
@@ -81,8 +81,8 @@ L'écran est haut (224 × 240 pixels) : s'il ne tient pas dans la fenêtre (par 
 - **Jauges d'eau et de lave** (à gauche, intitulées « Eau » et « Lave »), chacune avec un emplacement de seau dessous, qui prend un
   seau ou un Réservoir de fluide Mekanism de ce fluide. Survoler une jauge affiche la quantité à la manière de Mekanism, puis « Niveau : N % »,
   « Apporté par les tuyaux : +N mB/t » et « Utilisé par les lignes : −N mB/t ».
-- **Écran d'aperçu** (au milieu) : le bloc de la ligne choisie, son nom, sa vitesse et son état (« En production », ou ce que la ligne attend : « Attend l'eau », « Attend la lave », « Attend l'énergie » ou « Attend de la place » quand le tampon est plein). Le survoler affiche le débit total de la Plant, ou la première ligne qui attend et ce
-  qui lui manque (« 12 blocs/s · ligne 3 : attend l'eau »).
+- **Écran d'aperçu** (au milieu) : le bloc de la ligne choisie, son nom, sa vitesse et son état (« En production », ou ce que la ligne attend : « En attente d'eau », « En attente de lave », « En attente d'énergie » ou « Sortie pleine » quand le tampon est plein). Le survoler affiche le débit total de la Plant, ou la première ligne qui attend et ce
+  qui lui manque (« 12 blocs/s · ligne 3 : En attente d'eau »).
 - **Lignes** : huit cases sur une rangée sous le titre « Lignes », avec le total à droite. Chacune montre le produit de sa ligne ;
   une ligne vide est un emplacement vide, et une ligne qui attend (ou tourne au ralenti) est rayée de la texture d'avertissement de
   Mekanism. Survoler une case affiche « Ligne N : produit », son débit en blocs/s, ce qu'elle attend (eau, lave, énergie ou place),

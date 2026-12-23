@@ -5,7 +5,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['10 × 4 × 3 blocks, 92 required blocks', '10 × 4 × 3 blocs, 92 blocs obligatoires']],
     [['Speed', 'Vitesse'], ['x1: one tick. x5: 200 ticks, or 4 with eight accelerators.', 'x1 : un tick. x5 : 200 ticks, ou 4 avec huit accélérateurs.']],
-    [['Energy', 'Énergie'], ['10,000 J per ore recipe at every level. Stores 640,000 J by default.', '10 000 J par recette de minerai à tous les niveaux. Réserve de 640 000 J par défaut.']],
+    [['Energy', 'Énergie'], ['4,000 RF per ore recipe at every level. Stores 256,000 RF by default.', '4 000 RF par recette de minerai à tous les niveaux. Réserve de 256 000 RF par défaut.']],
     [['Upgrades', 'Mises à niveau'], ['None. Ore Refinery Accelerator blocks make it faster.', "Aucune. Les blocs Accélérateur de raffinerie de minerai l'accélèrent."]],
   ],
   steps: { h: ['Get it running', 'La mettre en marche'], li: [

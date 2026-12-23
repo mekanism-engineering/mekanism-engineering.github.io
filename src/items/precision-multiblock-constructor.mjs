@@ -5,7 +5,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['1 block wide, 2 blocks tall', '1 bloc de large, 2 blocs de haut']],
     [['Speed', 'Vitesse'], ['4 blocks per tick, 40 with 8 Speed Upgrades (Mekanism alone)', '4 blocs par tick, 40 avec 8 Mises à niveau de la vitesse (Mekanism seul)']],
-    [['Energy', 'Énergie'], ['5,000 J per block placed, stores 4,000,000 J (no upgrades)', '5 000 J par bloc posé, réserve de 4 000 000 J (sans mise à niveau)']],
+    [['Energy', 'Énergie'], ['2,000 RF per block placed, stores 1,600,000 RF (no upgrades)', '2 000 RF par bloc posé, réserve de 1 600 000 RF (sans mise à niveau)']],
     [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [
@@ -20,15 +20,15 @@ export default {
     [['Energy', 'Énergie'], ['Any face of the lower block, or an Energy Cube in the slot above the energy bar. The top block takes nothing.', "N'importe quelle face du bloc du bas, ou un Cube énergétique dans l'emplacement au-dessus de la jauge. Le bloc du haut ne prend rien."]],
   ] },
   screen: { img: 'precision_multiblock_constructor-home', enOnly: true, alt: ['The Precision Multiblock Constructor screen, a Fission Reactor build paused', "L'écran du Precision Multiblock Constructor, construction d'un Réacteur à fission en pause"],
-    // [x0, y0, x1, y1] on the 776 × 540 capture
+    // [x0, y0, x1, y1] on the 776 × 524 capture
     marks: [
       [[2, 125, 52, 176], ['<b>Hologram.</b> Shows the plan in the world. Green is on, red is off.', '<b>Hologramme.</b> Montre le plan dans le monde. Vert : allumé. Rouge : éteint.']],
-      [[72, 40, 380, 298], ['<b>Plan.</b> The chosen structure, its size and its distance.', '<b>Plan.</b> La structure choisie, sa taille et sa distance.']],
-      [[388, 40, 704, 99], ['<b>State</b> and progress: blocks placed out of blocks needed.', '<b>État</b> et progression : blocs posés sur blocs requis.']],
-      [[388, 101, 704, 298], ['<b>Block list.</b> What is still to place, and what is missing.', '<b>Liste des blocs.</b> Ce qui reste à poser et ce qui manque.']],
-      [[71, 307, 705, 341], ['<b>Start, Stop, Verify, Remove, Config.</b>', '<b>Démarrer, Arrêter, Vérifier, Retirer, Config.</b>']],
-      [[72, 372, 109, 524], ['<b>Energy</b> stored.', '<b>Énergie</b> stockée.'], true],
-      [[143, 351, 361, 481], ['<b>Supply.</b> One slot per kind of block, green when complete.', '<b>Réserve.</b> Un emplacement par sorte de bloc, vert quand il est complet.']],
+      [[68, 40, 376, 292], ['<b>Plan.</b> The chosen structure, its size and its distance.', '<b>Plan.</b> La structure choisie, sa taille et sa distance.']],
+      [[384, 40, 708, 97], ['<b>State</b> and progress: blocks placed out of blocks needed.', '<b>État</b> et progression : blocs posés sur blocs requis.']],
+      [[384, 99, 708, 292], ['<b>Block list.</b> What is still to place, and what is missing.', '<b>Liste des blocs.</b> Ce qui reste à poser et ce qui manque.']],
+      [[68, 300, 708, 333], ['<b>Start, Stop, Verify, Remove, Config.</b>', '<b>Démarrer, Arrêter, Vérifier, Retirer, Config.</b>']],
+      [[68, 358, 104, 450], ['<b>Energy</b> stored.', '<b>Énergie</b> stockée.'], true],
+      [[112, 338, 360, 468], ['<b>Supply.</b> One slot per kind of block, green when complete.', '<b>Réserve.</b> Un emplacement par sorte de bloc, vert quand il est complet.']],
     ] },
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
     ['<b>A block is in the way.</b> Break the block the hologram marks in red, then press Start.', "<b>Un bloc gêne.</b> Cassez le bloc que l'hologramme marque en rouge, puis cliquez sur Démarrer."],
@@ -42,6 +42,7 @@ export default {
     ]],
     [['Choosing the options', 'Choisir les options'], ['<p>The Turbine and both reactors need Mekanism Generators.</p><p><b>Distance</b> is the number of empty blocks before the structure, from 0 to 16.</p><p>An Induction Matrix is built empty or filled, with blocks of the one tier you pick.</p><p>Up to 16 ports or valves.</p>', "<p>La Turbine et les deux réacteurs exigent Mekanism Generators.</p><p><b>Distance</b> est le nombre de blocs vides avant la structure, de 0 à 16.</p><p>Une Matrice d'induction se construit vide ou remplie, avec les blocs du seul niveau choisi.</p><p>16 ports ou vannes au plus.</p>"]],
     [['Stop, repair, remove', 'Arrêter, réparer, retirer'], ['<p><b>Stop</b> pauses the build. On Done, <b>Start</b> repairs the structure and correct blocks cost nothing.</p><p><b>Remove</b> lights on Done and returns every block to the Supply. It removes nothing if one block differs from the plan, a chunk is unloaded, or the structure still holds items, fluids, chemicals or energy.</p>', '<p><b>Arrêter</b> met en pause. Sur Terminé, <b>Démarrer</b> répare la structure et les blocs corrects ne coûtent rien.</p><p><b>Retirer</b> s\'allume sur Terminé et remet chaque bloc dans la Réserve. Rien n\'est retiré si un bloc diffère du plan, si un chunk n\'est pas chargé, ou si la structure contient encore des objets, des fluides, des produits chimiques ou de l\'énergie.</p>']],
+    [['The hologram', "L'hologramme"], ['<p>It shows the plan in the world, printed from the bottom up. Nothing in it is a real block.</p><p>You alone see it, until a build starts. Then every player within 64 blocks sees what is still to place.</p>', "<p>Il montre le plan dans le monde et l'imprime de bas en haut. Aucun de ses blocs n'est réel.</p><p>Vous seul le voyez, jusqu'au début d'une construction. Ensuite, tous les joueurs à moins de 64 blocs voient ce qu'il reste à poser.</p>"]],
     [['Moving it', 'Le déplacer'], ['<p>Broken, it keeps its plan, Supply and progress, and comes back paused.</p><p>Turning it with a Configurator moves the structure with it and pauses the build.</p><p>It never breaks your blocks, but it replaces grass and fluids.</p>', "<p>Cassé, il garde son plan, sa Réserve et sa progression, et revient en pause.</p><p>Le tourner avec un Configurateur déplace la structure avec lui et met la construction en pause.</p><p>Il ne casse jamais vos blocs, mais il remplace l'herbe et les fluides.</p>"]],
   ] },
   config: [

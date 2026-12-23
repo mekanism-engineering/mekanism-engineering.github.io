@@ -1,4 +1,4 @@
-<!-- source: 658277117ffc3a234dd3566c2c37a46b0077556b -->
+<!-- source: 119467fdf67716ddb0bd8e808503e1ff459ee0c6 -->
 # Supraquantum Compressor
 
 > Presse du Polonium Plasma dans des transmetteurs ultimes pour les rendre Supraquantum.
@@ -14,7 +14,7 @@
 
 ## Ce qu'il fait
 
-Le Supraquantum Compressor est le seul moyen de fabriquer les [transmetteurs Supraquantum](Supraquantum-Transmitters.md). Il prend un transmetteur ultime et **200 mB de Polonium Plasma**, travaille pendant **200 ticks** (10 secondes), et donne la version Supraquantum.
+Le Supraquantum Compressor est le seul moyen de fabriquer les [transmetteurs Supraquantum](Supraquantum-Transmitters.md). Il prend un transmetteur ultime et **1 000 mB de Polonium Plasma**, travaille pendant **200 ticks** (10 secondes), et donne la version Supraquantum.
 
 | Entrée | Sortie |
 |---|---|
@@ -24,20 +24,21 @@ Le Supraquantum Compressor est le seul moyen de fabriquer les [transmetteurs Sup
 | Transporteur logistique ultime | Supraquantum Logistical Transporter |
 | Conducteur thermodynamique ultime | Supraquantum Thermodynamic Conductor |
 
-Le plasma est consommé petit à petit, 1 mB par tick, pendant les 200 ticks. **Les Mises à niveau de la vitesse raccourcissent l'opération, mais une opération coûte toujours 200 mB de plasma.** Le réservoir de la machine contient 210 mB, assez pour une opération.
+Le plasma est consommé petit à petit, 5 mB par tick, pendant les 200 ticks. **Les Mises à niveau de la vitesse raccourcissent l'opération, mais une opération coûte toujours 1 000 mB de plasma.** Le réservoir de la machine contient 1 050 mB, assez pour une opération.
 
 Le Polonium Plasma vient de l'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md) ou du [Large Artificial Solar Neutron Activator](Large-Artificial-Solar-Neutron-Activator.md).
 
 ## Fabrication
 
 ```
-a C a
+a K a
 T O T
 a C a
 ```
 
 - **a** : n'importe quel Alliage atomique (`mekanism:alloys/atomic`), ×4
-- **C** : Circuit de contrôle ultime (`c:circuits/ultimate`), ×2
+- **K** : Catalyzed Actinide Core (`mekanismengineering:catalyzed_actinide_core`), ×1
+- **C** : Circuit de contrôle ultime (`c:circuits/ultimate`), ×1
 - **T** : Réservoir chimique basique, ×2
 - **O** : Compresseur d'Osmium, ×1
 
@@ -73,7 +74,7 @@ Le réservoir de plasma peut être rempli de l'extérieur, mais pas vidé de l'e
 
 Améliorations :
 
-- **Mise à niveau de la vitesse** : raccourcit l'opération. Elle ne change pas les 200 mB de plasma par opération.
+- **Mise à niveau de la vitesse** : raccourcit l'opération. Elle ne change pas les 1 000 mB de plasma par opération.
 - **Mise à niveau énergétique** : baisse le coût en énergie et augmente le tampon, selon la règle propre de Mekanism.
 - **Mise à niveau de l'étouffement** : machine plus silencieuse.
 
@@ -87,7 +88,7 @@ Section `supraquantum_compressor` de `mekanismengineering-server.toml` :
 |---|---|---|---|
 | `supraquantumCompressorEnergyUsage` | 100 | 0 au plus grand nombre | Joules par tick pendant qu'il travaille, sans amélioration. |
 | `supraquantumCompressorEnergyStorage` | 80 000 | 1 au plus grand nombre | Joules stockés sans Mise à niveau énergétique. |
-| `supraquantumCompressorTankCapacity` | 210 | 1 au plus grand nombre | Capacité du réservoir de plasma, en mB. |
+| `supraquantumCompressorTankCapacity` | 1 050 | 1 000 au plus grand nombre | Capacité du réservoir de plasma, en mB. |
 
 ## Conseils et dépannage
 

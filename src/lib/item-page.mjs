@@ -17,7 +17,7 @@ export const itemOf = slug => BY[slug] ?? EXTRA.find(i => i.slug === slug);
 // ---------- typography ----------
 const NB = '\u00a0';
 /** A number and its unit stay on one line, French signs keep their space, and the apostrophe is the curved one. */
-export const polish = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NB}`).replace(/(\d) (?=(?:J|mB|%)(?!\w))/g, `$1${NB}`).replace(/(\d) × (?=\d)/g, `$1${NB}×${NB}`)
+export const polish = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NB}`).replace(/(\d) (?=(?:J|RF|mB|%)(?!\w))/g, `$1${NB}`).replace(/(\d) × (?=\d)/g, `$1${NB}×${NB}`)
   .replace(/ (?=[:;?!»])/g, NB).replace(/(\p{L})'(?=\p{L})/gu, '$1’');
 const glue = html => html.replace(/>([^<]+)</g, (_, x) => `>${polish(x)}<`);
 export const esc = s => s.replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

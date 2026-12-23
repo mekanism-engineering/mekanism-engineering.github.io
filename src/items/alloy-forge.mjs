@@ -5,7 +5,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['1 block, with 1 line', '1 bloc, avec 1 ligne']],
     [['Speed', 'Vitesse'], ['100 ticks per step, 300 ticks up to the atomic alloy (no upgrades)', "100 ticks par étape, 300 ticks jusqu'à l'alliage atomique (sans mise à niveau)"]],
-    [['Energy', 'Énergie'], ['100 J/t per working line, stores 80,000 J', '100 J/t par ligne au travail, réserve de 80 000 J']],
+    [['Energy', 'Énergie'], ['40 RF/t per working line, stores 32,000 RF', '40 RF/t par ligne au travail, réserve de 32 000 RF']],
     [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Muffling', 'Vitesse, énergie, étouffement']],
     [['Laser', 'Laser'], ['A beam on the back face makes it <a href="@forge-laser-boost">up to twice as fast</a>.', 'Un faisceau sur la face arrière la rend <a href="@forge-laser-boost">jusqu\'à deux fois plus rapide</a>.']],
   ],

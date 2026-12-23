@@ -6,7 +6,7 @@ export default {
   facts: [
     [['Size', 'Taille'], ['3 × 3 blocks on the ground, 2 blocks tall', '3 × 3 blocs au sol, 2 blocs de haut']],
     [['Radius', 'Rayon'], ['Up to 128 blocks. A Digital Miner stops at 32.', "Jusqu'à 128 blocs. Un Mineur digital s'arrête à 32."]],
-    [['Energy', 'Énergie'], ['4,000 J/t, stores 200,000 J (no upgrades)', '4 000 J/t, réserve de 200 000 J (sans mise à niveau)']],
+    [['Energy', 'Énergie'], ['1,600 RF/t, stores 80,000 RF (no upgrades)', '1 600 RF/t, réserve de 80 000 RF (sans mise à niveau)']],
     [['Upgrades', 'Mises à niveau'], ['Speed, Energy, Anchor, Stone Generator', 'Vitesse, énergie, ancrage, générateur de roche']],
   ],
   steps: { h: ['Get it running', 'Le mettre en marche'], li: [

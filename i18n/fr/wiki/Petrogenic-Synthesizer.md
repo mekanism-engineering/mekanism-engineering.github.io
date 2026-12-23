@@ -1,4 +1,4 @@
-<!-- source: dce75781b2937d5c384580d9c979bcaba18a31b9 -->
+<!-- source: 9c9a1ee5e6f06d5cc79db525071a721ad24a9999 -->
 # Petrogenic Synthesizer
 
 > Fabrique la roche, l'obsidienne, le basalte, le granite et les autres roches à partir d'eau et de lave, un produit à la fois.
@@ -80,7 +80,7 @@ au nouveau Synthesizer.
 - **Deux jauges de fluide** (en haut à gauche), nommées « Eau » et « Lave » : le réservoir d'eau, puis le réservoir de lave.
 - **Écran** (en haut au milieu) : le produit choisi dessiné en grand, puis son nom, sa vitesse (« 2 blocs/s ») et son état,
   une seule fois : « En production », ou ce qui ne va pas, comme « En attente d'eau », « En attente de lave », « Freinée : manque
-  d'eau » (ou de lave, ou d'énergie), « Énergie insuffisante », « Sortie pleine » ou « Arrêtée par la redstone ». Sans produit,
+  d'eau » (ou de lave, ou d'énergie), « En attente d'énergie », « Sortie pleine » ou « Arrêtée par la redstone ». Sans produit,
   il affiche « Aucun produit choisi ». Survoler l'écran pour voir l'état en entier et l'eau, la lave et l'énergie utilisées par
   tick (« Eau 25 mB/t », « Lave 25 mB/t », « Énergie 100 J/t » avec l'unité du réglage d'énergie choisi).
 - **Barre d'énergie, onglet d'énergie et case d'énergie** (extension sur le bord gauche) : l'énergie stockée, avec l'avertissement habituel de Mekanism en cas

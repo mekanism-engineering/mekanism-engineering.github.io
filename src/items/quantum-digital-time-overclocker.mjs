@@ -3,7 +3,7 @@ export default {
   lead: ['Speeds up every machine, generator and plant up to 18 blocks around it, up to x1024.', "Accélère toutes les machines, tous les générateurs et toutes les plantes jusqu'à 18 blocs autour de lui, jusqu'à x1024."],
   facts: [
     [['Size', 'Taille'], ['3 × 3 blocks on the ground, 2 blocks tall', '3 × 3 blocs au sol, 2 blocs de haut']],
-    [['Energy', 'Énergie'], ['71 J for each extra tick it gives, stores 24,000,000 J', '71 J par tick supplémentaire donné, réserve de 24 000 000 J']],
+    [['Energy', 'Énergie'], ['28.4 RF for each extra tick it gives, stores 9,600,000 RF', '28,4 RF par tick supplémentaire donné, réserve de 9 600 000 RF']],
     [['Limit', 'Limite'], ['4,096 blocks at once, the nearest first', "4 096 blocs à la fois, les plus proches d'abord"]],
     [['Upgrades', 'Mises à niveau'], ['None', 'Aucune']],
   ],
@@ -19,8 +19,8 @@ export default {
   ] },
   screen: { img: 'quantum_digital_time_overclocker', alt: ['The Quantum Digital Time Overclocker screen, stopped', "L'écran du Quantum Digital Time Overclocker, à l'arrêt"],
     marks: [
-      [[66, 38, 220, 176], ['<b>State</b> and <b>Targets</b>, the number of blocks it speeds up.', '<b>État</b> et <b>Cibles</b>, le nombre de blocs accélérés.']],
-      [[226, 38, 348, 176], ['<b>Start, Stop, Config, Reset.</b> Reset scans the zone again.', '<b>Démarrer, Arrêt, Configuration, Réinitialiser.</b> Réinitialiser analyse de nouveau la zone.']],
+      [[66, 38, 350, 136], ['<b>State</b> and <b>Targets</b>, the number of blocks it speeds up.', '<b>État</b> et <b>Cibles</b>, le nombre de blocs accélérés.']],
+      [[66, 139, 350, 173], ['<b>Start, Config, Reset.</b> Reset scans the zone again.', '<b>Démarrer, Configuration, Réinitialiser.</b> Réinitialiser analyse de nouveau la zone.']],
       [[354, 38, 390, 176], ['<b>Energy</b> left in the machine.', '<b>Énergie</b> qui reste dans la machine.'], true],
       [[412, 32, 636, 84], ['<b>Energy</b> source: its own battery or a Quantum frequency.', "<b>Source d'énergie</b> : sa batterie ou une fréquence Quantum."]],
       [[412, 90, 636, 356], ['<b>Blocks found</b>, with the share of speed each kind gets.', '<b>Blocs trouvés</b>, avec la part de vitesse de chaque sorte.']],

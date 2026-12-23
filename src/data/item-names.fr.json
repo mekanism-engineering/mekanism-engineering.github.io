@@ -66,5 +66,6 @@
  "minecraft:dispenser": "Distributeur",
  "minecraft:gold_ingot": "Lingot d'or",
  "minecraft:iron_ingot": "Lingot de fer",
- "minecraft:redstone": "Poudre de redstone"
+ "minecraft:redstone": "Poudre de redstone",
+ "minecraft:redstone_block": "Bloc de redstone"
 }
