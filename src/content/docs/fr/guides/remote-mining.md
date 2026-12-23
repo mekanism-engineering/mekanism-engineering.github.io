@@ -37,7 +37,7 @@ quantique contient un seul type d'objet et une seule réserve d'énergie à la f
 
 :::caution[Chargement des chunks]
 Le mineur ne charge jamais de chunk de lui-même. Avec une **Mise à niveau d'ancrage**, il garde chargés son propre
-chunk et le chunk qu'il mine, comme le Mineur digital. Sans elle, un chunk non chargé dans le rayon compte comme vide.
+chunk et le chunk qu'il mine, comme le Mineur digital. Sans elle, les chunks non chargés du rayon sont sautés et la recherche est signalée partielle.
 :::
 
 ## 4. Le piloter de n'importe où
@@ -55,13 +55,16 @@ ligne ou non lié, rouge non prêt, ambre clignotant en marche, ambre atténué 
 
 ## 5. Passer à une nouvelle zone
 
-Une fois sa zone entièrement minée, un Quantum Digital Miner peut se déplacer vers une zone voisine qu'il n'a jamais minée :
+Une fois sa zone entièrement minée, un Quantum Digital Miner peut se déplacer ailleurs :
 
-- **Automatique** : tirée au hasard parmi jusqu'à 8 zones voisines libres.
-- **Manuel** : placée devant le joueur, au-delà d'une marge de sécurité de 1 à 8 blocs (3 par défaut).
+- **Automatique** : tirée au hasard parmi jusqu'à 8 zones voisines qu'il n'a jamais minées.
+- **Manuel** : placée devant le joueur, n'importe où dans la dimension du mineur, au-delà d'une marge de sécurité de 1 à
+  8 blocs (3 par défaut). L'aperçu montre la partie déjà minée.
 
 Le déplacement coûte 32 000 000 RF par défaut, prélevés sur la **batterie du Companion lui-même** : le recharger d'abord dans
-n'importe quel chargeur ou cube énergétique de Mekanism. Le mineur atterrit sur une plateforme de pierre libre de 5 × 5.
+n'importe quel chargeur ou cube énergétique de Mekanism. Le mineur atterrit sur une plateforme de pierre de 5 × 5, créée gratuitement.
+
+Les blocs ordinaires sur son chemin sont détruits, pas lâchés. Un coffre, une machine ou de la lave font refuser l'endroit.
 
 ## Ensuite
 

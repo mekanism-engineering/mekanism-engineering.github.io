@@ -23,7 +23,7 @@ Son écran nomme le premier bloc incorrect et l'endroit où il devrait être («
 
 ## Où se trouve la liste des fréquences de la Tablette de réseau quantique ?
 
-La Tablette ouvre le même écran que le Contrôleur : la zone des fréquences en haut à gauche. Elle montre les fréquences accessibles (ses propres fréquences Publique et Privé, et les fréquences Confiance dont le propriétaire fait confiance au joueur) ; une Tablette n'a besoin d'aucun Contrôleur posé nulle part.
+La Tablette ouvre le même écran que le Contrôleur : la zone des fréquences en haut à droite. Elle montre les fréquences accessibles (ses propres fréquences Publique et Privé, et les fréquences Confiance dont le propriétaire fait confiance au joueur) ; une Tablette n'a besoin d'aucun Contrôleur posé nulle part.
 
 ## Où voir la zone de travail du Contrôleur d'améliorations de précision ?
 
@@ -39,7 +39,7 @@ Les pourcentages décrivent les parts configurées, pas une capacité finale gar
 
 ## En cassant une machine, perd-on ses réglages ?
 
-Non. Chaque machine du mod lâche un objet qui garde ses données, et la reposer les restaure (voir [Premiers pas](Getting-Started.md)). Deux points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
+Non, sauf exception. Une machine lâche un objet qui garde ses données, et la reposer les restaure (voir [Premiers pas](Getting-Started.md)). Les produits radioactifs font exception : ils ne restent pas dans l'objet. Vider le Spallation Transmuter, les deux Artificial Solar Neutron Activators, le Supraquantum Compressor et l'Antiproton Catalysis Chamber avant de les casser. Deux autres points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
 
 ## Améliorer le palier d'un Récepteur d'énergie quantique le réinitialise-t-il ?
 

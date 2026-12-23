@@ -34,7 +34,7 @@ energy pool at a time. Then click **Start**.
 
 :::caution[Chunk loading]
 The miner never loads chunks on its own. With an **Anchor Upgrade** it keeps its own chunk and the chunk it is mining
-loaded, like the Digital Miner. Without one, an unloaded chunk in range counts as empty.
+loaded, like the Digital Miner. Without one, unloaded chunks in range are skipped and the search is marked partial.
 :::
 
 ## 4. Control it from anywhere
@@ -51,13 +51,16 @@ blinking amber working, dim amber paused, green finished.
 
 ## 5. Move to a fresh zone
 
-Once its zone is fully mined, a Quantum Digital Miner can move to a neighbouring zone it has never mined:
+Once its zone is fully mined, a Quantum Digital Miner can move to another place:
 
-- **Automatic**: drawn at random among up to 8 free neighbouring zones.
-- **Manual**: placed in front of you, past a safety margin of 1 to 8 blocks (3 by default).
+- **Automatic**: drawn at random among up to 8 neighbouring zones it never mined.
+- **Manual**: placed in front of you, anywhere in the miner's dimension, past a safety margin of 1 to 8 blocks (3 by
+  default). The preview shows the part already mined.
 
 The move costs 32,000,000 RF by default, taken from the **Companion's own battery**: charge it in any Mekanism charger or
 energy cube first. The miner lands on a free 5 × 5 stone platform.
+
+Plain blocks in its way are destroyed, not dropped. A chest, a machine or lava there makes the place refused.
 
 ## Next
 

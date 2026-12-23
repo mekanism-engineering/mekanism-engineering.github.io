@@ -26,10 +26,10 @@ vide entièrement, source après source, sans tuyau ni tube.
 - **Filtres** : filtres de fluide, de tag et de mod, avec un interrupteur Inverse, une fenêtre de recherche et des
   listes de filtres enregistrables (voir [L'interface](#linterface)).
 - **Un seul stock partagé** : jusqu'à 1 000 seaux pour 8 fluides différents au plus dans un réservoir. Elle ne donne
-  qu'un fluide à la fois, le premier pompé ; on en choisit un autre dans l'onglet Info. Le stock et les réglages suivent
-  l'objet quand on casse la machine.
-- **Les sources ne reviennent pas** : une source prise est perdue pour de bon, même dans un océan. La pompe ne fabrique
-  pas d'eau.
+  qu'un fluide à la fois, le premier pompé ; on en choisit un autre dans l'onglet « Fluides stockés : choisir la
+  sortie ». Le stock et les réglages suivent l'objet quand on casse la machine.
+- **Pas de source de retour tant qu'elle est démarrée** : une source prise ne revient pas, même dans un océan. Une fois
+  la pompe arrêtée, réinitialisée ou retirée, l'eau peut remplir la zone de nouveau. La pompe ne fabrique pas d'eau.
 - **Zone vide** : quand il ne reste rien à prendre, l'écran l'indique et la pompe regarde de nouveau toutes les
   30 secondes.
 - **La lave coûte plus cher** : pomper de la lave coûte 12 fois l'énergie de l'eau (`quantum_digital_pump.lavaEnergyFactor`).
@@ -128,6 +128,7 @@ La taille du stock est `digitalPumpCapacity`, dans la section de la Large Fluid 
   fréquence Quantum.
 - **Elle se vide plus vite qu'elle ne se remplit** : la lave coûte 12 fois l'énergie de l'eau. Ajoutez des améliorations
   d'Énergie ou puisez dans une fréquence Quantum.
-- **L'océan n'est pas sans fin ici** : les sources prises ne reviennent pas, même dans un océan.
+- **L'océan n'est pas sans fin ici** : les sources prises ne reviennent pas tant qu'elle est démarrée, même dans un
+  océan.
 - À ne pas confondre avec la [Large Fluid Pump](Large-Fluid-Pump.md), la pompe de 3 × 3 × 3 à partir de
   laquelle celle-ci se fabrique.

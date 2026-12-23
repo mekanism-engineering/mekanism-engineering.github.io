@@ -22,21 +22,21 @@ export default {
   screen: { img: 'quantum_digital_pump', enOnly: true, alt: ['The Quantum Digital Pump screen, running', "L'écran de la Quantum Digital Pump, en marche"],
     marks: [
       [[66, 37, 350, 134], ['<b>State</b> of the pump and the fluid it gives out.', "<b>État</b> de la pompe et fluide qu'elle donne."]],
-      [[66, 138, 350, 170], ['<b>Start</b> or <b>Pause, Config, Reset.</b> Reset scans the zone again.', '<b>Démarrer</b> ou <b>Pause, Configuration, Réinitialiser.</b> Réinitialiser analyse de nouveau la zone.']],
+      [[66, 138, 350, 170], ['<b>Start</b> or <b>Pause, Config, Reset.</b> Reset stops the pump: press Start to scan the zone from the beginning.', '<b>Démarrer</b> ou <b>Pause, Configuration, Réinitialiser.</b> Réinitialiser arrête la pompe : cliquez sur Démarrer pour analyser la zone depuis le début.']],
       [[354, 38, 390, 176], ['<b>Energy</b> left in the pump.', '<b>Énergie</b> qui reste dans la pompe.'], true],
       [[66, 182, 394, 266], ['<b>Stored.</b> The tank, one segment for each fluid.', '<b>Stocké.</b> Le réservoir, avec un segment par fluide.']],
       [[412, 32, 636, 142], ['<b>Quantum link.</b> Power the pump and send its fluid through a frequency.', '<b>Liaison quantique.</b> Alimentez la pompe et envoyez son fluide par une fréquence.']],
       [[412, 332, 636, 448], ['<b>Pump zone.</b> Its radius and the sources left to pump.', '<b>Zone de pompage.</b> Son rayon et les sources à pomper.']],
     ] },
   probs: { h: ['If it stops', "Si elle s'arrête"], li: [
-    ['<b>No sources left in the zone.</b> Widen the radius or change the filters. It looks again every 30 seconds.', '<b>Plus de sources dans la zone.</b> Élargissez le rayon ou changez les filtres. Elle regarde de nouveau toutes les 30 secondes.'],
+    ['<b>No sources left in the zone.</b> Widen the radius or change the filters. It looks again every 30 seconds.', '<b>Zone épuisée.</b> Élargissez le rayon ou changez les filtres. Elle regarde de nouveau toutes les 30 secondes.'],
     ['<b>Output blocked.</b> The tank is full. Connect the back port, or set Export to Quantum.', '<b>Sortie bloquée.</b> Le réservoir est plein. Branchez le port arrière, ou réglez Export sur Quantique.'],
     ['<b>Low on energy</b> with lava. Add Energy Upgrades, or set Energy to Quantum.', "<b>Manque d'énergie</b> avec la lave. Ajoutez des Mises à niveau énergétiques, ou réglez Énergie sur Quantique."],
   ] },
   more: { folds: [
-    [['Sources are gone for good', 'Les sources ne reviennent pas'], ['<p>A source taken is removed from the world, even in an ocean. This pump does not make water.</p>', "<p>Une source prise est retirée du monde, même dans un océan. Cette pompe ne fabrique pas d'eau.</p>"]],
+    [['Sources stay gone while it is started', 'Pas de source de retour tant que la pompe est démarrée'], ['<p>While the pump is started, a source it took does not come back, even in an ocean. Once it is stopped, reset or removed, water can fill the zone again. This pump does not make water.</p>', "<p>Tant que la pompe est démarrée, une source prise ne revient pas, même dans un océan. Une fois la pompe arrêtée, réinitialisée ou retirée, l\'eau peut remplir la zone de nouveau. Cette pompe ne fabrique pas d'eau.</p>"]],
     [['Filters and settings', 'Filtres et réglages'], ['<p>Filter by fluid, tag or mod, with an Inverse switch. Click the list with a full bucket to add its fluid. Saved lists load on another pump.</p><p>Stop the pump before you change the radius or the levels.</p>', '<p>Filtrez par fluide, tag ou mod, avec un interrupteur Inverse. Cliquez sur la liste avec un seau plein pour ajouter son fluide. Les listes enregistrées se chargent sur une autre pompe.</p><p>Arrêtez la pompe avant de changer le rayon ou les niveaux.</p>']],
-    [['Choosing the fluid given out', 'Choisir le fluide donné'], ['<p>It gives out one fluid at a time, the first one it pumped. Pick another in the Info tab.</p>', "<p>Elle donne un seul fluide à la fois, le premier pompé. Choisissez-en un autre dans l'onglet Info.</p>"]],
+    [['Choosing the fluid given out', 'Choisir le fluide donné'], ['<p>It gives out one fluid at a time, the first one it pumped. Pick another in the tab "Fluids stored: choose the output".</p>', "<p>Elle donne un seul fluide à la fois, le premier pompé. Choisissez-en un autre dans l'onglet « Fluides stockés : choisir la sortie ».</p>"]],
     [['Breaking it and chunks', 'La casser et les chunks'], ['<p>Break it: the stored fluid and the settings stay in the item. It never loads chunks by itself.</p>', "<p>Cassez-la : le fluide stocké et les réglages restent dans l'objet. Elle ne charge jamais de chunk d'elle-même.</p>"]],
   ] },
   config: [

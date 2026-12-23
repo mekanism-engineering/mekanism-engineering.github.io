@@ -24,7 +24,7 @@ lourde.
 
 :::tip[Tout un lac d'un coup]
 La [Quantum Digital Pump](../../quantum-digital-pump/) (1.4.0) n'a besoin d'aucun tuyau dans le fluide : elle prend toutes
-les sources d'un cube autour d'elle, rayon jusqu'à 128 (réglage du serveur), dans un seul réservoir. Les sources prises ne reviennent pas, même
+les sources d'un cube autour d'elle, rayon jusqu'à 128 (réglage du serveur), dans un seul réservoir. Les sources prises ne reviennent pas tant qu'elle est démarrée, même
 dans un océan.
 :::
 

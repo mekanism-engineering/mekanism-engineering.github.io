@@ -23,7 +23,7 @@ export default {
   screen: { img: 'quantum_digital_miner', alt: ['The Quantum Digital Miner screen, stopped', "L'écran du Quantum Digital Miner, à l'arrêt"],
     // [x0, y0, x1, y1] on the 704 × 484 capture
     marks: [
-      [[66, 37, 350, 134], ['<b>State.</b> Running, Low power, Idle or Blocked, with the reason.', "<b>État.</b> En marche, Peu d'énergie, Inactif ou Bloqué, avec la raison."]],
+      [[66, 37, 350, 134], ['<b>State.</b> Running, Low power, Idle or Blocked, with the reason.', "<b>État.</b> En marche, Peu d'énergie, Idle ou Bloqué, avec la raison."]],
       [[66, 138, 350, 170], ['<b>Start, Config, Reset.</b> Start turns into Pause while it mines.', '<b>Démarrer, Configuration, Réinitialiser.</b> Démarrer devient Pause pendant le minage.']],
       [[366, 78, 378, 176], ['<b>Energy</b> left in the miner.', "<b>Énergie</b> qui reste dans le mineur."], true],
       [[66, 182, 390, 290], ['<b>Storage.</b> The mined blocks wait here until they are ejected.', "<b>Stockage.</b> Les blocs minés attendent ici d'être éjectés."]],
@@ -38,7 +38,7 @@ export default {
   more: { folds: [
     [['Filters and saved lists', 'Filtres et listes enregistrées'], ['<p>Quick filters add a whole ore family at once. Whitelist mines only what the filters name. Blacklist mines everything else.</p><p>You can save 32 lists of up to 128 filters and load them in any of your miners.</p>', '<p>Les filtres rapides ajoutent une famille de minerais en une fois. La liste blanche ne mine que ce que les filtres nomment. La liste noire mine tout le reste.</p><p>Vous pouvez enregistrer 32 listes de 128 filtres au plus et les charger dans tous vos mineurs.</p>']],
     [['Notifications', 'Notifications'], ['<p>The owner gets a message when the zone is finished, when the miner pauses and when it has moved. The client setting <code>notifications</code> turns them off.</p>', "<p>Le propriétaire reçoit un message quand la zone est terminée, quand le mineur se met en pause et quand il s'est déplacé. Le réglage client <code>notifications</code> les désactive.</p>"]],
-    [['Unloaded chunks', 'Chunks non chargés'], ['<p>With an Anchor Upgrade the miner keeps its own chunk loaded, and the one it is mining. Without one, it treats an unloaded chunk as empty.</p>', "<p>Avec une Mise à niveau d'ancrage, le mineur garde chargés son chunk et celui qu'il mine. Sans elle, il considère un chunk non chargé comme vide.</p>"]],
+    [['Unloaded chunks', 'Chunks non chargés'], ['<p>With an Anchor Upgrade the miner keeps its own chunk loaded, and the one it is mining. Without one, it skips unloaded chunks and tells you the search covered only the loaded ones.</p>', "<p>Avec une Mise à niveau d'ancrage, le mineur garde chargés son chunk et celui qu'il mine. Sans elle, il saute les chunks non chargés et vous prévient que la recherche n\'a couvert que les chunks chargés.</p>"]],
     [['Breaking and moving it', 'Le casser et le déplacer'], ['<p>Break it and place it elsewhere: filters, settings, upgrades, energy and items stay inside. Its frequencies stay only if the owner broke it.</p>', "<p>Cassez-le et reposez-le ailleurs : les filtres, les réglages, les mises à niveau, l'énergie et les objets restent dedans. Ses fréquences ne restent que si c'est le propriétaire qui l'a cassé.</p>"]],
   ] },
   config: [

@@ -37,6 +37,7 @@ export default {
   ] },
   more: { folds: [
     [['What the three parts are for', 'À quoi servent les trois pièces'], ['<p>The Catalyzed Actinide Core, the Penning Trap Cell and the Radiation Stabilizer are ingredients of the Unstable <a href="@supraquantum-annihilator">Supraquantum Annihilator</a>.</p><p>That sword takes two Radiation Stabilizers and one Core. Each Stabilizer takes one Core too, so make three Cores in all.</p>', '<p>Le Cœur d\'actinides catalysé, la Cellule à piège de Penning et le Stabilisateur de radiations entrent dans la fabrication de l\'Unstable <a href="@supraquantum-annihilator">Supraquantum Annihilator</a>.</p><p>Cette épée demande deux Stabilisateurs de radiations et un Cœur. Chaque Stabilisateur demande aussi un Cœur : prévoyez trois Cœurs en tout.</p>']],
+    [['Before you break it', 'Avant de la casser'], ['<p>Empty its tanks first: radioactive chemicals do not stay in the blocks.</p>', '<p>Videz d\'abord ses réservoirs : les produits radioactifs ne restent pas dans les blocs.</p>']],
   ] },
   config: [
     ['catalysisEnergyUsage', '100,000', ['Joules per tick while working (2.5 J = 1 RF)', 'Joules par tick pendant le travail (2,5 J = 1 RF)']],

@@ -33,7 +33,8 @@ export default {
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
     ['<b>Waits for every output.</b> One output cannot take its whole share. Make room, or turn the option off.', '<b>Attend chaque sortie.</b> Une sortie ne peut pas prendre toute sa part. Faites de la place, ou désactivez l\'option.'],
     ['<b>Buffer full.</b> The 9 slots are taken. Check that your outputs are connected and have room.', '<b>Tampon plein.</b> Les 9 emplacements sont pris. Vérifiez que les sorties sont branchées et ont de la place.'],
-    ['<b>No output.</b> Give at least one face the Output role and put an inventory against it.', '<b>Aucune sortie.</b> Donnez le rôle Sortie à une face au moins et collez-y un inventaire.'],
+    ['<b>No output.</b> Give at least one face the Output role.', '<b>Aucune sortie.</b> Donnez le rôle Sortie à une face au moins.'],
+    ['<b>Blocked.</b> No inventory touches an Output face, or none takes this item.', "<b>Bloqué.</b> Aucun inventaire ne touche une face Sortie, ou aucun n'accepte cet objet."],
     ['<b>Stopped by redstone.</b> Check the redstone signal and the redstone mode.', '<b>Arrêté par la redstone.</b> Vérifiez le signal de redstone et le mode redstone.'],
   ] },
   more: { folds: [

@@ -30,6 +30,7 @@ export default {
     ['<b>Inactive.</b> No Teleporter on that frequency is loaded.', "<b>Inactif.</b> Aucun Téléporteur de cette fréquence n'est chargé."],
     ['<b>Destination expired.</b> It is held for 10 seconds by default. Check or search again.', "<b>Destination expirée.</b> Elle est réservée 10 secondes par défaut. Vérifiez ou cherchez à nouveau."],
     ['<b>Blocked dimension.</b> The server can forbid jumps into it and out of it.', "<b>Dimension bloquée.</b> Le serveur peut interdire les sauts vers elle et depuis elle."],
+    ['<b>The destination is protected.</b> You cannot land where you may not build.', "<b>La destination est protégée.</b> On n'arrive pas là où l'on n'a pas le droit de construire."],
     ['<b>Server is checking other places.</b> Wait a moment and try again.', '<b>Le serveur vérifie d\'autres endroits.</b> Attendez un instant et réessayez.'],
   ] },
   more: { folds: [

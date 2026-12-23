@@ -1,4 +1,4 @@
-<!-- source: 017e6f67cc97f3330f566ab471d3d3363e45dcf6 -->
+<!-- source: a2002093bef6da8b7eee2b93b76460b86b320591 -->
 # Contrôleur d'améliorations de précision
 
 > Stocke les améliorations Mekanism de toute une usine et les pose dans chaque machine autour de lui.
@@ -86,10 +86,8 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
   pile de cette amélioration dans l'inventaire, et Maj + double-clic en met tout ce qui tient. Rien n'est jamais jeté au sol : ce que l'inventaire n'a pas la place
   de recevoir reste dans le coffre. Avec des améliorations en main, un clic sur une ligne du coffre les y met toutes et un clic droit en met une. Dans votre propre inventaire,
   Maj + clic sur une amélioration (Maj + double-clic pour toutes celles du même type) l'envoie au coffre, quel que soit le mod d'où elle vient.
-- **Liste déroulante pour les améliorations des autres mods.** Quand Mekanism Extras (ou un autre addon) ajoute des types d'amélioration, un
-  bouton comme **+3 ▼** (le nombre indique combien sont ajoutés) se trouve sur la ligne de titre du coffre. Il ouvre ces améliorations
-  dans une liste par-dessus le coffre (l'infobulle du bouton dit « Améliorations ajoutées par d'autres mods ») ; cliquer sur l'une d'elles pour l'afficher, cliquer n'importe où ailleurs pour fermer la
-  liste. Maj + clic sur une ligne de la liste retire une pile, comme sur le coffre. Sans un tel addon, il n'y a pas de bouton.
+- **Les améliorations des autres mods.** Quand Mekanism Extras (ou un autre addon) ajoute des types d'amélioration, ils sont dans la même
+  liste, sous ceux de Mekanism. La molette ou la barre à côté la font défiler.
 - **Machines de la zone** (en haut au milieu) : les boutons **Scanner** et **Arrêt**. Le scan consomme de l'énergie pendant le travail ; Arrêt
   met fin à un scan ou à une application en cours, et rien n'est jamais laissé à moitié déplacé.
 - **L'amélioration affichée** (au milieu) : son icône et son nom, puis les colonnes **Machines** et **Cible par

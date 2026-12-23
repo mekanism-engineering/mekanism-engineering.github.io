@@ -51,8 +51,8 @@ export default {
       "<p>Cassez n'importe lequel de ses 27 blocs pour obtenir un seul objet. Il garde les deux tampons, l'énergie, les produits des lignes et les mises à niveau.</p>",
     ]],
     [['Coming from 1.4', 'En venant de la 1.4'], [
-      '<p>The Hydro Condenser and Magma Synthesizer Upgrades are retired in 2.0. One in your inventory is removed.</p>',
-      '<p>Les Hydro Condenser Upgrades et Magma Synthesizer Upgrades sont retirées dans la 2.0. Un exemplaire dans votre inventaire est supprimé.</p>',
+      '<p><b>The ports have moved.</b> Connect your pipes and cables again. The screen shows where each port is.</p><p>The Hydro Condenser and Magma Synthesizer Upgrades are retired in 2.0. One in your inventory is removed.</p>',
+      '<p><b>Les ports ont changé de place.</b> Rebranchez vos tuyaux et vos câbles. L\'écran montre où se trouve chaque port.</p><p>Les Hydro Condenser Upgrades et Magma Synthesizer Upgrades sont retirées dans la 2.0. Un exemplaire dans votre inventaire est supprimé.</p>',
     ]],
   ] },
   config: [

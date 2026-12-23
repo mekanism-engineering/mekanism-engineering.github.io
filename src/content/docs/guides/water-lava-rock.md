@@ -22,7 +22,7 @@ Filter Upgrade, pumping water gives heavy water.
 
 :::tip[A whole lake at once]
 The [Quantum Digital Pump](../../quantum-digital-pump/) (1.4.0) needs no pipe in the fluid: it takes every source in a
-cube around itself, radius up to 128 (a server setting), into one tank. The sources it takes do not come back, even in an ocean.
+cube around itself, radius up to 128 (a server setting), into one tank. The sources it takes do not come back while it is started, even in an ocean.
 :::
 
 ## 2. Make rock: the Petrogenic Synthesizer

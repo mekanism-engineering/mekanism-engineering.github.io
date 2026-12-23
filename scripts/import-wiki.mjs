@@ -202,6 +202,8 @@ let recipes;
 const RDIR = path.join(SRC, `src/main/resources/data/${NS}/recipe`);
 // a slot that takes any item of a tag shows that item's plain name, with no "any" (Enzo, 12 November 2026)
 const anyOf = name => name;
+// a slot that only takes a full item says what fills it
+const FULL = { 'mekanism:fusion_fuel': { en: ', full of fusion fuel (D-T Fuel)', fr: ' plein de carburant de fusion (Carburant D-T)' } };
 for (LNG of ['en', 'fr']) {
 recipes = RECIPES[LNG] = {};
 for (const f of fs.readdirSync(RDIR)) {
@@ -215,7 +217,7 @@ for (const f of fs.readdirSync(RDIR)) {
     const ing = Array.isArray(v) ? v[0] : v;
     // a filled item (the hohlraum with fusion fuel) carries both: the item is what is drawn
     key[k] = ing.tag && !ing.item ? { tag: ing.tag, show: TAG_ICON[ing.tag] || null, name: anyOf(TAG_ICON[ing.tag] ? nameOf(TAG_ICON[ing.tag]) : ing.tag) }
-      : { item: ing.item, show: ing.item, name: nameOf(ing.item) };
+      : { item: ing.item, show: ing.item, name: nameOf(ing.item) + (ing.type === `${NS}:full_chemical_item` ? FULL[ing.tag][LNG] : '') };
   }
   recipes[f.replace('.json', '')] = { pattern: r.pattern, key, result: r.result.id, count: r.result.count || 1, name: nameOf(r.result.id) };
 }
@@ -249,7 +251,7 @@ function gameTexts(ids) {
     const [, p] = id.split(':');
     const items = [];
     const l = LANG[LNG], fr = LNG === 'fr';
-    const d = l[`description.${NS}.${p}`]; if (d) items.push([fr ? 'Description (maintenir Maj)' : 'Description (hold Shift)', d]);
+    const d = l[`description.${NS}.${p}`] || l[`description.${NS}.${p.replace(/^[a-z]+_(?=(radiant|exoversal)_forge$)/, '')}`]; if (d) items.push([fr ? 'Description (maintenir Maj)' : 'Description (hold Shift)', d]);
     for (const [k, v] of Object.entries(l)) if (k.startsWith(`tooltip.${NS}.${p}.`) && !v.includes('%')) items.push([fr ? 'Infobulle' : 'Tooltip', v]);
     // the headings of the JEI page, as the game names them
     const heads = Object.fromEntries(['role', 'supply', 'result', 'know', 'craft'].map(h => [h, l[`jei.${NS}.info.heading.${h}`]]));
@@ -390,7 +392,7 @@ function rewrite(md, from) {
     // an item's page has none of the wiki's sections: the link goes to its top
     if (link[name]) { const a = PAGES[pageOfFile(name)].ids ? '' : anchorIn(pageOfFile(name), anchor); return `](${link[name]}${a ? '#' + a : ''})`; }
     if (file.startsWith('images/')) return `](${BASE}/wiki-images/${file.slice(7)})`;
-    const rel = file.match(/releases\/(\d[\d.]*)\.md$/);
+    const rel = file.match(/(?:releases\/|CURSEFORGE_CHANGELOG_)(\d[\d.]*)\.md$/);
     if (rel) { const v = shown.find(x => x === rel[1] || x === rel[1] + '.0'); return `](${BASE}${pre()}/changelog/${v ? v.replace(/\./g, '-') + '/' : ''})`; }
     return `](${GITLAB}/-/blob/${EDIT_REF}/docs/wiki/${href})`;
   });
@@ -491,6 +493,14 @@ sidebar:
 Chaque recette ci-dessous est lue dans les fichiers de recettes du mod à chaque mise à jour de ce site. Une case qui accepte
 n'importe quel objet d'une sorte (n'importe quel lingot d'acier, n'importe quel circuit d'élite...) montre celui que fait
 Mekanism. Survoler ou toucher une case pour voir son nom.
+
+Certains objets ne se fabriquent pas dans une grille : le Cœur d'actinides catalysé vient de
+l'[Antiproton Catalysis Chamber](${BASE}/fr/antiproton-catalysis-chamber/), les
+[transmetteurs supraquantum](${BASE}/fr/supraquantum-transmitters/) du Supraquantum Compressor, et
+l'[Annihilateur supraquantique](${BASE}/fr/supraquantum-annihilator/) du Nucléosynthétiseur antiprotonique de Mekanism.
+
+Les recettes des Radiant Forges et des Exoversal Forges demandent Mekanism Extras ou Evolved Mekanism : elles se lisent
+dans JEI ou EMI.
 ` : `---
 title: "All crafting recipes"
 description: "Every crafting table recipe of the mod, read from its recipe files: hover or tap a slot to see the item."
@@ -500,10 +510,23 @@ sidebar:
 
 Every recipe below is read from the mod's own recipe files at each update of this site. A slot that accepts any item
 of a kind (any steel ingot, any elite circuit...) shows the one Mekanism makes. Hover or tap a slot to see its name.
+
+Some items are not made in a crafting grid: the Catalyzed Actinide Core comes from the
+[Antiproton Catalysis Chamber](${BASE}/antiproton-catalysis-chamber/), the
+[supraquantum transmitters](${BASE}/supraquantum-transmitters/) from the Supraquantum Compressor, and the
+[Supraquantum Annihilator](${BASE}/supraquantum-annihilator/) from Mekanism's Antiprotonic Nucleosynthesizer.
+
+The recipes of the Radiant and Exoversal Forges need Mekanism Extras or Evolved Mekanism: see them in JEI or EMI.
 `) + `
 ${byPage.map(id => { const page = pageOf[id] || pageOf[recipes[id].result.split(':')[1]];
-  return `## ${heading(id)}\n\n${recipeHtml(id)}\n${page ? `\n[${fr ? 'Lire la page' : 'Read the page'}](${BASE}${pre()}/${page}/)\n` : ''}`; }).join('\n')}`);
-const allIds = [...new Set(Object.values(PAGES).flatMap(p => p.ids || []))];
+  return `## ${heading(id)}\n\n${recipeHtml(id)}\n${page ? `\n[${fr ? 'Lire la page' : 'Read the page'}](${BASE}${pre()}/${page}/)\n` : ''}`; }).join('\n')}
+## Guide Book
+
+${fr ? "1 Livre + 1 Alliage infusé, n'importe où dans la grille." : '1 Book + 1 Infused Alloy, anywhere in the grid.'}
+`);
+// the items with no page of their own come last
+const FORGES = [...['absolute', 'supreme', 'cosmic', 'infinite'].map(t => `${t}_radiant_forge`), ...['overclocked', 'quantum', 'dense', 'multiversal'].map(t => `${t}_exoversal_forge`)];
+const allIds = [...new Set([...Object.values(PAGES).flatMap(p => p.ids || []), ...FORGES, 'guide_book'])];
 const texts = gameTexts(allIds.map(i => `${NS}:${i}`));
 write(path.join(OUT, 'in-game-texts.md'), (fr ? `---
 title: "Textes du jeu"

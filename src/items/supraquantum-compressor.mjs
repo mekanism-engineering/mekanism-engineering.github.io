@@ -24,7 +24,7 @@ export default {
     // [x0, y0, x1, y1] on the 456 × 470 capture
     marks: [
       [[166, 46, 310, 206], ['<b>Two rings.</b> The plasma tank outside, the progress inside.', "<b>Deux anneaux.</b> Le réservoir de plasma à l'extérieur, la progression à l'intérieur."]],
-      [[73, 47, 111, 85], ['<b>Plasma slot.</b> For a Chemical Tank holding plasma.', '<b>Emplacement du plasma.</b> Pour un Réservoir chimique qui en contient.']],
+      [[73, 47, 111, 85], ['<b>Plasma slot.</b> Creative Chemical Tank only: plasma is radioactive, so pipe it in at the back.', '<b>Emplacement du plasma.</b> Réservoir chimique créatif seulement : le plasma est radioactif, amenez-le par un tube à l\'arrière.']],
       [[174, 216, 284, 266], ['<b>Progress</b> of the operation.', "<b>Progression</b> de l'opération."]],
       [[73, 227, 111, 265], ['<b>Input slot.</b>', "<b>Emplacement d'entrée.</b>"]],
       [[345, 227, 383, 265], ['<b>Output slot.</b>', '<b>Emplacement de sortie.</b>']],
@@ -41,6 +41,7 @@ export default {
       [['Entrée', 'Sortie'], ['Câble universel ultime', 'Supraquantum Universal Cable'], ['Tuyau mécanique ultime', 'Supraquantum Mechanical Pipe'], ['Tube pressurisé ultime', 'Supraquantum Pressurized Tube'], ['Transporteur logistique ultime', 'Supraquantum Logistical Transporter'], ['Conducteur thermodynamique ultime', 'Supraquantum Thermodynamic Conductor']],
     ]],
     [['Speed Upgrades and plasma', 'Vitesse et plasma'], ['<p>The plasma flows at 5 mB per tick over 200 ticks. Speed Upgrades shorten the operation, but it still costs 1,000 mB.</p>', "<p>Le plasma est consommé à 5 mB par tick pendant 200 ticks. Les Mises à niveau de la vitesse raccourcissent l'opération, qui coûte toujours 1 000 mB.</p>"]],
+    [['Before you break it', 'Avant de le casser'], ['<p>Use up its plasma first: radioactive chemicals do not stay in the item.</p>', '<p>Finissez d\'abord son plasma : les produits radioactifs ne restent pas dans l\'objet.</p>']],
   ] },
   config: [
     ['supraquantumCompressorEnergyUsage', '100', ['Joules per tick without upgrades (2.5 J = 1 RF)', 'Joules par tick sans mise à niveau (2,5 J = 1 RF)']],

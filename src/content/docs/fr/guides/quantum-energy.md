@@ -53,6 +53,6 @@ toucher le réseau), choisir la fréquence et l'onglet **Énergie** : il montre 
 seul dans la grille de fabrication pour en obtenir une, et la tablette seule pour récupérer le contrôleur.
 
 :::note
-Casser un récepteur, un Chargepad ou un contrôleur de raffinerie (la fréquence de son module quantique) ne conserve jamais la fréquence dans l'objet : il faut la choisir à nouveau
+Casser un récepteur, un Chargepad, une Quantum Digital Pump, un Quantum Digital Time Overclocker ou un contrôleur de raffinerie (la fréquence de son module quantique) ne conserve jamais la fréquence dans l'objet : il faut la choisir à nouveau
 après l'avoir posé, pour que personne ne puisse ramasser le bloc et utiliser un réseau privé.
 :::

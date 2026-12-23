@@ -35,7 +35,7 @@ de minage, et mêmes Mises à niveau de la vitesse, énergétique, d'ancrage et 
   se relocalise.
 - **Chargement des chunks** : il ne charge jamais de chunks de lui-même. Avec une Mise à niveau d'ancrage, il se comporte comme le Mineur digital :
   son propre chunk et le chunk en cours de minage restent chargés, et la recherche peut charger brièvement des chunks proches.
-  Sans elle, un chunk non chargé dans le rayon est traité comme vide.
+  Sans elle, les chunks non chargés du rayon sont sautés et la recherche est signalée partielle.
 
 Sa face avant porte un écran en direct : un état (`RECHERCHE`, `MINAGE`, une `ALERTE` orangée dès que le minage est bloqué
 pendant trois rafraîchissements de suite : un seul tick bloqué n'est pas une panne, puisqu'une machine à pleine vitesse vide sa

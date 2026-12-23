@@ -1,4 +1,4 @@
-<!-- source: 0a75533506c9b12c682c0df33431e0c029593d95 -->
+<!-- source: 598d51b6725c5f44b4c2fb7117e97839b9a1461a -->
 # Supraquantum Annihilator
 
 > Une épée qui tue tout ce qu'elle frappe, tant que sa batterie tient la charge, et qui lance une Singularité d'antimatière qui attire et tue tout ce qui vit autour du point où elle s'ouvre.
@@ -123,7 +123,7 @@ Section `supraquantum_annihilator` de `mekanismengineering-server.toml` :
 | `singularityAntimatterCost` | `100` | 1 à 10 000 | mB d'antimatière pour un lancer sans charge. |
 | `singularityAntimatterMaxCost` | `1,000` | 1 à 10 000 | mB d'antimatière pour un lancer à pleine charge ; une valeur sous celle sans charge compte comme égale à elle. |
 
-Les chiffres de cette page sont les valeurs par défaut. Un changement fait pendant que le jeu tourne s'applique tout de suite, sauf pour les recettes, qui suivent au prochain `/reload` ou redémarrage.
+Les chiffres de cette page sont les valeurs par défaut. Un changement fait pendant que le jeu tourne s'applique tout de suite sur le serveur, sauf pour les recettes, qui suivent au prochain `/reload` ou redémarrage. Sur un serveur dédié, les joueurs déjà connectés voient les nouveaux chiffres dans l'infobulle, et la nouvelle taille du cercle de charge, après s'être reconnectés.
 
 ## Conseils et dépannage
 

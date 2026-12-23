@@ -18,20 +18,20 @@ Installer ces éléments **à la fois sur le client et sur le serveur** : ce n'e
 | Chargeur | NeoForge 21.1.200 jusqu'à 21.2 exclu |
 | Mekanism | 10.7.15 jusqu'à 10.7.24 exclu |
 
-La version 2.0.0 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.0 : il reste sur la ligne 1.4.0.
+La version 2.0.0 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.0 : il reste en 1.4.1.
 
 Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder qu'une seule version de chaque mod. Mekanism Generators, Tools et Additions sont facultatifs. Une version de Mekanism hors de la plage acceptée est refusée au démarrage au lieu d'être chargée. En 1.21.1, les cinq builds officielles, de la 10.7.15 à la 10.7.19, sont celles qui sont prises en charge ; la 10.7.20 à la 10.7.23 est l'édition non officielle Mekanism Overclocked, qui se charge aussi : ces versions sont acceptées, mais sans garantie.
 
 La prise en charge de [JEI, EMI, Jade et WTHIT](JEI-Jade-WTHIT.md) est **facultative** elle aussi : si l'un d'eux est installé, l'addon y ajoute ses recettes et ses affichages ; sans eux, rien ne change.
 
-Notes de version : les notes de la 2.0.0 listent ce qui a changé dans la version actuelle, les [notes de la 1.4.0](../releases/1.4.0.md) celles de la version précédente, et les [notes de la 1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
+Notes de version : les notes de la 2.0.0 listent ce qui a changé dans la version actuelle, les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md) celles de la version précédente, et les [notes de la 1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
 
 ## Ce qu'il ajoute
 
 ### Minage
 
 - **[Quantum Digital Miner](Quantum-Digital-Miner.md)** : le successeur de fin de jeu du Mineur digital : mêmes filtres et réglages, rayon jusqu'à 128, vitesse de minage multipliée par huit, et énergie ou objets acheminés par les fréquences quantiques.
-- **[Quantum Digital Companion](Digital-Miner-Companion.md)** : lier un Mineur digital ou un Quantum Digital Miner, préparer ses filtres et sa configuration, et le démarrer, le mettre en pause ou le réinitialiser à distance, tant que son chunk est chargé et que les permissions le permettent.
+- **[Quantum Digital Companion](Digital-Miner-Companion.md)** : lier un Mineur digital ou un Quantum Digital Miner, préparer ses filtres et sa configuration, et le démarrer, le mettre en pause ou le réinitialiser à distance, tant que son chunk est chargé et que les permissions le permettent. Il se lie aussi à une Quantum Digital Pump ou à un Quantum Digital Time Overclocker.
 
 ### Raffinage du minerai
 
@@ -74,7 +74,7 @@ Notes de version : les notes de la 2.0.0 listent ce qui a changé dans la versio
 - **[Alloy Forge](Alloy-Forge.md)** *(Ajoutée en 1.3)* : un Infuseur métallurgique renforcé pour les alliages : un lingot de cuivre devient un alliage infusé, puis renforcé, puis atomique dans une seule machine, avec trois réservoirs à remplir. Quatre usines font tourner 3, 5, 7 ou 9 lignes.
 - **[Circuit Forge](Circuit-Forge.md)** *(Ajoutée en 1.3)* : fabrique les quatre circuits de contrôle de Mekanism à partir de lingots d'osmium, de redstone et des trois alliages, et garde les alliages en réserve dans la machine. Quatre usines font tourner 3, 5, 7 ou 9 lignes.
 - **[Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md)** *(Ajouté en 1.4.0)* : le Time Overclocker pour toute une zone : il accélère chaque machine, générateur et plante d'un cube autour de lui, jusqu'à 18 blocs de chaque côté.
-- **Radiant Forge et Exoversal Forge** *(Ajoutées en 1.4.0)* : deux forges pour les alliages au-dessus de l'atomique, la première pour Mekanism Extras, la seconde pour Evolved Mekanism ; chacune n'existe que si son add-on est installé.
+- **Radiant Forges et Exoversal Forges** *(Ajoutées en 1.4.0)* : quatre tailles chacune, pour les alliages et les circuits au-dessus de l'atomique, les premières pour Mekanism Extras, les secondes pour Evolved Mekanism. Elles n'existent que si leur add-on est installé. Chaque taille se fabrique à partir de la précédente.
 - **[Basic Time Overclocker](Time-Overclocker.md)** *(Ajouté en 1.3)* : le poser à côté d'une machine, et la machine tourne seize fois plus vite (jusqu'à 1 024 fois avec le palier Supraquantum), contre de l'énergie.
 
 ### Logistique d'usine

@@ -46,8 +46,10 @@ export async function loadModel(base, id) {
   // item/handheld only changes how the item is held: drawn flat, it is item/generated
   if (ns === 'minecraft' && (p === 'item/generated' || p === 'item/handheld')) return { ...EMPTY, generated: true };
   if (ns === 'minecraft' && p === 'builtin/entity') return { ...EMPTY, entity: true };
-  const m = await getJson(fileUrl(base, 'models', id, '.json'), true);
+  let m = await getJson(fileUrl(base, 'models', id, '.json'), true);
   if (!m) return { ...EMPTY };
+  // the base model is the one the inventory shows
+  if (m.loader === 'neoforge:separate_transforms') m = m.base;
   const parent = m.parent ? await loadModel(base, m.parent) : EMPTY;
   const own = m.loader && m.loader !== 'neoforge:item_layers' ? { loader: m.loader, data: m } : null;
   return {
@@ -149,6 +151,14 @@ const normalOf = (p0, p1, p3) => {
   const L = Math.hypot(...n) || 1; return n.map(v => -v / L);
 };
 
+/** The turn a composite child is given: around a point, by angles, by one axis or by a quaternion, as NeoForge reads it. */
+function turnOf({ origin, rotation: r }) {
+  const deg = THREE.MathUtils.degToRad, [x, y, z] = Array.isArray(r) ? r : [r.x || 0, r.y || 0, r.z || 0];
+  const q = r.length === 4 ? new THREE.Quaternion(...r) : new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(x), deg(y), deg(z)));
+  const o = origin === 'center' ? new THREE.Vector3(8, 8, 8) : new THREE.Vector3(...origin).multiplyScalar(16);
+  return p => new THREE.Vector3(...p).sub(o).applyQuaternion(q).add(o).toArray();
+}
+
 /** Parts to draw: lists of elements with their own textures and render type (composite children, energy cube frame...). */
 async function partsOf(base, model) {
   const sp = model.special;
@@ -157,7 +167,7 @@ async function partsOf(base, model) {
     for (const child of Object.values(sp.data.children || {})) {
       const c = child.parent ? await loadModel(base, child.parent) : EMPTY;
       parts.push({ elements: child.elements || c.elements || [], textures: { ...model.textures, ...c.textures, ...(child.textures || {}) },
-        render_type: child.render_type || c.render_type || model.render_type });
+        render_type: child.render_type || c.render_type || model.render_type, turn: child.transform && turnOf(child.transform) });
     }
     return parts;
   }
@@ -242,6 +252,7 @@ export async function buildBlock(base, modelId, { x = 0, y = 0, id = null, tints
         const bk = bucket(buckets, texId, glow, translucent, face.tintindex);
         let pts = FACE[dir](el.from, el.to);
         if (el.rotation) pts = pts.map(p => rotPoint(p, el.rotation.axis, el.rotation.angle, el.rotation.origin, el.rotation.rescale));
+        if (part.turn) pts = pts.map(part.turn);
         if (x) pts = pts.map(p => rotPoint(p, 'x', -x, [8, 8, 8]));
         if (y) pts = pts.map(p => rotPoint(p, 'y', -y, [8, 8, 8]));
         const uv = face.uv || DEFAULT_UV[dir](el.from, el.to);

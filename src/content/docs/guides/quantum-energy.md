@@ -51,6 +51,6 @@ need to touch the network), pick the frequency and the **Energy** tab: it shows 
 Controller alone in the crafting grid to get one, and the Tablet alone to get the Controller back.
 
 :::note
-Breaking a Receiver, a Chargepad or a refinery controller (its Quantum Module's frequency) never keeps the frequency in the item: you choose it again
+Breaking a Receiver, a Chargepad, a Quantum Digital Pump, a Quantum Digital Time Overclocker or a refinery controller (its Quantum Module's frequency) never keeps the frequency in the item: you choose it again
 after placing it, so nobody can pick up your block and use your private network.
 :::

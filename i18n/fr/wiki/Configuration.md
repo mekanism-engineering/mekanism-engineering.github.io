@@ -59,7 +59,7 @@ de réseau quantique](Quantum-Network-Tablet.md) utilise les clés `[quantum_net
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `enabled` | `true` | s. o. | Autorise le déplacement d'un Quantum Digital Miner qui a terminé sa zone vers une zone voisine jamais exploitée, avec le Quantum Digital Companion. |
+| `enabled` | `true` | s. o. | Autorise le déplacement, avec le Quantum Digital Companion, d'un Quantum Digital Miner qui a terminé sa zone : automatiquement vers une zone voisine jamais exploitée, ou à la main. |
 | `energyCost` | `80,000,000` J | 0 – max | Énergie prélevée sur le Companion pour une relocalisation. |
 | `gap` | `2` | 0 – 64 | Blocs laissés intacts entre la zone terminée et la suivante. |
 | `maxHeightDifference` | `3` | 0 – 16 | Plus grand écart de hauteur du sol encore accepté sous la plateforme d'arrivée ; les emplacements plus accidentés sont ignorés. |
@@ -210,6 +210,8 @@ Le coût en énergie de l'Overclocker par tick supplémentaire (100 J) et son st
 
 L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appliquent aussi à lui.
 
+Un monde qui a encore les valeurs par défaut de la 1.4 (`speed` 16, `energyPerExtraTick` 100, `energyStorage` 20 000 000) passe aux nouvelles (1 024, 71 et 24 000 000) une fois, à son premier démarrage en 2.0. Une valeur choisie à la main reste. Pour garder x16, la remettre après ce premier démarrage.
+
 ## Alloy Forge `[alloy_forge]`
 
 | Clé | Défaut | Plage | Signification |
@@ -295,6 +297,16 @@ L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appli
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
 | `giveBookOnFirstJoin` | `true` | s. o. | Donne le Guide Book à chaque joueur à sa première connexion. Désactivé, personne ne le reçoit et le joueur n'est pas marqué : le réactiver le donne donc à sa connexion suivante ; la recette de fabrication reste dans les deux cas. |
+
+## Commandes
+
+Pour les opérateurs.
+
+- `/mekeng build` et `/mekeng remove` posent ou retirent une Quantum Ore Refinery, un Large Artificial Solar Neutron Activator ou une Antiproton Catalysis Chamber. Un retrait ne rend rien, et demande `confirm` quand la structure contient encore quelque chose.
+- `/mekeng refinery` inspecte et règle une raffinerie.
+- `/mekeng miner` retrouve et liste les Quantum Digital Miners.
+- `/mekeng frequency` liste ou retire les fréquences Inventory.
+- `/mekeng about` affiche les versions pour un rapport de bug.
 
 ## Réglages client
 
