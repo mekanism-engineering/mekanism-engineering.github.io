@@ -30,21 +30,24 @@ const NS = 'mekanismengineering';
 
 /** Whether the game has an `_active` model for the block (the machine looks different while it works). */
 async function activeModel(base, id) {
-  return !!(await getJson(`${base}/${NS}/models/block/${id}_active.json`, true).catch(() => null));
+  const states = await getJson(`${base}/${NS}/blockstates/${id}.json`, true).catch(() => null);
+  return Object.values(states?.variants ?? {}).some(v => v.model === `${NS}:block/${id}_active`);
 }
 
 export async function animate(id, ctx) {
   const { stage, base } = ctx;
   const load = MODULES[`${id}:${ctx.focus}`] || MODULES[id];
   const mod = load ? (await load()).default : null;
-  const hasActive = !!(mod && mod.active);
+  const hasActive = mod ? !!mod.active : await activeModel(base, id);
   const listeners = [];
   const active = { on: false, onChange: fn => listeners.push(fn), set() {} };
   let onObj = null;
   if (hasActive) {
-    onObj = await buildBlock(base, `${NS}:block/${id}_active`, { id: `${NS}:block/${id}`, tints: mod.tints ? mod.tints() : {} });
+    onObj = await buildBlock(base, `${NS}:block/${id}_active`, { id: `${NS}:block/${id}`, tints: mod?.tints?.() ?? {} });
     onObj.visible = false; stage.root.add(onObj);
-    const ui = choice(ctx.host, L('Machine state'), [['off', L('Idle')], ['on', L('Running')]], ctx.still ? 'on' : 'off', v => active.set(v === 'on'));
+    // a block with nothing else to show starts at work: some look like an empty box at rest (the small ASNA has no sun then)
+    const atWork = ctx.still || !mod;
+    const ui = choice(ctx.host, L('Machine state'), [['off', L('Idle')], ['on', L('Running')]], atWork ? 'on' : 'off', v => active.set(v === 'on'));
     active.set = on => {
       active.on = on; ctx.obj.visible = !on; onObj.visible = on; ui.set(on ? 'on' : 'off');
       for (const fn of listeners) fn(on);
@@ -53,7 +56,7 @@ export async function animate(id, ctx) {
     // the strips of the active model (a fan, a glow) run while it is shown; with reduced motion they stay on their first picture
     const anim = textureAnimator(onObj);
     if (anim.count) stage.live(now => (active.on ? anim(now) : false), { fps: 30 });
-    if (ctx.still) active.set(true);
+    if (atWork) active.set(true);
   }
   const full = { ...ctx, active, onObj, state: () => active.on, choice: (label, items, value, fn) => choice(ctx.host, label, items, value, fn), buildBlock };
   if (mod) await mod(full);

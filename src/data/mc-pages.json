@@ -1,5 +1,6 @@
 {
  "alloy-forge": [
+  "mekanismengineering/blockstates/alloy_forge.json",
   "mekanismengineering/models/block/alloy_forge.json",
   "mekanismengineering/models/item/alloy_forge.json",
   "mekanismengineering/textures/block/alloy_forge/body_back.png",
@@ -30,11 +31,15 @@
   "mekanism/textures/block/models/laser_amplifier_side_empty.png",
   "mekanism/textures/block/models/laser_amplifier_side_full.png",
   "mekanism/textures/block/models/laser_device_frame.png",
+  "mekanismengineering/blockstates/artificial_solar_neutron_activator.json",
   "mekanismengineering/models/block/artificial_solar_neutron_activator.json",
+  "mekanismengineering/models/block/artificial_solar_neutron_activator_active.json",
   "mekanismengineering/models/item/artificial_solar_neutron_activator.json",
   "mekanismengineering/textures/block/artificial_solar_neutron_activator/back.png",
+  "mekanismengineering/textures/block/artificial_solar_neutron_activator/chamber_lit.png",
   "mekanismengineering/textures/block/artificial_solar_neutron_activator/chamber_off.png",
   "mekanismengineering/textures/block/artificial_solar_neutron_activator/laser_focus_matrix.png",
+  "mekanismengineering/textures/block/artificial_solar_neutron_activator/sun.png",
   "minecraft/models/block/block.json"
  ],
  "changelog__1-2": [
@@ -79,6 +84,7 @@
   "minecraft/textures/item/redstone.png"
  ],
  "circuit-forge": [
+  "mekanismengineering/blockstates/circuit_forge.json",
   "mekanismengineering/models/block/circuit_forge.json",
   "mekanismengineering/models/item/circuit_forge.json",
   "mekanismengineering/textures/block/circuit_forge/body_back.png",
@@ -1309,13 +1315,20 @@
   "mekanism/textures/block/models/ports.png",
   "mekanism/textures/block/models/ports_led.png",
   "mekanism/textures/block/models/radioactive_waste_barrel.png",
+  "mekanismengineering/blockstates/spallation_transmuter.json",
   "mekanismengineering/models/block/spallation_transmuter.json",
+  "mekanismengineering/models/block/spallation_transmuter_active.json",
   "mekanismengineering/models/item/spallation_transmuter.json",
+  "mekanismengineering/textures/block/spallation_transmuter/beam.png",
+  "mekanismengineering/textures/block/spallation_transmuter/beam.png.mcmeta",
   "mekanismengineering/textures/block/spallation_transmuter/window_off.png",
+  "mekanismengineering/textures/block/spallation_transmuter/window_on.png",
   "minecraft/models/block/block.json"
  ],
  "supraquantum-compressor": [
+  "mekanismengineering/blockstates/supraquantum_compressor.json",
   "mekanismengineering/models/block/supraquantum_compressor.json",
+  "mekanismengineering/models/block/supraquantum_compressor_active.json",
   "mekanismengineering/models/item/supraquantum_compressor.json",
   "mekanismengineering/textures/block/supraquantum_compressor/body_down.png",
   "mekanismengineering/textures/block/supraquantum_compressor/body_east.png",
@@ -1324,6 +1337,10 @@
   "mekanismengineering/textures/block/supraquantum_compressor/body_up.png",
   "mekanismengineering/textures/block/supraquantum_compressor/body_west.png",
   "mekanismengineering/textures/block/supraquantum_compressor/mouth.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/plasma_east.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/plasma_south.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/plasma_west.png",
+  "mekanismengineering/textures/block/supraquantum_compressor/well.png",
   "minecraft/models/block/block.json"
  ],
  "time-overclocker": [

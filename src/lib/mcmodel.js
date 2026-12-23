@@ -73,9 +73,11 @@ export async function getTexture(base, id) {
   if (!texCache.has(id)) texCache.set(id, fromBundle(url).then(b => new Promise((ok, ko) => loader.load(b || url, async t => {
     t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
     t.colorSpace = THREE.SRGBColorSpace;
-    const frames = t.userData.frames = Math.max(1, Math.round(t.image.height / t.image.width));
-    // a tall texture is an animation strip, as in the game: its .mcmeta says how long each frame lasts (none = one tick each)
-    if (frames > 1) t.userData.anim = parseAnimation(await getJson(url + '.mcmeta', true).catch(() => null), frames);
+    // a tall texture is an animation strip only when a .mcmeta says so, as in the game (it gives how long each frame lasts)
+    const strip = Math.round(t.image.height / t.image.width);
+    const meta = strip > 1 ? await getJson(url + '.mcmeta', true).catch(() => null) : null;
+    const frames = t.userData.frames = meta?.animation ? strip : 1;
+    if (frames > 1) t.userData.anim = parseAnimation(meta, frames);
     ok(t);
   }, undefined, () => ko(new Error('missing texture ' + id))))));
   return texCache.get(id);
@@ -83,7 +85,7 @@ export async function getTexture(base, id) {
 
 /** The frames of a texture strip in play order, each with its length in game ticks (a tick lasts 50 ms). */
 function parseAnimation(meta, frames) {
-  const a = (meta && meta.animation) || {}, base = a.frametime || 1;
+  const a = meta.animation, base = a.frametime || 1;
   const seq = (a.frames || Array.from({ length: frames }, (_, i) => i)).map(f => (typeof f === 'number' ? { i: f, t: base } : { i: f.index, t: f.time || base }));
   return { seq, total: seq.reduce((n, f) => n + f.t, 0) || 1 };
 }
@@ -277,7 +279,8 @@ export async function buildBlock(base, modelId, { x = 0, y = 0, id = null, tints
     g.setAttribute('uv', new THREE.Float32BufferAttribute(fr > 1 ? bk.uv.map((v, i) => (i % 2 ? 1 - (1 - v) / fr : v)) : bk.uv, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(bk.col, 3));
     g.computeBoundingBox();
-    const mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, side: THREE.DoubleSide,
+    // one side only, as the game: a chamber's inner wall is not seen from outside, so it does not hide what glows behind it
+    const mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, side: THREE.FrontSide,
       transparent: bk.translucent, alphaTest: bk.translucent ? 0.01 : 0.5, depthWrite: !bk.translucent });
     if (bk.tint !== undefined) { mat.userData.tint = bk.tint; if (tints[bk.tint] !== undefined) mat.color.setHex(tints[bk.tint]); }
     if (bk.glow) { mat.polygonOffset = true; mat.polygonOffsetFactor = -2; mat.polygonOffsetUnits = -2; }
