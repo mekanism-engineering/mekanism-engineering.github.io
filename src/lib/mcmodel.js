@@ -248,7 +248,7 @@ export async function buildBlock(base, modelId, { x = 0, y = 0, id = null, tints
   for (const part of await partsOf(base, model)) {
     const translucent = part.render_type === 'minecraft:translucent';
     for (const el of part.elements) {
-      const glow = !!(el.neoforge_data && el.neoforge_data.block_light);
+      const glow = part.render_type === 'neoforge:item_unlit' || !!(el.neoforge_data && el.neoforge_data.block_light);
       for (const [dir, face] of Object.entries(el.faces || {})) {
         const texId = resolveTex(part.textures, face.texture); if (!texId) continue;
         const bk = bucket(buckets, texId, glow, translucent, face.tintindex);

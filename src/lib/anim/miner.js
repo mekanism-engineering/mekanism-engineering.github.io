@@ -68,7 +68,7 @@ const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 const ease = x => x * x * (3 - 2 * x);
 
 export default async function setup(ctx) {
-  const { stage, base, still, active, obj, onObj, host, choice, tween, easeInOut } = ctx;
+  const { stage, base, still, active, obj, onObj, host, choice } = ctx;
   const withComp = ctx.focus === 'companion';
   const picture = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('missing ' + src)); i.src = src; });
   const MODELS = ['reset', 'done', ...Array.from({ length: 10 }, (_, i) => 'running_' + i)];
@@ -158,7 +158,8 @@ export default async function setup(ctx) {
     // bigger than the item really is, at the front left of the machine
     comp.obj.scale.setScalar(2.4);
     comp.obj.position.set(2.2, 0, -2.6);
-    comp.obj.rotation.y = Math.atan2(stage.dir.x, stage.dir.z);   // its screen faces the starting angle of the view
+    // turned from the starting angle of the view as the inventory turns it (display.gui of companion/case/display.json)
+    comp.obj.rotation.y = Math.atan2(stage.dir.x, stage.dir.z) - THREE.MathUtils.degToRad(20);
     stage.root.add(comp.obj);
     // the view is on the Companion, with the near part of the machine beside it (also after a resize or a reset of the zone):
     // the machine's box drawn 40 % of the way towards the Companion
@@ -167,16 +168,7 @@ export default async function setup(ctx) {
       const m = new THREE.Box3().setFromObject(obj);
       return b.union(new THREE.Box3(m.min.lerp(mid, 0.4), m.max.lerp(mid, 0.4)));
     };
-    // from where the camera is to the new framing
-    const c = stage.cam, snap = () => ({ pos: c.position.clone(), target: stage.controls.target.clone(), zoom: c.zoom, box: [c.left, c.right, c.top, c.bottom] });
-    const a = snap(); stage.frame(true, false); const b = snap();
-    const at = t => {
-      const k = easeInOut(t);
-      c.position.lerpVectors(a.pos, b.pos, k); stage.controls.target.lerpVectors(a.target, b.target, k);
-      c.zoom = a.zoom + (b.zoom - a.zoom) * k; [c.left, c.right, c.top, c.bottom] = a.box.map((v, i) => v + (b.box[i] - v) * k);
-      c.updateProjectionMatrix(); c.lookAt(stage.controls.target); c.updateMatrixWorld(); stage.draw();
-    };
-    if (still) at(1); else tween(500, at);
+    stage.frame(true, false);
   }
 
   // ---------------- the notification of the end of the zone (qdm-toast.js), with the game's words in the page's language
