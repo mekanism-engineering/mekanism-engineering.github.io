@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { FAMS, ITEMS, PAGES, MACHINE, EXTRA } from '../data/items.mjs';
 import SHEET from '../data/sheet.json';
 import { tr } from './i18n.js';
+import { norm } from './search.mjs';
 
 const TEXT = Object.fromEntries(Object.entries(import.meta.glob('../items/*.mjs', { eager: true, import: 'default' })).map(([f, x]) => [f.split('/').pop().slice(0, -4), x]));
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -74,8 +75,14 @@ export function wiki(lang, docs) {
   const sec = (id, h, body) => `<section id="${id}"><h2>${h}</h2>${body}</section>`;
   const band = i => {
     const f = fam(i), name = title(i.slug), T = TEXT[i.slug];
+    // in French, the name the game shows when the page keeps the English one (`game` in items.mjs when it is not a block)
+    const m = docs.find(d => d.id === i.slug)?.data.machine, game = fr && (i.game ?? (m && !m.structure && i.slug !== 'supraquantum-transmitters' && BLK.fr[m.id]?.name));
+    const nick = i.nick && t(i.nick) !== name ? t(i.nick) : game && !norm(game).includes(norm(name)) ? `En jeu : ${game}` : '';
     const strip = `<nav class="strip ${i.fam}" aria-label="${t('Other pages of this family')}"><ul class="wrap">${ITEMS.filter(x => x.fam === i.fam).map(x => `<li><a href="${href(x.slug)}"${x === i ? ' aria-current="page"' : ''} aria-label="${esc(title(x.slug))}" data-tip="${esc(title(x.slug))}">${pic(x)}</a></li>`).join('')}</ul></nav>`;
-    return glue(`<header class="hd not-content ${{ or: 'orange', blue: 'blue', grey: 'grey' }[i.fam]}" id="band"><div class="wrap"><p class="crumb"><a href="${root}#${i.scene ?? f.scene}">${esc(t(i.scene === 'new' ? 'Road to Supraquantum' : f.name))}</a></p><div class="hd-in"><img class="px" src="${BASE}/img/${i.img}" width="512" height="512" alt="" data-pic="${i.slug}"><div><h1 id="_top">${esc(name)}</h1>${i.nick && t(i.nick) !== name ? `<p class="nick">${esc(t(i.nick))}</p>` : ''}<p class="lead">${text(T.lead[k])}</p></div></div></div></header>${strip}`);
+    // on a phone the page is one long column: a row of links to its parts, read from the page itself
+    const parts = [...body(i).matchAll(/<(?:section|aside) id="([^"]+)">(?:<div class="card">)?<h2>(.*?)<\/h2>/g)];
+    const jump = parts.length > 1 ? `<nav class="strip txt jump" aria-label="${t('On this page')}"><ul>${parts.map(([, id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul></nav>` : '';
+    return glue(`<header class="hd not-content ${{ or: 'orange', blue: 'blue', grey: 'grey' }[i.fam]}" id="band"><div class="wrap"><p class="crumb"><a href="${root}#${i.scene ?? f.scene}">${esc(t(i.scene === 'new' ? 'Road to Supraquantum' : f.name))}</a></p><div class="hd-in"><img class="px" src="${BASE}/img/${i.img}" width="512" height="512" alt="" data-pic="${i.slug}"><div><h1 id="_top">${esc(name)}</h1>${nick ? `<p class="nick">${esc(nick)}</p>` : ''}<p class="lead">${text(T.lead[k])}</p></div></div></div></header>${strip}${jump}`);
   };
   // a page of text: a steel band, then the pages of its group, or the versions of the mod
   const G = { start: 'First steps', guide: 'Guides', ref: 'Reference' };
@@ -106,14 +113,27 @@ export function wiki(lang, docs) {
     const folds = [...(T.more?.folds ?? []).map(([h, b]) => [h[k], Array.isArray(b[k]) ? table(b[k]) : text(b[k])]), ...(T.config ? [config(T.config)] : [])];
     const v = T.view;
     const view = v?.html ? sec('view', t('In the game'), v.html[k].replaceAll('src="/', `src="${BASE}/`)) : v ? `<section class="view">${stage({ img: i.img, ...v })}</section>` : '';
-    return glue(`<div class="me-block not-content"><div class="wrap two"><aside><div class="card"><h2>${t(rec ? 'Its craft' : 'At a glance')}</h2>${rec}${T.carry ? `<p class="note">${text(T.carry[k])}</p>` : ''}${facts && `<dl class="facts">${facts}</dl>`}</div></aside><div class="pg">${view}${build(v)}${bom(v)}${list('start-it', T.steps, 'ol', 'steps')}${T.ports ? sec('ports', T.ports.h[k], `<dl class="facts wide">${T.ports.rows.map(([a, b]) => `<div><dt>${a[k]}</dt><dd>${text(b[k])}</dd></div>`).join('')}</dl>`) : ''}${T.screen ? screen(T.screen) : ''}${list('problems', T.probs, 'ul', 'rows probs')}${folds.length ? sec('more', ['More', 'En savoir plus'][k], folds.map(([h, b]) => `<details class="fold"><summary>${h}</summary><div>${b}</div></details>`).join('')) : ''}</div></div></div>`);
+    return glue(`<div class="me-block not-content"><div class="wrap two"><aside id="craft"><div class="card"><h2>${t(rec ? 'Its craft' : 'At a glance')}</h2>${rec}${T.carry ? `<p class="note">${text(T.carry[k])}</p>` : ''}${facts && `<dl class="facts">${facts}</dl>`}</div></aside><div class="pg">${view}${build(v)}${bom(v)}${list('start-it', T.steps, 'ol', 'steps')}${T.ports ? sec('ports', T.ports.h[k], `<dl class="facts wide">${T.ports.rows.map(([a, b]) => `<div><dt>${a[k]}</dt><dd>${text(b[k])}</dd></div>`).join('')}</dl>`) : ''}${T.screen ? screen(T.screen) : ''}${list('problems', T.probs, 'ul', 'rows probs')}${folds.length ? sec('more', ['More', 'En savoir plus'][k], folds.map(([h, b]) => `<details class="fold"><summary>${h}</summary><div>${b}</div></details>`).join('')) : ''}</div></div></div>`);
   };
 
   // ---------- search: every page, already in the document ----------
-  const row = (slug, p, line, words) => `<li data-w="${esc(`${title(slug, fr ? 'en' : 'fr')} ${words}`)}"><a href="${href(slug)}">${p}<b>${esc(title(slug))}</b><span>${esc(line)}</span></a></li>`;
-  const results = () => glue([
-    ...FAMS.map(f => `<section class="${f.key}"><h2>${esc(t(f.name))}</h2><ul>${ITEMS.filter(i => i.fam === f.key).map(i => row(i.slug, pic(i), t(i.line), `${i.nick ? `${i.nick} ${t(i.nick)}` : ''} ${i.alias}`)).join('')}</ul></section>`),
-    `<section class="pgs"><h2>${t('Pages')}</h2><ul>${PAGES.map(([g, s]) => row(s, '', t(G[g]), '')).join('')}</ul></section>`,
-  ].join(''));
-  return { t, title, href, root, band, docBand, body, results, pic, pages: g => PAGES.filter(p => p[0] === g).map(p => p[1]) };
+  // data-w: its other names and what players call it; data-x: what its page speaks of (its headings and its settings)
+  const words = (...a) => [...new Set(norm(a.flat(3).filter(Boolean).join(' ').replace(/<[^>]*>/g, ' ').replace(/\w*[a-z][A-Z]\w*/g, w => `${w} ${w.replace(/(?=[A-Z])/g, ' ')}`)).split(' '))].join(' ');
+  const row = (slug, p, line, w, x) => `<li${w ? ` data-w="${w}" data-x="${x}"` : ''}><a href="${href(slug)}">${p}<b>${esc(title(slug))}</b><span>${esc(line)}</span></a></li>`;
+  const other = slug => title(slug, fr ? 'en' : 'fr');
+  const itemWords = i => {
+    const T = TEXT[i.slug], blocks = [...i.recipes.map(r => REC.en[r].result), ...(MACHINE[i.slug] ?? []).map(m => m.out)].map(bare);
+    return [words(other(i.slug), i.nick, i.nick && t(i.nick), i.alias, i.slug.includes('quantum') && 'quantique', blocks.map(b => [b, BLK.en[b]?.name, BLK.fr[b]?.name]), i.recipes.map(r => [REC.en[r].name, REC.fr[r].name])),
+      words(t(i.line), [T.steps, T.ports, T.screen, T.probs].map(s => s?.h?.[k]), T.facts?.map(f => f[0][k]), T.more?.folds?.map(f => f[0][k]), T.config?.map(c => c[0]))];
+  };
+  const pageWords = (s, w = '') => {
+    const md = s === 'crafting' ? '' : doc(s, lng).body ?? '';
+    return [words(other(s), w), words([...md.matchAll(/^#{2,4} (.+)$/gm)].map(m => m[1]), s === 'configuration' && [...md.matchAll(/`([\w.]+)`/g)].map(m => m[1]))];
+  };
+  const families = search => FAMS.map(f => `<section class="${f.key}"><h2>${esc(t(f.name))}</h2><ul>${ITEMS.filter(i => i.fam === f.key).map(i => row(i.slug, pic(i), t(i.line), ...(search ? itemWords(i) : []))).join('')}</ul></section>`).join('');
+  const NOTES = ['ref', 'changelog/2-0-0', 'new nouveau nouveautés update mise à jour patch world monde notes de version release'];
+  const results = () => glue(`${families(true)}<section class="pgs"><h2>${t('Pages')}</h2><ul>${[...PAGES, NOTES].map(([g, s, w]) => row(s, '', t(G[g]), ...pageWords(s, w))).join('')}</ul></section>`);
+  // the page of all the machines and items (src/components/AllItems.astro)
+  const all = () => glue(`<div class="res all not-content">${families()}</div>`);
+  return { t, title, href, root, band, docBand, body, results, all, pic, pages: g => PAGES.filter(p => p[0] === g).map(p => p[1]) };
 }

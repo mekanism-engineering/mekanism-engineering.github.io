@@ -1,13 +1,14 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { SURVEY, BASE, CURSEFORGE } from '../../site.config.mjs';
-import { tr } from '../lib/i18n.js';
+import { tr, otherUrl } from '../lib/i18n.js';
 const route = Astro.locals.starlightRoute;
 const lng = route?.lang === 'fr' ? 'fr' : 'en';
 const t = (en: string, vars?: Record<string, unknown>) => tr(lng, en, vars);
 const survey = `${BASE}/${lng === 'fr' ? 'fr/' : ''}#survey`;
 const home = ['', 'index', 'fr', 'fr/index'].includes(route?.id ?? '');
 // an item's page (src/lib/item-page.mjs) has no previous and next page: its family's pictures are at its top
+const other = otherUrl(Astro.url.pathname, lng === 'fr', !!route?.id.endsWith('404'));
 const block = !!route?.entry.data.machine;
 ---
 
@@ -23,7 +24,7 @@ const block = !!route?.entry.data.machine;
 <footer class="me-foot not-content"><div class="wrap">
   <img class="px" src={`${BASE}/img/logo_64.png`} width="40" height="40" alt="" />
   <div class="small"><p>{t('Not an official Minecraft product, not approved by or associated with Mojang or Microsoft.')}</p><p>{t('Block and item pictures are drawn from the game’s models and textures; Mekanism’s are under the MIT licence.')}</p></div>
-  <nav class="flinks" aria-label="Footer"><a href={CURSEFORGE}>CurseForge</a><a href={`${BASE}/${lng === 'fr' ? 'fr/' : ''}#start`}>Wiki</a>{lng === 'fr' ? <a href={`${BASE}/`} lang="en">English</a> : <a href={`${BASE}/fr/`} lang="fr">Français</a>}</nav>
+  <nav class="flinks" aria-label={t('Footer')}><a href={CURSEFORGE}>CurseForge</a><a href={`${BASE}/${lng === 'fr' ? 'fr/' : ''}#start`}>Wiki</a>{lng === 'fr' ? <a href={other} lang="en" hreflang="en">English</a> : <a href={other} lang="fr" hreflang="fr">Français</a>}</nav>
 </div></footer>
 
 <script>

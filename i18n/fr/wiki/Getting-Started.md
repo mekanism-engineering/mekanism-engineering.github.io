@@ -1,5 +1,5 @@
 <!-- source: 02948826f0536b9ec1ac158ddcfd22f6a33cd05f -->
-# Premiers pas
+# Règles pour toutes les machines
 
 Les règles qui s'appliquent à toutes les machines de Mekanism: Engineering, pas seulement à l'une d'elles.
 

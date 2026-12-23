@@ -3,7 +3,7 @@
 
 ## Pourquoi une machine ne répond-elle pas en mon absence, ou indique-t-elle qu'un chunk n'est pas chargé ?
 
-Aucune machine ne charge de chunks par elle-même. Le Quantum Digital Companion, le scan du Contrôleur d'améliorations de précision et le Contrôleur de réseau quantique ne lisent que des chunks déjà chargés par d'autres moyens (un joueur à proximité, un chargeur de chunks, etc.), et le signalent quand l'un d'eux ne l'est pas. [Premiers pas](Getting-Started.md) liste les machines qui acceptent la Mise à niveau d'ancrage de Mekanism.
+Aucune machine ne charge de chunks par elle-même. Le Quantum Digital Companion, le scan du Contrôleur d'améliorations de précision et le Contrôleur de réseau quantique ne lisent que des chunks déjà chargés par d'autres moyens (un joueur à proximité, un chargeur de chunks, etc.), et le signalent quand l'un d'eux ne l'est pas. [Règles pour toutes les machines](Getting-Started.md) liste les machines qui acceptent la Mise à niveau d'ancrage de Mekanism.
 
 ## Pourquoi est-il impossible de casser le Quantum Entangloporter radioactif ?
 
@@ -31,7 +31,7 @@ Son rayon cubique est un réglage du serveur, pas quelque chose qui se règle en
 
 ## Pourquoi est-il impossible de régler les faces du Quantum Digital Miner, du Quantum Digital Time Overclocker, de la Large Petrogenic Synthesizer, de l'Ore Refinery ou du Contrôleur de réseau quantique ?
 
-Ce sont certaines des machines du mod sans la configuration des faces de Mekanism. [Premiers pas](Getting-Started.md#side-configuration) les liste toutes les neuf. Le Quantum Digital Miner, le Quantum Digital Time Overclocker et la Large Petrogenic Synthesizer ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
+Ce sont certaines des machines du mod sans la configuration des faces de Mekanism. [Règles pour toutes les machines](Getting-Started.md#side-configuration) les liste toutes les neuf. Le Quantum Digital Miner, le Quantum Digital Time Overclocker et la Large Petrogenic Synthesizer ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
 
 ## Pourquoi le Precision Logistical Distributor n'a-t-il pas livré exactement les pourcentages affichés ?
 
@@ -39,7 +39,7 @@ Les pourcentages décrivent les parts configurées, pas une capacité finale gar
 
 ## En cassant une machine, perd-on ses réglages ?
 
-Non, sauf exception. Une machine lâche un objet qui garde ses données, et la reposer les restaure (voir [Premiers pas](Getting-Started.md)). Les produits radioactifs font exception : ils ne restent pas dans l'objet. Vider le Spallation Transmuter, les deux Artificial Solar Neutron Activators, le Supraquantum Compressor et l'Antiproton Catalysis Chamber avant de les casser. Deux autres points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
+Non, sauf exception. Une machine lâche un objet qui garde ses données, et la reposer les restaure (voir [Règles pour toutes les machines](Getting-Started.md)). Les produits radioactifs font exception : ils ne restent pas dans l'objet. Vider le Spallation Transmuter, les deux Artificial Solar Neutron Activators, le Supraquantum Compressor et l'Antiproton Catalysis Chamber avant de les casser. Deux autres points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
 
 ## Améliorer le palier d'un Récepteur d'énergie quantique le réinitialise-t-il ?
 

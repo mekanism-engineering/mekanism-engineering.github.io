@@ -10,7 +10,7 @@ header.header{padding:0!important;background:var(--steel)!important;border-botto
 .nav a{color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 .nav a:is(:hover,[aria-current]){color:var(--ph);border-color:var(--teal)}
 .lang{font:500 14px/1 var(--mono);color:var(--hi);white-space:nowrap}
-.lang a{color:var(--mute);text-underline-offset:4px}
+.lang a{display:inline-block;padding:9px 7px;margin:-9px -7px;color:var(--mute);text-underline-offset:4px}
 .lang a:hover{color:var(--ph)}
 .find{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;flex:0 1 280px;min-height:40px;margin-left:auto;padding:0 10px 0 12px;border:2px solid var(--edge);font:500 14px/1 var(--mono);color:var(--dim);cursor:pointer;transition:border-color .15s,color .15s}
 .find:hover{border-color:var(--teal);color:var(--hi)}
@@ -107,6 +107,13 @@ header.header{padding:0!important;background:var(--steel)!important;border-botto
 .res a:is(:hover,:focus-visible),.res .first a{background:var(--panel);box-shadow:inset 4px 0 var(--orr)}
 .res a:focus-visible{outline-offset:-3px}
 .res .none{padding:40px 0;text-align:center;color:var(--dim)}
+.res .none p{margin:0 0 10px}
+.res .none a{display:inline-block;min-height:0;padding:10px 14px;color:var(--ph);text-decoration:underline;text-underline-offset:4px}
+/* the same list as a page: every line in full */
+.res.all{overflow:visible;padding:0}.res.all section:first-child h2{margin-top:0}
+.res.all h2{font-size:16px;color:var(--hi)}
+.res.all span{white-space:normal}
+.res.all a{align-content:start;padding-block:10px}
 [hidden]{display:none!important}
 
 /* item page: the family's pictures under the band */
@@ -123,6 +130,7 @@ header.header{padding:0!important;background:var(--steel)!important;border-botto
 .hd.doc .crumb{color:var(--dim)}
 .hd.doc h1{margin-top:14px;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.025em}
 .strip.txt ul{flex-wrap:wrap;gap:0 26px}
+.strip.jump{display:none}
 .strip.txt a{display:block;width:auto;padding:14px 0 11px;font:500 14px/1.3 var(--mono);color:var(--ink);text-decoration:none}
 .strip.txt a:hover{color:var(--ph);border-color:var(--edge)}
 .strip.txt a[aria-current]{color:var(--hi);border-color:var(--teal)}
@@ -171,7 +179,7 @@ body:has(.hd.doc) .me-chip.ask{width:auto;margin-block:32px 0}
 .two .wide.facts{margin-top:16px;padding-top:0;border-top:0;max-width:80ch}
 .wide.facts>div:first-child{border-top:2px solid var(--edge);padding-top:11px}
 .wide.facts>div{grid-template-columns:19ch minmax(0,1fr);column-gap:20px}
-.pg section{scroll-margin-top:16px}
+:is(.pg section,#craft){scroll-margin-top:16px}
 .view .me-stage{height:clamp(300px,46vh,420px);background:var(--steel);border:2px solid var(--edge)}
 .view .me-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:28px}
 .view .me-stage:has(canvas)>img{display:none}
@@ -246,7 +254,12 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .strip ul{width:100%;padding:0 14px;overflow-x:auto;scrollbar-width:none}
 .strip a{width:56px}.strip .ic{width:40px;height:40px}
 .strip.txt ul{flex-wrap:nowrap;padding:0 20px}body:has(.hd.doc) .content-panel:not(:has(.hd)){width:calc(100% - 40px)}.strip.txt a{width:auto;white-space:nowrap}
-.strip [data-tip]::after{display:none}
+/* no pointer to hover with: the names stay under the pictures, and the parts of the page get their own row */
+.strip:not(.txt) ul{gap:10px}
+.strip [data-tip]{align-content:start;width:min-content;min-width:88px;text-decoration:none}
+.strip [data-tip]::after{position:static;margin-top:4px;padding:0;background:none;border:0;font-size:12px;line-height:1.25;color:var(--ink);text-align:center;white-space:normal;transform:none;opacity:1;visibility:visible}
+.strip [aria-current]::after{color:var(--hi)}
+.hd+.strip+.strip.jump{display:block;margin:0}
 .wide.facts>div{grid-template-columns:1fr}
 .view .me-stage{height:300px}
 .me-block{padding-bottom:40px}
@@ -262,7 +275,7 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .brand{font-size:min(12.5px,3.2vw);letter-spacing:0;gap:7px}
 }
 @media (max-width:374px){
-.slot{width:46px;height:46px}.slot .ic{width:34px;height:34px}
+.rgrid{grid-template-columns:repeat(3,42px)}.slot{width:42px;height:42px}.slot .ic{width:32px;height:32px}
 .two .rec{gap:12px 10px}
 .nav{gap:8px;font-size:12px}.me-block .card{padding:18px 14px}
 }

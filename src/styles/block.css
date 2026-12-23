@@ -3,8 +3,6 @@
    Ported from the frozen mockup of the block page; Starlight's frame around the content is taken off, as on the home page. */
 
 /* ---------- Starlight's frame ---------- */
-body:has(.me-block) .header { position: static; }
-body:has(.me-block) .main-frame { padding-top: 0; }
 body:has(.me-block) .content-panel { padding: 0; border: 0; }
 body:has(.me-block) .sl-container { max-width: none; margin: 0; padding: 0; }
 body:has(.me-block) .me-foot { margin-top: 0; }
@@ -113,7 +111,7 @@ body:has(.me-block) .me-foot .wrap,
 
 .two { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 46px; align-items: start; }
 /* a card taller than the window is never cut nor scrolled on its own: --h, its height (Footer.astro), lets it scroll with the page and stop at its last line */
-.two aside { position: sticky; top: min(16px, 100vh - var(--h, 0px) - 16px); margin-top: 42px; }
+.two aside { position: sticky; top: min(var(--sl-nav-height) + 16px, 100vh - var(--h, 0px) - 16px); margin-top: 42px; }
 .two .rec { grid-template-columns: auto auto auto; justify-content: start; margin-top: 16px; }
 .two .legend { grid-column: 1 / -1; }
 .two .facts:not(:first-child) { margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--edge); }

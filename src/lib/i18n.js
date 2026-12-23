@@ -22,5 +22,8 @@ export const num = (n, opts) => n.toLocaleString(lang() === 'fr' ? 'fr-FR' : 'en
 /** The address of a page of the wiki (`overview`, `guides/remote-mining`) in the page's language. */
 export const pageUrl = (page, lng = lang()) => `${BASE}${lng === 'fr' ? '/fr' : ''}/${page}/`;
 
+/** The same page in the other language: French pages are the English ones under /fr/ (the page-not-found page sends to the home page). */
+export const otherUrl = (path, fr, lost) => { const rest = lost ? (fr ? '/fr/' : '/') : path.slice(BASE.length); return fr ? BASE + rest.replace(/^\/fr(\/|$)/, '/') : `${BASE}/fr${rest}`; };
+
 /** A data file made by the import, in the page's language when it has one (blocks.json, recipes.json). */
 export const dataUrl = (file, lng = lang()) => `${BASE}/data/${lng === 'fr' ? file.replace(/\.json$/, '.fr.json') : file}`;

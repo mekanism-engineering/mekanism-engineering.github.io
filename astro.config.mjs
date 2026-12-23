@@ -73,6 +73,7 @@ export default defineConfig({
           label: 'Start here', translations: { fr: 'Commencer ici' },
           items: [
             'overview',
+            'machines',
             'getting-started',
             { label: 'Guides', translations: { fr: 'Tutos' }, items: [{ autogenerate: { directory: 'guides' } }] },
             'faq',

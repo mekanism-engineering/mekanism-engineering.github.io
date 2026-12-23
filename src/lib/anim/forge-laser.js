@@ -3,12 +3,12 @@
 //   usage.laser) and two for an amplified one (two lasers or more); RAMP_TICKS = 20 * 60 * 4, FULL = 2 * RAMP_TICKS, so both climbs are straight
 //   lines that end after 4 minutes, a single beam at FULL / 2 (+50%), an amplified one at FULL (+100%). The first tick without a beam drops the
 //   boost to 0. speedFactor = 1 + units / FULL. The forge uses no more energy for it.
-// - client/gui/forge/common/GuiLaserTab.java: the laser tab of mock-up B (frozen by Enzo on 12 November 2026), 26 x 64 on the right of the
+// - client/gui/forge/common/GuiLaserTab.java: the laser tab of mock-up B (frozen on 12 November 2026), 26 x 64 on the right of the
 //   screen: a lens and 8 notches that light from the bottom, one for each 12.5%; its tooltip says the beam and "+x% speed" (lang: forge.laser.*).
 //   The tab's picture here (public/anim/laser-tab.png) is cut from the client bench of 12 November 2026 (forge_alloy_forge_en_us_x3.png);
 //   the lit notches are drawn over it with the tab's own rectangles and colours.
-// - The forge takes a beam only on the special face at its back (body_back, the south face of the model that faces north; Enzo, 12 November
-//   2026): one Laser there is a single beam, a Laser Amplifier fed by two Lasers or more an amplified one. So the view looks at the forge from
+// - The forge takes a beam only on the special face at its back (body_back, the south face of the model that faces north):
+//   one Laser there is a single beam, a Laser Amplifier fed by two Lasers or more an amplified one. So the view looks at the forge from
 //   behind. Mekanism draws a beam as its red laser particles (particle/laser.png): a red line here, thicker for the amplified one.
 //   The Laser and the Laser Amplifier take their blockstate turns (mekanism blockstates/laser*.json, the models point up).
 // The view runs the 4 minutes in 12 seconds (TIME_SCALE), and says so.
@@ -60,7 +60,7 @@ export default async function setup({ stage, base, host, obj, still, BASE, choic
   const cap = k => (k === 2 ? FULL : k === 1 ? FULL / 2 : 0);
   const tick = n => { if (!kind) { units = 0; return; } units = Math.min(units > cap(kind) ? cap(kind) : units + kind * n, cap(kind)); };
 
-  // ---------- the laser tab, as the game draws it, on the right of the view (mock-up A, frozen by Enzo on 12 November 2026)
+  // ---------- the laser tab, as the game draws it, on the right of the view (mock-up A, frozen on 12 November 2026)
   const tabImg = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `${BASE}/anim/laser-tab.png`; });
   await loadFont(base);
   const wrap = document.createElement('div');

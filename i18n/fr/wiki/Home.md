@@ -89,7 +89,7 @@ Notes de version : les [notes de la 2.0.0](../releases/2.0.0.md) listent ce qui 
 
 ## Premiers pas
 
-Nouveau sur le mod ? [Premiers pas](Getting-Started.md) présente les règles communes à toutes les machines (configuration des faces, améliorations, sécurité, données des machines cassées). [Configuration](Configuration.md) liste chaque réglage du serveur et les deux réglages du client. La [FAQ](FAQ.md) répond aux questions courantes.
+Nouveau sur le mod ? [Règles pour toutes les machines](Getting-Started.md) présente la configuration des faces, les améliorations, la sécurité et ce que garde une machine cassée. [Configuration](Configuration.md) liste chaque réglage du serveur et les deux réglages du client. La [FAQ](FAQ.md) répond aux questions courantes.
 
 ## Assistance
 
