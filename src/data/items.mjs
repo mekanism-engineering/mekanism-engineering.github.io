@@ -46,6 +46,6 @@ export const PAGES = [
 // what a machine makes, not a crafting table: input, fluid, machine, time, output
 export const MACHINE = {
   'supraquantum-transmitters': ['universal_cable', 'mechanical_pipe', 'pressurized_tube', 'logistical_transporter', 'thermodynamic_conductor'].map(x => ({
-    name: x, in: [{ show: `mekanism:ultimate_${x}` }], fluid: { en: '200 mB<br>Polonium Plasma', fr: '200 mB<br>Plasma de polonium' }, by: { slug: 'supraquantum-compressor', show: 'mekanismengineering:supraquantum_compressor' }, secs: 10, out: `mekanismengineering:supraquantum_${x}` })),
+    name: x, in: [{ show: `mekanism:ultimate_${x}` }], fluid: { en: '1,000 mB<br>Polonium Plasma', fr: '1 000 mB<br>Plasma de polonium' }, by: { slug: 'supraquantum-compressor', show: 'mekanismengineering:supraquantum_compressor' }, secs: 10, out: `mekanismengineering:supraquantum_${x}` })),
   'supraquantum-annihilator': [{ name: 'supraquantum_annihilator', in: [{ show: 'mekanismengineering:unstable_supraquantum_annihilator' }], inName: { en: 'Unstable Supraquantum Annihilator', fr: "Annihilateur supraquantique instable" }, fluid: { en: '3,000 mB<br>Antimatter', fr: "3 000 mB<br>d'antimatière" }, by: { name: { en: 'Antiprotonic Nucleosynthesizer', fr: 'Nucléosynthétiseur antiprotonique' } }, secs: 50, out: 'mekanismengineering:supraquantum_annihilator' }],
 };
