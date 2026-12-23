@@ -1,7 +1,7 @@
 // Puts the game's own light drawings in a 3D view: the star of the Large ASNA (star.js) and the inside of the Antiproton
 // Catalysis Chamber (catalysis.js). They give quads turned toward the eye, written again for each picture.
 import * as THREE from 'three';
-import { getTexture, frameAt } from '../mcmodel.js';
+import { getTexture, frameAt, buildBlock } from '../mcmodel.js';
 import { LivingStar, LaserCrystal, GASES } from './star.js';
 import { CatalysisInterior, SIDES } from './catalysis.js';
 
@@ -98,12 +98,19 @@ export async function starLight(stage, base, roles) {
   const star = new LivingStar(), crystal = new LaserCrystal(), ROOF = [16, 32, 16];
   const sink = by => ({ quad: (part, face, corners, uv, argb) => (textured[part]?.[face] ?? textured[part]?.[0] ?? plain).quad(corners, by, textured[part] && uv, k => parts(argb[k])) });
   const inStar = sink([0, 0, 0]), inRoof = sink(ROOF);
-  return light(stage, [...Object.values(textured).flat(), plain], 8, (t, eye, right, up) => {
+  const group = light(stage, [...Object.values(textured).flat(), plain], 8, (t, eye, right, up) => {
     star.look(...eye, right, up);
     star.emit(1, t, 1, t, roles, GASES.nuclear_waste, GASES.polonium, false, inStar);
     crystal.look(eye.map((v, i) => v - ROOF[i]), right, up);
     crystal.emit(true, 1, t * 0.062, t, false, inRoof);
   });
+  // the Laser Amplifier that lights it, over the middle of the roof and firing down: beside the structure, not a block of it
+  const amplifier = await buildBlock(base, 'mekanism:block/laser_amplifier', { x: 180 });
+  amplifier.position.set(1, 3, 1);
+  amplifier.userData = { dx: 1, dy: 2, dz: 1 }; // the side its marker stands on: up, like the middle of the roof
+  group.add(amplifier);
+  group.userData.above = amplifier;
+  return group;
 }
 
 /** A Core printed inside the chamber, then on its way out. `sides`: what stands on each side (bottom, top, north, south, west, east): 'glass', 'actinides', 'antimatter', 'output' or 'energy'. */

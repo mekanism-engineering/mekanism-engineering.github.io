@@ -287,15 +287,16 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
   const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02, ...K.view });
   const [{ root, blocks }, light] = await Promise.all([K.build(), K.light?.(stage)]);
   stage.root.add(root);
+  const above = light?.userData.above; // a machine that stands on the structure at work, seen in the assembled view only
   stageEl.querySelector('.me-loading')?.remove();
   stageEl.classList.add('me-intro');
   const counts = {};
   for (const b of blocks) counts[b.userData.id] = (counts[b.userData.id] || 0) + 1;
 
   // markers follow their block as the view turns
-  const marks = markers ? K.marks.map(([f, label], i) => {
+  const marks = markers ? [...K.marks, ...(above ? [[d => d === above.userData, 'Laser Amplifier']] : [])].map(([f, label], i) => {
     // of a chamber's blocks of one kind, the one that faces the starting view
-    const all = blocks.filter(x => f(x.userData)), facing = x => K.out(x.userData).dot(stage.dir);
+    const all = [...blocks, ...(above ? [above] : [])].filter(x => f(x.userData)), facing = x => K.out(x.userData).dot(stage.dir);
     const b = K.out ? all.reduce((a, x) => (facing(x) > facing(a) ? x : a)) : all[0]; const el = document.createElement('span');
     el.className = 'me-mk'; el.textContent = i + 1; stageEl.appendChild(el);
     return { b, el, label: typeof label === 'function' ? label(names) : L(label) };
@@ -315,6 +316,7 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
       const away = out && out.dot(stage.cam.position.clone().sub(stage.controls.target)) <= 0;
       const p = stage.toScreen(out ? at.addScaledVector(out, 0.5) : at);
       m.el.style.left = p.x + 'px'; m.el.style.top = p.y + 'px';
+      m.el.style.display = m.b === above && state.mode !== 'assembled' ? 'none' : '';
       m.el.style.opacity = away || (state.mode === 'layers' && m.b.userData.dy + 1 !== state.only) ? 0.25 : 1;
     }
     for (const t of tagEls) {
@@ -324,6 +326,10 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
   });
 
   const state = { mode, only: mode === 'layers' ? 1 : 0 };
+  if (above) stage.fitBox = () => {
+    const box = new THREE.Box3().setFromObject(root);
+    return state.mode === 'assembled' ? box.expandByObject(above) : box;
+  };
   const meshes = [];
   root.traverse(m => { if (m.material) meshes.push(m); });
   const layersEl = host.querySelector('.me-layers');
@@ -343,6 +349,7 @@ export async function mountRefinery(host, { kind = 'refinery', blocks: names = {
     root.updateMatrixWorld(true);
     for (const b of host.querySelectorAll('.me-seg button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
     layersEl.hidden = state.mode !== 'layers';
+    if (above && markers) host.querySelector('.me-legend').lastElementChild.style.visibility = state.mode === 'assembled' ? '' : 'hidden'; // its place is kept: the buttons below stay still
     for (const b of layersEl.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.layer === state.only));
     if (!glide) { if (reframe) stage.frame(); else stage.draw(); return; }
     // the layers glide to their new place, the hidden ones fade, and the camera follows; the end state is only measured

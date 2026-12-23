@@ -409,7 +409,11 @@
   "mekanismengineering/textures/block/petrogenic/port_rim.png"
  ],
  "large-artificial-solar-neutron-activator": [
+  "mekanism/models/block/laser_amplifier.json",
+  "mekanism/models/block/laser_cube_base.json",
+  "mekanism/textures/block/models/laser_amplifier_side_empty.png",
   "mekanism/textures/block/models/laser_amplifier_side_full.png",
+  "mekanism/textures/block/models/laser_device_frame.png",
   "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_casing.json",
   "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_gas_port.json",
   "mekanismengineering/blockstates/large_artificial_solar_neutron_activator_heat_port.json",
