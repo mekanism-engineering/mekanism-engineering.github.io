@@ -240,8 +240,14 @@ body:has(.me-block) .me-foot{padding-bottom:46px}
 .sidebar-pane{top:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height))}
 mobile-starlight-toc summary{padding-inline-end:calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + .5rem)}
 }
+/* the language link stays on the first row: wrapped, it pushed the menu out of the fixed-height bar */
+@media (max-width:389px){
+.top{column-gap:8px}
+.brand{font-size:min(12.5px,3.2vw);letter-spacing:0;gap:7px}
+}
 @media (max-width:374px){
 .slot{width:46px;height:46px}.slot .ic{width:34px;height:34px}
 .two .rec{gap:12px 10px}
-.brand{font-size:12px}.nav{gap:8px;font-size:12px}.me-block .card{padding:18px 14px}
+.nav{gap:8px;font-size:12px}.me-block .card{padding:18px 14px}
 }
+@media (max-width:343px){.brand{font-size:9.5px}.find{width:38px}}

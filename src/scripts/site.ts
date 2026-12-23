@@ -155,7 +155,10 @@ function balanceAll() {
         if (watched.has(grid)) return;
         watched.add(grid);
         let width = -1;
-        new ResizeObserver(() => { const w = Math.round(grid.clientWidth); if (w !== width) { width = w; balance(grid, strip); } }).observe(grid);
+        const fit = () => { const w = Math.round(grid.clientWidth); if (w !== width) { width = w; balance(grid, strip); } };
+        // first pass before observing: a grid that changes its own height inside the observer raises a "ResizeObserver loop" error
+        fit();
+        new ResizeObserver(fit).observe(grid);
       });
   };
   scan();
