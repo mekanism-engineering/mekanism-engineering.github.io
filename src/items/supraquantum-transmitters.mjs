@@ -1,4 +1,4 @@
-// Supraquantum Transmitters page, short version. Every text is [English, French].
+// Supraquantum Cables page, short version. Every text is [English, French].
 const five = [['universal', 'Universal Cable'], ['mechanical_pipe', 'Mechanical Pipe'], ['pressurized_tube', 'Pressurized Tube'], ['logistical_transporter', 'Logistical Transporter'], ['thermodynamic_conductor', 'Thermodynamic Conductor']];
 const html = `<ul class="five">${five.map(([x, n]) => `<li><img src="/img/cable_${x}.gif" width="290" height="180" alt="" loading="lazy"><span>Supraquantum ${n}</span></li>`).join('')}</ul>`;
 

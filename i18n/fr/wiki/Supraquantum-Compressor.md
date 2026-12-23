@@ -14,7 +14,7 @@
 
 ## Ce qu'il fait
 
-Le Supraquantum Compressor est le seul moyen de fabriquer les [transmetteurs Supraquantum](Supraquantum-Transmitters.md). Il prend un transmetteur ultime et **1 000 mB de Polonium Plasma**, travaille pendant **200 ticks** (10 secondes), et donne la version Supraquantum.
+Le Supraquantum Compressor est le seul moyen de fabriquer les [câbles Supraquantum](Supraquantum-Transmitters.md). Il prend un transmetteur ultime et **1 000 mB de Polonium Plasma**, travaille pendant **200 ticks** (10 secondes), et donne la version Supraquantum.
 
 | Entrée | Sortie |
 |---|---|

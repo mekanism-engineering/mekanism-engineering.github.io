@@ -318,9 +318,9 @@ const PAGES = {
   'Antiproton-Catalysis-Chamber': { to: 'antiproton-catalysis-chamber', family: 'supraquantum', order: 2, structure: true, photo: true, isNew: true,
     ids: ['antiproton_catalysis_chamber_casing', 'catalysis_gas_port', 'catalysis_energy_port', 'catalysis_core_output_port',
       'catalyzed_actinide_core', 'penning_trap_cell', 'radiation_stabilizer'] },
-  'Artificial-Solar-Neutron-Activator': { to: 'artificial-solar-neutron-activator', family: 'supraquantum', order: 3, ids: ['artificial_solar_neutron_activator'],
+  'Artificial-Solar-Neutron-Activator': { title: 'ASNA', to: 'artificial-solar-neutron-activator', family: 'supraquantum', order: 3, ids: ['artificial_solar_neutron_activator'],
     model: 'artificial_solar_neutron_activator', isNew: true },
-  'Large-Artificial-Solar-Neutron-Activator': { to: 'large-artificial-solar-neutron-activator', family: 'supraquantum', order: 4, structure: true, photo: true, isNew: true,
+  'Large-Artificial-Solar-Neutron-Activator': { title: 'Large ASNA', to: 'large-artificial-solar-neutron-activator', family: 'supraquantum', order: 4, structure: true, photo: true, isNew: true,
     ids: ['large_artificial_solar_neutron_activator_casing', 'large_artificial_solar_neutron_activator_laser_receiver',
       'large_artificial_solar_neutron_activator_gas_port', 'large_artificial_solar_neutron_activator_heat_port'] },
   'Supraquantum-Compressor': { to: 'supraquantum-compressor', family: 'supraquantum', order: 5, ids: ['supraquantum_compressor'], model: 'supraquantum_compressor', isNew: true },
@@ -339,7 +339,9 @@ const enPath = from => { const w = path.join(SRC, 'docs/wiki', from + '.md'), x 
 function pageText(from) {
   const en = enPath(from);
   if (!fs.existsSync(en)) return null;
-  if (LNG === 'en') return fs.readFileSync(en, 'utf8');
+  // the site calls the five transmitters "Supraquantum cables", and has a page for the 2.0.0 notes
+  if (LNG === 'en') return fs.readFileSync(en, 'utf8').replace(/(Supraquantum )([Tt])ransmitters/g, (all, s, c) => s + (c === 'T' ? 'Cables' : 'cables'))
+    .replace('the 2.0.0 notes list', 'the [2.0.0 notes](../releases/2.0.0.md) list');
   const fr = path.join(FR_SRC, 'wiki', from + '.md');
   if (!fs.existsSync(fr)) return null;
   const text = fs.readFileSync(fr, 'utf8'), made = (text.match(/<!-- source: ([0-9a-f]{40}) -->/) || [])[1];
@@ -496,7 +498,7 @@ Mekanism. Survoler ou toucher une case pour voir son nom.
 
 Certains objets ne se fabriquent pas dans une grille : le Cœur d'actinides catalysé vient de
 l'[Antiproton Catalysis Chamber](${BASE}/fr/antiproton-catalysis-chamber/), les
-[transmetteurs supraquantum](${BASE}/fr/supraquantum-transmitters/) du Supraquantum Compressor, et
+[câbles Supraquantum](${BASE}/fr/supraquantum-transmitters/) du Supraquantum Compressor, et
 l'[Annihilateur supraquantique](${BASE}/fr/supraquantum-annihilator/) du Nucléosynthétiseur antiprotonique de Mekanism.
 
 Les recettes des Radiant Forges et des Exoversal Forges demandent Mekanism Extras ou Evolved Mekanism : elles se lisent
@@ -513,7 +515,7 @@ of a kind (any steel ingot, any elite circuit...) shows the one Mekanism makes. 
 
 Some items are not made in a crafting grid: the Catalyzed Actinide Core comes from the
 [Antiproton Catalysis Chamber](${BASE}/antiproton-catalysis-chamber/), the
-[supraquantum transmitters](${BASE}/supraquantum-transmitters/) from the Supraquantum Compressor, and the
+[Supraquantum cables](${BASE}/supraquantum-transmitters/) from the Supraquantum Compressor, and the
 [Supraquantum Annihilator](${BASE}/supraquantum-annihilator/) from Mekanism's Antiprotonic Nucleosynthesizer.
 
 The recipes of the Radiant and Exoversal Forges need Mekanism Extras or Evolved Mekanism: see them in JEI or EMI.

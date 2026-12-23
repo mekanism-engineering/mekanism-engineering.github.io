@@ -24,7 +24,7 @@ Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder 
 
 La prise en charge de [JEI, EMI, Jade et WTHIT](JEI-Jade-WTHIT.md) est **facultative** elle aussi : si l'un d'eux est installé, l'addon y ajoute ses recettes et ses affichages ; sans eux, rien ne change.
 
-Notes de version : les notes de la 2.0.0 listent ce qui a changé dans la version actuelle, les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md) celles de la version précédente, et les [notes de la 1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
+Notes de version : les [notes de la 2.0.0](../releases/2.0.0.md) listent ce qui a changé dans la version actuelle, les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md) celles de la version précédente, et les [notes de la 1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
 
 ## Ce qu'il ajoute
 
@@ -66,7 +66,7 @@ Notes de version : les notes de la 2.0.0 listent ce qui a changé dans la versio
 - **[ASNA](Artificial-Solar-Neutron-Activator.md)** (Artificial Solar Neutron Activator, écran « Soleil artificiel ») *(Ajouté en 2.0)* : un Activateur à neutrons solaires avec sa propre étoile artificielle, chargée par un Laser, qui travaille jour et nuit à un rythme deux fois plus élevé et sait fabriquer du Polonium Plasma.
 - **[Large ASNA](Large-Artificial-Solar-Neutron-Activator.md)** (écran « Grand soleil artificiel ») *(Ajouté en 2.0)* : la version de 3 × 3 × 3, chargée par un Amplificateur laser, sans limite de rythme propre, et qui fait du Polonium Plasma six fois plus vite.
 - **[Supraquantum Compressor](Supraquantum-Compressor.md)** *(Ajouté en 2.0)* : presse du Polonium Plasma dans des transmetteurs ultimes pour les rendre Supraquantum.
-- **[Supraquantum Transmitters](Supraquantum-Transmitters.md)** *(Ajoutés en 2.0)* : un câble, un tuyau et un tube au débit pratiquement illimité, un conducteur de chaleur à la conduction la plus rapide, et un transporteur qui livre instantanément.
+- **[Câbles Supraquantum](Supraquantum-Transmitters.md)** *(Ajoutés en 2.0)* : un câble, un tuyau et un tube au débit pratiquement illimité, un conducteur de chaleur à la conduction la plus rapide, et un transporteur qui livre instantanément.
 - **[Supraquantum Annihilator](Supraquantum-Annihilator.md)** *(Ajoutée en 2.0)* : une épée qui tue à chaque coup chargé, et qui lance une Singularité d'antimatière qui attire et tue les êtres vivants autour d'elle.
 
 ### Forges et suraccélération

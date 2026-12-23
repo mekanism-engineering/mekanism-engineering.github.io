@@ -1,0 +1,247 @@
+---
+title: "v2.0: Supra Quantum Reborn"
+description: "Mekanism: Engineering 2.0: the road to Supraquantum, a sword that throws Antimatter Singularities, five new cables and new screens everywhere."
+sidebar:
+  order: 2
+  label: "v2.0.0"
+tableOfContents:
+  maxHeadingLevel: 2
+editUrl: "https://github.com/mekanism-engineering/mekanism-engineering.github.io/edit/main/src/changelog/2.0.0.mdx"
+---
+{/* The release notes of 2.0.0 as a page you can see, copied by scripts/import-wiki.mjs to src/content/docs/changelog/2-0-0.mdx
+    in place of the CurseForge text of 2.0.0: the paths below are the ones of that copy. French: src/changelog/fr/2.0.0.mdx. */}
+import Hero from '../../../components/changelog/Hero.astro';
+import Card from '../../../components/changelog/Card.astro';
+
+<Hero
+  eyebrow="Mekanism: Engineering 2.0 · Supra Quantum Reborn"
+  tagline={'From nuclear waste\nto Supraquantum.'}
+  safe="For Minecraft 1.21.1 with NeoForge. Minecraft 1.20.1 stays on the 1.4 versions."
+  heads={[
+    { tone: 'q', img: 'supraquantum_compressor', eyebrow: 'Five new machines', title: 'Road to Supraquantum',
+      text: 'A new endgame chain, from Spent Nuclear Waste to cables one tier above Ultimate.',
+      facts: ['5 machines', '5 cables', '6 advancements'], href: '#road-to-supraquantum', go: 'See the chain' },
+    { tone: 't', img: 'supraquantum_annihilator', eyebrow: 'New weapon', title: 'Supraquantum Annihilator',
+      text: 'A sword that never breaks and throws Antimatter Singularities.',
+      facts: ['1,000,000 RF per full hit', 'Breaks no blocks'], href: '#supraquantum-annihilator', go: 'See the sword' },
+  ]}
+  jumpLabel="Also in 2.0"
+  jumps={[
+    { label: 'Before you update', href: '#before-you-update-your-world' },
+    { label: 'Cables', href: '#supraquantum-cables', icon: 'supraquantum_universal_cable' },
+    { label: 'Guide Book', href: '#guide-recipes-and-advancements' },
+    { label: 'Changed machines', href: '#changed-machines', icon: 'quantum_digital_time_overclocker' },
+    { label: 'Recipes', href: '#changed-recipes', icon: 'catalyzed_actinide_core' },
+    { label: 'Server settings', href: '#for-servers-and-modpacks' },
+    { label: 'Fixes', href: '#fixes' },
+  ]}
+>
+The biggest update the mod has ever had: a whole new endgame chain, and every screen redrawn.
+</Hero>
+
+## Before you update your world
+
+<Card tone="s">
+
+- **Back up your world first.** Once 2.0.0 has opened a world, older versions of the mod can no longer read it.
+- **Update the server and the players together.** A 1.4.1 client cannot join a 2.0.0 server, and the other way around.
+- **Petrogenic plants need new pipes.** The Petrogenic Synthesis Plant is now the [Large Petrogenic Synthesizer](../../petrogenic-synthesis-plant/) and its ports have moved. The game tells you in chat where each one stands.
+- **The Hydro Condenser and Magma Synthesizer Upgrades are gone, and nothing is given back for them.** Bring water and lava to the large plant by pipe, or with buckets in its screen.
+- **Check your Industrial Fluid Pumps.** The block is now the [Large Fluid Pump](../../large-fluid-pump/): fluid in on the left, out on the right, energy at the back or underneath. A pump powered from a side needs its cable moved. It keeps its fluid, energy, upgrades and settings.
+- **Quantum Digital Time Overclockers get much faster and use much more energy**, including the ones already placed. A server that had changed the speed itself keeps its own value.
+- **Radioactive Quantum Entangloporter**: energy only comes in now. A cable that was on an energy output receives nothing any more, and may feed the block instead.
+- **Precision Upgrade Controller**: pipes and ME buses can no longer take anything out of it.
+
+</Card>
+
+## Road to Supraquantum
+
+<Card icons={['spallation_transmuter']} href="../../spallation-transmuter/" more="Spallation Transmuter">
+
+### Spallation Transmuter
+
+Turns Spent Nuclear Waste into Minor Actinides.
+
+</Card>
+
+<Card shots={[{ src: 'img/sq_antiproton_catalysis_chamber.png', alt: 'The Antiproton Catalysis Chamber in the game' }]} href="../../antiproton-catalysis-chamber/" more="Antiproton Catalysis Chamber">
+
+### Antiproton Catalysis Chamber
+
+A 3 × 3 × 3 multiblock that turns Minor Actinides and antimatter into Catalyzed Actinide Cores. The sword and the Supraquantum Compressor both need them.
+
+</Card>
+
+<Card icons={['artificial_solar_neutron_activator']} href="../../artificial-solar-neutron-activator/" more="Artificial Solar Neutron Activator">
+
+### Artificial Solar Neutron Activator (ASNA)
+
+Makes Polonium Plasma from Polonium, with a Mekanism Laser aimed at its roof. It works day and night, needs no sky, and gives heat too.
+
+</Card>
+
+<Card shots={[{ src: 'img/sq_large_artificial_sun.png', alt: 'The Large ASNA lit in the game' }]} href="../../large-artificial-solar-neutron-activator/" more="Large ASNA">
+
+### Large ASNA
+
+The same job as a 3 × 3 × 3 multiblock, six times as fast, with a Laser Amplifier above it.
+
+</Card>
+
+<Card tone="s">
+
+Polonium Plasma and Minor Actinides are stored in Mekanism's Radioactive Waste Barrel, piped in from the top. The plasma does not decay there. The actinides do, like nuclear waste.
+
+</Card>
+
+<Card icons={['supraquantum_compressor']} href="../../supraquantum-compressor/" more="Supraquantum Compressor">
+
+### Supraquantum Compressor
+
+Uses that plasma to turn Ultimate transmitters into Supraquantum ones.
+
+</Card>
+
+## Supraquantum cables
+
+<Card icons={['supraquantum_universal_cable', 'supraquantum_mechanical_pipe', 'supraquantum_pressurized_tube', 'supraquantum_logistical_transporter', 'supraquantum_thermodynamic_conductor']} href="../../supraquantum-transmitters/" more="Supraquantum cables">
+
+One tier above Ultimate: Universal Cable, Mechanical Pipe, Pressurized Tube, Logistical Transporter and Thermodynamic Conductor. They connect to the Mekanism transmitters you already have.
+
+</Card>
+
+## Supraquantum Annihilator
+
+<Card tone="t" shots={[{ src: 'img/sword.gif', alt: 'The Supraquantum Annihilator' }]} href="../../supraquantum-annihilator/" more="Supraquantum Annihilator">
+
+- It never breaks and charges like any Mekanism tool. A full hit takes **1,000,000 RF**.
+- Hold right-click to throw an **Antimatter Singularity**. It pulls mobs in, then implodes. The longer you hold, the bigger it gets, and the more antimatter it takes.
+- A ring on the ground shows where it will open while you charge.
+- It breaks no blocks, and spares you, your pets, your mount and protected areas.
+
+</Card>
+
+## Guide, recipes and advancements
+
+<Card tone="s">
+
+- The Guide Book has a new chapter, Road to Supraquantum. The whole book is now in English and French, with a new look and 3D views.
+- Every new machine has its pages in JEI and EMI and its card in Jade and WTHIT.
+- Six new advancements follow the chain.
+
+</Card>
+
+## Changed machines
+
+Every machine has been redrawn in one common style, and all of them share the same upgrade window. The Large Fluid Pump, the Large Petrogenic Synthesizer and the Quantum Ore Refinery have a new look in the world too.
+
+<Card icons={['quantum_digital_time_overclocker']} href="../../quantum-digital-time-overclocker/" more="Quantum Digital Time Overclocker">
+
+### Quantum Digital Time Overclocker
+
+- Speed goes from x16 to **x1,024**, and each extra tick costs less energy.
+- Crops, berries, nether wart, cocoa and saplings in its zone finish at once.
+- When the server is busy it slows down to x256 by itself, then goes back up.
+
+</Card>
+
+<Card icons={['quantum_digital_pump']} href="../../quantum-digital-pump/" more="Quantum Digital Pump">
+
+### Quantum Digital Pump
+
+The radius goes up to **128 blocks** instead of 32.
+
+</Card>
+
+<Card icons={['digital_miner_surveyor']} href="../../digital-miner-companion/" more="Quantum Digital Companion">
+
+### Quantum Digital Companion
+
+The new name of the Digital Miner Companion: same item, same recipe, same links. It can now also link a Quantum Digital Pump and a Quantum Digital Time Overclocker.
+
+</Card>
+
+<Card tone="g" icons={['precision_multiblock_constructor']} href="../../precision-multiblock-constructor/" more="Precision Multiblock Constructor">
+
+### Precision Multiblock Constructor
+
+- Two more structures, the Large ASNA and the Antiproton Catalysis Chamber. That makes eleven.
+- Fission Reactors: pick how the fuel rods are laid out (Checkerboard, Full or Rows).
+- It remembers the size and options you chose for each structure.
+
+</Card>
+
+<Card icons={['ore_refinery_controller']} href="../../quantum-ore-refinery/" more="Quantum Ore Refinery">
+
+### Quantum Ore Refinery
+
+- "Always run" is now "Run anyways", and you choose the lowest level it may go down to.
+- New Information and Check pages show what it is doing and what is missing.
+
+</Card>
+
+<Card tone="g" icons={['petrogenic_synthesis_plant']} href="../../petrogenic-synthesis-plant/" more="Large Petrogenic Synthesizer">
+
+### Large Petrogenic Synthesizer
+
+- One item output instead of two, and energy comes in through a port.
+- Both fluid ports take water or lava, one fluid per pipe.
+
+</Card>
+
+<Card tone="g" icons={['large_fluid_pump']} href="../../large-fluid-pump/" more="Large Fluid Pump">
+
+### Large Fluid Pump
+
+- A button swaps its fluid input and output.
+- Its screen has two bucket slots, and its glass drum shows what the tank holds.
+
+</Card>
+
+<Card tone="g" icons={['precision_upgrade_controller']} href="../../precision-upgrade-controller/" more="Precision Upgrade Controller">
+
+### Precision Upgrade Controller
+
+- All the upgrades are in one list that scrolls, other mods' upgrades included.
+- It also manages the Source Stabilizer.
+
+</Card>
+
+## Changed recipes
+
+<Card tone="s" href="../../crafting/" more="All recipes">
+
+- **Quantum Digital Time Overclocker**: one Catalyzed Actinide Core replaces the Antimatter Pellets.
+- **Supraquantum Time Overclocker**: one Catalyzed Actinide Core and one Antimatter Pellet instead of four pellets.
+- **Source Stabilizer**: Antimatter Pellets and four Ultimate Control Circuits instead of Polonium Pellets.
+
+</Card>
+
+## For servers and modpacks
+
+<Card tone="s" href="../../configuration/" more="All settings">
+
+- Each new machine has its own section in the server settings.
+- `giveBookOnFirstJoin` (on by default) gives the Guide Book to a player who joins for the first time.
+- `singularityFuel` sets what the Annihilator throws with: antimatter by default, Polonium or D-T Fuel.
+- The `supraquantum_annihilator` section tunes or bans the sword: cost and damage of a hit, damage, radius and antimatter cost of a throw. A banned sword stays in the inventory, but it cannot be crafted and has no power.
+- The `throttle` settings control how the Quantum Digital Time Overclocker slows down on a busy server.
+- The pump's id changes from `mekanismengineering:quantum_fluid_pump` to `mekanismengineering:large_fluid_pump`. Worlds and items are converted for you, scripts and datapacks are not.
+- `/mekeng build` and `/mekeng remove` now only handle the multiblocks: the Quantum Ore Refinery, the Antiproton Catalysis Chamber and the Large ASNA.
+
+</Card>
+
+## Fixes
+
+<Card tone="s">
+
+- **Quantum Ore Refinery**: it no longer jumps back and forth between two levels when a tank runs dry.
+- **Quantum Digital Companion**: the estimate no longer counts blocks the owner of the Miner may not break.
+- **Quantum Portable Teleporter**: it no longer takes you into a protected area where you may not build.
+- **Quantum Digital Miner**: replacing blocks with Shulker Boxes no longer copies or empties a full one.
+- **Precision Multiblock Constructor**: Remove gives the blades of an Industrial Turbine back once, and leaves a Quantum Ore Refinery alone while it still holds chemicals.
+- **Quantum Network Controller**: scrolling a list of more than 40 frequencies no longer changes the one you had chosen.
+- **Radioactive Quantum Entangloporter**: a Configurator no longer takes it down while it holds radioactive chemicals.
+- `/mekeng build` no longer writes over a block from another mod that still holds items, fluids, chemicals or energy.
+
+</Card>

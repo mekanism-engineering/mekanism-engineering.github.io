@@ -1,0 +1,246 @@
+---
+title: "v2.0 : Supra Quantum Reborn"
+description: "Mekanism: Engineering 2.0 : la route vers le Supraquantum, une épée qui lance des Singularités d'antimatière, cinq nouveaux câbles et de nouveaux écrans partout."
+sidebar:
+  order: 2
+  label: "v2.0.0"
+tableOfContents:
+  maxHeadingLevel: 2
+editUrl: "https://github.com/mekanism-engineering/mekanism-engineering.github.io/edit/main/src/changelog/fr/2.0.0.mdx"
+---
+{/* French twin of src/changelog/2.0.0.mdx, copied by scripts/import-wiki.mjs to src/content/docs/fr/changelog/2-0-0.mdx. */}
+import Hero from '../../../../components/changelog/Hero.astro';
+import Card from '../../../../components/changelog/Card.astro';
+
+<Hero
+  eyebrow="Mekanism: Engineering 2.0 · Supra Quantum Reborn"
+  tagline={'Des déchets nucléaires\nau Supraquantum.'}
+  safe="Pour Minecraft 1.21.1 avec NeoForge. Minecraft 1.20.1 reste sur les versions 1.4."
+  heads={[
+    { tone: 'q', img: 'supraquantum_compressor', eyebrow: 'Cinq nouvelles machines', title: 'La route vers le Supraquantum',
+      text: "Une nouvelle chaîne de fin de jeu, des déchets nucléaires usés aux câbles un palier au-dessus de l'Ultime.",
+      facts: ['5 machines', '5 câbles', '6 progrès'], href: '#la-route-vers-le-supraquantum', go: 'Voir la chaîne' },
+    { tone: 't', img: 'supraquantum_annihilator', eyebrow: 'Nouvelle arme', title: 'Supraquantum Annihilator',
+      text: "Une épée incassable qui lance des Singularités d'antimatière.",
+      facts: ['1 000 000 RF par coup chargé', 'Ne casse aucun bloc'], href: '#supraquantum-annihilator', go: "Voir l'épée" },
+  ]}
+  jumpLabel="Aussi en 2.0"
+  jumps={[
+    { label: 'Avant la mise à jour', href: '#avant-de-mettre-à-jour-votre-monde' },
+    { label: 'Câbles', href: '#câbles-supraquantum', icon: 'supraquantum_universal_cable' },
+    { label: 'Guide Book', href: '#guide-recettes-et-progrès' },
+    { label: 'Machines changées', href: '#machines-changées', icon: 'quantum_digital_time_overclocker' },
+    { label: 'Recettes', href: '#recettes-changées', icon: 'catalyzed_actinide_core' },
+    { label: 'Réglages serveur', href: '#pour-les-serveurs-et-les-modpacks' },
+    { label: 'Corrections', href: '#corrections' },
+  ]}
+>
+La plus grosse mise à jour que le mod ait jamais eue : une nouvelle chaîne de fin de jeu, et tous les écrans redessinés.
+</Hero>
+
+## Avant de mettre à jour votre monde
+
+<Card tone="s">
+
+- **Sauvegardez d'abord votre monde.** Une fois ouvert avec la 2.0.0, les anciennes versions du mod ne peuvent plus le lire.
+- **Mettez à jour le serveur et les joueurs ensemble.** Un client 1.4.1 ne peut pas rejoindre un serveur 2.0.0, et inversement.
+- **Les Petrogenic Synthesis Plants demandent de nouveaux tuyaux.** La machine devient le [Large Petrogenic Synthesizer](../../petrogenic-synthesis-plant/) et ses ports ont bougé. Le jeu vous dit dans le chat où se trouve chacune.
+- **Les Hydro Condenser et Magma Synthesizer Upgrades disparaissent, et rien n'est rendu en échange.** Apportez l'eau et la lave par tuyau, ou avec des seaux dans l'écran de la machine.
+- **Vérifiez vos Industrial Fluid Pumps.** Le bloc devient la [Large Fluid Pump](../../large-fluid-pump/) : le fluide entre à gauche et sort à droite, l'énergie arrive à l'arrière ou par-dessous. Une pompe alimentée par un côté doit être recâblée. Elle garde son fluide, son énergie, ses améliorations et ses réglages.
+- **Les Quantum Digital Time Overclockers vont beaucoup plus vite et consomment beaucoup plus d'énergie**, y compris ceux déjà posés. Un serveur qui avait changé la vitesse lui-même garde sa valeur.
+- **Radioactive Quantum Entangloporter** : l'énergie ne fait plus qu'entrer. Un câble posé sur une sortie d'énergie ne reçoit plus rien, et peut alimenter le bloc à la place.
+- **Precision Upgrade Controller** : les tuyaux et les bus ME ne peuvent plus rien en sortir.
+
+</Card>
+
+## La route vers le Supraquantum
+
+<Card icons={['spallation_transmuter']} href="../../spallation-transmuter/" more="Spallation Transmuter">
+
+### Spallation Transmuter
+
+Transforme les déchets nucléaires usés en actinides mineurs.
+
+</Card>
+
+<Card shots={[{ src: 'img/sq_antiproton_catalysis_chamber.png', alt: "L'Antiproton Catalysis Chamber dans le jeu" }]} href="../../antiproton-catalysis-chamber/" more="Antiproton Catalysis Chamber">
+
+### Antiproton Catalysis Chamber
+
+Un multibloc de 3 × 3 × 3 qui transforme les actinides mineurs et l'antimatière en Cœurs d'actinides catalysés. L'épée et le Supraquantum Compressor en ont besoin.
+
+</Card>
+
+<Card icons={['artificial_solar_neutron_activator']} href="../../artificial-solar-neutron-activator/" more="Artificial Solar Neutron Activator">
+
+### Artificial Solar Neutron Activator (ASNA)
+
+Fabrique du plasma de polonium à partir de polonium, avec un Laser de Mekanism pointé sur son toit. Il travaille jour et nuit, sans voir le ciel, et donne aussi de la chaleur.
+
+</Card>
+
+<Card shots={[{ src: 'img/sq_large_artificial_sun.png', alt: 'La Large ASNA allumée dans le jeu' }]} href="../../large-artificial-solar-neutron-activator/" more="Large ASNA">
+
+### Large ASNA
+
+Le même travail en multibloc de 3 × 3 × 3, six fois plus vite, avec un Amplificateur laser au-dessus.
+
+</Card>
+
+<Card tone="s">
+
+Le plasma de polonium et les actinides mineurs se rangent dans le Baril de déchets radioactifs de Mekanism, par un tuyau sur le dessus. Le plasma ne s'y désintègre pas. Les actinides, si, comme les déchets nucléaires.
+
+</Card>
+
+<Card icons={['supraquantum_compressor']} href="../../supraquantum-compressor/" more="Supraquantum Compressor">
+
+### Supraquantum Compressor
+
+Utilise ce plasma pour rendre Supraquantum les transmetteurs ultimes.
+
+</Card>
+
+## Câbles Supraquantum
+
+<Card icons={['supraquantum_universal_cable', 'supraquantum_mechanical_pipe', 'supraquantum_pressurized_tube', 'supraquantum_logistical_transporter', 'supraquantum_thermodynamic_conductor']} href="../../supraquantum-transmitters/" more="Câbles Supraquantum">
+
+Un palier au-dessus de l'Ultime : Universal Cable, Mechanical Pipe, Pressurized Tube, Logistical Transporter et Thermodynamic Conductor. Ils se raccordent aux transmetteurs Mekanism que vous avez déjà.
+
+</Card>
+
+## Supraquantum Annihilator
+
+<Card tone="t" shots={[{ src: 'img/sword.gif', alt: 'Le Supraquantum Annihilator' }]} href="../../supraquantum-annihilator/" more="Supraquantum Annihilator">
+
+- Il ne casse jamais et se recharge comme tout outil Mekanism. Un coup chargé prend **1 000 000 RF**.
+- Maintenez le clic droit pour lancer une **Singularité d'antimatière**. Elle aspire les créatures, puis implose. Plus vous maintenez, plus elle est grosse, et plus elle prend d'antimatière.
+- Pendant la charge, un anneau au sol montre où elle va s'ouvrir.
+- Elle ne casse aucun bloc et vous épargne, vous, vos animaux, votre monture et les zones protégées.
+
+</Card>
+
+## Guide, recettes et progrès
+
+<Card tone="s">
+
+- Le Guide Book a un nouveau chapitre sur la route vers le Supraquantum. Tout le livre est maintenant en anglais et en français, avec un nouveau style et des vues 3D.
+- Chaque nouvelle machine a ses pages dans JEI et EMI et sa fiche dans Jade et WTHIT.
+- Six nouveaux progrès suivent la chaîne.
+
+</Card>
+
+## Machines changées
+
+Chaque machine a été redessinée dans un style commun, et toutes partagent la même fenêtre d'améliorations. La Large Fluid Pump, le Large Petrogenic Synthesizer et la Quantum Ore Refinery changent aussi d'apparence dans le monde.
+
+<Card icons={['quantum_digital_time_overclocker']} href="../../quantum-digital-time-overclocker/" more="Quantum Digital Time Overclocker">
+
+### Quantum Digital Time Overclocker
+
+- La vitesse passe de x16 à **x1 024**, et chaque tick supplémentaire coûte moins d'énergie.
+- Les cultures, les baies, les verrues du Nether, le cacao et les pousses d'arbre de sa zone finissent de pousser d'un coup.
+- Quand le serveur est chargé, il ralentit de lui-même à x256, puis remonte.
+
+</Card>
+
+<Card icons={['quantum_digital_pump']} href="../../quantum-digital-pump/" more="Quantum Digital Pump">
+
+### Quantum Digital Pump
+
+Le rayon monte jusqu'à **128 blocs** au lieu de 32.
+
+</Card>
+
+<Card icons={['digital_miner_surveyor']} href="../../digital-miner-companion/" more="Quantum Digital Companion">
+
+### Quantum Digital Companion
+
+Le nouveau nom du Digital Miner Companion : même objet, même recette, mêmes liens. Il peut maintenant aussi se lier à une Quantum Digital Pump et à un Quantum Digital Time Overclocker.
+
+</Card>
+
+<Card tone="g" icons={['precision_multiblock_constructor']} href="../../precision-multiblock-constructor/" more="Precision Multiblock Constructor">
+
+### Precision Multiblock Constructor
+
+- Deux structures de plus, la Large ASNA et l'Antiproton Catalysis Chamber. Cela en fait onze.
+- Réacteurs à fission : choisissez la disposition des barres de combustible (Damier, Plein ou Lignes).
+- Il retient la taille et les options choisies pour chaque structure.
+
+</Card>
+
+<Card icons={['ore_refinery_controller']} href="../../quantum-ore-refinery/" more="Quantum Ore Refinery">
+
+### Quantum Ore Refinery
+
+- « Always run » devient « Tourner quand même », et vous choisissez le niveau le plus bas où elle peut descendre.
+- De nouvelles pages Informations et Vérification montrent ce qu'elle fait et ce qui manque.
+
+</Card>
+
+<Card tone="g" icons={['petrogenic_synthesis_plant']} href="../../petrogenic-synthesis-plant/" more="Large Petrogenic Synthesizer">
+
+### Large Petrogenic Synthesizer
+
+- Une seule sortie d'objets au lieu de deux, et l'énergie entre par un port.
+- Les deux ports de fluide prennent l'eau ou la lave, un fluide par tuyau.
+
+</Card>
+
+<Card tone="g" icons={['large_fluid_pump']} href="../../large-fluid-pump/" more="Large Fluid Pump">
+
+### Large Fluid Pump
+
+- Un bouton échange son entrée et sa sortie de fluide.
+- Son écran a deux cases à seau, et sa cuve en verre montre ce que contient le réservoir.
+
+</Card>
+
+<Card tone="g" icons={['precision_upgrade_controller']} href="../../precision-upgrade-controller/" more="Precision Upgrade Controller">
+
+### Precision Upgrade Controller
+
+- Toutes les améliorations sont dans une seule liste qui défile, celles des autres mods comprises.
+- Il gère aussi le Source Stabilizer.
+
+</Card>
+
+## Recettes changées
+
+<Card tone="s" href="../../crafting/" more="Toutes les recettes">
+
+- **Quantum Digital Time Overclocker** : un Cœur d'actinides catalysé remplace les pastilles d'antimatière.
+- **Supraquantum Time Overclocker** : un Cœur d'actinides catalysé et une pastille d'antimatière au lieu de quatre pastilles.
+- **Source Stabilizer** : des pastilles d'antimatière et quatre circuits de contrôle ultimes au lieu de pastilles de polonium.
+
+</Card>
+
+## Pour les serveurs et les modpacks
+
+<Card tone="s" href="../../configuration/" more="Tous les réglages">
+
+- Chaque nouvelle machine a sa section dans les réglages du serveur.
+- `giveBookOnFirstJoin` (activé par défaut) donne le Guide Book à un joueur qui arrive pour la première fois.
+- `singularityFuel` choisit le carburant des lancers de l'Annihilator : l'antimatière par défaut, le polonium ou le carburant D-T.
+- La section `supraquantum_annihilator` règle ou interdit l'épée : coût et dégâts d'un coup, dégâts, rayon et coût en antimatière d'un lancer. Une épée interdite reste dans l'inventaire, mais elle ne se fabrique plus et n'a aucun pouvoir.
+- Les réglages `throttle` décident du ralentissement du Quantum Digital Time Overclocker sur un serveur chargé.
+- L'identifiant de la pompe passe de `mekanismengineering:quantum_fluid_pump` à `mekanismengineering:large_fluid_pump`. Les mondes et les objets sont convertis pour vous, pas les scripts ni les datapacks.
+- `/mekeng build` et `/mekeng remove` ne gèrent plus que les multiblocs : la Quantum Ore Refinery, l'Antiproton Catalysis Chamber et la Large ASNA.
+
+</Card>
+
+## Corrections
+
+<Card tone="s">
+
+- **Quantum Ore Refinery** : elle ne fait plus d'aller-retour entre deux niveaux quand un réservoir se vide.
+- **Quantum Digital Companion** : l'estimation ne compte plus les blocs que le propriétaire du mineur n'a pas le droit de casser.
+- **Quantum Portable Teleporter** : il ne vous emmène plus dans une zone protégée où vous ne pouvez pas construire.
+- **Quantum Digital Miner** : remplacer les blocs par des boîtes de Shulker ne copie plus et ne vide plus une boîte pleine.
+- **Precision Multiblock Constructor** : Retirer rend une seule fois les pales d'une turbine industrielle, et laisse en place une Quantum Ore Refinery qui contient encore des produits chimiques.
+- **Quantum Network Controller** : faire défiler une liste de plus de 40 fréquences ne change plus celle que vous aviez choisie.
+- **Radioactive Quantum Entangloporter** : un Configurateur ne le démonte plus tant qu'il contient des produits radioactifs.
+- `/mekeng build` n'écrase plus un bloc d'un autre mod qui contient encore des objets, des fluides, des produits chimiques ou de l'énergie.
+
+</Card>

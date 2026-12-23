@@ -24,7 +24,7 @@ export default {
     [['Large ASNA Gas Port, output', 'Port de gaz de grand ASNA, en sortie'], ['Tube or tank against it. The product is pushed out.', 'Tube ou réservoir contre le port. Le produit y est poussé.']],
     [['Large ASNA Heat Port', 'Port de chaleur de grand ASNA'], ['Thermodynamic Conductor on its outer side, leading to something that takes the heat.', "Conducteur thermodynamique sur sa face extérieure, vers ce qui prend la chaleur."]],
   ] },
-  screen: { img: 'large_artificial_solar_neutron_activator', alt: ['The Large Artificial Sun screen, at 60% charge', "L'écran du Large Artificial Sun, chargé à 60 %"],
+  screen: { img: 'large_artificial_solar_neutron_activator', alt: ['The Large ASNA screen, at 60% charge', "L'écran de la Large ASNA, chargé à 60 %"],
     // [x0, y0, x1, y1] on the 564 × 482 capture
     marks: [
       [[70, 56, 106, 280], ['<b>Input</b> chemical.', "Produit <b>d'entrée</b>."], true],

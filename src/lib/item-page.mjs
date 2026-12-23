@@ -105,7 +105,7 @@ export function wiki(lang, docs) {
   const G = { start: 'First steps', guide: 'Guides', ref: 'Reference' };
   const row = (slug, p, line, words) => `<li data-w="${esc(`${title(slug, fr ? 'en' : 'fr')} ${words}`)}"><a href="${href(slug)}">${p}<b>${esc(title(slug))}</b><span>${esc(line)}</span></a></li>`;
   const results = () => glue([
-    ...FAMS.map(f => `<section class="${f.key}"><h2>${esc(t(f.name))}</h2><ul>${ITEMS.filter(i => i.fam === f.key).map(i => row(i.slug, pic(i), (i.slug.startsWith('artificial') ? t(i.line).replace(/^[^:]*:\s/, '') : t(i.line)).replace(/^./, c => c.toUpperCase()), `${i.nick ? `${i.nick} ${t(i.nick)}` : ''} ${i.alias}`)).join('')}</ul></section>`),
+    ...FAMS.map(f => `<section class="${f.key}"><h2>${esc(t(f.name))}</h2><ul>${ITEMS.filter(i => i.fam === f.key).map(i => row(i.slug, pic(i), t(i.line), `${i.nick ? `${i.nick} ${t(i.nick)}` : ''} ${i.alias}`)).join('')}</ul></section>`),
     `<section class="pgs"><h2>${t('Pages')}</h2><ul>${PAGES.map(([g, s]) => row(s, '', t(G[g]), '')).join('')}</ul></section>`,
   ].join(''));
   return { t, title, href, root, band, body, results, pic, pages: g => PAGES.filter(p => p[0] === g).map(p => p[1]) };
