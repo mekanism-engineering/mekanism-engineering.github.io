@@ -1,4 +1,4 @@
-<!-- source: 607955ca3b1db682d1b77f82e3b704248ab8bb28 -->
+<!-- source: 9a334978e6c918c9c6e91cbdd3b3b4bf9d54d2ef -->
 # Câbles Supraquantum
 
 > Cinq transmetteurs de Mekanism un palier au-dessus de l'Ultimate : un câble, un tuyau et un tube au débit pratiquement illimité, un conducteur au transfert de chaleur le plus rapide, et un transporteur qui livre aussitôt.
@@ -21,7 +21,7 @@ Il y en a cinq, et ils fonctionnent comme les transmetteurs de Mekanism du même
 | Supraquantum Thermodynamic Conductor | Chaleur : la conduction la plus rapide permise, sans perte de chaleur dans l'air |
 | Supraquantum Logistical Transporter | Objets : se déplace instantanément ; jusqu'à 8 types d'objets par prélèvement dans un coffre, et jusqu'à 4 096 objets par tick |
 
-Le Câble universel s'affiche comme un conduit de verre orange, teinté de la couleur de ce qu'il transporte.
+Tous les cinq sont des conduits transparents au cadre sombre, qui montrent ce qu'ils transportent : l'énergie, les fluides et les produits chimiques se voient à travers les parois, les objets qui passent dans le Transporteur logistique sont représentés, et le Conducteur thermodynamique montre sa chaleur.
 
 ### Thermodynamic Conductor
 

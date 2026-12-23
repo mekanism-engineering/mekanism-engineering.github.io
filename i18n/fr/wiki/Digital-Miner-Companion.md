@@ -1,4 +1,4 @@
-<!-- source: 264d4cd6d101b8ccbb260845af198c8b661e14fd -->
+<!-- source: 0707947a6463859d7bca7837fbee7fe8ad7ac875 -->
 # Quantum Digital Companion
 
 > Lier un Mineur digital, voir ce qu'il minerait, préparer ses filtres, le démarrer, le mettre en pause et le réinitialiser depuis n'importe où.
@@ -34,7 +34,7 @@ n'en charge jamais lui-même) et que la sécurité de Mekanism autorise l'accès
 - **Pull** remplace le brouillon par les filtres ou les réglages actuels de la machine liée ; **Push** envoie le brouillon à
   la machine, uniquement quand elle n'est pas prête (arrêtée et réinitialisée), exactement la règle de Mekanism pour modifier la configuration
   d'un Mineur digital. Si la machine a changé depuis le dernier Pull, Push demande un second clic avant
-  de l'écraser.
+  de l'écraser. Si le brouillon a été modifié lui aussi, Pull demande un second clic avant de le remplacer.
 - **Maj + clic droit sur tout autre bloc** ouvre une petite fenêtre pour l'ajouter aux filtres du brouillon : le bloc exact,
   ou l'un des tags de bloc utilisables par le Mineur digital (avec une pompe liée, la source de fluide visée).
 - **Relocalisation** (Quantum Digital Miner uniquement) : une fois sa zone entièrement minée, le Companion peut le déplacer vers une
