@@ -1,4 +1,4 @@
-<!-- source: 5a370f78610851289dbf6a8e5bfaf1f59dbfdf5e -->
+<!-- source: 520135131f81c796c60ff18f5667a4f1c6cc1e57 -->
 # Artificial Solar Neutron Activator
 
 > Un Activateur à neutrons solaires avec sa propre étoile artificielle : il travaille jour et nuit, deux fois plus vite, une fois qu'un Laser l'a chargé.
@@ -51,7 +51,7 @@ La machine ne peut être orientée que dans les quatre directions horizontales, 
 
 ## L'interface
 
-Un écran sombre intitulé « Artificial Sun » :
+Un écran sombre intitulé « ASNA » :
 
 - **Gauche** : le réservoir d'entrée. **Droite** : le réservoir de sortie.
 - **Milieu** : une étoile animée, la charge (« Charge : N % ») et la lampe « Laser : ON » ou « Laser : OFF ».

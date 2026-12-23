@@ -1,4 +1,4 @@
-<!-- source: 4497fb2705cc7092d5dd69edad1a8dcca6a1e054 -->
+<!-- source: 6653cdf3792c8919c60ba557182a8f156091dd62 -->
 # Mekanism: Engineering
 
 > Des outils d'ingénierie pour les usines Mekanism : minage à distance, raffinage du minerai sur toute la chaîne, distribution précise des objets, améliorations d'usine, pompage de fluides à grande échelle, synthèse de roches, forge d'alliages et de circuits, et suraccélération des machines.
@@ -63,8 +63,8 @@ Notes de version : les [notes de la 2.0.0](../releases/2.0.0.md) listent ce qui 
 
 - **[Spallation Transmuter](Spallation-Transmuter.md)** *(Ajouté en 2.0)* : tire un faisceau de protons dans du Spent Nuclear Waste pour en extraire des Minor Actinides, 10 mB de déchets pour 1 mB.
 - **[Antiproton Catalysis Chamber](Antiproton-Catalysis-Chamber.md)** *(Ajoutée en 2.0)* : un multibloc de 3 × 3 × 3 qui fabrique un Catalyzed Actinide Core à partir de Minor Actinides et d'Antimatter. La page traite aussi de la Penning Trap Cell et du Radiation Stabilizer.
-- **[ASNA](Artificial-Solar-Neutron-Activator.md)** (Artificial Solar Neutron Activator, écran « Soleil artificiel ») *(Ajouté en 2.0)* : un Activateur à neutrons solaires avec sa propre étoile artificielle, chargée par un Laser, qui travaille jour et nuit à un rythme deux fois plus élevé et sait fabriquer du Polonium Plasma.
-- **[Large ASNA](Large-Artificial-Solar-Neutron-Activator.md)** (écran « Grand soleil artificiel ») *(Ajouté en 2.0)* : la version de 3 × 3 × 3, chargée par un Amplificateur laser, sans limite de rythme propre, et qui fait du Polonium Plasma six fois plus vite.
+- **[ASNA](Artificial-Solar-Neutron-Activator.md)** (Artificial Solar Neutron Activator) *(Ajouté en 2.0)* : un Activateur à neutrons solaires avec sa propre étoile artificielle, chargée par un Laser, qui travaille jour et nuit à un rythme deux fois plus élevé et sait fabriquer du Polonium Plasma.
+- **[Large ASNA](Large-Artificial-Solar-Neutron-Activator.md)** *(Ajouté en 2.0)* : la version de 3 × 3 × 3, chargée par un Amplificateur laser, sans limite de rythme propre, et qui fait du Polonium Plasma six fois plus vite.
 - **[Supraquantum Compressor](Supraquantum-Compressor.md)** *(Ajouté en 2.0)* : presse du Polonium Plasma dans des transmetteurs ultimes pour les rendre Supraquantum.
 - **[Câbles Supraquantum](Supraquantum-Transmitters.md)** *(Ajoutés en 2.0)* : un câble, un tuyau et un tube au débit pratiquement illimité, un conducteur de chaleur à la conduction la plus rapide, et un transporteur qui livre instantanément.
 - **[Supraquantum Annihilator](Supraquantum-Annihilator.md)** *(Ajoutée en 2.0)* : une épée qui tue à chaque coup chargé, et qui lance une Singularité d'antimatière qui attire et tue les êtres vivants autour d'elle.

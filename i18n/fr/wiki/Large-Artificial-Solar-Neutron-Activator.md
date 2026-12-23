@@ -1,4 +1,4 @@
-<!-- source: 84629414a65d683908b46b001c16e12f1a83a685 -->
+<!-- source: d8bc65ecbbd5dc7ec1a2900c10636279af051e76 -->
 # Large Artificial Solar Neutron Activator
 
 > Une étoile multibloc de 3×3×3 qui active des produits chimiques sans plafond propre, et fabrique du Polonium Plasma six fois plus vite que le petit ASNA.
@@ -12,7 +12,7 @@
 | Améliorations | aucune |
 | Configuration des faces | non |
 
-Le nom dans le jeu est **Large ASNA**, et son écran s'intitule « Large Artificial Sun » ; les pièces utilisent la même forme courte, comme « Large ASNA Casing ». C'est la grande version de l'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md), et elle fonctionne de la même façon : pas de soleil, une charge remplie par un laser, les recettes de l'Activateur à neutrons solaires de Mekanism, et le Polonium Plasma.
+Le nom dans le jeu est **Large ASNA** (« Grand ASNA » en titre de l'écran en français) ; les pièces utilisent la même forme courte, comme « Large ASNA Casing ». C'est la grande version de l'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md), et elle fonctionne de la même façon : pas de soleil, une charge remplie par un laser, les recettes de l'Activateur à neutrons solaires de Mekanism, et le Polonium Plasma.
 
 ## Ce qu'elle fait
 
