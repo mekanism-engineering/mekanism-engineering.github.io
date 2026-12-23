@@ -1,4 +1,4 @@
-<!-- source: 4adb46fc1cf44ee668d7309048d8a9ec697fb31d -->
+<!-- source: ca61b849e1aed8e9e2af0062e84e9ad521672cc4 -->
 # JEI, EMI, Jade et WTHIT
 
 > Prise en charge facultative de quatre mods d'information : des pages de recettes dans JEI et dans EMI, un affichage des machines dans Jade et dans WTHIT.

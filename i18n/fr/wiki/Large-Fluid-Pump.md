@@ -1,4 +1,4 @@
-<!-- source: 0967f6430d140d463cf8ab755106eef3259b060c -->
+<!-- source: 3ca87bec8991deb8555bf74add297af44b738d56 -->
 # Large Fluid Pump
 
 > Une seule pompe endgame de 3 × 3 × 3 au lieu d'une centaine de Pompes électriques.
@@ -107,6 +107,8 @@ Résultat : 1 Stabilisateur de source.
   2. le fluide et son débit en mB par seconde (l'eau à 16 000 mB/t affiche 320 000 mB/s) ;
   3. ce que contient le réservoir, « stocké / capacité mB ».
 - **Barre du réservoir** sous l'écran.
+- **Cases à seau** à côté du réservoir : un seau ou un réservoir vide mis dans la case du haut se remplit depuis la pompe et sort par celle du bas.
+  Un seau demande 1 000 mB dans le réservoir. Les tuyaux n'atteignent pas ces deux cases.
 - **Emplacement d'énergie et barre d'énergie** à droite, avec l'onglet d'énergie : l'énergie stockée, avec l'avertissement habituel de Mekanism quand il n'y en a pas
   assez pour un tick.
 - Le Stabilisateur de source est dans la fenêtre Améliorations.

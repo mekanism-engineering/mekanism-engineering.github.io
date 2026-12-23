@@ -36,6 +36,7 @@ export default {
   ] },
   more: { folds: [
     [['Waste for one Core', 'Les déchets pour un Cœur'], ['<p>One Catalyzed Actinide Core needs 1,000 mB of Minor Actinides. That takes 10,000 mB of waste.</p>', "<p>Un Cœur d'actinides catalysé demande 1 000 mB d'actinides mineurs. Il faut pour cela 10 000 mB de déchets.</p>"]],
+    [['Storing Minor Actinides', 'Stocker les actinides mineurs'], ['<p>They are radioactive. Only the Creative Chemical Tank takes them, so use a Radioactive Waste Barrel.</p><p>Put the barrel under the machine, set the bottom face to output and turn on auto-eject. You can also run a Pressurized Tube to the top or bottom of the barrel.</p><p>They decay in the barrel, by 1 mB per second with Mekanism\'s default settings.</p>', "<p>Ils sont radioactifs. Seul le Réservoir chimique créatif les accepte : utilisez un Baril de déchets radioactifs.</p><p>Posez le baril sous la machine, mettez la face du dessous en sortie et activez l'éjection automatique. Vous pouvez aussi mener un Tube pressurisé au-dessus ou au-dessous du baril.</p><p>Ils se dégradent dans le baril, de 1 mB par seconde avec les réglages par défaut de Mekanism.</p>"]],
     [['Comparator', 'Comparateur'], ['<p>A comparator next to the machine reads how full the waste tank is.</p>', '<p>Un comparateur placé à côté de la machine lit le remplissage du réservoir de déchets.</p>']],
   ] },
   config: [

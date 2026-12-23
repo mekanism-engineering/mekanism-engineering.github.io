@@ -1,4 +1,4 @@
-<!-- source: 6e78002c2eed31682c43cd7948a17a5e0bee59b2 -->
+<!-- source: 0a75533506c9b12c682c0df33431e0c029593d95 -->
 # Supraquantum Annihilator
 
 > Une épée qui tue tout ce qu'elle frappe, tant que sa batterie tient la charge, et qui lance une Singularité d'antimatière qui attire et tue tout ce qui vit autour du point où elle s'ouvre.
@@ -114,6 +114,16 @@ Section `supraquantum_annihilator` de `mekanismengineering-server.toml` :
 |---|---|---|---|
 | `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que l'épée brûle pour lancer sa Singularité. |
 | `singularityFallDistance` | `50` | 10 à 100 | Distance, en blocs, que parcourt une Singularité lancée à l'horizontale par un joueur debout avant de toucher un sol plat. Un nombre plus petit la rend plus lourde. Un lancer sur un bloc à moins de 8 blocs ne change pas. |
+| `annihilatorEnabled` | `true` | `true`, `false` | `false` interdit l'épée : elle ne peut plus être fabriquée, et une épée déjà possédée reste dans l'inventaire mais n'inflige que ses 8 de dégâts et ne lance rien. Son infobulle le dit. |
+| `annihilatorHitCost` | `1,000,000` RF | 0 à 100 000 000 | Énergie d'un coup chargé (1 RF = 2,5 J). |
+| `annihilatorHitDamage` | `0` | 0 à 1 000 000 | Dégâts d'un coup chargé ; `0` : sans limite. L'infobulle montre une valeur réglée. |
+| `singularityEnabled` | `true` | `true`, `false` | `false` interdit la Singularité ; le coup reste. |
+| `singularityDamage` | `0` | 0 à 1 000 000 | Dégâts de l'implosion ; `0` : sans limite. |
+| `singularityRadius` | `8` | 1 à 16 | Rayon en blocs d'une Singularité sans charge ; une charge pleine le double. |
+| `singularityAntimatterCost` | `100` | 1 à 10 000 | mB d'antimatière pour un lancer sans charge. |
+| `singularityAntimatterMaxCost` | `1,000` | 1 à 10 000 | mB d'antimatière pour un lancer à pleine charge ; une valeur sous celle sans charge compte comme égale à elle. |
+
+Les chiffres de cette page sont les valeurs par défaut. Un changement fait pendant que le jeu tourne s'applique tout de suite, sauf pour les recettes, qui suivent au prochain `/reload` ou redémarrage.
 
 ## Conseils et dépannage
 

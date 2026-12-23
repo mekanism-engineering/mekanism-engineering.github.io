@@ -1,13 +1,13 @@
-<!-- source: 9cc75bd99b3fc0417fc1798e6e5bb1c86ffd9e32 -->
+<!-- source: 1652dc54eb90bc79b12333b2ecf7db568b91511f -->
 # Configuration
 
-Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est propre à chaque monde, ici :
+Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est un seul fichier, partagé par tous les mondes du jeu ou du serveur, ici :
 
 ```
-<world>/serverconfig/mekanismengineering-server.toml
+config/mekanismengineering-server.toml
 ```
 
-Elle est générée au premier lancement du monde avec le mod installé. En multijoueur, c'est le fichier du **serveur** qui s'applique, pas celui d'un client. Chaque entrée ci-dessous est rangée selon sa section dans ce fichier ; le nom de la section figure entre crochets dans chaque titre.
+Un monde qui a son propre `<world>/serverconfig/mekanismengineering-server.toml` utilise ce fichier à la place. Sur Minecraft 1.20.1 (Forge), le fichier est toujours propre à chaque monde, dans `<world>/serverconfig/`. Elle est générée au premier lancement d'un monde avec le mod installé. En multijoueur, c'est le fichier du **serveur** qui s'applique, pas celui d'un client. Chaque entrée ci-dessous est rangée selon sa section dans ce fichier ; le nom de la section figure entre crochets dans chaque titre.
 
 NeoForge ramène un nombre hors de la plage indiquée à la valeur autorisée la plus proche, et une valeur qui n'est pas un nombre revient à la valeur par défaut. Par exemple, un `intervalTicks` du Distributor inférieur à 40 devient 40.
 
@@ -124,7 +124,7 @@ de réseau quantique](Quantum-Network-Tablet.md) utilise les clés `[quantum_net
 
 ## Large Fluid Pump `[large_fluid_pump]`
 
-Jusqu'à la 1.4.1, cette section s'appelait `[quantum_fluid_pump]`. En 2.0, un monde dont la configuration serveur a encore l'ancienne section voit ses valeurs copiées dans `[large_fluid_pump]` à son premier démarrage (jamais par-dessus une section `[large_fluid_pump]` qui existe déjà) ; l'ancienne section est ensuite retirée du fichier.
+Jusqu'à la 1.4.1, cette section s'appelait `[quantum_fluid_pump]`. Quand la 2.0 (Minecraft 1.21.1) charge une configuration serveur qui a encore l'ancienne section, ses valeurs sont copiées dans `[large_fluid_pump]` (jamais par-dessus une section `[large_fluid_pump]` qui existe déjà) et l'ancienne section est retirée du fichier. Un cas n'est pas couvert : un ancien fichier placé à la main dans le dossier `serverconfig/` d'un monde tout neuf.
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
@@ -266,6 +266,14 @@ L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appli
 |---|---|---|---|
 | `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que le [Supraquantum Annihilator](Supraquantum-Annihilator.md) brûle pour lancer sa Singularité d'antimatière. `ANTIMATTER` : 100 à 1 000 mB par lancer selon la charge, réservoir de 10 000 mB. `POLONIUM` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB. `DT_FUEL` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB, demande Mekanism: Generators (sans lui, la singularité est désactivée). Un réservoir qui contient déjà un autre produit chimique le garde et ne peut pas lancer avec lui : remettre ce réglage sur ce produit chimique pour l'épuiser. |
 | `singularityFallDistance` | `50` | 10 – 100 | Distance, en blocs, que parcourt une Singularité lancée à l'horizontale par un joueur debout avant de toucher un sol plat. Un nombre plus petit la rend plus lourde. Un lancer sur un bloc à moins de 8 blocs ne change pas. |
+| `annihilatorEnabled` | `true` | `true`, `false` | `false` interdit l'épée : ses trois recettes sont retirées (après `/reload` ou un redémarrage) ; une épée déjà possédée n'est pas supprimée, mais elle n'a plus de coup chargé et ne lance plus de Singularité. |
+| `annihilatorHitCost` | `1,000,000` RF | 0 – 100 000 000 | Énergie d'un coup chargé (1 RF = 2,5 J). La batterie contient 100 000 000 RF. `0` rend les coups chargés gratuits. |
+| `annihilatorHitDamage` | `0` | 0 – 1 000 000 | Dégâts d'un coup chargé. `0` : sans limite. |
+| `singularityEnabled` | `true` | `true`, `false` | `false` interdit la Singularité d'antimatière ; l'épée garde son coup. |
+| `singularityDamage` | `0` | 0 – 1 000 000 | Dégâts de l'implosion sur chaque créature retenue. `0` : sans limite. |
+| `singularityRadius` | `8` blocs | 1 – 16 | Rayon d'une Singularité sans charge ; une charge pleine le double. |
+| `singularityAntimatterCost` | `100` mB | 1 – 10 000 | Antimatière d'un lancer sans charge (carburant antimatière seulement). |
+| `singularityAntimatterMaxCost` | `1,000` mB | 1 – 10 000 | Antimatière d'un lancer à pleine charge (carburant antimatière seulement). Une valeur plus basse que le coût sans charge compte comme égale à lui. |
 
 ## Antiproton Catalysis Chamber `[antiproton_catalysis_chamber]`
 

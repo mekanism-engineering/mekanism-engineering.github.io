@@ -1,4 +1,4 @@
-<!-- source: 34dbdcc18bcf0f0d0a6279b07c392ee51dd9a8d5 -->
+<!-- source: b311d310de2f0296fe4a974fdabc3cfac685c916 -->
 # Spallation Transmuter
 
 > Tire un faisceau de protons dans du Spent Nuclear Waste et le transforme en Minor Actinides, la matière première de l'Antiproton Catalysis Chamber.
@@ -62,7 +62,7 @@ Le réservoir de déchets n'accepte qu'un produit chimique qu'une recette de la 
 | Droite | Sortie des Minor Actinides |
 | Toutes les faces | Entrée d'énergie |
 
-Il n'y a pas de faces pour les objets : les deux cases de produits chimiques ne font que remplir et vider les réservoirs à partir d'objets Réservoir chimique. Une troisième case, dans l'extension d'énergie à gauche, charge la machine à partir d'un objet qui stocke de l'énergie. Un comparateur placé à côté de la machine lit le niveau de remplissage du réservoir de déchets.
+Il n'y a pas de faces pour les objets : les deux cases de produits chimiques ne font que remplir et vider les réservoirs à partir d'objets Réservoir chimique. Une troisième case, dans l'extension d'énergie à gauche, charge la machine à partir d'un objet qui stocke de l'énergie. Un comparateur placé à côté de la machine lit le niveau de remplissage du réservoir de déchets. Les Actinides mineurs sont radioactifs : aucun Réservoir chimique ne les prend, sauf le créatif ; ils se stockent dans un Baril de déchets radioactifs. Un baril ne prend les produits chimiques que par le dessus et le dessous : le placer sous la machine (régler la face du dessous en sortie et activer l'éjection automatique) ou amener un tube pressurisé au-dessus ou au-dessous du baril.
 
 Améliorations :
 

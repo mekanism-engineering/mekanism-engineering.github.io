@@ -1,4 +1,4 @@
-<!-- source: 4671c3e21fb9440d348c61847d4fa600f97a75e6 -->
+<!-- source: 5a370f78610851289dbf6a8e5bfaf1f59dbfdf5e -->
 # Artificial Solar Neutron Activator
 
 > Un Activateur à neutrons solaires avec sa propre étoile artificielle : il travaille jour et nuit, deux fois plus vite, une fois qu'un Laser l'a chargé.
@@ -66,15 +66,15 @@ Après toutes les recettes de l'Activateur à neutrons solaires, la machine en c
 
 | Entrée | Sortie |
 |---|---|
-| 640 mB de Polonium | 64 mB de Polonium Plasma |
+| 640 mB de Polonium | 48 mB de Polonium Plasma |
 
-Une opération de plasma prend **6 ticks**, une à la fois. Pendant ce temps, elle prend de l'**énergie sur la charge à chaque tick** : le coût des opérations qu'elle pourrait faire en un tick, donc avec la valeur par défaut de Mekanism 128 × 78 = 9 984 J par tick. Une charge pleine de 2 000 000 J couvre donc environ 200 ticks de ce travail. Le Polonium Plasma est ce que le [Supraquantum Compressor](Supraquantum-Compressor.md) utilise pour transformer les transmetteurs Ultimes en [transmetteurs Supraquantum](Supraquantum-Transmitters.md). La grande machine le fait six fois plus vite.
+Une opération de plasma prend **6 ticks**, une à la fois. Pendant ce temps, elle prend de l'**énergie sur la charge à chaque tick** : le coût des opérations qu'elle pourrait faire en un tick, donc avec la valeur par défaut de Mekanism 128 × 78 = 9 984 J par tick. Une charge pleine de 2 000 000 J couvre donc environ 200 ticks de ce travail. Le Polonium Plasma est ce que le [Supraquantum Compressor](Supraquantum-Compressor.md) utilise pour transformer les transmetteurs Ultimes en [transmetteurs Supraquantum](Supraquantum-Transmitters.md). La grande machine le fait six fois plus vite. Comme le Polonium, il est radioactif et se stocke dans un Baril de déchets radioactifs, où il ne se désintègre pas ; un baril ne le prend que par le dessus ou le dessous.
 
 Si un produit chimique est aussi l'entrée d'une des recettes d'activation propres à Mekanism, la recette de Mekanism l'emporte.
 
 ## Chaleur
 
-Chaque opération dégage de la chaleur, de la même façon qu'un Chauffeur électrique : 0,8 de chaleur pour chaque joule qu'elle prend sur la charge (le chauffeur de Mekanism en donne 0,6). L'ASNA se comporte comme le chauffeur pour la chaleur, avec la même capacité et la même isolation. La chaleur sort par ses **faces de chaleur** : par défaut la gauche, la droite, l'arrière et le dessous, pour qu'un Conducteur thermodynamique placé sur l'une d'elles puisse l'amener à une machine qui utilise de la chaleur. Le toit n'est jamais une face de chaleur.
+Chaque opération dégage de la chaleur, de la même façon qu'un Chauffeur électrique : 0,8 de chaleur pour chaque joule qu'elle prend sur la charge (le chauffeur de Mekanism en donne 0,6). L'ASNA se comporte comme le chauffeur pour la chaleur, avec la même capacité et la même isolation. La chaleur sort par ses **faces de chaleur** : par défaut la gauche, la droite, l'arrière et le dessous, pour qu'un Conducteur thermodynamique placé sur l'une d'elles puisse l'amener à une machine qui utilise de la chaleur. Le toit n'est jamais une face de chaleur. Une machine qui attend parce que sa sortie est pleine, ou qui ne peut travailler que lentement parce que sa sortie se vide lentement, continue de chauffer comme une machine à plein régime tant qu'un Laser l'alimente : la chaleur en plus est payée avec l'énergie du laser que sa charge pleine refuserait sinon.
 
 ## Automatisation
 

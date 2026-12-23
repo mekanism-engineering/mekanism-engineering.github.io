@@ -1,4 +1,4 @@
-<!-- source: a88e04823fbb0f5b65a7bea74d9e3e5402ffae8e -->
+<!-- source: 84629414a65d683908b46b001c16e12f1a83a685 -->
 # Large Artificial Solar Neutron Activator
 
 > Une étoile multibloc de 3×3×3 qui active des produits chimiques sans plafond propre, et fabrique du Polonium Plasma six fois plus vite que le petit ASNA.
@@ -21,7 +21,7 @@ Le nom dans le jeu est **Large ASNA**, et son écran s'intitule « Large Artific
 - Sa **charge** est remplie par un **Amplificateur laser** de Mekanism qui tire dans le milieu de son toit. Elle démarre quand la charge est pleine, et s'arrête quand la charge ne peut plus payer une opération.
 - Elle contient 80 000 mB dans chacun de ses deux réservoirs.
 
-Chaque opération coûte 39 J sur la charge, et dégage 1 de chaleur pour chaque joule qu'elle prend (la petite machine en dégage 0,8).
+Chaque opération coûte 39 J sur la charge, et dégage 1 de chaleur pour chaque joule qu'elle prend (la petite machine en dégage 0,8). Un cube qui attend parce que sa sortie est pleine, ou se vide lentement, continue de chauffer comme un cube à plein régime tant qu'un Laser l'alimente.
 
 ## Construire la structure
 
@@ -106,7 +106,7 @@ Après toutes les recettes de l'Activateur à neutrons solaires, la machine en c
 
 | Entrée | Sortie |
 |---|---|
-| 640 mB de Polonium | 64 mB de Polonium Plasma |
+| 640 mB de Polonium | 48 mB de Polonium Plasma |
 
 Une opération de plasma prend **1 tick**, une à la fois. Pendant ce temps, elle prend **16 fois le débit de Mekanism × 39 J** sur la charge à chaque tick, soit 16 × 64 × 39 = 39 936 J par tick avec la valeur par défaut de Mekanism (64) pour `maxSolarNeutronActivatorRate`. Elle suit ce réglage. L'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md) a besoin de 6 ticks pour la même opération.
 

@@ -1,4 +1,4 @@
-<!-- source: 75d5171c154f417b80437f48cc5af31e31733453 -->
+<!-- source: 017e6f67cc97f3330f566ab471d3d3363e45dcf6 -->
 # Contrôleur d'améliorations de précision
 
 > Stocke les améliorations Mekanism de toute une usine et les pose dans chaque machine autour de lui.
@@ -27,6 +27,7 @@ une. Il ne touche **qu'**aux améliorations : jamais aux entrées, aux sorties, 
   (Vitesse, Énergie, Chemical, Filtre, Étouffement, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
   inventaire, par un clic sur une ligne du coffre avec des améliorations en main, ou en envoyant par tuyau des améliorations dans n'importe quelle face configurée en entrée d'objets. Il n'y a pas d'emplacement où les déposer. Si Mekanism Extras (ou un autre
   addon) ajoute des types d'amélioration, ils apparaissent aussi dans le coffre, et s'y ajoutent de la même façon.
+  Le Stabilisateur de source de la [Large Fluid Pump](Large-Fluid-Pump.md) est aussi dans la liste ; une pompe en prend un.
 - **Une amélioration à la fois.** L'écran montre toujours une seule amélioration, celle sélectionnée dans le coffre. Les nombres réglés,
   **Tout au max** et **Appliquer** ne concernent que cette amélioration. Appliquer Vitesse ne déplace jamais les Mises à
   niveau énergétiques, même si une autre amélioration est sélectionnée pendant le travail.
