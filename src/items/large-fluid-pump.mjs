@@ -22,11 +22,12 @@ export default {
   ] },
   screen: { img: 'quantum_fluid_pump', alt: ['The Large Fluid Pump screen, running', "L'écran de la Large Fluid Pump, en marche"],
     marks: [
-      [[72, 43, 164, 67], ['<b>State.</b> Running, or what stops the pump.', '<b>État.</b> En marche, ou ce qui arrête la pompe.']],
-      [[72, 69, 340, 105], ['<b>Fluid</b> and its flow per second.', '<b>Fluide</b> et son débit par seconde.']],
-      [[66, 108, 348, 163], ['<b>Tank.</b> What it holds and its capacity.', '<b>Réservoir.</b> Son contenu et sa capacité.']],
-      [[354, 38, 390, 164], ['<b>Energy</b> stored.', '<b>Énergie</b> stockée.'], true],
-      [[405, 15, 451, 63], ['<b>Upgrades</b> window, with the Source Stabilizer.', 'Fenêtre <b>Améliorations</b>, avec le Stabilisateur de source.']],
+      [[116, 43, 208, 67], ['<b>State.</b> Running, or what stops the pump.', '<b>État.</b> En marche, ou ce qui arrête la pompe.']],
+      [[116, 69, 384, 105], ['<b>Fluid</b> and its flow per second.', '<b>Fluide</b> et son débit par seconde.']],
+      [[110, 108, 392, 163], ['<b>Tank.</b> What it holds and its capacity.', '<b>Réservoir.</b> Son contenu et sa capacité.']],
+      [[398, 38, 434, 164], ['<b>Energy</b> stored.', '<b>Énergie</b> stockée.'], true],
+      [[449, 15, 495, 63], ['<b>Upgrades</b> window, with the Source Stabilizer.', 'Fenêtre <b>Améliorations</b>, avec le Stabilisateur de source.']],
+      [[66, 38, 104, 162], ['<b>Bucket slots.</b> Empty container on top, full one below.', '<b>Emplacements de seau.</b> Récipient vide en haut, plein en bas.']],
       [[5, 15, 51, 63], ['<b>Side configuration.</b> Swaps intake and output.', '<b>Configuration des faces.</b> Inverse aspiration et sortie.']],
     ] },
   probs: { h: ['If it stops', "Si elle s'arrête"], li: [

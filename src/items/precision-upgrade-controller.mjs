@@ -19,7 +19,7 @@ export default {
     [['Energy', 'Énergie'], ['Any face. A battery in its energy slot also works.', "N'importe quelle face. Une batterie dans son emplacement d'énergie convient aussi."]],
     [['Upgrades in', 'Entrée des mises à niveau'], ['Any face, by transporter. They never come out through a face.', 'N\'importe quelle face, par transporteur. Elles ne ressortent jamais par une face.']],
   ] },
-  screen: { img: 'precision_upgrade_controller', alt: ['The Precision Upgrade Controller screen after an Apply', "L'écran du Contrôleur d'améliorations de précision après une application"],
+  screen: { img: 'precision_upgrade_controller', alt: ['The Precision Upgrade Controller screen, ready to add two upgrades', "L'écran du Contrôleur d'améliorations de précision, prêt à ajouter deux améliorations"],
     // [x0, y0, x1, y1] on the 776 × 504 capture
     marks: [
       [[14, 206, 56, 456], ['<b>Energy</b> bar, battery slot and consumption.', "<b>Énergie</b> : jauge, emplacement de batterie et consommation."], true],
