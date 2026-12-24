@@ -1,16 +1,17 @@
 ---
 // One change of a release note: its heading and text (Markdown, in the slot) beside what it looks like, and a link to its
 // wiki page. The picture is screenshots (`shots`: { src, alt, caption, crop } as in Shots) and/or a row of item icons
-// (`icons`, joined by `join`, with `caption` under them), or nothing. tone q: Quantum (blue), g: Mekanism style (copper), t: teal (reference), s: plain glass.
+// (`icons`, joined by `join`, with `caption` under them), or one drawing (`pic`), or nothing. tone q: Quantum (blue), g: Mekanism style (copper), t: teal (reference), s: plain glass.
 import '../../styles/changelog.css';
 import { icon, asset } from './lib';
 interface Props {
   tone?: 'q' | 'g' | 't' | 's'; shots?: { src: string; alt: string; caption?: string; crop?: number[] }[]; caption?: string;
-  icons?: string[]; join?: string; href?: string; more?: string; wide?: boolean;
+  icons?: string[]; pic?: { src: string; alt: string }; join?: string; href?: string; more?: string; wide?: boolean;
 }
-const { tone = 'q', shots = [], caption, icons, join, href, more, wide } = Astro.props;
+const { tone = 'q', shots = [], caption, icons, pic, join, href, more, wide } = Astro.props;
 const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(3)}%`;
-const visual = !!(shots.length || icons?.length);
+const visual = !!(shots.length || icons?.length || pic);
+const rows = (icons?.length ?? 0) > 3 && Math.ceil(icons!.length / 2);
 ---
 
 <article class:list={['cl-card', tone]}>
@@ -32,8 +33,9 @@ const visual = !!(shots.length || icons?.length);
             {cap && <figcaption>{cap}</figcaption>}
           </figure>
         ))}
+        {pic && <div class="cl-icons"><img class="cl-pic" src={asset(pic.src)} alt={pic.alt} loading="lazy" decoding="async" /></div>}
         {icons && (
-          <div class="cl-icons">
+          <div class:list={['cl-icons', { rows }]} style={rows ? `--cols:${rows}` : undefined}>
             {icons.map((id, i) => <>{i > 0 && join && <span class="cl-join" aria-hidden="true">{join}</span>}<img src={icon(id)} alt="" loading="lazy" /></>)}
           </div>
         )}

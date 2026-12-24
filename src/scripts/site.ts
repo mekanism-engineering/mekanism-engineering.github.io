@@ -131,7 +131,8 @@ function calc(el: HTMLElement) {
 
 // ---------- grids of cards and chips: regular, never a card alone on the last row ----------
 // These grids fill the width by themselves (auto-fill / auto-fit). The column count that leaves the last row fullest is
-// chosen among the ones that fit (at most 40 % fewer), and a last card with no partner takes the rest of its row. An icon
+// chosen among the ones that fit (at most 40 % fewer), and a last card with no partner takes the rest of its row, but a
+// jump pill keeps the size of the others. An icon
 // strip keeps its small cells and only changes its column count.
 const CARDS = '.me-bom ul:not(.me-bom-notes), .me-tiles, .me-stats, .cl-jump, .cl-facts, .cl-more-p', STRIPS = '.cl-parts ul';
 function balance(grid: HTMLElement, strip: boolean) {
@@ -144,7 +145,7 @@ function balance(grid: HTMLElement, strip: boolean) {
   for (let c = tracks - 1; c >= Math.max(2, Math.ceil(tracks * 0.6)); c--) { const r = n % c || c; if (r > best) { best = r; cols = c; } }
   if (cols !== tracks) grid.style.gridTemplateColumns = `repeat(${cols}, ${strip ? widths[0] + 'px' : 'minmax(0, 1fr)'})`;
   const rem = n % cols;
-  if (rem && !strip) kids[n - 1].style.gridColumn = `span ${cols - rem + 1}`;
+  if (rem && !strip && !grid.matches('.cl-jump')) kids[n - 1].style.gridColumn = `span ${cols - rem + 1}`;
 }
 // some grids are made by scripts after the page loads (the bill of materials), so new ones are picked up as they appear
 const watched = new WeakSet<Element>();
