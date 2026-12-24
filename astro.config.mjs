@@ -16,6 +16,13 @@ export default defineConfig({
   site: SITE,
   base: BASE || '/',
   trailingSlash: 'always',
+  // old addresses (links in the changelog, the guides and elsewhere)
+  redirects: {
+    '/industrial-fluid-pump/': '/large-fluid-pump/',
+    '/fr/industrial-fluid-pump/': '/fr/large-fluid-pump/',
+    '/quantum-ore-refinery/structure/': '/quantum-ore-refinery/',
+    '/fr/quantum-ore-refinery/structure/': '/fr/quantum-ore-refinery/',
+  },
   markdown: { rehypePlugins: [rehypeTables, rehypeFeatures] },
   integrations: [
     starlight({
@@ -36,14 +43,20 @@ export default defineConfig({
         '@fontsource-variable/jetbrains-mono',
         './src/styles/theme.css',
         './src/styles/motion.css',
+        './src/styles/block.css',
+        './src/styles/sheet.css',
+        './src/styles/wiki.css',
       ],
-      // the refinery's "How to build it" (PageTitle.astro) is listed in "On this page", right after the overview
+      // no side menu anywhere, and no "On this page" on a machine page
       routeMiddleware: './src/routeData.ts',
       components: {
         Head: './src/components/Head.astro',
         Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
         Footer: './src/components/Footer.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       head: GOATCOUNTER ? [{
         tag: 'script',
@@ -53,11 +66,14 @@ export default defineConfig({
       // code blocks keep their lines (the refinery's layer drawing is a grid): a long line scrolls sideways
       expressiveCode: { defaultProps: { wrap: false } },
       pagination: true,
+      // the search is the site's own (src/components/SearchDialog.astro)
+      pagefind: false,
       sidebar: [
         {
           label: 'Start here', translations: { fr: 'Commencer ici' },
           items: [
             'overview',
+            'machines',
             'getting-started',
             { label: 'Guides', translations: { fr: 'Tutos' }, items: [{ autogenerate: { directory: 'guides' } }] },
             'faq',

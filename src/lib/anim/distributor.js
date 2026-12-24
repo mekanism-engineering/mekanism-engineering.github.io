@@ -39,7 +39,7 @@ const SCENES = {
 
 // timings in ms and distances in blocks (readability only)
 const SPAWN = 600, FALL = 600, DWELL = 300, OUT = 700, SIZE = 0.42;
-const TOP = 1.55, MID = 0.5, REACH = 0.95; // start height of the fall, centre of the block, distance of an output item from the centre
+const TOP = 1.25, MID = 0.5, REACH = 0.72; // start height of the fall, centre of the block, distance of an output item from the centre
 const MAX = 8;
 
 export default async function setup({ stage, host, obj, base, still, choice, buildBlock }) {
@@ -70,7 +70,7 @@ export default async function setup({ stage, host, obj, base, still, choice, bui
   await role('output', OUTPUTS.map(o => o.face));
 
   // room for the items around the block, so that fitting the view (and "reset") never cuts them off; never drawn
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.9, 1.7), new THREE.MeshBasicMaterial());
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.3, 1.16), new THREE.MeshBasicMaterial());
   pad.position.set(0.5, 0.5, 0.5); pad.visible = false; stage.root.add(pad);
   stage.frame(false, false);
 

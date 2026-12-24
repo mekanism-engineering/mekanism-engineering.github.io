@@ -3,8 +3,8 @@
 //    which does not move). The side and top textures of that model are strips of 18 frames at 2 ticks a frame (time_overclocker/<tier>_side.png
 //    and _top.png with their .mcmeta): one loop of the animation lasts 1.8 seconds.
 //  - The five tiers are five models: Basic (x16), Advanced (x32), Elite (x64), Ultimate (x256) and Supraquantum (x1024).
-// The view plays the game's own loop, and every 5 loops the block becomes the next tier, up to the Supraquantum, then the Basic again
-// (Enzo, 12 November 2026). With reduced motion nothing moves: the Basic tier stays on its first picture.
+// The view plays the game's own loop, and every 5 loops the block becomes the next tier, up to the Supraquantum, then the Basic again.
+// With reduced motion nothing moves: the Basic tier stays on its first picture.
 import { caption } from './ui.js';
 import { L, num } from '../i18n.js';
 import { textureAnimator } from '../mcmodel.js';

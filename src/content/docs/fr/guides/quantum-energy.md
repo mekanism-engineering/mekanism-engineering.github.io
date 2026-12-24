@@ -18,16 +18,16 @@ dans cette fréquence. Le récepteur, le Chargepad et le mineur ci-dessous puise
 
 1. Avec un [Récepteur d'énergie quantique](../../quantum-energy-receiver/) en main, faire un clic droit sur n'importe
    quelle face de la machine à alimenter : il se fixe sur cette face comme une plaque.
-2. Faire un clic droit sur le récepteur, ouvrir l'onglet **Fréquence** et lier la fréquence.
+2. Faire un clic droit sur le récepteur, cliquer sur le bandeau de fréquence sous le titre et choisir la fréquence.
 3. Il fournit l'énergie automatiquement, jusqu'au débit de son niveau. Il ne fait que transférer l'énergie et n'en
    renvoie jamais.
 
 | Niveau | Débit (valeur par défaut de Mekanism) |
 |---|---|
-| Basic | 4 000 J/t |
-| Advanced | 16 000 J/t |
-| Elite | 64 000 J/t |
-| Ultimate | 256 000 J/t |
+| Basic | 1 600 RF/t |
+| Advanced | 6 400 RF/t |
+| Elite | 25 600 RF/t |
+| Ultimate | 102 400 RF/t |
 
 ## 3. Recharger son équipement sur la même fréquence
 
@@ -53,6 +53,6 @@ toucher le réseau), choisir la fréquence et l'onglet **Énergie** : il montre 
 seul dans la grille de fabrication pour en obtenir une, et la tablette seule pour récupérer le contrôleur.
 
 :::note
-Casser un récepteur, un Chargepad ou un contrôleur de raffinerie (la fréquence de son module quantique) ne conserve jamais la fréquence dans l'objet : il faut la choisir à nouveau
+Casser un récepteur, un Chargepad, une Quantum Digital Pump, un Quantum Digital Time Overclocker ou un contrôleur de raffinerie (la fréquence de son module quantique) ne conserve jamais la fréquence dans l'objet : il faut la choisir à nouveau
 après l'avoir posé, pour que personne ne puisse ramasser le bloc et utiliser un réseau privé.
 :::

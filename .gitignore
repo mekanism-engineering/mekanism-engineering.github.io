@@ -6,10 +6,13 @@ src/content/docs/*
 !src/content/docs/index.mdx
 !src/content/docs/guides/
 !src/content/docs/404.md
+!src/content/docs/machines.mdx
 !src/content/docs/forge-laser-boost.md
 !src/content/docs/fr/
 src/content/docs/fr/*
 !src/content/docs/fr/index.mdx
+!src/content/docs/fr/404.md
+!src/content/docs/fr/machines.mdx
 !src/content/docs/fr/forge-laser-boost.md
 !src/content/docs/fr/guides/
 src/data/sidebar.json
@@ -21,3 +24,7 @@ public/gallery/
 public/data/
 public/mc/mekanismengineering/
 public/icons/mekanismengineering/
+# every small picture in one image, made by scripts/sheet.mjs at every build
+src/styles/icons.webp
+src/styles/sheet.css
+src/data/sheet.json

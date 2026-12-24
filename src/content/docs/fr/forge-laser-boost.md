@@ -41,7 +41,7 @@ atteindre son maximum :
   l'accélération garde au plus +50 %.
 - **Pas d'énergie en plus.** La forge consomme la même énergie par opération que sans faisceau ; ce sont les lasers qui
   paient le faisceau.
-- **Pas sauvegardée.** Quand le chunk de la forge est déchargé puis rechargé, l'accélération repart de zéro.
+- **Sauvegardée.** L'accélération est conservée quand le chunk de la forge est déchargé puis rechargé, et quand le serveur redémarre. Le faisceau doit revenir juste après le rechargement du chunk, sinon l'accélération retombe à zéro.
 
 ## La suivre en jeu
 

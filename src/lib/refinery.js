@@ -38,6 +38,28 @@ export const NAMES = {
   module_quantum: 'Ore Refinery Quantum Module', glass: 'Ore Refinery Glass',
 };
 
+// The two 3 x 3 x 3 chambers of the 2.0, with their ports where the 3D view shows them best:
+// a hollow cube of casing with the ports in the middle of faces. Places are the mod's {x, y, z}, z = 0 the face toward the
+// machine; dx = x (west to east), so what is drawn inside keeps the game's sides.
+// `formed` gives the models a block takes once the structure is complete, when they are not the block's own.
+const cube = (casing, ports, formed) => {
+  const out = [];
+  for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) for (let x = 0; x < 3; x++)
+    if (x !== 1 || y !== 1 || z !== 1) out.push({ dx: x, dy: y, dz: z, id: ports[`${x},${y},${z}`] || casing, formed: formed?.(`${x}_${y}_${z}`) });
+  return out;
+};
+const ASNA = 'large_artificial_solar_neutron_activator_';
+// the look of a formed Large ASNA (LargeActivatorLook): its shell in one piece, and the edge of each port in the colour of what it does
+const ASNA_PORTS = { '0_1_1': 'port_side_west_in', '2_1_1': 'port_side_east_out', '1_0_1': 'port_bottom_heat' };
+const asnaLook = cell => [`cell_${cell}_${cell === '1_2_1' ? 'lit' : 'off'}`, ASNA_PORTS[cell]].filter(Boolean).map(m => `mekanismengineering:block/large_artificial_solar_neutron_activator/${m}`);
+export const CHAMBERS = {
+  // glass on the two sides the view starts from: at most two, as the four ports take the other faces (CatalysisValidator)
+  acc: cube('antiproton_catalysis_chamber_casing', { '1,1,0': 'mekanism:structural_glass', '0,1,1': 'mekanism:structural_glass',
+    '1,0,1': 'catalysis_gas_port', '1,2,1': 'catalysis_gas_port', '2,1,1': 'catalysis_core_output_port', '1,1,2': 'catalysis_energy_port' }),
+  asna: cube(ASNA + 'casing', { '0,1,1': ASNA + 'gas_port', '2,1,1': ASNA + 'gas_port', '1,0,1': ASNA + 'heat_port',
+    '1,2,1': ASNA + 'laser_receiver' }, asnaLook),
+};
+
 /** Cells of the drawing: dx = 1 - x, dy = layer, dz = row (front 0, middle 1, back 2), as in RefineryTemplate. */
 export function cells({ accelerators = 8, module = true, glass = false } = {}) {
   const layers = TEXT.trim().split(/\n\s*\n/).map(l => l.trim().split('\n').map(r => r.trim().split(/\s+/)));
@@ -70,12 +92,12 @@ export function stateOf(cell, all) {
   return props;
 }
 
-/** Builds the structure; returns the group and its blocks (for the exploded view, a single layer and the markers). */
+/** Builds the structure (the refinery, or a chamber given by its `cells`); returns the group and its blocks (for the exploded view, a single layer and the markers). */
 export async function buildRefinery(base, opts) {
-  const all = cells(opts), root = new THREE.Group(), blocks = [];
+  const all = opts.cells || cells(opts), root = new THREE.Group(), blocks = [];
   for (const c of all) {
     if (!c.id) continue;
-    const props = stateOf(c, all), id = `mekanismengineering:${c.id}`;
+    const props = c.id.startsWith(R) ? stateOf(c, all) : { active: !!c.formed?.some(m => m.endsWith('_out')) }, id = c.id.includes(':') ? c.id : `mekanismengineering:${c.id}`;
     const v = await variantFor(base, id, props);
     let obj = await buildBlock(base, v.model, { x: v.x || 0, y: v.y || 0 });
     const data = { ...c, name: NAMES[c.id.replace(R, '')] };
@@ -83,11 +105,13 @@ export async function buildRefinery(base, opts) {
     // it would look stripped, so it then shows its model on its own, with both ends (see arrange)
     if (props.up || props.down) {
       const s = await variantFor(base, id, { ...props, up: false, down: false });
-      const alone = await buildBlock(base, s.model, { x: s.x || 0, y: s.y || 0 });
-      alone.visible = false;
-      const joined = obj; obj = new THREE.Group(); obj.add(joined, alone);
-      Object.assign(data, { joined, alone });
+      data.joined = obj; data.alone = await buildBlock(base, s.model, { x: s.x || 0, y: s.y || 0 });
     }
+    if (c.formed) {
+      data.alone = obj; data.joined = new THREE.Group();
+      data.joined.add(...await Promise.all(c.formed.map(m => buildBlock(base, m))));
+    }
+    if (data.alone) { obj = new THREE.Group(); obj.add(data.joined, data.alone); data.alone.visible = false; }
     obj.traverse(m => { if (m.material) m.material.onBeforeCompile = seeThrough; });
     obj.position.set(c.dx, c.dy, c.dz);
     obj.userData = data;
@@ -110,9 +134,8 @@ function seeThrough(shader) {
 
 const DEPTH_ONLY = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide });
 
-/** Spreads the layers apart (gap in blocks) and fades every layer but `only` (1 to 4, 0 = all). */
-export function arrange(blocks, { gap = 0, only = 0, ghost = 0.12 } = {}) {
-  const apart = gap > 0 || only > 0;
+/** Spreads the layers apart (gap in blocks) and fades every layer but `only` (1 to 4, 0 = all). `apart`: each block has its own look, not the one it takes in the structure. */
+export function arrange(blocks, { gap = 0, only = 0, ghost = 0.12, apart = gap > 0 || only > 0 } = {}) {
   for (const b of blocks) {
     const d = b.userData;
     b.position.y = d.dy * (1 + gap);

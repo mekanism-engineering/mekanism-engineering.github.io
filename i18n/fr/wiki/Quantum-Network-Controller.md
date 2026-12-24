@@ -1,4 +1,4 @@
-<!-- source: b4813200aa03b9c52275abbd6aabed7edfeb5aec -->
+<!-- source: 4f7844f7c735566d846c3e92a905839b9ec89e4e -->
 # Contrôleur de réseau quantique
 
 > Vue en lecture seule des fréquences, tampons et appareils quantiques accessibles dans toutes les dimensions.
@@ -46,46 +46,47 @@ Pour transformer un Contrôleur en [Tablette de réseau quantique](Quantum-Netwo
 1. Fabriquer le Contrôleur.
 2. Le poser n'importe où : il n'a pas besoin de toucher le réseau qu'il lit, et la lecture ne charge jamais de chunk.
 3. Clic droit pour ouvrir son écran.
-4. Cliquer sur la case de fréquence en haut à gauche, ou sur le bouton à côté, pour ouvrir la liste de toutes les fréquences accessibles, et
+4. Cliquer sur la case de fréquence en haut à droite pour ouvrir la liste de toutes les fréquences accessibles, et
    en choisir une.
 5. Cliquer sur un onglet de ressource (Énergie, Objets, Fluides, Chimiques, Chaleur, Radiation) pour voir les flux de cette ressource.
 6. Lire la situation de gauche à droite : **Entrées**, **TAMPON**, **Sorties** ; les familles d'appareils qui font sortir la ressource
-   sont listées en dessous.
+   sont listées dans la légende à droite.
 
 ## L'interface
 
 ![Interface du Contrôleur de réseau quantique](images/quantum_network_controller-gui.png)
 
-L'écran mesure 400 × 270 pixels, ce qui est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Taille de l'interface de 3 dans une fenêtre de 1280 × 720),
-le haut reste à l'écran et le bas est coupé ; baisser la Taille de l'interface pour tout voir.
+L'écran mesure 400 × 222 pixels. S'il ne tient pas dans la fenêtre, le haut reste à l'écran et le bas est coupé ; baisser la
+Taille de l'interface pour tout voir.
 
-- **Case de fréquence** (en haut à gauche) : le nom de la fréquence lue et, en dessous, son mode de sécurité et son propriétaire.
-  La survoler affiche son type (Inventaire, QIO ou Téléporteur) et sa place dans la liste (par exemple « 2/5 »). Quand rien n'est
-  accessible, elle indique « Aucun réseau accessible ».
-- **Liste des fréquences** (le bouton à droite de la case, ou un clic sur la case) : ouvre une fenêtre intitulée « Fréquences · N », avec le
-  nombre de fréquences, qui liste toutes les fréquences accessibles, sept à la fois, par pages avec ‹ ›. Chaque entrée montre son nom,
-  puis son type, son mode et son propriétaire ; un nom trop long pour sa rangée défile, et il figure en entier dans l'infobulle. Cliquer sur une entrée pour la choisir.
+- **Case de fréquence** (en haut à droite) : le nom de la fréquence lue et, en dessous, son mode de sécurité et son propriétaire.
+  La survoler affiche son type (Inventaire ou Téléporteur), sa place dans la liste (par exemple « 2/5 ») et le nombre de
+  fréquences. Quand rien n'est accessible, elle indique « Aucun réseau accessible ».
+- **Liste des fréquences** (un clic sur la case) : une liste se déroule sous la case, huit rangées à la fois ; la faire défiler avec la molette de la
+  souris (une fine barre apparaît à partir de la neuvième fréquence). Chaque rangée montre le cadenas de son mode, son nom et son type ; un nom trop
+  long pour sa rangée défile. Survoler une rangée affiche son nom en entier, son type, son mode et son propriétaire. Le pied indique « Fréquences · N ». Cliquer sur
+  une rangée pour la choisir ; un clic en dehors de la liste ou Échap la ferme.
 - **Six onglets de ressource**, dans cet ordre : **Énergie**, **Objets**, **Fluides**, **Chimiques**, **Chaleur**, **Radiation**. Chacun porte
   l'icône de Mekanism pour la ressource ; l'onglet sélectionné est éclairé en bleu-vert. L'onglet Chimiques regroupe tous les produits chimiques sauf les
   radioactifs, qui ont leur propre onglet **Radiation** (Spent Nuclear Waste et les autres produits chimiques radioactifs) ; ils
   ne sont jamais additionnés. Survoler l'un ou l'autre onglet pour voir quels produits chimiques il regroupe.
-- **Ligne de bilan** (une fine bande sous les onglets) : « Bilan : *débit* / Réserve en hausse », « Réserve en baisse » ou « Réserve stable »,
-  par exemple « Bilan : +120 J/t / Réserve en hausse ». « Bilan : mesure en cours… » s'affiche pendant les premiers instants après l'ouverture de
-  l'écran ou un changement de fréquence ou d'onglet, et « Bilan : ? » quand il n'y a pas de chiffre. Le bilan est mesuré sur le tampon même
-  de la fréquence : il reste donc exact quelles que soient les approximations du reste de l'écran.
-- **Entrées** (panneau de gauche) : le débit total auquel les appareils envoient dans la fréquence. Le survoler affiche les familles
-  qui envoient et leurs débits.
-- **TAMPON** (panneau du milieu) : ce que la fréquence contient actuellement de cette ressource.
-- **Sorties** (panneau de droite) : le débit total auquel les appareils font sortir la ressource. Le survoler affiche les familles et leurs débits.
-  Les flèches entre les trois panneaux vont des Entrées au Tampon puis aux Sorties.
-- **Sorties par famille** (cartes sous les panneaux) : une carte pour chaque **famille d'appareils** qui fait sortir la ressource,
-  la plus active d'abord, quatre par page. Une carte montre le nom de la famille (Entangloporteurs, Receivers Basic, Advanced, Elite et
-  Ultimate, Quantum Digital Miners, Quantum Chargepads), son débit, sa **part du total** en pourcentage et une barre
-  à la couleur de la famille (les quatre Receivers utilisent les couleurs de niveau de Mekanism). Survoler une carte affiche le nombre d'appareils de la
-  famille. Parcourir les cartes avec les boutons **<** et **>** en bas à droite ; la ligne du bas indique le nombre de familles
-  (« 3 familles / parts du total »), avec le numéro de page à côté des boutons.
-- Pour la Chaleur, où aucun flux n'est mesuré, les cartes sont remplacées par « Aucun débit n'est mesuré pour la chaleur ». Les fréquences QIO et
-  Téléporteur n'ont pas de schéma Entrées/Tampon/Sorties : l'écran indique « Non applicable » (seules les fréquences Inventaire sont dessinées).
+- **Bilan** (sous l'anneau du tampon) : le débit auquel la réserve varie, par exemple « +120 J/t », et dessous « Réserve en hausse »,
+  « Réserve en baisse » ou « Réserve stable ». Il affiche « … » et « Mesure… » pendant les premiers instants après l'ouverture de
+  l'écran ou un changement de fréquence ou d'onglet, et « ? » avec « Bilan inconnu » quand il n'y a pas de chiffre (toujours pour la Chaleur). Le bilan
+  est mesuré sur le tampon même de la fréquence : il reste donc exact quelles que soient les approximations du reste de l'écran.
+- **Entrées** (à gauche) : le débit total auquel les appareils envoient dans la fréquence. Le survoler affiche les familles qui envoient et
+  leurs débits. Un ruban le porte jusqu'à l'anneau.
+- **TAMPON** (l'anneau au milieu) : ce que la fréquence contient de cette ressource, sa capacité et son taux de remplissage ; l'anneau
+  est coloré selon la part de chaque famille de sortie.
+- **Sorties** (en tête de la légende à droite) : le débit total auquel les appareils font sortir la ressource. Le survoler affiche les
+  familles et leurs débits.
+- **Familles de sortie** (la légende à droite) : une rangée pour chaque **famille d'appareils** qui fait sortir la ressource, la plus
+  active d'abord. Une rangée montre un carré à la couleur de la famille, son nom (Entangloporteurs, Receivers Basic, Advanced, Elite et
+  Ultimate, Quantum Digital Miners, Quantum Chargepads), son débit et sa **part du total** en pourcentage. Six rangées
+  s'affichent à la fois ; avec plus de familles, faire défiler la légende avec la molette de la souris. Survoler une rangée affiche le nombre d'appareils de la
+  famille. Une ligne discrète en bas à gauche indique le nombre de familles (« 3 familles / parts du total »).
+- Pour la Chaleur, où aucun flux n'est mesuré, la légende indique « Aucun débit n'est mesuré pour la chaleur ». Les fréquences
+  Téléporteur n'ont pas de schéma : l'écran indique « Non applicable » (seules les fréquences Inventaire sont dessinées).
 - L'onglet de **sécurité** de Mekanism se trouve sur le côté de l'écran : il appartient au bloc, ou à la Tablette quand l'écran est
   ouvert depuis la main.
 
@@ -93,19 +94,20 @@ le haut reste à l'écran et le bas est coupé ; baisser la Taille de l'interfac
 
 Certains nombres sont exacts et d'autres non ; l'écran indique toujours lesquels.
 
-- **Aucune marque** : compté directement. L'éjection radioactive de chaque Quantum Entangloporter radioactif et le prélèvement de chaque Récepteur
-  d'énergie quantique sont comptés, tout comme ce qu'un Entangloporteur quantique déplace par ses propres ports configurés.
+- **Aucune marque** : compté directement. Le prélèvement de chaque Récepteur
+  d'énergie quantique est compté, tout comme ce qu'un Entangloporteur quantique déplace par ses propres ports configurés.
 - **≈** : estimé. Ce que les Entangloporteurs quantiques de Mekanism éjectent **d'eux-mêmes** vers leurs voisins connectés n'est pas
   mesuré directement : le Contrôleur le déduit du bilan global du tampon et répartit cette estimation entre les
   Entangloporteurs qui éjectent, de la même façon que Mekanism la répartit. Le survol affiche « ≈ estimé : Mekanism éjecte de lui-même ».
 - **≥** : au moins. Certains appareils n'ont pas pu être mesurés : le vrai total est donc plus élevé.
 - **?** : inconnu, le chiffre ne peut pas être mesuré. Le survol affiche « ? inconnu : ce chiffre ne peut pas être mesuré ».
-- **« N appareils non mesurés »** (en ambre, au-dessus des cartes, à droite) : N appareils de la famille n'ont pas pu être lus ; les
+- **« N appareils non mesurés »** (en ambre, en bas à gauche) : N appareils n'ont pas pu être lus ; les
   parts ne sont donc pas données en pourcentage mais sous la forme « ? » (« Pas de part : des appareils ne sont pas mesurés » dans l'infobulle).
 - **« Chunk non chargé »** : un appareil du joueur se trouve dans un chunk qui n'est pas chargé en ce moment.
 
-Les premiers chiffres mettent quelques secondes à apparaître après l'ouverture de l'écran ou un changement de fréquence ou d'onglet ; en attendant,
-l'écran affiche « … ». L'écran demande des chiffres à jour environ toutes les deux secondes tant qu'il est ouvert, un peu plus vite
+Les premiers chiffres mettent quelques secondes à apparaître après l'ouverture de l'écran ou un changement de fréquence ou d'onglet.
+En attendant, l'écran affiche les chiffres qu'il avait un instant plus tôt pour cette fréquence et cette ressource (vieux de 30 secondes au plus par défaut),
+ou « … » quand il n'en a pas. L'écran demande des chiffres à jour environ toutes les deux secondes tant qu'il est ouvert, un peu plus vite
 pendant un moment après un changement, et n'enregistre jamais rien en arrière-plan.
 
 ### Ce que le Contrôleur ne peut pas voir
@@ -118,7 +120,7 @@ non chargé ; celui d'un autre joueur n'est pas affiché du tout, pour que perso
 Limites connues :
 
 - Le Contrôleur liste au plus **250 appareils** de la fréquence choisie. Au-delà, la ligne du bas l'indique (« N familles · liste coupée à 250 sur N ») et les totaux et débits affichés ne couvrent que les appareils listés.
-- Le Contrôleur ne fixe aucun plafond au nombre de fréquences qu'il liste ; un monde qui en a un très grand nombre rend l'instantané plus gros.
+- Le Contrôleur ne fixe aucun plafond au nombre de fréquences qu'il liste ; il les reçoit quelques dizaines à la fois pendant qu'on fait défiler la liste.
 
 ## Automatisation
 
@@ -126,7 +128,7 @@ Aucune : ce bloc n'a pas de configuration des faces à régler, pas de contrôle
 
 ## Configuration
 
-Pas de section dédiée dans `mekanismengineering-server.toml`.
+Section `[quantum_network]` de `mekanismengineering-server.toml` : `cacheSeconds` (30 par défaut, de 0 à 300) est la durée pendant laquelle l'écran peut afficher les derniers chiffres qu'il avait pendant qu'une mesure fraîche s'exécute (0 n'affiche jamais de chiffres plus anciens) ; `timingLogs` (false par défaut) journalise une ligne par instantané, pour les mesures de latence seulement. Voir [Configuration](Configuration.md).
 
 ## Conseils et dépannage
 
@@ -134,5 +136,5 @@ Pas de section dédiée dans `mekanismengineering-server.toml`.
   quantique, un Récepteur ou un autre bloc quantique.
 - Un appareil attendu manque : son chunk n'est probablement pas chargé en ce moment, ou il n'est pas accessible au joueur ; le
   Contrôleur ne force jamais le chargement de chunks pour vérifier.
-- Toutes les familles affichent « ? » au lieu d'un pourcentage : au moins un appareil n'a pas pu être mesuré ; lire la ligne ambre au-dessus des cartes.
+- Toutes les familles affichent « ? » au lieu d'un pourcentage : au moins un appareil n'a pas pu être mesuré ; lire la ligne ambre en bas à gauche.
 - L'onglet **Radiation** est vide sur une fréquence qui ne transporte aucun produit chimique radioactif ; utiliser l'onglet Chimiques pour tout le reste.

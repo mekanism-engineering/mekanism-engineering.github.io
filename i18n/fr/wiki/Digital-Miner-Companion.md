@@ -1,9 +1,9 @@
-<!-- source: 08f0fc1c1803f0ba85132b5466acc995537e4a05 -->
-# Digital Miner Companion
+<!-- source: 0707947a6463859d7bca7837fbee7fe8ad7ac875 -->
+# Quantum Digital Companion
 
 > Lier un Mineur digital, voir ce qu'il minerait, préparer ses filtres, le démarrer, le mettre en pause et le réinitialiser depuis n'importe où.
 
-![Digital Miner Companion](images/digital_miner_companion.png)
+![Quantum Digital Companion](images/digital_miner_companion.png)
 
 | | |
 |---|---|
@@ -15,28 +15,28 @@
 
 ## Ce qu'il fait
 
-Le Digital Miner Companion se lie à un Mineur digital ou à un Quantum Digital Miner et permet de le lire et de le contrôler
+Le Quantum Digital Companion se lie à un Mineur digital ou à un Quantum Digital Miner et permet de le lire et de le contrôler
 depuis n'importe où : à n'importe quelle distance, dans n'importe quelle dimension, tant que son chunk est déjà chargé quelque part (le Companion
 n'en charge jamais lui-même) et que la sécurité de Mekanism autorise l'accès.
 
-- **Liaison** : faire Maj + clic droit sur un Mineur digital ou un Quantum Digital Miner pour y lier le Companion,
-  en remplaçant toute liaison précédente. Un court temps de recharge (`surveyor.cooldownTicks`) évite qu'un clic maintenu lie
+- **Liaison** : faire Maj + clic droit sur un Mineur digital, un Quantum Digital Miner, une Quantum Digital Pump ou un Quantum
+  Digital Time Overclocker pour y lier le Companion. Cela remplace toute liaison précédente. Un court temps de recharge (`surveyor.cooldownTicks`) évite qu'un clic maintenu lie
   deux fois. Quand la machine liée est cassée ou remplacée par une autre, le Companion l'oublie de lui-même et repasse
   à l'état non lié (en main, dans l'écran ouvert ou dans l'inventaire) ; une machine simplement hors de portée, ou
   dans un chunk ou une dimension non chargés, garde sa liaison.
-- **Un clic droit n'importe où** ouvre le Companion, sur deux onglets :
-  - **Minage** : une configuration et une liste de filtres en brouillon, à modifier avant de les envoyer, et un **Scanner**
-    à la demande, en lecture seule, qui compte autour de la machine liée les blocs que le brouillon minerait actuellement. Aucun chunk n'est chargé
-    et la machine n'est jamais démarrée ; un scan qui rencontre des chunks non chargés est signalé comme partiel.
-  - **Mineur digital** : l'état en direct de la machine liée (en ligne, ou pourquoi elle ne l'est pas), son énergie stockée, ses mises à niveau, ses propres
-    filtres et sa configuration, les commandes à distance **Démarrer / Arrêt / Réinitialiser** selon les règles de la machine et, pour un Quantum
-    Digital Miner, son numéro de zone, sa source de sortie des objets et son panneau de relocalisation.
+- **Un clic droit n'importe où** ouvre le Companion. C'est un seul écran. Au centre : la machine liée, sa progression,
+  son état et les commandes à distance **Démarrer / Arrêt / Réinitialiser** (plus **Relocaliser** pour un Quantum Digital Miner). À gauche : un
+  **Scanner** à la demande, en lecture seule, qui compte autour de la machine liée les blocs que le brouillon minerait actuellement.
+  À droite : les filtres du brouillon, avec Pull et Push. Deux onglets latéraux ouvrent la **Configuration** du brouillon et la
+  fiche de la machine (énergie, mises à niveau, filtres et, pour un Quantum Digital Miner, sa zone, ses sources et sa relocalisation). Aucun
+  chunk n'est chargé et la machine n'est jamais démarrée par un scan ; un scan qui rencontre des chunks non chargés est signalé comme
+  partiel.
 - **Pull** remplace le brouillon par les filtres ou les réglages actuels de la machine liée ; **Push** envoie le brouillon à
   la machine, uniquement quand elle n'est pas prête (arrêtée et réinitialisée), exactement la règle de Mekanism pour modifier la configuration
   d'un Mineur digital. Si la machine a changé depuis le dernier Pull, Push demande un second clic avant
-  de l'écraser.
+  de l'écraser. Si le brouillon a été modifié lui aussi, Pull demande un second clic avant de le remplacer.
 - **Maj + clic droit sur tout autre bloc** ouvre une petite fenêtre pour l'ajouter aux filtres du brouillon : le bloc exact,
-  ou l'un des tags de bloc utilisables par le Mineur digital.
+  ou l'un des tags de bloc utilisables par le Mineur digital (avec une pompe liée, la source de fluide visée).
 - **Relocalisation** (Quantum Digital Miner uniquement) : une fois sa zone entièrement minée, le Companion peut le déplacer vers une
   zone voisine jamais exploitée :
   - **Automatique** : tirée au hasard parmi jusqu'à 8 zones voisines libres.
@@ -49,11 +49,12 @@ n'en charge jamais lui-même) et que la sécurité de Mekanism autorise l'accès
     MJ par défaut), est prélevé sur la batterie du Companion, jamais sur la machine.
 - **Voyant de l'objet et de l'antenne** : montre d'un coup d'œil un état en cache (gris hors ligne ou non lié, rouge quand non prêt,
   orangé clignotant pendant le travail, orangé atténué en pause, vert une fois terminé), actualisé tant que l'objet se trouve dans
-  l'inventaire d'un joueur.
+  l'inventaire d'un joueur. L'anneau autour de l'antenne prend la couleur de la machine : gris sans machine, turquoise pour un Quantum
+  Digital Miner, bleu pour une Quantum Digital Pump, rose pour un Quantum Digital Time Overclocker, blanc pour un Mineur digital.
 
 ## Fabrication
 
-![Recette du Digital Miner Companion](images/digital_miner_companion-recipe.png)
+![Recette du Quantum Digital Companion](images/digital_miner_companion-recipe.png)
 
 ```
 UGU
@@ -75,25 +76,26 @@ chargée évite un passage par un chargeur.
 1. Fabriquer la recette ci-dessus.
 2. Faire Maj + clic droit sur un Mineur digital ou un Quantum Digital Miner posé pour y lier le Companion.
 3. Faire un clic droit n'importe où pour ouvrir le Companion.
-4. Dans l'onglet **Minage**, ajouter des filtres (Maj + clic droit sur des blocs dans le monde) ou récupérer avec **Pull** les filtres
+4. Ajouter des filtres (Maj + clic droit sur des blocs dans le monde) ou récupérer avec **Pull** les filtres
    de la machine, puis **Scanner** pour voir ce qu'ils mineraient actuellement.
-5. Envoyer le brouillon à la machine avec **Push** (uniquement quand elle est arrêtée et réinitialisée), ou utiliser **Démarrer / Arrêt / Réinitialiser** dans
-   l'onglet **Mineur digital** pour faire tourner la machine avec ses propres filtres tels quels.
+5. Envoyer le brouillon à la machine avec **Push** (uniquement quand elle est arrêtée et réinitialisée), ou utiliser **Démarrer / Arrêt / Réinitialiser** au
+   centre de l'écran pour faire tourner la machine avec ses propres filtres tels quels.
 6. Charger le Companion dans n'importe quel chargeur ou cube d'énergie de Mekanism avant de relocaliser un Quantum Digital Miner.
 
 ## L'interface
 
-![Interface du Digital Miner Companion](images/digital_miner_companion-gui.png)
+![Interface du Quantum Digital Companion](images/digital_miner_companion-gui.png)
 
 - **En-tête** : état de la liaison : la position de la machine liée et son état en ligne, ou la raison pour laquelle elle est hors ligne (chunk non
   chargé, accès refusé) ; une machine détruite ou remplacée est oubliée et le Companion apparaît comme non lié, avec la couleur du voyant.
-- **Onglet Minage** : trois tuiles de statistiques (blocs trouvés, temps estimé, énergie, avec l'onglet énergie de Mekanism pour les
-  unités), le bouton **Scanner**, un détail paginé bloc par bloc et la liste des filtres (activer, désactiver, retirer,
-  Pull, Push).
-- **Onglet Mineur digital** : la machine liée affichée en 3D, son état et sa progression en direct, **Démarrer / Arrêt / Réinitialiser**,
-  sa configuration (rayon, plage Y, Toucher de soie, éjection automatique, tirage automatique, mode inversé, avec Pull/Push et un
-  avertissement de conflit) et, sur un Quantum Digital Miner, sa zone, sa source de sortie des objets et un bouton **Relocaliser** qui
-  ouvre le panneau de relocalisation (mode, marge ou aperçu de la destination, coût en énergie, confirmation).
+- **Centre** : la machine liée en 3D dans un anneau de progression, son état et **Démarrer / Arrêt / Réinitialiser** (et
+  **Relocaliser** sur un Quantum Digital Miner, qui ouvre le panneau de relocalisation : mode, marge ou aperçu de la destination,
+  coût en énergie, confirmation).
+- **Panneau de gauche** : les blocs trouvés, le bouton **Scanner** et les types de blocs trouvés, page par page.
+- **Panneau de droite** : les filtres du brouillon (activer, désactiver, retirer), avec Pull et Push.
+- Onglet latéral **Configuration** : le rayon, la plage Y et les interrupteurs du brouillon, avec Pull/Push et un avertissement de conflit ; sur un
+  Quantum Digital Miner, aussi ses sources Tirer depuis, Éjecter vers et Énergie.
+- Onglet latéral **Machine** : la fiche de la machine liée.
 - Maj + clic droit sur un bloc autre qu'un mineur ouvre **Ajouter un filtre** : le bloc exact, ou l'un des tags de bloc
   utilisables par le Mineur digital, chacun avec le nombre de blocs qu'il couvre. Un simple clic droit sur n'importe quel bloc ouvre seulement
   l'écran du Companion.

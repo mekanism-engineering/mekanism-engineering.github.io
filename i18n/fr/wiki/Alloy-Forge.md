@@ -1,7 +1,7 @@
-<!-- source: b019db197e027ab5ea42075f8c2caf64241f6b65 -->
+<!-- source: 647fb6cdc9356aee8935c00fcbadaca104b2908e -->
 # Alloy Forge
 
-> Un Infuseur métallurgique renforcé pour les alliages : un lingot de cuivre (un lingot de fer en Minecraft 1.20.1) devient un alliage infusé, renforcé ou atomique dans une seule machine, avec trois réservoirs à remplir. Existe en quatre usines de 3, 5, 7 et 9 lignes.
+> Un Infuseur métallurgique renforcé pour les alliages : un lingot de cuivre devient un alliage infusé, renforcé ou atomique dans une seule machine, avec trois réservoirs à remplir. Existe en quatre usines de 3, 5, 7 et 9 lignes.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 | Taille | 1 bloc |
 | Lignes | Alloy Forge 1 ; Basic Alloy Forge Factory 3 ; Advanced 5 ; Elite 7 ; Ultimate 9 |
 | Énergie | 100 J/t (40 FE/t) par ligne pendant qu'elle travaille ; 80 000 J (32 000 FE) stockés par l'Alloy Forge (`alloy_forge.energyUsage` / `energyStorage`) |
-| Améliorations | Vitesse, Énergie, Étouffement (Mekanism) |
+| Améliorations | Vitesse, Énergie, Sourdine (Mekanism) |
 | Configuration des faces | Oui (Mekanism) : objets et énergie |
 
 ## Ce qu'elle fait
@@ -20,11 +20,11 @@ L'Alloy Forge fait pour les alliages ce que fait l'Infuseur métallurgique de Me
 **emplacements orange** ; chaque emplacement orange ne prend que les objets de son propre réservoir (survoler un emplacement : « N'accepte que ... »), et
 les transforme en infusion comme le fait l'Infuseur métallurgique de Mekanism.
 
-Un lingot de cuivre placé dans l'emplacement d'entrée passe par trois étapes au plus, une recette après l'autre. En Minecraft 1.20.1, la première étape prend un lingot de fer à la place, comme le fait Mekanism 10.4 :
+Un lingot de cuivre placé dans l'emplacement d'entrée passe par trois étapes au plus, une recette après l'autre :
 
 | Étape | Prend | Donne |
 |---|---|---|
-| 1 | un lingot de cuivre (un lingot de fer en 1.20.1) et 10 redstone | un alliage infusé |
+| 1 | un lingot de cuivre et 10 redstone | un alliage infusé |
 | 2 | un alliage infusé et 20 diamant | un alliage renforcé |
 | 3 | un alliage renforcé et 40 obsidienne raffinée | un alliage atomique |
 
@@ -32,8 +32,8 @@ Les quantités sont celles de Mekanism. Une étape dure 100 ticks sans Mises à 
 atomique demande 300 ticks. Un alliage infusé ou renforcé placé dans l'emplacement d'entrée continue à partir de là où il en est. Un objet déjà au niveau
 **Choix** réglé, ou sans recette, reste dans l'emplacement d'entrée.
 
-Un **bloc de cuivre** (un bloc de fer en 1.20.1) donne 9 alliages d'un coup : chaque étape demande 9 fois l'infusion et deux fois le
-temps d'un lingot (200 ticks), donc le bloc est un peu plus lent que de le défaire en lingots à la main, tout en restant rapide.
+Un **bloc de cuivre** donne 9 alliages d'un coup : chaque étape demande 9 fois l'infusion et deux fois le
+temps d'un lingot (200 ticks). Un bloc donne donc ses 9 alliages bien plus vite que 9 lingots sur la même ligne.
 
 **Lasers de Mekanism** : la forge et ses usines ne reçoivent le faisceau d'un Laser que sur leur **face arrière**, la face faite pour
 cela, et aucun laser ne peut les creuser, quelle que soit la face touchée : un faisceau sur une autre face est absorbé et ne donne rien. Un
@@ -41,13 +41,13 @@ faisceau continu sur l'arrière les accélère, sans consommer plus d'énergie. 
 4 minutes, un **faisceau simple** (un Laser, ou un Amplificateur laser alimenté par un seul) le porte à +50 % de vitesse, un **faisceau amplifié**
 (un Amplificateur laser alimenté par deux Lasers ou plus, pointé sur la face arrière) à +100 %, deux fois la vitesse. Le premier tick sans
 faisceau fait retomber le bonus à zéro et la montée reprend du début : un amplificateur sur minuterie, qui tire par salves, n'apporte donc rien.
-Le bonus n'est pas gardé quand le chunk se décharge.
+Le bonus est sauvegardé avec la machine : il survit à un déchargement de chunk ou à un redémarrage du serveur. Le faisceau doit être de retour juste après le chargement du chunk, sinon le bonus retombe à zéro.
 
 Un réglage se trouve sous les lignes :
 
 - **Choix** (1 à 3) : la dernière étape que la forge accomplit. À 1, elle s'arrête à l'alliage infusé ; à 3, elle va jusqu'à l'alliage atomique. Une nouvelle
   machine démarre sur le niveau le plus haut. La forge ne travaille que si les réservoirs contiennent tout ce que demande le niveau Choix ; elle ne s'arrête jamais
-  en deçà, et l'écran d'état dit quel réservoir manque.
+  en deçà. L'onglet d'alerte dit quel réservoir est vide, et l'emplacement orange de ce réservoir est rayé de jaune.
 
 Les recettes sont des recettes de datapack de type `mekanismengineering:alloy_forging`, donc un modpack peut les modifier. La famille de l'entrée
 et les objets qui remplissent chaque réservoir sont lus dans les recettes Mekanism du pack lui-même, pas écrits dans la machine.
@@ -104,16 +104,17 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 ## Premiers pas
 
 1. Fabriquer l'Alloy Forge (voir plus haut) et la poser.
-2. Lui donner de l'énergie par la face arrière (un câble, ou un objet à énergie dans l'emplacement d'énergie).
-3. Mettre des lingots de cuivre (des lingots de fer en 1.20.1) dans l'emplacement d'entrée (face gauche par défaut, ou à la main).
+2. Lui donner de l'énergie par n'importe quelle face (un câble ; chaque face accepte l'énergie par défaut), ou mettre un objet à énergie dans l'emplacement d'énergie.
+3. Mettre des lingots de cuivre dans l'emplacement d'entrée (face gauche par défaut, ou à la main).
 4. Remplir les trois réservoirs : mettre de la redstone, de la poussière de diamant et de la poussière d'obsidienne raffinée (les objets que l'Infuseur métallurgique de Mekanism prend
    pour ces infusions) dans les trois emplacements orange, ou les envoyer dans la face jaune, Extra (le dessus par défaut).
 5. Régler le niveau Choix, puis récupérer les alliages dans l'emplacement de sortie (face droite par défaut).
 
 ## L'interface
 
-- **Bande d'état** (en haut) : « Inactif », « En marche », ou ce qui ne va pas : « Pas assez d'énergie », « Vide : *nom* » ou « Sortie
-  pleine » ou, en rouge, « Désactivé par le serveur » (le réglage `alloy_forge.enabled` est coupé).
+- **Onglet d'alerte** (au pied du bord gauche) : dit ce qui bloque la machine : pas assez d'énergie, pas de place dans la sortie,
+  « Vide : *nom* » ou « Désactivé par le serveur » (le réglage `alloy_forge.enabled` est coupé). L'emplacement qui attend
+  est rayé de jaune.
 - **Rangée Choix** : des boutons pour le niveau Choix (survol : « Désiré : » et le nom de l'alliage, par exemple « Désiré : Alliage infusé »).
 - **Emplacements orange et barres de réservoir** : trois emplacements, avec une barre pour chaque réservoir empilée à côté. Des silhouettes grises des
   objets acceptés défilent dans un emplacement orange vide.
@@ -125,8 +126,8 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 
 ## Automatisation
 
-Par défaut, l'entrée est à gauche, la sortie à droite, la face jaune (Extra, celle des emplacements orange) sur le dessus et l'énergie à
-l'arrière. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Un objet envoyé dans une face jaune va tout seul
+Par défaut, l'entrée est à gauche, la sortie à droite, la face jaune (Extra, celle des emplacements orange) sur le dessus et la face de l'emplacement d'énergie à
+l'arrière ; les câbles alimentent en énergie toutes les faces. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Un objet envoyé dans une face jaune va tout seul
 dans l'emplacement orange de sa famille ; quand il n'y a pas de place, il reste dehors. Les alliages terminés sont éjectés par les faces de sortie.
 
 Depuis la 1.4.0, la configuration des faces a aussi une face **Entrée / Sortie** (violette) : un seul tuyau ou un seul transporteur alimente la forge et la vide. Les objets vont dans les emplacements

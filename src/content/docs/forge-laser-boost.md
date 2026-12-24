@@ -35,11 +35,11 @@ The boost climbs slowly while the beam stays on, and it needs **4 minutes withou
   amplifier that only fires in bursts on a timer therefore gives nothing: build a beam that never stops.
 - **Weaker beam, lower cap.** If an amplified beam weakens to the strength of one Laser, the boost keeps at most +50%.
 - **No extra energy.** The forge uses the same energy per operation as without a beam; the lasers pay for the beam.
-- **Not saved.** When the forge's chunk is unloaded and loaded again, the boost starts again from zero.
+- **Saved.** The boost is kept when the forge's chunk unloads and loads again, and when the server restarts. The beam must be back right after the chunk loads, or the boost drops to nothing.
 
 ## Watch it in game
 
 The forge's screen has a red laser tab on its right side. Its gauge has 8 notches that light from the bottom, one for each
 12.5% of boost, so a single beam stops at half. Hover over the tab to read the beam and the speed it adds now.
 
-<p class="me-gui not-content"><img src="/screens/gui/alloy_forge-laser-en.png" alt="The laser tab of the Alloy Forge, hovered: No laser beam, +0% speed" width="622" height="390" loading="lazy" decoding="async"></p>
+<p class="me-gui not-content"><img src="/screens/gui/alloy_forge-laser-en.png" alt="The laser tab of the Alloy Forge, hovered: No laser beam, +0% speed" width="622" height="370" loading="lazy" decoding="async"></p>

@@ -1,8 +1,12 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
 import source from '../data/source.json';
+
+const lost = Astro.locals.starlightRoute.id === '404', base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
+{/* GitHub Pages has one page-not-found page, the English one: a French address goes to its French twin */}
+{lost && <script is:inline define:vars={{ base }}>if (location.pathname.startsWith(`${base}/fr/`)) location.replace(`${base}/fr/404/`);</script>}
 <Default><slot /></Default>
 {/* kept out of search engines until the version shown is released (scripts/import-wiki.mjs) */}
 {!source.released && <meta name="robots" content="noindex" />}
@@ -10,4 +14,5 @@ import source from '../data/source.json';
 <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.png`} />
 <script>
   import '../scripts/site.ts';
+  import '../scripts/wiki.js';
 </script>

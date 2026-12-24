@@ -1,9 +1,9 @@
-<!-- source: a65b0ea7b062cfb5e7e0bdafd42c4317a9d3fa38 -->
+<!-- source: a78d9809117a1977c82430f6aedadd5b6c16e462 -->
 # FAQ
 
 ## Pourquoi une machine ne répond-elle pas en mon absence, ou indique-t-elle qu'un chunk n'est pas chargé ?
 
-Aucune machine ne charge de chunks par elle-même. Le Digital Miner Companion, le scan du Contrôleur d'améliorations de précision et le Contrôleur de réseau quantique ne lisent que des chunks déjà chargés par d'autres moyens (un joueur à proximité, un chargeur de chunks, etc.), et le signalent quand l'un d'eux ne l'est pas. [Premiers pas](Getting-Started.md) liste les machines qui acceptent la Mise à niveau d'ancrage de Mekanism.
+Aucune machine ne charge de chunks par elle-même. Le Quantum Digital Companion, le scan du Contrôleur d'améliorations de précision et le Contrôleur de réseau quantique ne lisent que des chunks déjà chargés par d'autres moyens (un joueur à proximité, un chargeur de chunks, etc.), et le signalent quand l'un d'eux ne l'est pas. [Règles pour toutes les machines](Getting-Started.md) liste les machines qui acceptent la Mise à niveau d'ancrage de Mekanism.
 
 ## Pourquoi est-il impossible de casser le Quantum Entangloporter radioactif ?
 
@@ -15,7 +15,7 @@ Tant que son tampon (ou un ancien stock radioactif laissé sur une fréquence pa
 
 ## Pourquoi ma Quantum Ore Refinery attend-elle au lieu de travailler ?
 
-Avec **Toujours actif** sur OFF (par défaut), elle attend que les réservoirs contiennent tout ce que demande le niveau choisi, et affiche « Attend le x*N* » (le niveau choisi) avec ce qui manque. Passer **Toujours actif** sur ON pour la laisser travailler au meilleur niveau que couvrent les réservoirs (jamais en dessous de x2), ou cliquer sur un niveau plus bas pour abaisser le plafond. Voir [Quantum Ore Refinery](Quantum-Ore-Refinery.md#choosing-the-level).
+Avec **Tourner quand même** décoché (par défaut), elle attend que les réservoirs contiennent tout ce que demande le niveau choisi, et affiche « Attend le x*N* » (le niveau choisi) ; le segment de ce niveau devient orange et son infobulle dit ce qui manque. Cocher **Tourner quand même** pour la laisser travailler au meilleur niveau que couvrent les réservoirs (jamais en dessous du niveau du sélecteur du niveau le plus bas, x2 par défaut), ou cliquer sur un niveau plus bas pour abaisser le plafond. Voir [Quantum Ore Refinery](Quantum-Ore-Refinery.md#choosing-the-level).
 
 ## Pourquoi la Quantum Ore Refinery ne se forme-t-elle pas ?
 
@@ -23,15 +23,15 @@ Son écran nomme le premier bloc incorrect et l'endroit où il devrait être («
 
 ## Où se trouve la liste des fréquences de la Tablette de réseau quantique ?
 
-La Tablette ouvre le même écran que le Contrôleur : la zone des fréquences en haut à gauche. Elle montre les fréquences accessibles (ses propres fréquences Publique et Privé, et les fréquences Confiance dont le propriétaire fait confiance au joueur) ; une Tablette n'a besoin d'aucun Contrôleur posé nulle part.
+La Tablette ouvre le même écran que le Contrôleur : la zone des fréquences en haut à droite. Elle montre les fréquences accessibles (ses propres fréquences Publique et Privé, et les fréquences Confiance dont le propriétaire fait confiance au joueur) ; une Tablette n'a besoin d'aucun Contrôleur posé nulle part.
 
 ## Où voir la zone de travail du Contrôleur d'améliorations de précision ?
 
 Son rayon cubique est un réglage du serveur, pas quelque chose qui se règle en jeu. Ouvrir l'onglet Visuels sur son écran (le même onglet que celui du Mineur digital) pour voir la zone mise en évidence dans le monde.
 
-## Pourquoi est-il impossible de régler les faces du Quantum Digital Miner, du Quantum Digital Time Overclocker, de la Synthesis Plant, de l'Ore Refinery ou du Contrôleur de réseau quantique ?
+## Pourquoi est-il impossible de régler les faces du Quantum Digital Miner, du Quantum Digital Time Overclocker, de la Large Petrogenic Synthesizer, de l'Ore Refinery ou du Contrôleur de réseau quantique ?
 
-Ce sont les machines du mod sans la configuration des faces de Mekanism. Le Quantum Digital Miner, le Quantum Digital Time Overclocker et la Petrogenic Synthesis Plant ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
+Ce sont certaines des machines du mod sans la configuration des faces de Mekanism. [Règles pour toutes les machines](Getting-Started.md#side-configuration) les liste toutes les neuf. Le Quantum Digital Miner, le Quantum Digital Time Overclocker et la Large Petrogenic Synthesizer ont des ports fixes, comme le Mineur digital de Mekanism (leurs pages montrent où se trouve chaque port). La Quantum Ore Refinery fonctionne par les blocs de port de sa structure. Le Contrôleur de réseau quantique n'a aucun port.
 
 ## Pourquoi le Precision Logistical Distributor n'a-t-il pas livré exactement les pourcentages affichés ?
 
@@ -39,7 +39,7 @@ Les pourcentages décrivent les parts configurées, pas une capacité finale gar
 
 ## En cassant une machine, perd-on ses réglages ?
 
-Non. Chaque machine du mod lâche un objet qui garde ses données, et la reposer les restaure (voir [Premiers pas](Getting-Started.md)). Deux points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
+Non, sauf exception. Une machine lâche un objet qui garde ses données, et la reposer les restaure (voir [Règles pour toutes les machines](Getting-Started.md)). Les produits radioactifs font exception : ils ne restent pas dans l'objet. Vider le Spallation Transmuter, les deux Artificial Solar Neutron Activators, le Supraquantum Compressor et l'Antiproton Catalysis Chamber avant de les casser. Deux autres points à savoir : les fréquences ne sont pas transportées par l'objet (elles se choisissent à nouveau sur l'écran ; un Quantum Digital Miner ne garde la sienne que lorsque son propriétaire le casse), et le Quantum Entangloporter radioactif ne peut pas être cassé tant qu'il contient des déchets radioactifs.
 
 ## Améliorer le palier d'un Récepteur d'énergie quantique le réinitialise-t-il ?
 
@@ -49,10 +49,10 @@ En grande partie non. Fabriquer un Récepteur dans son palier suivant (Basic →
 
 Ce sont les réglages de sécurité et de fréquence de Mekanism lui-même, rien de propre à ce mod. Une fréquence ou la sécurité d'une machine peut être Publique (tout le monde peut l'utiliser ou s'y lier), Confiance (les joueurs à qui le propriétaire fait confiance le peuvent) ou Privé (seulement le propriétaire). Les Récepteurs d'énergie quantique, le Quantum Chargepad, le Quantum Digital Miner, la Quantum Digital Pump, le Quantum Digital Time Overclocker et le Contrôleur de réseau quantique utilisent la liste de fréquences habituelle de l'Entangloporteur quantique de Mekanism ; le Quantum Entangloporter radioactif a ses propres fréquences radioactives, avec les trois mêmes niveaux.
 
-## Pourquoi mon Industrial Fluid Pump ne pompe-t-elle rien ?
+## Pourquoi ma Large Fluid Pump ne pompe-t-elle rien ?
 
 La pompe a besoin que son aspiration soit amorcée : la raccorder par un réseau de Tuyaux mécaniques qui se termine par un tuyau immergé dans une source de fluide (placé dans le fluide, ou rempli avec un seau). Un bloc source adjacent ne l'amorce pas à lui seul.
 
-## Qu'arrive-t-il à la Petrogenic Synthesis Plant si une partie de sa structure est détruite ?
+## Qu'arrive-t-il à la Large Petrogenic Synthesizer si une partie de sa structure est détruite ?
 
-Si un Wither ou le Dragon de l'Ender détruit un bloc de structure de la Plant, toute la Plant est retirée sans lâcher d'objet : le même comportement que les multiblocs de Mekanism dans cette situation.
+Si un Wither ou le Dragon de l'Ender détruit un bloc de la Large Petrogenic Synthesizer, toute la machine est retirée sans lâcher d'objet : le même comportement que les multiblocs de Mekanism dans cette situation.

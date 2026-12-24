@@ -1,4 +1,4 @@
-<!-- source: 6cc4fe014cae3f30963f7efab8c6058cce944cf2 -->
+<!-- source: 15c627afa026abc02ef0e4b3916e646a67e9864f -->
 # Quantum Digital Time Overclocker
 
 > Le Time Overclocker pour toute une zone : on règle un cube autour de lui, on liste ce qu'il faut accélérer, on appuie
@@ -9,7 +9,7 @@
 |---|---|
 | Type | Machine |
 | Taille | Emprise de 3 × 3, 2 blocs de haut (la taille d'un Digital Miner) |
-| Énergie | 100 J par tick supplémentaire donné (`quantum_digital_time_overclocker.energyPerExtraTick`), 20 000 000 J de stockage (`energyStorage`). Elle prend l'énergie par les mêmes ports qu'un Quantum Digital Miner : gauche, droite et dessous |
+| Énergie | 71 J par tick supplémentaire donné (`quantum_digital_time_overclocker.energyPerExtraTick`), 24 000 000 J de stockage (`energyStorage`). Elle prend l'énergie par les mêmes ports qu'un Quantum Digital Miner : gauche, droite et dessous |
 | Améliorations | Aucune |
 | Configuration des faces | Non. Les ports sont fixes : énergie par les deux côtés et par le dessous, à choisir entre Local et Quantum depuis la carte Énergie |
 
@@ -26,10 +26,12 @@ Digital Miner : une zone, une liste, Démarrer.
 - **Filtres sur des blocs, des tags de blocs et des mods entiers**, jusqu'à 64 entrées, avec une fenêtre de recherche et
   des suggestions de blocs (Cultures, Fours, Machines Mekanism). Les listes de filtres s'enregistrent sous un nom et se
   rechargent.
-- **Vitesse** : x16, fixée par le serveur (`speed`, de 2 à 1 024) : chaque bloc de la zone travaille 16 fois par tick
-  de jeu, soit 15 ticks supplémentaires en plus du sien. La vitesse ne se choisit pas sur la machine. Les réglages
+- **Vitesse** : jusqu'à x1024, fixée par le serveur (`speed`, de 2 à 1 024) : à pleine vitesse, chaque bloc de la zone travaille 1 024 fois
+  par tick de jeu, soit 1 023 ticks supplémentaires en plus du sien. Tant que le serveur est chargé (ticks de plus de 45 ms), toutes ces machines
+  sont tenues à x256 ; après 30 secondes calmes, elles reviennent à x1024. Un serveur démarre toujours à x256. Les propriétaires reçoivent les messages
+  de chat « Serveur chargé : Overclockers limités à x256. » et « Overclockers de retour à x1024. » La vitesse ne se choisit pas sur la machine. Les réglages
   `maxMultiplier` et `maxExtraTicksPerServerTick` (20 000) du Time Overclocker s'appliquent toujours.
-- **La canne à sucre et le cactus** montent d'un coup à 3 de haut, quelle que soit la vitesse. Les autres cultures
+- **La canne à sucre et le cactus** montent d'un coup à 3 de haut, quelle que soit la vitesse. Les cultures, les buissons de baies sucrées, la verrue du Nether et le cacao atteignent d'un coup leur dernier âge. Les pousses deviennent des arbres d'un coup. Les autres plantes
   poussent seulement plus vite.
 - **Ce qu'il laisse tranquille** : il n'accélère jamais un autre Overclocker ni un bloc de la liste noire du Time
   Overclocker, et il laisse en paix les blocs qui ne changent jamais.
@@ -45,16 +47,18 @@ Ni l'un ni l'autre ne coûte d'énergie.
 ## Fabrication
 
 ```
-PTP
+ T
 QDQ
-SPS
+SKS
 ```
 
-- **P** (×3) : Pastille d'antimatière
 - **T** : Noyau de téléportation
 - **Q** (×2) : Entangloporteur quantique
 - **D** : Quantum Digital Miner
 - **S** (×2) : Supraquantum Time Overclocker
+- **K** : Catalyzed Actinide Core
+
+Les deux coins du haut restent vides.
 
 La recette suit le réglage des Overclockers du serveur : elle est désactivée quand les recettes des Overclockers sont
 coupées dans la configuration.
@@ -75,9 +79,11 @@ par son bloc maître, qui doit être dans la zone.
 
 ## L'interface
 
+![Interface du Quantum Digital Time Overclocker](images/quantum_digital_time_overclocker-gui.png)
+
 - **État** : l'état de la machine, ce qu'elle fait et le mode.
 - **Liste des blocs trouvés** : chaque sorte avec son nombre et une barre pour la part de vitesse reçue, ou **Mûr** ou
-  **En attente**. La ligne du dessous, « Cibles : n / 4 096 », compte les blocs retenus.
+  **En attente**. Le panneau d'état affiche « Cibles : N » avec « max 4 096 » à côté, et le nombre de sortes.
 - **Boutons** : **Démarrer**, **Arrêt**, **Configuration** (rayon, Min Y, Max Y, mode, filtres) et **Réinitialiser**.
 - **Carte Énergie** : batterie locale, ou fréquence Quantum.
 - **Onglet Redstone** : le contrôle redstone habituel.
@@ -102,17 +108,17 @@ Configuration serveur, section `quantum_digital_time_overclocker` :
 | `maxRadius` | 18 | 1–18 | Plus grand rayon réglable par un joueur |
 | `scanBudget` | 256 | | Positions examinées par tick pendant l'analyse de la zone |
 | `targetCap` | 4 096 | | Nombre maximal de blocs accélérés par une machine à la fois |
-| `speed` | 16 | 2–1 024 | Nombre de fois où chaque cible travaille par tick de jeu (16 = 15 ticks supplémentaires) |
-| `energyPerExtraTick` | 100 J | | Énergie payée pour chaque tick supplémentaire |
-| `energyStorage` | 20 000 000 J | | Taille de la batterie |
+| `speed` | 1 024 | 2–1 024 | Nombre de fois où chaque cible travaille par tick de jeu (1 024 = 1 023 ticks supplémentaires) |
+| `energyPerExtraTick` | 71 J | | Énergie payée pour chaque tick supplémentaire |
+| `energyStorage` | 24 000 000 J | | Taille de la batterie |
 
 ## Conseils et dépannage
 
 - **Rien n'est accéléré** : une machine neuve est à l'arrêt, en mode Liste blanche avec une liste vide. Ajoutez un filtre,
   puis Démarrer.
-- **« Aucun bloc accéléré pour l'instant »** : la zone ne contient aucun bloc qui corresponde à la liste.
+- **« Rien à accélérer »** : la zone ne contient aucun bloc qui corresponde à la liste.
 - **Mûr et En attente ne coûtent rien** : un champ entièrement poussé ne consomme pas d'énergie.
-- **Cibles affiche 4 096 / 4 096** : la zone contient plus de blocs que la limite. Réduisez le rayon ou resserrez la
+- **Au plafond** (Cibles égale à max) : la zone contient plus de blocs que la limite. Réduisez le rayon ou resserrez la
   liste.
 - **Alertes sur l'écran de la face avant** : `ALERTE · SANS ÉNERGIE`, `ALERTE · PLAFOND ATTEINT` (la limite de ticks
   supplémentaires du serveur) et `ALERTE · DÉSACTIVÉ` (le serveur a désactivé les Time Overclockers). Arrêté par la

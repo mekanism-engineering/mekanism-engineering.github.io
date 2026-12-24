@@ -1,4 +1,4 @@
-<!-- source: 876157c29198959a79f7d4eafea0360cfb2c8371 -->
+<!-- source: 5e281d6b9144d652ce5765a684fd9872ec33b078 -->
 # Quantum Entangloporter radioactif
 
 > Le transport quantique blindé des produits chimiques radioactifs : ses propres fréquences, son propre tampon, sa propre énergie.
@@ -25,9 +25,10 @@ travail de l'Entangloporteur quantique de Mekanism.
   Entangloporteur, Récepteur ni Contrôleur ne les utilise. Elles fonctionnent comme les fréquences de Mekanism : **Publique**,
   **Confiance** (le propriétaire et les joueurs auxquels il fait confiance) et **Privé**, avec un nom et un propriétaire ; seul le
   propriétaire peut en supprimer une (pour une fréquence sans propriétaire, tout joueur qui peut l'utiliser). Un joueur peut posséder au plus
-  64 fréquences radioactives, et une fréquence Privé ne fonctionne que sur un bloc dont son propriétaire est aussi le propriétaire. On les choisit, les crée et les supprime dans la fenêtre **Fréquences radioactives**, qui est la
-  fenêtre de fréquences de Mekanism avec ses icônes Publique, Confiance et Privé, ouverte depuis l'onglet de fréquence du bloc. Une
-  fréquence qui contient encore des déchets radioactifs ne peut pas être supprimée.
+  64 fréquences radioactives, et une fréquence Privé ne fonctionne que sur un bloc dont son propriétaire est aussi le propriétaire. On les choisit, les crée et les supprime dans la fenêtre **Fréquences radioactives**, ouverte
+  depuis l'onglet de fréquence du bloc : des onglets Publique, Confiance et Privé au-dessus de la liste, un champ de nom, et Mettre et
+  Supprimer. La fenêtre peut être déplacée et épinglée. Une fréquence radioactive ne contient aucun gaz elle-même : la supprimer ne fait donc rien
+  perdre, ses blocs sont déliés et gardent leurs tampons.
 - **Un tampon local de 64 000 mB** dans chaque bloc, pour **un seul produit chimique à la fois**. La réception est volontairement
   lente : **10 mB par tick pour chaque récepteur**.
 - **Ce qu'un bloc fait de son gaz dépend de ses faces de produits chimiques**, comme sur un Entangloporteur quantique : une face
@@ -85,8 +86,8 @@ L'écran est le cadre gris des machines de Mekanism avec ses onglets habituels. 
   dessous ; à partir de 90 % de remplissage, le cadran passe au rouge ;
 - le **nom du produit chimique** contenu et la quantité sur 64 000 mB ;
 - une barre pour la réserve d'**Énergie** du bloc, avec le texte **Attente : pas d'énergie** en jaune quand elle est vide ;
-- quand le bloc contient encore de la matière radioactive d'une version précédente, une ligne **Ancien stock**. Il n'y a pas de
-  bouton pour la vider : elle reste dans le bloc jusqu'à ce qu'elle sorte par une face de sortie.
+- quand l'ancienne fréquence du bloc contient encore de la matière radioactive d'une version précédente, une ligne **Ancien stock**. Il n'y a pas de
+  bouton pour la vider : elle reste là jusqu'à ce qu'elle sorte par une face de sortie.
 
 Les onglets de Mekanism l'entourent : l'onglet de fréquence ouvre la fenêtre des fréquences ; les onglets de configuration et du
 transporteur règlent les faces de produits chimiques ; l'onglet Énergie montre la réserve ; les onglets des améliorations, de sécurité
@@ -118,8 +119,7 @@ s'il existe, garde la taille que lui a donnée la configuration de Mekanism (`qu
 ## Mise à jour depuis la 1.1.1 et les bêtas
 
 - Les sauvegardes de la 1.1.1 se chargent sans changement. Un bloc démarre avec un tampon vide et une réserve vide.
-- Le stock radioactif que les versions précédentes gardaient sur une fréquence d'**inventaire** n'est pas perdu : il **reste dans le
-  bloc**, ne peut que se **vider** par une face de sortie, jamais se remplir, et verrouille toujours le bloc tant qu'il contient quelque chose.
+- Le stock radioactif que les versions précédentes gardaient sur une fréquence d'**inventaire** n'est pas perdu. Il reste sur cette ancienne fréquence, et le bloc l'affiche toujours comme ancien stock. Il ne peut que se **vider** par une face de sortie, jamais se remplir. Il verrouille toujours le bloc tant qu'il contient quelque chose.
 - Tout **gaz non radioactif** que contenait le bloc est **vidé automatiquement** au chargement du monde,
   et rien n'est libéré dans le monde : aucune radiation.
 - Un bloc qui était lié à une fréquence d'inventaire ordinaire en est **délié** au chargement

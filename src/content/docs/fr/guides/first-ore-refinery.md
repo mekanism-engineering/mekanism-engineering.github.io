@@ -15,7 +15,7 @@ renvoie à la page complète.
 
 La structure suit un plan fixe qui se construit couche par couche : toucher **Couche par couche** ci-dessus pour voir
 chacune d'elles, et toucher un bloc pour voir son nom. Le plan complet, le nombre de blocs et toutes les recettes sont sur
-[Structure et pièces](../../quantum-ore-refinery/structure/).
+[Structure et pièces](../../quantum-ore-refinery/#how-to-build-it).
 
 1. Placer d'abord le **Contrôleur de la Quantum Ore Refinery**. Il se trouve sur la rangée avant du bas, deuxième bloc
    en partant de la gauche quand on lui fait face, et se tourne vers le joueur au moment où on le pose : la structure se
@@ -23,7 +23,7 @@ chacune d'elles, et toucher un bloc pour voir son nom. Le plan complet, le nombr
 2. Construire le reste : carcasses, piliers, poutres, tapis, les ports (au moins cinq ports d'entrée, au moins un port
    d'énergie et au plus un port de sortie, que le module quantique peut remplacer, voir l'étape 6), sept modules de traitement, quatre cellules de réservoir de deux blocs chacune, et autant d'accélérateurs qu'on le souhaite (jusqu'à huit). Un emplacement d'accélérateur peut aussi accueillir une simple carcasse.
 3. Tant qu'un élément est incorrect, l'écran du contrôleur indique quel bloc est incorrect ou manquant, et où. Quand le
-   dernier bloc est posé, l'écran affiche « Multibloc formé » (et de la poudre de redstone court le long des arêtes, si
+   dernier bloc est posé, l'en-tête de l'écran Accueil affiche « Formé » (et de la poudre de redstone court le long des arêtes, si
    l'effet de Mekanism est activé).
 
 :::tip
@@ -48,20 +48,22 @@ appuyer sur Démarrer.
    mais l'écran affiche « Pas de sortie » et rien n'est traité.
 
 Les niveaux **x1** et **x2** ne demandent aucun produit chimique, mais avec les réglages par défaut la raffinerie ne
-démarre pas encore : elle attend tout ce que demande le **x5** (l'écran affiche « Attend le niveau »). L'étape 3
+démarre pas encore : elle attend tout ce que demande le **x5** (l'écran affiche « Attend le x5 »). L'étape 3
 montre comment la faire travailler tout de suite.
 
 ## 3. Choisir son fonctionnement
 
-L'écran Accueil propose deux réglages ([détails](../../quantum-ore-refinery/#choisir-le-niveau)) :
+L'écran Accueil propose trois réglages ([détails](../../quantum-ore-refinery/#more)) :
 
 - **Plafond de niveau** (x1 à x5, x5 tant qu'on n'a pas cliqué) : le niveau maximal auquel la machine peut travailler.
-- **Toujours actif**, désactivé par défaut. **Désactivé** : elle attend que les réservoirs contiennent tout ce que
-  demande le niveau plafond. **Activé** : elle travaille au meilleur niveau, jusqu'au plafond, que ses réservoirs
-  permettent, et jamais en dessous de x2 sauf si le plafond est réglé sur x1.
+- **Tourner quand même**, une case, décochée par défaut. **Décochée** : elle attend que les réservoirs contiennent tout
+  ce que demande le niveau plafond. **Cochée** : elle travaille au meilleur niveau, jusqu'au plafond, que ses réservoirs
+  permettent.
+- **Le niveau à côté de la case**, x2, x3 ou x4 (x2 par défaut) : le niveau le plus bas auquel Tourner quand même peut
+  descendre. La machine ne travaille jamais en dessous, sauf si le plafond est plus bas.
 
 :::note[Premiers pas ?]
-Activer **Toujours actif** : la raffinerie travaille aussitôt en x2 (deux lingots par minerai de fer) pendant la mise en place des produits chimiques.
+Cocher **Tourner quand même** : la raffinerie travaille aussitôt en x2 (deux lingots par minerai de fer) pendant la mise en place des produits chimiques.
 :::
 
 ## 4. Ajouter les produits chimiques pour x3 à x5
@@ -91,10 +93,10 @@ sont plus rapides. Essayer :
 
 Ajouter le **Module quantique de raffinerie de minerai** à l'extrémité de sortie de la structure, dans **l'une de deux
 cellules seulement** : la place du port de sortie, ou la cellule juste au-dessus. Ne le poser nulle part ailleurs, et
-n'en mettre qu'un (voir [Structure et pièces](../../quantum-ore-refinery/structure/#ports)). Choisir ensuite une
-fréquence sur son écran : les lingots partent alors vers une fréquence quantique (d'inventaire) ou dans un
+n'en mettre qu'un (voir [Structure et pièces](../../quantum-ore-refinery/#how-to-build-it)). Ensuite, sur son écran
+Sortie, choisir **Quantum** ou **QIO** sous **Envoyer les produits vers**, puis une fréquence : les lingots partent vers une fréquence quantique (d'inventaire) ou dans un
 réseau QIO, toutes les demi-secondes, en passant par un tampon de 64 piles. Rien n'est perdu quand la destination est
-pleine. Voir [Le module quantique](../../quantum-ore-refinery/#le-module-quantique). Si la structure garde aussi son port de
+pleine. Voir [Le module quantique](../../quantum-ore-refinery/#more). Si la structure garde aussi son port de
 sortie, celui-ci sert de tampon de secours : ce que le tampon du module ne peut pas contenir sort par le port.
 
 ## Ensuite

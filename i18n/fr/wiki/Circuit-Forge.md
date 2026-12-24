@@ -1,4 +1,4 @@
-<!-- source: 09678c3b74137c78ed1cb78ba5c4936883bc502f -->
+<!-- source: dc3e5e8b67beb358351e634131a3f1ebdf07525e -->
 # Circuit Forge
 
 > Fabrique les quatre circuits de contrôle de Mekanism à partir de lingots d'osmium, de redstone et des trois alliages, et garde les alliages en réserve dans la machine. Existe en quatre usines de 3, 5, 7 et 9 lignes.
@@ -10,7 +10,7 @@
 | Taille | 1 bloc |
 | Lignes | Circuit Forge 1 ; Basic Circuit Forge Factory 3 ; Advanced 5 ; Elite 7 ; Ultimate 9 |
 | Énergie | 100 J/t (40 FE/t) par ligne pendant qu'elle travaille ; 80 000 J (32 000 FE) stockés par la Circuit Forge (`circuit_forge.energyUsage` / `energyStorage`) |
-| Améliorations | Vitesse, Énergie, Étouffement (Mekanism) |
+| Améliorations | Vitesse, Énergie, Sourdine (Mekanism) |
 | Configuration des faces | Oui (Mekanism) : objets et énergie |
 
 ## Ce qu'elle fait
@@ -37,10 +37,10 @@ Un réglage se trouve sous les lignes :
 
 - **Choix** (1 à 4) : le circuit que fabrique la forge. À 1, elle ne fabrique que des Circuits de contrôle de base ; à 4, des circuits ultimes.
   Une nouvelle machine démarre sur le niveau le plus haut. La forge attend que les réserves puissent payer le circuit choisi ; elle ne se rabat jamais
-  sur un circuit moins cher, et l'écran d'état dit quelle réserve manque.
+  sur un circuit moins cher. L'onglet d'alerte dit quel ingrédient manque, et sa cellule est rayée de jaune.
 
 Un **bloc d'osmium** donne 9 circuits du palier Choix d'un coup, pour 9 fois la redstone et les alliages et deux fois le temps
-d'un lingot : un peu plus lent que de le défaire en lingots à la main, tout en restant rapide.
+d'un lingot. Un bloc donne donc ses 9 circuits bien plus vite que 9 lingots sur la même ligne.
 
 **Lasers de Mekanism** : la forge et ses usines ne reçoivent le faisceau d'un Laser que sur leur **face arrière**, la face faite pour
 cela, et aucun laser ne peut les creuser, quelle que soit la face touchée : un faisceau sur une autre face est absorbé et ne donne rien. Un
@@ -48,7 +48,7 @@ faisceau continu sur l'arrière les accélère, sans consommer plus d'énergie. 
 4 minutes, un **faisceau simple** (un Laser, ou un Amplificateur laser alimenté par un seul) le porte à +50 % de vitesse, un **faisceau amplifié**
 (un Amplificateur laser alimenté par deux Lasers ou plus, pointé sur la face arrière) à +100 %, deux fois la vitesse. Le premier tick sans
 faisceau fait retomber le bonus à zéro et la montée reprend du début : un amplificateur sur minuterie, qui tire par salves, n'apporte donc rien.
-Le bonus n'est pas gardé quand le chunk se décharge.
+Le bonus est sauvegardé avec la machine : il survit à un déchargement de chunk ou à un redémarrage du serveur. Le faisceau doit être de retour juste après le chargement du chunk, sinon le bonus retombe à zéro.
 
 Les recettes sont des recettes de datapack de type `mekanismengineering:circuit_forging`, donc un modpack peut les modifier.
 
@@ -104,14 +104,14 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 ## Premiers pas
 
 1. Fabriquer la Circuit Forge (voir plus haut) et la poser.
-2. Lui donner de l'énergie par la face arrière (un câble, ou un objet à énergie dans l'emplacement d'énergie).
+2. Lui donner de l'énergie par n'importe quelle face (un câble ; chaque face accepte l'énergie par défaut), ou mettre un objet à énergie dans l'emplacement d'énergie.
 3. Mettre des lingots d'osmium dans l'emplacement d'entrée rouge (face du dessus par défaut, ou à la main).
 4. Mettre la redstone et les alliages dans les cellules orange (face gauche par défaut, ou à la main). Les alliages peuvent venir de l'[Alloy Forge](Alloy-Forge.md).
 5. Régler Choix sur le circuit voulu, puis récupérer les circuits dans l'emplacement de sortie (faces droite et du dessous par défaut).
 
 ## L'interface
 
-- **Bande d'état** (en haut) : « Inactif », « En marche », ou ce qui ne va pas (pas assez d'énergie, un ingrédient manquant, sortie pleine, ou, en rouge, « Désactivé par le serveur » quand le réglage `circuit_forge.enabled` est coupé).
+- **Onglet d'alerte** (au pied du bord gauche) : dit ce qui bloque la machine : pas assez d'énergie, pas de place dans la sortie, un ingrédient manquant (« Vide : *nom* »), ou « Désactivé par le serveur » (le réglage `circuit_forge.enabled` est coupé). L'emplacement qui attend est rayé de jaune.
 - **Rangée Choix** : des boutons pour le circuit à fabriquer.
 - **Cellules orange et barres de réserve** : la cellule de redstone et les trois cellules d'alliage, avec la quantité en réserve (« En réserve : n / 64 »).
 - **Lignes** : un emplacement d'entrée, une flèche de progression et un emplacement de sortie pour chaque ligne.
@@ -122,14 +122,14 @@ Une usine a un onglet **Répartir** à gauche de son écran (désactivé par dé
 ## Automatisation
 
 Par défaut, la face jaune (Extra, celle des cellules orange) est à gauche, l'entrée sur le dessus, la sortie à droite et en dessous, et
-l'énergie à l'arrière. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Les circuits terminés sont éjectés par
+la face de l'emplacement d'énergie à l'arrière ; les câbles alimentent en énergie toutes les faces. Chaque face peut être réglée autrement dans la configuration des faces de Mekanism. Les circuits terminés sont éjectés par
 les faces de sortie.
 
 Depuis la 1.4.0, la configuration des faces a aussi une face **Entrée / Sortie** (violette) : un seul tuyau ou un seul transporteur alimente la forge et la vide. Les objets vont dans les emplacements
 d'entrée, les produits sortent des emplacements de sortie, et chaque emplacement refuse toujours ce qu'il doit refuser.
 
 Casser la machine donne un objet qui garde ses objets, ses réserves d'alliages, son énergie et ses améliorations ; casser une usine fait de même.
-Une recette en cours de fabrication à ce moment-là est perdue.
+Un circuit en cours de fabrication à ce moment-là n'est pas terminé, mais son osmium, sa redstone et ses alliages sont d'abord rendus à la machine : seule la progression est perdue.
 
 ## Configuration
 

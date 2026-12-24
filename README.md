@@ -4,9 +4,10 @@ The website of the wiki of [Mekanism: Engineering](https://gitlab.com/enzodr/mek
 Mekanism, built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and published on
 GitHub Pages.
 
-**The text is not written here.** It lives in the mod's repository (`docs/wiki/`) and is imported at every build,
-together with the pictures, the mod's block models and textures, its recipes and its language file. To change a page,
-change the mod's wiki; to change how pages look, change this repository.
+**The item pages are written here**, short and in both languages: one file per item in `src/items/`. The other wiki pages
+(overview, FAQ, settings, crafting…) live in the mod's repository (`docs/wiki/`) and are imported at every build, together
+with the pictures, the mod's block models and textures, its recipes and its language file. The import keeps only the title
+of an item page. To change one of those other pages, change the mod's wiki.
 
 ## What is where
 
@@ -14,7 +15,11 @@ change the mod's wiki; to change how pages look, change this repository.
 |---|---|
 | `scripts/import-wiki.mjs` | Downloads the mod's repository from GitLab and writes the pages, images, models, recipes and data the site uses. |
 | `scripts/render-icons.mjs` | Draws every item's inventory icon from its real model, in a headless browser. |
-| `scripts/check-links.mjs` | Fails if a page links to a file that does not exist. |
+| `scripts/sheet.mjs` | Packs the item icons into one picture (runs before every `dev` and `build`). |
+| `scripts/check-links.mjs` | Fails if a page links to a file or a section that does not exist. |
+| `src/data/items.mjs` | The items of the home page, the wiki and the search: family, picture, one line, crafts. |
+| `src/items/` | The text of each item page, `[English, French]`. |
+| `src/lib/item-page.mjs` | Turns them into the page: craft, 3D view, steps, connections, screen, problems. |
 | `src/lib/` | The 3D engine: a Minecraft model reader for Three.js, the refinery structure, the viewers. |
 | `src/content/docs/guides/` | The step-by-step guides (written here, from the wiki's facts). |
 | `src/components/`, `src/styles/` | The look: home page, machine page headers, theme. |

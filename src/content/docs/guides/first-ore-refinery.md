@@ -14,14 +14,14 @@ takes you through your first one, in the order you will need things. Every detai
 
 The structure is a fixed drawing that you build layer by layer: tap **Layer by layer** above to see each one, and tap
 any block to see its name. The full drawing, the block counts and every recipe are on
-[Structure and parts](../../quantum-ore-refinery/structure/).
+[Structure and parts](../../quantum-ore-refinery/#how-to-build-it).
 
 1. Place the **Quantum Ore Refinery Controller** first. It sits on the bottom front row, second block from the left as
    you face it, and turns to face you when you place it: the structure stands **behind** it and to its right.
 2. Build the rest: casing, pillars, girders, conveyors, the ports (at least five Input Ports, at least one Energy Port
    and at most one Output Port, which a Quantum Module can replace, see step 6), seven process modules, four tank cells of two blocks each, and as many accelerators as you like (up to eight). An accelerator place may also hold a plain casing.
 3. While something is wrong, the controller's screen says which block is wrong or missing and where. When the last
-   block goes in, the screen says "Multiblock formed" (and redstone dust runs along the edges, if Mekanism's effect is
+   block goes in, the header of the Home screen says "Formed" (and redstone dust runs along the edges, if Mekanism's effect is
    on).
 
 :::tip
@@ -43,18 +43,20 @@ for you: pick Quantum Ore Refinery in its Config screen, put the blocks in its S
    with neither, it forms but the screen reads "No output" and nothing is worked.
 
 Levels **x1** and **x2** need no chemical at all, but with the default settings the refinery does not start yet: it waits
-for everything the **x5** needs (the screen reads "Waiting for level"). Step 3 shows how to make it work at once.
+for everything the **x5** needs (the screen reads "Waiting for x5"). Step 3 shows how to make it work at once.
 
 ## 3. Choose how it works
 
-The Home screen has two controls ([details](../../quantum-ore-refinery/#choosing-the-level)):
+The Home screen has three controls ([details](../../quantum-ore-refinery/#more)):
 
 - **Level cap** (x1 to x5, x5 until you click): the most the machine may work at.
-- **Always run**, OFF by default. **OFF**: it waits until the tanks hold everything the capped level needs. **ON**: it
-  works at the best level up to the cap that its tanks cover, and never below x2 unless you capped it at x1.
+- **Run anyways**, a box, off by default. **Off**: it waits until the tanks hold everything the capped level needs.
+  **On**: it works at the best level up to the cap that its tanks cover.
+- **down to**, next to Run anyways: the lowest level Run anyways may fall back to, x2, x3 or x4 (x2 by default). The
+  machine never works below it, unless the cap is lower.
 
 :::note[Just starting?]
-Turn **Always run** ON: the refinery works at x2 straight away (two ingots per iron ore) while you set up the chemicals.
+Turn **Run anyways** on: the refinery works at x2 straight away (two ingots per iron ore) while you set up the chemicals.
 :::
 
 ## 4. Add the chemicals for x3 to x5
@@ -83,10 +85,10 @@ Each accelerator place that holds an **Ore Refinery Accelerator** makes a job sh
 
 Add the **Ore Refinery Quantum Module** at the output end of the structure, in **one of two cells only**: the place of
 the Output Port, or the cell right above it. Put it nowhere else, and use one module at most (see
-[Structure and parts](../../quantum-ore-refinery/structure/#ports)). Then choose a frequency on its
-screen: the ingots then go to a Quantum (Inventory) frequency or into a QIO network, every half second, through a
+[Structure and parts](../../quantum-ore-refinery/#how-to-build-it)). Then, on its Output screen,
+choose **Quantum** or **QIO** under **Send products to**, then a frequency: the ingots go to a Quantum (Inventory) frequency or into a QIO network, every half second, through a
 buffer of 64 stacks. Nothing is lost when the destination is full. See
-[The Quantum Module](../../quantum-ore-refinery/#the-quantum-module). If the structure keeps its Output Port too, the
+[The Quantum Module](../../quantum-ore-refinery/#more). If the structure keeps its Output Port too, the
 port is the spare buffer: what the module's buffer cannot hold goes out by the port.
 
 ## Next

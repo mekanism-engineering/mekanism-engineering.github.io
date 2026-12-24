@@ -1,4 +1,4 @@
-<!-- source: cc82b785a552325a79ae0d1cb731c13acfd3c2aa -->
+<!-- source: 1e88312cea5648dff91fff7e3a0120f8519bb9e7 -->
 # Time Overclocker
 
 > Accélère les blocs placés contre lui, machines comme cultures : 16 à 1 024 fois plus vite selon son palier. L'Overclocker répète le travail propre de la machine et consomme de l'énergie pour chaque tick ajouté.
@@ -71,7 +71,7 @@ L'Overclocker ne travaille que tant qu'il y est autorisé. Son écran nomme la r
   accélérée. L'infobulle d'une face dit pourquoi elle ne peut pas être accélérée : un autre Overclocker, la liste noire du serveur, ou l'interrupteur du serveur.
   Les interrupteurs sont enregistrés avec le bloc, et un Overclocker cassé les emporte : reposé, il a les mêmes faces coupées.
 - **Vitesse :** les boutons Plus vite et Moins vite choisissent la vitesse. Les vitesses sont x16, x32, x64, x256 et x1024, et un palier propose celles jusqu'à la sienne, donc le
-  Basic Overclocker ne propose que x16 et le Supraquantum les cinq. Un Overclocker cassé garde la vitesse choisie ; un neuf démarre à la vitesse maximale de son palier.
+  Basic Overclocker ne propose que x16 et le Supraquantum les cinq. Un Overclocker cassé garde la vitesse choisie. Un neuf démarre à la vitesse maximale de son palier, sauf le Supraquantum, qui démarre à x16.
 
 ## Fabrication
 
@@ -93,10 +93,10 @@ Chaque palier supérieur se fabrique à partir du palier inférieur, gardé au m
 
 | Palier | Vitesse | Motif | Ingrédients |
 |---|---|---|---|
-| Advanced | x32 | `APA / UXU / ATA` | Alliage atomique (A) x4, Pastille d'antimatière (P) x1, Noyau de téléportation (T) x1, Circuit de contrôle ultime (U) x2, Basic Overclocker (X) |
-| Elite | x64 | `TUT / PXP / TUT` | Noyau de téléportation (T) x4, Circuit de contrôle ultime (U) x2, Pastille d'antimatière (P) x2, Advanced Overclocker (X) |
-| Ultimate | x256 | `PQP / TXT / PQP` | Pastille d'antimatière (P) x4, Entangloporteur quantique (Q) x2, Noyau de téléportation (T) x2, Elite Overclocker (X) |
-| Supraquantum | x1024 | `PLP / QXQ / PZP` | Pastille d'antimatière (P) x4, Entangloporteur quantique (Q) x2, Disque OQO dilateur de temps (Z) x1, Matrice de focalisation laser (L), Ultimate Overclocker (X) |
+| Advanced | x32 | `APA / UXU / ATA` | Alliage atomique (A) x4, Pastille d'antimatière (P) x1, Noyau de téléportation (T) x1, Circuit de contrôle ultime (U) x2, Basic Time Overclocker (X) |
+| Elite | x64 | `TUT / PXP / TUT` | Noyau de téléportation (T) x4, Circuit de contrôle ultime (U) x2, Pastille d'antimatière (P) x2, Advanced Time Overclocker (X) |
+| Ultimate | x256 | `PQP / TXT / PQP` | Pastille d'antimatière (P) x4, Entangloporteur quantique (Q) x2, Noyau de téléportation (T) x2, Elite Time Overclocker (X) |
+| Supraquantum | x1024 | ` L / QXQ / KZP` | Matrice de focalisation laser (L) x1 (Verre structurel sans Mekanism Generators), Entangloporteur quantique (Q) x2, Catalyzed Actinide Core (K) x1, Disque OQO dilateur de temps (Z) x1, Pastille d'antimatière (P) x1, Ultimate Time Overclocker (X) ; les deux coins du haut restent vides |
 
 > La Matrice de focalisation laser vient de Mekanism Generators. Un Entangloporteur quantique déjà configuré (fréquence, réglages des faces) peut quand même servir dans ces recettes ; il est consommé. Le Disque OQO dilateur de temps du Supraquantum est consommé lui aussi : **utilisez un disque vide**, les objets qu'il contient seraient perdus. Sans Mekanism Generators, la recette du Supraquantum prend à la place le Verre structurel de Mekanism (le jeu charge l'une des deux recettes, jamais les deux).
 
@@ -106,7 +106,7 @@ Section `overclocker` de `mekanismengineering-server.toml` (voir [Configuration]
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `enabled` | true | true / false | Interrupteur général. Désactivé, les Overclockers déjà posés ne font rien et indiquent que le serveur les a coupés, et toutes les recettes de fabrication des Time Overclockers (celle du Basic et les améliorations des paliers supérieurs) sont retirées. Les recettes suivent l'interrupteur au démarrage du serveur (un rechargement automatique des datapacks si l'interrupteur est désactivé) et à chaque `/reload`. Seules les recettes sont masquées : les Overclockers qu'un joueur possède déjà restent dans l'inventaire et peuvent encore être posés (ils ne font rien). |
+| `enabled` | true | true / false | Interrupteur général. Désactivé, les Overclockers déjà posés ne font rien et indiquent que le serveur les a coupés, et toutes les recettes de fabrication des Time Overclockers (celle du Basic et les améliorations des paliers supérieurs) sont retirées. Les recettes suivent l'interrupteur au démarrage du serveur (un rechargement automatique des datapacks si l'interrupteur est désactivé) et à chaque `/reload`. Les Overclockers sont aussi masqués dans JEI, EMI et l'onglet créatif. Ceux qu'un joueur possède déjà restent dans l'inventaire et peuvent encore être posés (ils ne font rien). |
 | `maxMultiplier` | 1024 | 1 à 1 024 | Vitesse maximale qu'un Overclocker peut donner, quoi que son palier permette. |
 | `maxExtraTicksPerServerTick` | 20 000 | 0 à 100 000 | Nombre maximal de ticks supplémentaires que tous les Overclockers ensemble peuvent ajouter en un tick serveur. |
 | `blacklist` | les 5 blocs du réacteur à fission, les 3 générateurs sans combustible, le feu et la lave | liste d'identifiants de blocs | Identifiants de blocs qui ne sont jamais accélérés, un identifiant par entrée (par exemple `"mekanismgenerators:fission_reactor_casing"`). Par défaut : `"mekanismgenerators:fission_reactor_casing"`, `"mekanismgenerators:fission_reactor_port"`, `"mekanismgenerators:fission_reactor_logic_adapter"`, `"mekanismgenerators:fission_fuel_assembly"`, `"mekanismgenerators:control_rod_assembly"`, `"mekanismgenerators:wind_generator"`, `"mekanismgenerators:solar_generator"`, `"mekanismgenerators:advanced_solar_generator"` (ils ne brûlent rien, donc des ticks répétés produiraient de l'énergie gratuite), `"minecraft:fire"` et `"minecraft:lava"` (des ticks aléatoires les feraient se propager) ; le réacteur à fusion reste accéléré. Un fichier de configuration généré avant ce défaut garde son ancienne liste (vide, ou sans le feu et la lave) et doit être modifié à la main. Un Overclocker n'est jamais accéléré, quoi que dise cette liste. Ce qui ne fait que transporter ou stocker de l'énergie (Câbles universels, Cubes énergétiques, Entangloporteurs quantiques et Matrice d'induction de Mekanism) ne l'est jamais non plus ; les blocs d'énergie d'un autre mod vont dans le tag de blocs `mekanismengineering:overclocker_blacklist`. |

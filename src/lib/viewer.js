@@ -1,16 +1,18 @@
-// 3D views of the wiki: a block or item on its own, and the Quantum Ore Refinery (assembled, exploded or layer by layer).
+// 3D views of the wiki: a block or item on its own, and the multiblocks (the Quantum Ore Refinery and the two 2.0 chambers:
+// assembled, exploded or layer by layer).
 // Transparent background, orthographic camera like an isometric drawing, drag to turn, pinch or wheel to zoom, tap a block.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildBlock, loadModel, JOINED, preloadFiles, textureAnimator } from './mcmodel.js';
-import { buildRefinery, arrange } from './refinery.js';
+import { buildBlock, loadModel, getJson, JOINED, preloadFiles, textureAnimator } from './mcmodel.js';
+import { buildRefinery, arrange, CHAMBERS } from './refinery.js';
+import { starLight, catalysisLight } from './anim/light.js';
 import { L, pageUrl, dataUrl } from './i18n.js';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const MC = `${BASE}/mc`;
 /** Downloads the 3D code and files as soon as a page has a 3D view, while the reader is still at the top. */
 export const preload = () => preloadFiles(MC);
-export const icon = id => `${BASE}/icons/mekanismengineering/${id}.png`;
+export const icon = id => `${BASE}/icons/${id.includes(':') ? id.replace(':', '/') : `mekanismengineering/${id}`}.png`;
 
 /** A canvas with a camera that turns around its content; it draws only when something changes. */
 export class Stage {
@@ -180,14 +182,14 @@ function onTap(canvas, fn) {
 
 /** An item or block of the mod as its inventory model shows it, centred. */
 export async function itemObject(id) {
-  const item = await (await fetch(`${MC}/mekanismengineering/models/item/${id}.json`)).json();
+  const item = await getJson(`${MC}/mekanismengineering/models/item/${id}.json`);
   const model = await loadModel(MC, `mekanismengineering:item/${id}`);
   const obj = await buildBlock(MC, model, { id: JOINED[item.parent] ? item.parent : null });
   return obj;
 }
 
 export async function mountBlock(host) {
-  const stage = new Stage(host, { yaw: 35, pitch: 28, pad: 0.08 });
+  const stage = new Stage(host, { yaw: 35, pitch: 28, pad: 0.02 });
   const id = host.dataset.item, focus = host.dataset.focus || null;
   const obj = await itemObject(id);
   stage.root.add(obj);
@@ -205,6 +207,10 @@ export async function mountBlock(host) {
   return stage;
 }
 
+// the order of the bill of materials: the controller, the frame, the ports, the chain of modules, the tanks, the options
+const BOM_ORDER = ['controller', 'casing', 'girder', 'pillar', 'conveyor', 'input_port', 'output_port', 'energy_port', 'module_dissolution',
+  'module_washing', 'module_crystallization', 'module_injection', 'module_purification', 'module_enrichment', 'module_smelting',
+  'tank_water', 'tank_sulfuric_acid', 'tank_hydrogen_chloride', 'tank_oxygen', 'accelerator', 'module_quantum'];
 // what the numbered markers point at, as in the frozen design
 const MARKS = [
   [d => /controller/.test(d.id), 'Controller'],
@@ -217,11 +223,55 @@ const MARKS = [
   [d => /girder/.test(d.id) && d.dx === -5 && d.dz === 0, 'Girders (roof)'],
 ];
 
+// a 2.0 chamber: a marker for each kind of block (the casing on the front top corner), named as in game; its bill of
+// materials notes are the wiki's words (Building the structure). `light` draws what works inside, in the assembled view
+const chamber = (key, casing, ports, short, notes, light, view) => ({
+  light, view, out: d => new THREE.Vector3(d.dx - 1, d.dy - 1, d.dz - 1),
+  build: () => buildRefinery(MC, { cells: CHAMBERS[key] }),
+  layers: 3, layerIcon: n => icon(`_${key}_layer${n}`),
+  marks: [casing, ...ports].map(id => [d => d.id === id && (id !== casing || (d.dx === 0 && d.dy === 2 && d.dz === 0)), n => (n[id] || {}).name || id]),
+  delay: d => d.dy * 0.16 + (d.dx + d.dz) * 0.05,
+  bom: { order: [casing, ...ports], rule: id => id !== casing && (id.includes(':') ? 'optional' : /gas_port$/.test(id) ? 'at least 2' : /laser_receiver$/.test(id) ? 'exactly 1' : 'at least 1'), optional: () => false, short, notes,
+    lead: '<b>{n}</b> blocks to place. Tap a block to see its craft.' },
+});
+const KINDS = {
+  refinery: {
+    build: () => buildRefinery(MC, { accelerators: 8, module: true }),
+    layers: 4, layerIcon: n => icon('_layer' + n), marks: MARKS,
+    // sweeping from the controller
+    delay: d => d.dy * 0.16 + (d.dx + 8) * 0.018 + d.dz * 0.03,
+    bom: {
+      order: BOM_ORDER, optional: id => /module_quantum|output_port/.test(id),
+      // the ports go where the player wants on the back of the two lower floors: a port left out is a casing
+      rule: id => ({ input_port: 'at least 5', energy_port: 'at least 1', output_port: 'optional', module_quantum: 'optional' })[['input_port', 'energy_port', 'output_port', 'module_quantum'].find(k => id.endsWith(k))],
+      // "Ore Refinery Input Port" and "Port d'entrée de raffinerie de minerai" both show as the port alone
+      short: name => name.replace(/^(Quantum )?Ore Refinery /, '').replace(/ de (la )?(raffinerie de minerai|Quantum Ore Refinery)$/, ''),
+      lead: '<b>{n}</b> blocks to place, plus the optional output port and Quantum Module. Tap a block to see its craft.',
+      notes: ['Ports go on the back of the two lower floors, between the corner posts, or at the two ends of the bottom middle row (input or output port only): at least 5 input ports and 1 energy port. A port you leave out is a casing.',
+        'With the Quantum Module on, the output port is a backup buffer. Without one, ore processing stops when the network can\'t take the result.',
+        'Each accelerator place can hold a casing instead.'],
+    },
+  },
+  acc: chamber('acc', 'antiproton_catalysis_chamber_casing', ['catalysis_gas_port', 'catalysis_energy_port', 'catalysis_core_output_port'],
+    name => name.replace(/^(Antiproton Catalysis Chamber |Catalysis )/, '').replace(/ (de chambre )?de catalyse( antiprotonique)?$/, ''),
+    ['The 6 cells in the middle of the faces are casing, a port, or Mekanism\'s Structural Glass. The glass is optional.',
+      'You may put a port on any of the six faces, and more than one of a kind is fine.', 'The centre cell stays empty.'],
+    stage => catalysisLight(stage, MC, ['actinides', 'antimatter', 'glass', 'energy', 'glass', 'output']), { yaw: 14, pitch: 9 }),
+  asna: chamber('asna', 'large_artificial_solar_neutron_activator_casing', ['large_artificial_solar_neutron_activator_laser_receiver',
+    'large_artificial_solar_neutron_activator_gas_port', 'large_artificial_solar_neutron_activator_heat_port'],
+  name => name.replace(/^Large ASNA /, '').replace(/ de grand ASNA$/, ''),
+  ['The Laser Focus Matrix goes in the middle of the roof: the Laser Amplifier fires into it. No other block is accepted there.',
+    'Structural Glass is not accepted in this structure.', 'The centre cell stays empty.'],
+  stage => starLight(stage, MC, [null, null, 'in', 'out', null]), { yaw: 20, pitch: 18 }),
+};
+
 /**
- * The refinery viewer: Assembled / Exploded / Layer by layer, numbered markers with their legend, and a card that names the
+ * The multiblock viewer: Assembled / Exploded / Layer by layer, numbered markers with their legend, and a card that names the
  * block you tap (its in-game name and Shift description, how many the structure holds, a link to its page).
  */
-export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded', markers = true, tags = null } = {}) {
+export async function mountRefinery(host, { kind = 'refinery', blocks: names = {}, mode = 'exploded', markers = true, tags = null } = {}) {
+  const K = KINDS[kind];
+  names = { 'mekanism:structural_glass': { name: L('Structural Glass') }, ...names };
   host.classList.add('me-ref');
   // the home page shows nothing until the structure comes in with its intro
   host.innerHTML = `<div class="me-stage"><span class="me-pill me-hint">${L('⟲ Drag to turn · tap a block')}</span>${tags ? '' : `<div class="me-loading">${L('Loading the 3D view…')}</div>`}</div>`
@@ -234,23 +284,26 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
        <div class="me-layers" hidden></div>`;
   if (tags) host.querySelector('.me-ref-bar').style.display = 'none'; // the home page shows the structure only
   const stageEl = host.querySelector('.me-stage');
-  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.05 });
-  const { root, blocks } = await buildRefinery(MC, { accelerators: 8, module: true });
+  const stage = new Stage(stageEl, { yaw: 35, pitch: 32, pad: 0.02, ...K.view });
+  const [{ root, blocks }, light] = await Promise.all([K.build(), K.light?.(stage)]);
   stage.root.add(root);
+  const above = light?.userData.above; // a machine that stands on the structure at work, seen in the assembled view only
   stageEl.querySelector('.me-loading')?.remove();
   stageEl.classList.add('me-intro');
   const counts = {};
   for (const b of blocks) counts[b.userData.id] = (counts[b.userData.id] || 0) + 1;
 
   // markers follow their block as the view turns
-  const marks = markers ? MARKS.map(([f, label], i) => {
-    const b = blocks.find(x => f(x.userData)); const el = document.createElement('span');
+  const marks = markers ? [...K.marks, ...(above ? [[d => d === above.userData, 'Laser Amplifier']] : [])].map(([f, label], i) => {
+    // of a chamber's blocks of one kind, the one that faces the starting view
+    const all = [...blocks, ...(above ? [above] : [])].filter(x => f(x.userData)), facing = x => K.out(x.userData).dot(stage.dir);
+    const b = K.out ? all.reduce((a, x) => (facing(x) > facing(a) ? x : a)) : all[0]; const el = document.createElement('span');
     el.className = 'me-mk'; el.textContent = i + 1; stageEl.appendChild(el);
-    return { b, el, label: L(label) };
+    return { b, el, label: typeof label === 'function' ? label(names) : L(label) };
   }) : [];
   if (markers) host.querySelector('.me-legend').innerHTML = marks.map((m, i) => `<li><i>${i + 1}</i>${m.label}</li>`).join('');
   // a page may give the bill of materials its own place (the refinery's page puts it after "How to build it")
-  if (markers) (document.querySelector('[data-me-bom]') || host).append(billOfMaterials(blocks, names));
+  if (markers) (document.querySelector('[data-me-bom]') || host).append(billOfMaterials(blocks, names, K.bom));
   const tagEls = (tags || []).map(([f, label]) => {
     const b = blocks.find(x => f(x.userData)); const el = document.createElement('span');
     el.className = 'me-tag'; el.textContent = label; stageEl.appendChild(el); return { b, el };
@@ -258,9 +311,13 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
   const centre = b => new THREE.Vector3(0.5, 0.5, 0.5).applyMatrix4(b.matrixWorld);
   stage.onDraw(() => {
     for (const m of marks) {
-      const p = stage.toScreen(centre(m.b));
+      const at = centre(m.b), out = state.mode === 'assembled' && K.out?.(m.b.userData);
+      // on a closed chamber a marker sits on the outside of its block, and fades when that side is turned away
+      const away = out && out.dot(stage.cam.position.clone().sub(stage.controls.target)) <= 0;
+      const p = stage.toScreen(out ? at.addScaledVector(out, 0.5) : at);
       m.el.style.left = p.x + 'px'; m.el.style.top = p.y + 'px';
-      m.el.style.opacity = state.mode === 'layers' && m.b.userData.dy + 1 !== state.only ? 0.25 : 1;
+      m.el.style.display = m.b === above && state.mode !== 'assembled' ? 'none' : '';
+      m.el.style.opacity = away || (state.mode === 'layers' && m.b.userData.dy + 1 !== state.only) ? 0.25 : 1;
     }
     for (const t of tagEls) {
       const p = stage.toScreen(centre(t.b));
@@ -269,20 +326,30 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
   });
 
   const state = { mode, only: mode === 'layers' ? 1 : 0 };
+  if (above) stage.fitBox = () => {
+    const box = new THREE.Box3().setFromObject(root);
+    return state.mode === 'assembled' ? box.expandByObject(above) : box;
+  };
   const meshes = [];
   root.traverse(m => { if (m.material) meshes.push(m); });
   const layersEl = host.querySelector('.me-layers');
-  layersEl.innerHTML = [1, 2, 3, 4].map(n => `<button type="button" data-layer="${n}" aria-pressed="false"><img src="${icon('_layer' + n)}" alt="" loading="lazy">${L('Layer {n}', { n })}</button>`).join('');
+  layersEl.innerHTML = Array.from({ length: K.layers }, (_, i) => i + 1).map(n => `<button type="button" data-layer="${n}" aria-pressed="false"><img src="${K.layerIcon(n)}" alt="" loading="lazy">${L('Layer {n}', { n })}</button>`).join('');
+  layersEl.style.gridTemplateColumns = `repeat(${K.layers}, 1fr)`;
   let gliding = 0;
+  const layout = () => ({ gap: state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 });
+  // while blocks move, each has its own look; once in place they take the structure's, and what works inside shows
+  const settle = moving => {
+    arrange(blocks, moving ? { ...layout(), apart: true } : layout());
+    if (light) light.visible = !moving && state.mode === 'assembled';
+  };
   function apply(reframe, glide = false) {
-    const gap = state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6;
     const was = glide ? blocks.map(b => b.position.y) : null, cam = glide && reframe ? camState(stage) : null;
     const fade = glide ? meshes.map(m => m.material.opacity) : null;
-    const opts = { gap, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 };
-    arrange(blocks, opts);
+    settle(glide);
     root.updateMatrixWorld(true);
     for (const b of host.querySelectorAll('.me-seg button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
     layersEl.hidden = state.mode !== 'layers';
+    if (above && markers) host.querySelector('.me-legend').lastElementChild.style.visibility = state.mode === 'assembled' ? '' : 'hidden'; // its place is kept: the buttons below stay still
     for (const b of layersEl.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.layer === state.only));
     if (!glide) { if (reframe) stage.frame(); else stage.draw(); return; }
     // the layers glide to their new place, the hidden ones fade, and the camera follows; the end state is only measured
@@ -302,7 +369,7 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
       blocks.forEach((b, i) => { b.position.y = was[i] + (to[i] - was[i]) * k; });
       meshes.forEach((m, i) => { if (moving[i]) m.material.opacity = fade[i] + (target[i] - fade[i]) * k; });
       if (cam) setCam(stage, cam, end, t);
-      if (t === 1) arrange(blocks, opts);
+      if (t === 1) settle(false);
       stage.draw();
     });
   }
@@ -328,23 +395,23 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
     b.traverse(m => m.material && m.material.color.setRGB(0.75, 1.15, 1.1));
     const id = b.userData.id, n = names[id] || {};
     const many = counts[id] > 1 ? L('{n} in the structure', { n: counts[id] }) : L('One in the structure');
-    const where = b.userData.dy === 3 ? L('top layer') : L('layer {n}', { n: b.userData.dy + 1 });
+    const where = b.userData.dy === K.layers - 1 ? L('top layer') : L('layer {n}', { n: b.userData.dy + 1 });
     info.innerHTML = `<img src="${icon(id)}" alt=""><div><em>${L('Selected · {many} · {where}', { many, where })}</em><b>${n.name || b.userData.name}</b>`
       + (n.text ? `<p>${n.text.replace(/</g, '&lt;')}</p>` : '')
-      + '<span class="me-info-links">' + (markers ? `<button type="button" class="me-info-craft">${L('See its craft')}</button>` : '')
+      + '<span class="me-info-links">' + (markers && !id.includes(':') ? `<button type="button" class="me-info-craft">${L('See its craft')}</button>` : '')
       + (n.page ? `<a href="${pageUrl(n.page)}">${L('Open its page →')}</a>` : '') + '</span></div>';
     const craftBtn = info.querySelector('.me-info-craft');
-    if (craftBtn) craftBtn.onclick = () => openCraft(id, { ids: bomOrder(Object.keys(counts)), count: counts, names });
+    if (craftBtn) craftBtn.onclick = () => openCraft(id, { ids: bomOrder(Object.keys(counts), K.bom.order).filter(x => !x.includes(':')), count: counts, names });
     info.hidden = false; stage.draw();
     const r = info.getBoundingClientRect();
     if (r.bottom > innerHeight || r.top < 0) info.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 
-  stage.resize(); apply(true);
-  // the structure builds itself: the blocks fall into place, bottom layer first, sweeping from the controller
+  stage.resize(); apply(true); settle(true);
+  // the structure builds itself: the blocks fall into place, bottom layer first
   host.classList.add('me-live');
   const rest = blocks.map(b => b.position.y);
-  const delay = b => b.userData.dy * 0.16 + (b.userData.dx + 8) * 0.018 + b.userData.dz * 0.03;
+  const delay = b => K.delay(b.userData);
   const span = Math.max(...blocks.map(delay)) + 0.5;
   await tween(span * 1000, t => {
     const now = t * span;
@@ -352,53 +419,43 @@ export async function mountRefinery(host, { blocks: names = {}, mode = 'exploded
     stage.draw();
   });
   blocks.forEach((b, i) => { b.position.y = rest[i]; b.visible = true; });
+  settle(false);
   stageEl.classList.remove('me-intro'); stage.draw();
   if (tags) sway(stage, stageEl);
   // the see-through blocks of the layer view need their own shaders: compiled now, while nothing moves, so the first
   // change of view does not stall
   else (window.requestIdleCallback || setTimeout)(() => {
     arrange(blocks, { gap: 0, only: 1, ghost: 0.15 }); stage.renderer.compile(stage.scene, stage.cam);
-    arrange(blocks, { gap: state.mode === 'assembled' ? 0 : state.mode === 'exploded' ? 1.1 : 0.6, only: state.mode === 'layers' ? state.only : 0, ghost: 0.15 });
+    settle(false);
     root.updateMatrixWorld(true); stage.draw();
   });
   return stage;
 }
 
-// the order of the bill of materials: the controller, the frame, the ports, the chain of modules, the tanks, the options
-const BOM_ORDER = ['controller', 'casing', 'girder', 'pillar', 'conveyor', 'input_port', 'output_port', 'energy_port', 'module_dissolution',
-  'module_washing', 'module_crystallization', 'module_injection', 'module_purification', 'module_enrichment', 'module_smelting',
-  'tank_water', 'tank_sulfuric_acid', 'tank_hydrogen_chloride', 'tank_oxygen', 'accelerator', 'module_quantum'];
 /** What the structure is made of, counted from the blocks of the 3D view itself: tap a block to see its craft. */
-function billOfMaterials(blocks, names) {
+function billOfMaterials(blocks, names, { order, optional, rule: ruleOf, short: shorten, lead, notes }) {
   const count = {};
   for (const b of blocks) count[b.userData.id] = (count[b.userData.id] || 0) + 1;
-  const optional = id => /module_quantum|output_port/.test(id);
-  // the ports go where the player wants on the back of the two lower floors: a port left out is a casing
-  const RULE = { input_port: 'at least 5', energy_port: 'at least 1', output_port: 'optional', module_quantum: 'optional' };
-  const rule = id => { const r = RULE[Object.keys(RULE).find(k => id.endsWith(k))]; return r && L(r); };
+  const rule = id => { const r = ruleOf(id); return r && L(r); };
   const required = Object.entries(count).reduce((n, [id, c]) => n + (optional(id) ? 0 : c), 0);
-  const ids = bomOrder(Object.keys(count));
+  const ids = bomOrder(Object.keys(count), order);
   const el = document.createElement('section');
   el.className = 'me-bom';
-  // "Ore Refinery Input Port" and "Port d'entrée de raffinerie de minerai" both show as the port alone
-  const short = id => ((names[id] || {}).name || id).replace(/^(Quantum )?Ore Refinery /, '').replace(/ de (la )?(raffinerie de minerai|Quantum Ore Refinery)$/, '');
-  el.innerHTML = `<h3>${L('Bill of materials')}</h3><p>${L('<b>{n}</b> blocks to place, plus the optional output port and Quantum Module. Tap a block to see its craft.', { n: required })}</p><ul>`
-    + ids.map(id => `<li${optional(id) ? ' class="opt"' : ''}><button type="button" data-id="${id}" aria-label="${L('{name}: see its craft', { name: (names[id] || {}).name || id })}"><img src="${icon(id)}" alt="" loading="lazy">`
+  const short = id => shorten((names[id] || {}).name || id);
+  el.innerHTML = `<h3>${L('Bill of materials')}</h3><p>${L(lead, { n: required })}</p><ul>`
+    + ids.map(id => `<li${optional(id) ? ' class="opt"' : ''}><button type="button" data-id="${id}"${id.includes(':') ? ' disabled' : ''} aria-label="${L('{name}: see its craft', { name: (names[id] || {}).name || id })}"><img src="${icon(id)}" alt="" loading="lazy">`
       + `<b>×${count[id]}</b><span>${short(id)}${rule(id) ? `<em>${rule(id)}</em>` : ''}</span>`
       + '<i class="me-bom-go" aria-hidden="true"></i></button></li>').join('')
-    + '</ul><ul class="me-bom-notes">'
-    + `<li>${L('Ports go anywhere on the back of the two lower floors: at least 5 input ports and 1 energy port. A port you leave out is a casing.')}</li>`
-    + `<li>${L('With the Quantum Module on, the output port is a backup buffer. Without one, ore processing stops when the network can\'t take the result.')}</li>`
-    + `<li>${L('Each accelerator place can hold a casing instead.')}</li></ul>`;
+    + '</ul><ul class="me-bom-notes">' + notes.map(t => `<li>${L(t)}</li>`).join('') + '</ul>';
   el.addEventListener('click', e => {
     const id = e.target.closest('button[data-id]')?.dataset.id;
-    if (id) openCraft(id, { ids, count, names });
+    if (id) openCraft(id, { ids: ids.filter(x => !x.includes(':')), count, names });
   });
   loadRecipes();
   return el;
 }
-const bomOrder = ids => {
-  const rank = id => { const i = BOM_ORDER.findIndex(o => id.endsWith(o)); return i < 0 ? 99 : i; };
+const bomOrder = (ids, order) => {
+  const rank = id => { const i = order.findIndex(o => id.endsWith(o)); return i < 0 ? 99 : i; };
   return ids.sort((a, b) => rank(a) - rank(b));
 };
 

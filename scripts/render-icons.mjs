@@ -92,13 +92,14 @@ window.touchBlockstates = async ids => {
     for (const v of all) await buildBlock(base, v.model);
   }
 };
-// the whole refinery (assembled, and each layer alone) for the cards and the layer buttons
-window.renderRefinery = async (only, w, h) => {
-  const { buildRefinery, arrange } = await import('/lib/refinery.js');
+// the whole refinery (assembled, and each layer alone) for the cards and the layer buttons; with a key, one of the 2.0 chambers
+window.renderRefinery = async (only, w, h, key) => {
+  const { buildRefinery, arrange, CHAMBERS } = await import('/lib/refinery.js');
   const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
   r.setSize(w, h, false); r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
-  const { root, blocks } = await buildRefinery(base, { accelerators: 8, module: true });
-  arrange(blocks, { gap: 0 });
+  const { root, blocks } = await buildRefinery(base, key ? { cells: CHAMBERS[key] } : { accelerators: 8, module: true });
+  arrange(blocks, { gap: 0, apart: !!key });
+  for (const b of blocks) if (key && b.userData.alone) b.remove(b.userData.joined); // hidden here, and it would count in the framing
   if (only) for (const b of blocks) if (b.userData.dy + 1 !== only) root.remove(b);
   const scene = new THREE.Scene(); scene.add(root);
   const yaw = 35 * Math.PI / 180, pitch = 32 * Math.PI / 180;
@@ -154,10 +155,6 @@ async function draw(ids) {
 const modItems = fs.readdirSync(path.join(PUB, 'mc', NS, 'models/item')).filter(f => f.endsWith('.json')).map(f => `${NS}:${f.slice(0, -5)}`);
 fs.rmSync(path.join(PUB, 'icons', NS), { recursive: true, force: true });
 console.log(`Mod icons: ${await draw(modItems)} / ${modItems.length}`);
-// blocks the game draws with more than their model shows (their screens and armoured ports): their picture is the
-// in-game render of the mod's wiki
-const IN_GAME = ['quantum_network_controller', 'radioactive_quantum_entangloporter'];
-for (const id of IN_GAME) fs.copyFileSync(path.join(PUB, 'wiki-images', id + '.png'), path.join(PUB, 'icons', NS, id + '.png'));
 // whole-screen captures of an interface (the game's 1920 x 1080 window): cropped to the interface, so it reads at the page's width
 for (const f of fs.readdirSync(path.join(PUB, 'wiki-images')).filter(f => f.endsWith('.png'))) {
   const file = path.join(PUB, 'wiki-images', f);
@@ -185,7 +182,11 @@ for (const [only, file, w, h] of [[0, '_refinery', 720, 420], [1, '_layer1', 320
   const url = await page.evaluate(([o, w, h]) => window.renderRefinery(o, w, h), [only, w, h]);
   fs.writeFileSync(path.join(PUB, 'icons', NS, file + '.png'), Buffer.from(url.split(',')[1], 'base64'));
 }
-console.log('Refinery pictures: assembled and 4 layers');
+for (const key of ['acc', 'asna']) for (const only of [1, 2, 3]) {
+  const url = await page.evaluate(([o, k]) => window.renderRefinery(o, 320, 140, k), [only, key]);
+  fs.writeFileSync(path.join(PUB, 'icons', NS, `_${key}_layer${only}.png`), Buffer.from(url.split(',')[1], 'base64'));
+}
+console.log('Refinery pictures: assembled and 4 layers; the 3 layers of each 2.0 chamber');
 if (VENDOR) {
   await page.evaluate(ids => window.touchBlockstates(ids), fs.readdirSync(path.join(PUB, 'mc', NS, 'blockstates')).map(f => f.slice(0, -5)));
   for (const rel of served) {

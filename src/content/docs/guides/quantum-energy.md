@@ -17,15 +17,15 @@ frequency. The Receiver, the Chargepad and the miner below draw from that freque
 
 1. With a [Quantum Energy Receiver](../../quantum-energy-receiver/) in hand, right-click any face
    of the machine to power: it sticks to that face like a plate.
-2. Right-click the Receiver, open the **Frequency** tab and link the frequency.
+2. Right-click the Receiver, click the frequency banner under the title and pick the frequency.
 3. It delivers automatically, up to its tier's rate. It only moves energy, and never sends any back.
 
 | Tier | Rate (Mekanism default) |
 |---|---|
-| Basic | 4,000 J/t |
-| Advanced | 16,000 J/t |
-| Elite | 64,000 J/t |
-| Ultimate | 256,000 J/t |
+| Basic | 1,600 RF/t |
+| Advanced | 6,400 RF/t |
+| Elite | 25,600 RF/t |
+| Ultimate | 102,400 RF/t |
 
 ## 3. Charge your gear from the same frequency
 
@@ -51,6 +51,6 @@ need to touch the network), pick the frequency and the **Energy** tab: it shows 
 Controller alone in the crafting grid to get one, and the Tablet alone to get the Controller back.
 
 :::note
-Breaking a Receiver, a Chargepad or a refinery controller (its Quantum Module's frequency) never keeps the frequency in the item: you choose it again
+Breaking a Receiver, a Chargepad, a Quantum Digital Pump, a Quantum Digital Time Overclocker or a refinery controller (its Quantum Module's frequency) never keeps the frequency in the item: you choose it again
 after placing it, so nobody can pick up your block and use your private network.
 :::

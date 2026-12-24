@@ -18,6 +18,9 @@ import { execFileSync } from 'node:child_process';
 import * as tar from 'tar';
 import crypto from 'node:crypto';
 import GithubSlugger from 'github-slugger';
+import { FAMS, ITEMS } from '../src/data/items.mjs';
+import { norm } from '../src/lib/search.mjs';
+import { FR } from '../src/lib/i18n-fr.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = '86415165';
@@ -143,7 +146,7 @@ console.log('Source', REF, commit.slice(0, 8));
 const OUT_DOCS = path.join(ROOT, 'src/content/docs');
 // every page is made here except the home page and the guides, which are written by hand in this repository
 // (and the laser boost page of the forges, written for the site's 3D view; it sits with the forges in the sidebar)
-const HAND_WRITTEN = ['index.mdx', 'guides', '404.md', 'fr', 'forge-laser-boost.md'];
+const HAND_WRITTEN = ['index.mdx', 'guides', '404.md', 'fr', 'forge-laser-boost.md', 'machines.mdx'];
 const HAND_PAGES = { crafting: ['forge-laser-boost'] };
 for (const dir of [OUT_DOCS, path.join(OUT_DOCS, 'fr')])
   for (const g of fs.existsSync(dir) ? fs.readdirSync(dir) : []) if (!HAND_WRITTEN.includes(g)) fs.rmSync(path.join(dir, g), { recursive: true, force: true });
@@ -178,17 +181,17 @@ if (!props.mod_version) throw new Error('gradle.properties declares no mod_versi
 const nameOf = id => {
   const [ns, p] = id.split(':');
   const l = LANG[LNG];
-  return l[`block.${ns}.${p}`] || l[`item.${ns}.${p}`] || VENDOR[LNG][id] || lang[`block.${ns}.${p}`] || lang[`item.${ns}.${p}`] || vendorNames[id] || p.replace(/_/g, ' ');
+  return l[`block.${ns}.${p}`] || l[`item.${ns}.${p}`] || VENDOR[LNG][id] || lang[`block.${ns}.${p}`] || lang[`item.${ns}.${p}`] || vendorNames[id] || p.replace(/_/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
 };
 // a tag shows as one of its items (the one Mekanism makes), under that item's name
 const TAG_ICON = {
   'c:circuits/basic': 'mekanism:basic_control_circuit', 'c:circuits/advanced': 'mekanism:advanced_control_circuit',
   'c:circuits/elite': 'mekanism:elite_control_circuit', 'c:circuits/ultimate': 'mekanism:ultimate_control_circuit',
-  'c:ingots/steel': 'mekanism:ingot_steel', 'c:glass_panes': 'minecraft:glass_pane', 'c:dusts/redstone': 'minecraft:redstone',
+  'c:ingots/steel': 'mekanism:ingot_steel', 'c:glass_panes': 'minecraft:glass_pane', 'c:dusts/redstone': 'minecraft:redstone', 'c:storage_blocks/redstone': 'minecraft:redstone_block',
   'c:pellets/antimatter': 'mekanism:pellet_antimatter', 'mekanism:alloys/atomic': 'mekanism:alloy_atomic',
   'mekanism:alloys/infused': 'mekanism:alloy_infused', 'mekanism:alloys/reinforced': 'mekanism:alloy_reinforced',
   'c:gems/diamond': 'minecraft:diamond', 'c:ingots/gold': 'minecraft:gold_ingot', 'c:ingots/iron': 'minecraft:iron_ingot',
-  'c:ingots/osmium': 'mekanism:ingot_osmium', 'c:pellets/polonium': 'mekanism:pellet_polonium',
+  'c:ingots/lead': 'mekanism:ingot_lead', 'c:ingots/osmium': 'mekanism:ingot_osmium', 'c:pellets/polonium': 'mekanism:pellet_polonium',
   // Mekanism's basic alloy tag holds redstone, which is what its own Basic factories take
   'mekanism:alloys/basic': 'minecraft:redstone',
 };
@@ -200,19 +203,24 @@ const hasIcon = id => { const [ns, p] = id.split(':');
 const RECIPES = {};
 let recipes;
 const RDIR = path.join(SRC, `src/main/resources/data/${NS}/recipe`);
-// a slot that takes any item of a tag shows that item's plain name, with no "any" (Enzo, 12 November 2026)
+// a slot that takes any item of a tag shows that item's plain name, with no "any"
 const anyOf = name => name;
+// a slot that only takes a full item says what fills it
+const FULL = { 'mekanism:fusion_fuel': { en: ', full of fusion fuel (D-T Fuel)', fr: ' plein de carburant de fusion (Carburant D-T)' } };
 for (LNG of ['en', 'fr']) {
 recipes = RECIPES[LNG] = {};
 for (const f of fs.readdirSync(RDIR)) {
   if (!f.endsWith('.json')) continue;
   const r = JSON.parse(fs.readFileSync(path.join(RDIR, f), 'utf8'));
   if (!r.pattern || !r.key) continue;
+  // a recipe that only exists with another addon (its ingredients have no name or picture here)
+  if ((r['neoforge:conditions'] || []).some(c => c.modid && c.modid !== 'mekanismgenerators')) continue;
   const key = {};
   for (const [k, v] of Object.entries(r.key)) {
     const ing = Array.isArray(v) ? v[0] : v;
-    key[k] = ing.tag ? { tag: ing.tag, show: TAG_ICON[ing.tag] || null, name: anyOf(TAG_ICON[ing.tag] ? nameOf(TAG_ICON[ing.tag]) : ing.tag) }
-      : { item: ing.item, show: ing.item, name: nameOf(ing.item) };
+    // a filled item (the hohlraum with fusion fuel) carries both: the item is what is drawn
+    key[k] = ing.tag && !ing.item ? { tag: ing.tag, show: TAG_ICON[ing.tag] || null, name: anyOf(TAG_ICON[ing.tag] ? nameOf(TAG_ICON[ing.tag]) : ing.tag) }
+      : { item: ing.item, show: ing.item, name: nameOf(ing.item) + (ing.type === `${NS}:full_chemical_item` ? FULL[ing.tag][LNG] : '') };
   }
   recipes[f.replace('.json', '')] = { pattern: r.pattern, key, result: r.result.id, count: r.result.count || 1, name: nameOf(r.result.id) };
 }
@@ -246,7 +254,7 @@ function gameTexts(ids) {
     const [, p] = id.split(':');
     const items = [];
     const l = LANG[LNG], fr = LNG === 'fr';
-    const d = l[`description.${NS}.${p}`]; if (d) items.push([fr ? 'Description (maintenir Maj)' : 'Description (hold Shift)', d]);
+    const d = l[`description.${NS}.${p}`] || l[`description.${NS}.${p.replace(/^[a-z]+_(?=(radiant|exoversal)_forge$)/, '')}`]; if (d) items.push([fr ? 'Description (maintenir Maj)' : 'Description (hold Shift)', d]);
     for (const [k, v] of Object.entries(l)) if (k.startsWith(`tooltip.${NS}.${p}.`) && !v.includes('%')) items.push([fr ? 'Infobulle' : 'Tooltip', v]);
     // the headings of the JEI page, as the game names them
     const heads = Object.fromEntries(['role', 'supply', 'result', 'know', 'craft'].map(h => [h, l[`jei.${NS}.info.heading.${h}`]]));
@@ -266,21 +274,28 @@ function gameTexts(ids) {
 // ---------- 5. pages ----------
 // every page is at /wiki/<to>/; the machines are grouped by family in the sidebar (src/data/sidebar.json)
 const FAMILIES = { 'ore-refining': 'Ore refining', mining: 'Mining', crafting: 'Crafting', acceleration: 'Acceleration', 'quantum-network': 'Quantum network', teleportation: 'Teleportation',
-  charging: 'Charging', 'fluids-and-rocks': 'Fluids and rocks', logistics: 'Logistics' };
+  charging: 'Charging', 'fluids-and-rocks': 'Fluids and rocks', logistics: 'Logistics', supraquantum: 'Radioactive chemistry and Supraquantum' };
 const FAMILIES_FR = { 'ore-refining': 'Raffinage du minerai', mining: 'Minage', crafting: 'Fabrication', acceleration: 'Accélération', 'quantum-network': 'Réseau quantique', teleportation: 'Téléportation',
-  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique' };
+  charging: 'Recharge', 'fluids-and-rocks': 'Fluides et roches', logistics: 'Logistique', supraquantum: 'Chimie radioactive et Supraquantum' };
 // what the French pages say where the English ones are written by this script
-const FR_PAGE = { Home: { title: 'Présentation' }, 'Getting-Started': { title: 'Premiers pas' },
-  FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' }, 'Quantum-Ore-Refinery-Structure': { title: 'Structure et pièces' } };
+const FR_PAGE = { Home: { title: 'Présentation et installation' }, 'Getting-Started': { title: 'Règles pour toutes les machines' },
+  FAQ: { description: 'Les réponses aux questions que les joueurs posent le plus.' } };
 const FR_SRC = path.join(ROOT, 'i18n/fr');
+// one more question for the FAQ, from the mod's LICENSE; the import stops if that permission is no longer in it
+if (!/Modpack Permission[\s\S]*unmodified official releases[\s\S]*public or private modpacks/.test(rd('LICENSE'))) throw new Error('the LICENSE of the mod changed: check MODPACK, the FAQ\'s answer on modpacks');
+const CF = 'https://www.curseforge.com/minecraft/mc-mods/mekanism-engineering';
+const MODPACK = {
+  en: `## Can I put the mod in a modpack? What is its licence?\n\nYes, in a public or private modpack, without asking. Keep the official file unmodified, keep its licence notices, and credit Mekanism: Engineering with a link to [its CurseForge page](${CF}) in your mod list or documentation.\n\nFor everything else, the mod is All Rights Reserved: its code and pictures may not be modified, forked or published on their own. The full text is the [LICENSE](${GITLAB}/-/blob/${EDIT_REF}/LICENSE) file.`,
+  fr: `## Puis-je mettre le mod dans un modpack ? Quelle est sa licence ?\n\nOui, dans un modpack public ou privé, sans demander. Gardez le fichier officiel sans le modifier, gardez ses mentions de licence, et citez Mekanism: Engineering avec un lien vers [sa page CurseForge](${CF}) dans votre liste de mods ou votre documentation.\n\nPour tout le reste, le mod est « tous droits réservés » : son code et ses images ne peuvent être ni modifiés, ni dérivés, ni publiés seuls. Le texte complet est dans le fichier [LICENSE](${GITLAB}/-/blob/${EDIT_REF}/LICENSE).`,
+};
 const PAGES = {
-  'Home': { to: 'overview', order: 1, title: 'Overview' },
-  'Getting-Started': { to: 'getting-started', order: 2, title: 'Getting started' },
+  'Home': { to: 'overview', order: 1, title: 'Overview and install' },
+  'Getting-Started': { to: 'getting-started', order: 2, title: 'Rules for every machine' },
   'FAQ': { to: 'faq', order: 9, description: 'Answers to the questions players ask most.' },
   'Configuration': { to: 'configuration', order: 1 },
   'JEI-Jade-WTHIT': { to: 'jei-jade-wthit', order: 2 },
   'Quantum-Ore-Refinery': { to: 'quantum-ore-refinery', family: 'ore-refining', order: 1, ids: ['ore_refinery_controller'], structure: true, quantum: true },
-  'Quantum-Ore-Refinery-Structure': { to: 'quantum-ore-refinery/structure', family: 'ore-refining', order: 2, title: 'Structure and parts', structure: true,
+  'Quantum-Ore-Refinery-Structure': { to: 'quantum-ore-refinery', part: true, // no page of its own: its parts are on the refinery's
     ids: ['ore_refinery_casing', 'ore_refinery_pillar', 'ore_refinery_girder', 'ore_refinery_conveyor', 'ore_refinery_glass', 'ore_refinery_input_port',
       'ore_refinery_output_port', 'ore_refinery_energy_port', 'ore_refinery_accelerator', 'ore_refinery_tank_sulfuric_acid', 'ore_refinery_tank_water',
       'ore_refinery_tank_hydrogen_chloride', 'ore_refinery_tank_oxygen', 'ore_refinery_module_dissolution', 'ore_refinery_module_washing',
@@ -298,41 +313,31 @@ const PAGES = {
   'Quantum-Network-Tablet': { to: 'quantum-network-tablet', family: 'quantum-network', order: 4, quantum: true, ids: ['quantum_network_tablet'] },
   'Quantum-Portable-Teleporter': { to: 'quantum-portable-teleporter', family: 'teleportation', order: 1, quantum: true, ids: ['quantum_portable_teleporter'] },
   'Quantum-Chargepad': { to: 'quantum-chargepad', family: 'charging', order: 1, quantum: true, ids: ['quantum_chargepad'], model: 'quantum_chargepad' },
-  'Quantum-Fluid-Pump': { to: 'industrial-fluid-pump', family: 'fluids-and-rocks', order: 1, ids: ['quantum_fluid_pump', 'source_stabilizer_upgrade'], model: 'quantum_fluid_pump' },
-  'Quantum-Digital-Pump': { to: 'quantum-digital-pump', family: 'fluids-and-rocks', order: 2, ids: ['quantum_digital_pump'], quantum: true, model: 'quantum_digital_pump', isNew: true },
-  'Quantum-Digital-Time-Overclocker': { to: 'quantum-digital-time-overclocker', family: 'acceleration', order: 2, ids: ['quantum_digital_time_overclocker'], quantum: true, model: 'quantum_digital_time_overclocker', isNew: true },
-  'Precision-Multiblock-Constructor': { to: 'precision-multiblock-constructor', family: 'logistics', order: 3, ids: ['precision_multiblock_constructor'], model: 'precision_multiblock_constructor', isNew: true },
+  'Large-Fluid-Pump': { to: 'large-fluid-pump', family: 'fluids-and-rocks', order: 1, ids: ['large_fluid_pump', 'source_stabilizer_upgrade'], model: 'large_fluid_pump' },
+  'Quantum-Digital-Pump': { to: 'quantum-digital-pump', family: 'fluids-and-rocks', order: 2, ids: ['quantum_digital_pump'], quantum: true, model: 'quantum_digital_pump' },
+  'Quantum-Digital-Time-Overclocker': { to: 'quantum-digital-time-overclocker', family: 'acceleration', order: 2, ids: ['quantum_digital_time_overclocker'], quantum: true, model: 'quantum_digital_time_overclocker' },
+  'Precision-Multiblock-Constructor': { to: 'precision-multiblock-constructor', family: 'logistics', order: 3, ids: ['precision_multiblock_constructor'], model: 'precision_multiblock_constructor' },
   'Petrogenic-Synthesizer': { to: 'petrogenic-synthesizer', family: 'fluids-and-rocks', order: 3, ids: ['petrogenic_synthesizer'], model: 'petrogenic_synthesizer' },
-  'Petrogenic-Synthesis-Plant': { to: 'petrogenic-synthesis-plant', family: 'fluids-and-rocks', order: 4, ids: ['petrogenic_synthesis_plant', 'hydro_condenser_upgrade', 'magma_synthesizer_upgrade'], model: 'petrogenic_synthesis_plant' },
+  'Petrogenic-Synthesis-Plant': { to: 'petrogenic-synthesis-plant', family: 'fluids-and-rocks', order: 4, ids: ['petrogenic_synthesis_plant'], model: 'petrogenic_synthesis_plant' },
   'Precision-Logistical-Distributor': { to: 'precision-logistical-distributor', family: 'logistics', order: 1, ids: ['precision_logistical_distributor'], model: 'precision_logistical_distributor' },
   'Precision-Upgrade-Controller': { to: 'precision-upgrade-controller', family: 'logistics', order: 2, ids: ['precision_upgrade_controller'], model: 'precision_upgrade_controller' },
+  // 2.0, in the order of the wiki's home page.
+  // The two multiblocks are built from casings and ports the game draws as a whole once formed: like the Quantum Network Controller, their band shows a
+  // picture; under it, their blocks, unformed, turn in the refinery's 3D view (PageTitle.astro).
+  'Spallation-Transmuter': { to: 'spallation-transmuter', family: 'supraquantum', order: 1, ids: ['spallation_transmuter'], model: 'spallation_transmuter' },
+  'Antiproton-Catalysis-Chamber': { to: 'antiproton-catalysis-chamber', family: 'supraquantum', order: 2, structure: true, photo: true,
+    ids: ['antiproton_catalysis_chamber_casing', 'catalysis_gas_port', 'catalysis_energy_port', 'catalysis_core_output_port',
+      'catalyzed_actinide_core', 'penning_trap_cell', 'radiation_stabilizer'] },
+  'Artificial-Solar-Neutron-Activator': { title: 'ASNA', to: 'artificial-solar-neutron-activator', family: 'supraquantum', order: 3, ids: ['artificial_solar_neutron_activator'],
+    model: 'artificial_solar_neutron_activator' },
+  'Large-Artificial-Solar-Neutron-Activator': { title: 'Large ASNA', to: 'large-artificial-solar-neutron-activator', family: 'supraquantum', order: 4, structure: true, photo: true,
+    ids: ['large_artificial_solar_neutron_activator_casing', 'large_artificial_solar_neutron_activator_laser_receiver',
+      'large_artificial_solar_neutron_activator_gas_port', 'large_artificial_solar_neutron_activator_heat_port'] },
+  'Supraquantum-Compressor': { to: 'supraquantum-compressor', family: 'supraquantum', order: 5, ids: ['supraquantum_compressor'], model: 'supraquantum_compressor' },
+  'Supraquantum-Transmitters': { to: 'supraquantum-transmitters', family: 'supraquantum', order: 6,
+    ids: ['supraquantum_universal_cable', 'supraquantum_mechanical_pipe', 'supraquantum_pressurized_tube', 'supraquantum_logistical_transporter', 'supraquantum_thermodynamic_conductor'] },
+  'Supraquantum-Annihilator': { to: 'supraquantum-annihilator', family: 'supraquantum', order: 7, ids: ['supraquantum_annihilator', 'unstable_supraquantum_annihilator'] },
 };
-// The screens of the 1.3 machines, whose wiki text has no picture of them yet: real captures of the game (the client bench of
-// the released commit), cut to the screen and its tabs like the wiki's own <id>-gui.png and kept in public/screens/gui, one
-// per language. They go where the older pages have theirs: at the top of the section that describes the screen (`at`,
-// English then French). A section that already starts with a picture is left alone, so the wiki's own image wins when it comes.
-const GUI = {
-  'Alloy-Forge': { at: ['The interface', "L'interface"], shots: [['alloy_forge', 'Alloy Forge interface', "Interface de l'Alloy Forge"],
-    ['basic_alloy_forge_factory', 'Basic Alloy Forge Factory interface', 'Interface de la Basic Alloy Forge Factory']] },
-  'Circuit-Forge': { at: ['The interface', "L'interface"], shots: [['circuit_forge', 'Circuit Forge interface', 'Interface de la Circuit Forge'],
-    ['basic_circuit_forge_factory', 'Basic Circuit Forge Factory interface', 'Interface de la Basic Circuit Forge Factory']] },
-  'Quantum-Digital-Pump': { x: 2, at: ['The interface', "L'interface"], shots: [['quantum_digital_pump', 'Quantum Digital Pump interface', 'Interface de la Quantum Digital Pump']] },
-  'Quantum-Digital-Time-Overclocker': { x: 2, at: ['The interface', "L'interface"], shots: [['quantum_digital_time_overclocker', 'Quantum Digital Time Overclocker interface', 'Interface du Quantum Digital Time Overclocker']] },
-  'Time-Overclocker': { at: ['Faces and speed', 'Faces et vitesse'], shots: [['basic_time_overclocker', 'Basic Time Overclocker interface', 'Interface du Basic Time Overclocker']] },
-  // 1.4.0: the mod's own wiki still carries the old layout of this screen, so the new capture takes its place (`replace`)
-  'Precision-Upgrade-Controller': { replace: /^!\[[^\n]*precision_upgrade_controller-gui\.png\)[ \t]*$/m, shots: [['precision_upgrade_controller', 'Precision Upgrade Controller interface', "Interface du Contrôleur d'améliorations de précision"]] },
-};
-function guiShots(from) {
-  const imgs = GUI[from].shots.map(([id, en, fr]) => {
-    const file = `screens/gui/${id}-${LNG}.png`, png = fs.readFileSync(path.join(PUB, file));
-    // the captures are at 3 screen pixels per pixel of the game; they show at 2, the scale of the wiki's own images
-    const [w, h] = [16, 20].map(at => Math.round(png.readUInt32BE(at) * 2 / (GUI[from].x || 3)));
-    return `<img src="${BASE}/${file}" alt="${esc(LNG === 'fr' ? fr : en)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
-  });
-  return `<p class="me-gui not-content">${imgs.join('')}</p>`;
-}
-// the recipe of each item, by the id the wiki uses for its recipe image (images/<id>-recipe.png)
-const RECIPE_FOR_IMAGE = { digital_miner_companion: 'digital_miner_companion', quantum_energy_receiver: 'basic_quantum_energy_receiver' };
 let link = {};
 const links = () => Object.fromEntries(Object.entries(PAGES).map(([from, p]) => [from + '.md', `${BASE}${pre()}/${p.to}/`]));
 
@@ -344,7 +349,12 @@ const enPath = from => { const w = path.join(SRC, 'docs/wiki', from + '.md'), x 
 function pageText(from) {
   const en = enPath(from);
   if (!fs.existsSync(en)) return null;
-  if (LNG === 'en') return fs.readFileSync(en, 'utf8');
+  // the site calls the five transmitters "Supraquantum cables", and has a page for the 2.0.0 notes
+  if (LNG === 'en') return fs.readFileSync(en, 'utf8').replace(/(Supraquantum )([Tt])ransmitters/g, (all, s, c) => s + (c === 'T' ? 'Cables' : 'cables'))
+    .replace('the 2.0.0 notes list', 'the [2.0.0 notes](../releases/2.0.0.md) list')
+    // the site names that page after what is on it
+    .replace('covers the rules every machine shares (side configuration, upgrades, security, broken-machine data)', 'covers side configuration, upgrades, security and what a broken machine keeps')
+    .replaceAll('[Getting Started](Getting-Started', '[Rules for every machine](Getting-Started');
   const fr = path.join(FR_SRC, 'wiki', from + '.md');
   if (!fs.existsSync(fr)) return null;
   const text = fs.readFileSync(fr, 'utf8'), made = (text.match(/<!-- source: ([0-9a-f]{40}) -->/) || [])[1];
@@ -365,8 +375,6 @@ for (const from of Object.keys(PAGES)) {
   const a = headingSlugs(fs.readFileSync(en, 'utf8')), b = headingSlugs(fs.readFileSync(fr, 'utf8'));
   if (a.length !== b.length) console.warn(`${from}: ${a.length} headings in English, ${b.length} in French; links to its sections may miss`);
   ANCHORS[from] = Object.fromEntries(a.map((x, i) => [x, b[i] || x]));
-  // the in-game texts that every machine page ends with
-  ANCHORS[from]['in-game-texts'] = 'textes-du-jeu';
 }
 const anchorIn = (from, anchor) => (LNG === 'fr' && anchor && ANCHORS[from] && ANCHORS[from][anchor]) || anchor;
 const pageOfFile = name => Object.keys(PAGES).find(f => f + '.md' === name);
@@ -389,52 +397,22 @@ const published = changelogs.map(ver).filter(v => cmp(v, '1.0.0') >= 0 && (!isDr
 // every version that has a page: the published notes and the visual pages, newest first
 const shown = [...new Set([...published, ...visual])].sort(cmp).reverse();
 
-function rewrite(md, from, pageIds = null) {
+function rewrite(md, from) {
   // links between pages, to anchors and to files of the GitLab repository
   md = md.replace(/\]\(([^)\s]+?)\)/g, (all, href) => {
     if (href.startsWith('#')) return `](#${anchorIn(from, href.slice(1))})`;
     if (/^(https?:|mailto:)/.test(href)) return all;
     const [file, anchor] = href.split('#');
     const name = path.basename(file);
-    if (link[name]) { const a = anchorIn(pageOfFile(name), anchor); return `](${link[name]}${a ? '#' + a : ''})`; }
+    // an item's page has none of the wiki's sections: the link goes to its top
+    if (link[name]) { const a = PAGES[pageOfFile(name)].ids ? '' : anchorIn(pageOfFile(name), anchor); return `](${link[name]}${a ? '#' + a : ''})`; }
     if (file.startsWith('images/')) return `](${BASE}/wiki-images/${file.slice(7)})`;
-    const rel = file.match(/releases\/(\d[\d.]*)\.md$/);
+    const rel = file.match(/(?:releases\/|CURSEFORGE_CHANGELOG_)(\d[\d.]*)\.md$/);
     if (rel) { const v = shown.find(x => x === rel[1] || x === rel[1] + '.0'); return `](${BASE}${pre()}/changelog/${v ? v.replace(/\./g, '-') + '/' : ''})`; }
     return `](${GITLAB}/-/blob/${EDIT_REF}/docs/wiki/${href})`;
   });
-  // a recipe image followed by its pattern block becomes a crafting grid made from the mod's recipe file
-  md = md.replace(/!\[[^\]]*\]\([^)]*\/wiki-images\/([a-z_]+)-recipe\.png\)\s*\n+```\n[\s\S]*?```\n((?:\n?- `.`: .*\n)*)/g, (all, id) => {
-    const rid = recipes[id] ? id : RECIPE_FOR_IMAGE[id];
-    return recipes[rid] ? recipeHtml(rid) + '\n' : all;
-  });
-  // a pattern block alone: the page's recipes with exactly that pattern (several tiers share one)
-  // (the 1.3 pages space the letters and write an empty slot "_": "I _ I"; their legend is "- **I**: ...")
-  md = md.replace(/```\n((?:[A-Z_ ]{1,5}\n){1,3})```\n((?:\n?- (?:`.`|\*\*.\*\*) ?: .*\n)*)/g, (all, block, legend) => {
-    const lines = block.replace(/\n$/, '').split('\n');
-    // ponytail: a spaced block is known by a "_" or a line over 3 characters; a spaced two-column block with no empty slot would be missed
-    const spaced = lines.some(l => l.length > 3 || l.includes('_'));
-    const pattern = lines.map(l => (spaced ? l.replace(/ /g, '').replace(/_/g, ' ') : l)).join('|');
-    const ids = (pageIds || []).filter(i => recipes[i] && recipes[i].pattern.join('|') === pattern);
-    if (!ids.length) return all;
-    if (ids.length === 1) return recipeHtml(ids[0]) + '\n';
-    return ids.map(i => `**${nameOf(recipes[i].result)}**\n\n${recipeHtml(i)}\n`).join('\n') + legend;
-  });
-  // a table with one recipe per row, its pattern written `ATA / UXU / ATA`: one crafting grid per row (kept as a table if a row has no recipe)
-  md = md.replace(/((?:^\|.*\|\n)+)/gm, table => {
-    const rows = [...table.matchAll(/^.*`([A-Z ]{1,3}) \/ ([A-Z ]{1,3})(?: \/ ([A-Z ]{1,3}))?`.*$/gm)];
-    if (!rows.length) return table;
-    // an item with two recipes (one of them for when another mod is installed) shows the one whose ingredients the row names
-    const named = (i, row) => Object.values(recipes[i].key).filter(k => row.toLowerCase().includes(k.name.toLowerCase())).length;
-    const ids = rows.map(r => {
-      const id = (pageIds || []).find(i => recipes[i] && recipes[i].pattern.join('|') === r.slice(1).filter(Boolean).join('|'));
-      const same = Object.keys(recipes).filter(i => id && recipes[i].result === recipes[id].result && recipes[i].pattern.join('|') === recipes[id].pattern.join('|'));
-      return same.sort((x, y) => named(y, r[0]) - named(x, r[0]))[0] ?? id;
-    });
-    return ids.every(Boolean) ? '\n' + ids.map(i => `**${nameOf(recipes[i].result)}**\n\n${recipeHtml(i)}\n`).join('\n') : table;
-  });
-  // the sentence above those grids no longer points at a letter of the pattern: "... in the middle of the grid (`X`):"
-  md = md.replace(/ \(`[A-Z]`\)( ?:\n+\*\*[^\n]+\*\*\n\n<div class="me-recipe)/g, '$1');
-  return md;
+  // GitLab dropped the old address of the issue tracker, which the notes of older versions still give
+  return md.replaceAll(`${GITLAB}/-/issues`, `${GITLAB}/-/work_items`);
 }
 
 let written = 0;
@@ -442,6 +420,7 @@ for (LNG of ['en', 'fr']) {
 recipes = RECIPES[LNG]; link = links();
 const fr = LNG === 'fr', OUT = fr ? path.join(OUT_DOCS, 'fr') : OUT_DOCS;
 for (const [from, p0] of Object.entries(PAGES)) {
+  if (p0.part) continue;
   const text = pageText(from);
   if (text === null) { console.warn('missing', LNG, from); continue; }
   const p = fr ? { ...p0, ...FR_PAGE[from] } : p0;
@@ -453,26 +432,13 @@ for (const [from, p0] of Object.entries(PAGES)) {
   const plain = t => t.replace(/\n> /g, ' ').replace(/\n/g, ' ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim();
   const para = md.match(/^(?!#|>|\||-|!|\d|```|<)([^\n]+(?:\n(?!\n)[^\n]+)*)/m);
   const description = p.description || (lead ? plain(lead[1]) : para ? plain(para[1]).replace(/^(.{40,}?\.)\s.*$/, '$1') : '');
-  if (lead && p.ids) md = md.replace(lead[0], '');
-  // the main render of a machine page moves into the page header (3D view or render)
-  if (p.ids) md = md.replace(/^!\[[^\]]*\]\(images\/[a-z_]+\.png\)\n+/m, '');
-  md = rewrite(md, from, p.ids);
+  // an item's page is made by the site (src/lib/item-page.mjs, its text in src/items): only its title and description come from here
+  md = p.ids ? '' : rewrite(md, from);
+  if (from === 'FAQ') md = `${md.trim()}\n\n${MODPACK[LNG]}`;
   if (from === 'Home') md = addMc1201(fixMekanismRange(md, LNG), LNG);
-  if (from === 'Quantum-Ore-Refinery') {
-    // the speed calculator comes after the paragraph that gives the formula
-    md = fr ? md.replace(/(^[^\n]*`200 × 50\^\(−n\/8\)`[^\n]*\n(?:[^\n]+\n)*)/m, `$1\n<div class="me-qor-calc not-content"></div>\n`)
-      : md.replace(/(The time is `200 × 50\^\(−n\/8\)`[^\n]*\n[^\n]*\n)/, `$1\n<div class="me-qor-calc not-content"></div>\n`);
-  }
-  if (from === 'Quantum-Ore-Refinery-Structure') {
-    md = md.replace(/(## (Reading the drawing|Lire le plan))/, `<div class="not-content" data-me3d data-kind="refinery" data-mode="layers"></div>\n\n$1`);
-  }
-  if (GUI[from]?.replace) md = md.replace(GUI[from].replace, () => guiShots(from));
-  else if (GUI[from]) md = md.replace(new RegExp(`^(## ${GUI[from].at[fr ? 1 : 0]}\\n+)(?!\n|!\\[)`, 'm'), `$1${guiShots(from)}\n\n`);
-  if (p.ids) md += gameTexts(p.ids.map(i => `${NS}:${i}`));
   const fm = ['---', `title: ${JSON.stringify(title)}`, description && `description: ${JSON.stringify(description)}`,
-    `sidebar:\n  order: ${p.order}${p.isNew ? `\n  badge:\n    text: ${fr ? 'Nouveau' : 'New'}\n    variant: tip` : ''}`,
-    p.ids && `machine:\n  id: ${JSON.stringify(p.ids[0])}\n  family: ${JSON.stringify((fr ? FAMILIES_FR : FAMILIES)[p.family])}\n  quantum: ${!!p.quantum}\n  structure: ${!!p.structure}${p.model ? `\n  model: ${JSON.stringify(p.model)}` : ''}${p.isNew ? '\n  isNew: true' : ''}${p.photo ? '\n  photo: true' : ''}`,
-    `editUrl: ${JSON.stringify(fr ? `${SITE_REPO}/edit/main/i18n/fr/wiki/${from}.md` : `${GITLAB}/-/blob/${EDIT_REF}/docs/wiki/${from}.md`)}`,
+    `sidebar:\n  order: ${p.order}`,
+    p.ids && `machine:\n  id: ${JSON.stringify(p.ids[0])}\n  family: ${JSON.stringify((fr ? FAMILIES_FR : FAMILIES)[p.family])}\n  quantum: ${!!p.quantum}\n  structure: ${!!p.structure}${p.model ? `\n  model: ${JSON.stringify(p.model)}` : ''}${p.photo ? '\n  photo: true' : ''}`,
     '---'].filter(Boolean).join('\n');
   write(path.join(OUT, p.to + '.md'), fm + '\n\n' + md.trim() + '\n');
   written++;
@@ -481,7 +447,7 @@ for (const [from, p0] of Object.entries(PAGES)) {
 // ---------- 6. changelog: only versions whose public notes are final ----------
 let order = 2;
 // The 1.3.1 text in the mod's repository opens with a paragraph on the future of 1.20.1 ("The 1.4 line will also come to 1.20.1 ...").
-// The public release notes do not announce that (Enzo, 23 November 2026), so the site leaves the paragraph out; once the
+// The public release notes do not announce that, so the site leaves the paragraph out; once the
 // repository no longer has it, this finds nothing to remove.
 const NOT_ANNOUNCED = /^The 1\.4 line will also come to 1\.20\.1[^\n]*\n+/m;
 const notes = v => {
@@ -533,29 +499,63 @@ const byPage = Object.keys(recipes).sort((a, b) => sortKey(a).localeCompare(sort
 const heading = id => { const r = recipes[id], same = Object.values(recipes).filter(x => x.result === r.result).length > 1;
   const one = Object.values(r.key);
   return nameOf(r.result) + (same && one.length === 1 && r.pattern.length === 1 ? (fr ? ` (à partir de ${one[0].name})` : ` (from ${one[0].name})`) : ''); };
+// by family as everywhere on the site (src/data/items.mjs), the refinery's many parts apart; the page's own order inside
+const madeOn = id => pageOf[id] || pageOf[recipes[id].result.split(':')[1]];
+const QOR = 'quantum-ore-refinery', CRAFTS = [...FAMS.map(f => [fr ? FR[f.name] : f.name, ITEMS.filter(i => i.fam === f.key && i.slug !== QOR).map(i => i.slug)]), ['Quantum Ore Refinery', [QOR]]];
+const lostCraft = byPage.filter(id => !CRAFTS.some(([, pages]) => pages.includes(madeOn(id))));
+if (lostCraft.length) throw new Error(`crafts with no page in src/data/items.mjs: ${lostCraft}`);
+const craftWords = id => [...new Set(['en', 'fr'].flatMap(l => { const r = RECIPES[l][id]; return norm([r.name, ...Object.values(r.key).map(x => x.name)].join(' ')).split(' '); }))].join(' ');
+const craftHtml = id => `<section data-r="${id}" data-w="${craftWords(id)}">\n\n### ${heading(id)}\n\n${recipeHtml(id)}\n<p class="me-id"><code>${NS}:${id}</code> <a href="${BASE}${pre()}/${madeOn(id)}/">${fr ? 'Lire la page' : 'Read the page'}</a></p>\n\n</section>`;
 write(path.join(OUT, 'crafting.md'), (fr ? `---
 title: "Tous les crafts"
 description: "Toutes les recettes d'établi du mod, lues dans ses fichiers de recettes : survoler ou toucher une case pour voir l'objet."
 sidebar:
   order: 3
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 Chaque recette ci-dessous est lue dans les fichiers de recettes du mod à chaque mise à jour de ce site. Une case qui accepte
 n'importe quel objet d'une sorte (n'importe quel lingot d'acier, n'importe quel circuit d'élite...) montre celui que fait
-Mekanism. Survoler ou toucher une case pour voir son nom.
+Mekanism. Survoler ou toucher une case pour voir son nom. Sous chaque recette se trouve son identifiant, pour les modpacks.
+
+Certains objets ne se fabriquent pas dans une grille : le Cœur d'actinides catalysé vient de
+l'[Antiproton Catalysis Chamber](${BASE}/fr/antiproton-catalysis-chamber/), les
+[câbles Supraquantum](${BASE}/fr/supraquantum-transmitters/) du Supraquantum Compressor, et
+l'[Annihilateur supraquantique](${BASE}/fr/supraquantum-annihilator/) du Nucléosynthétiseur antiprotonique de Mekanism.
+
+Les recettes des Radiant Forges et des Exoversal Forges demandent Mekanism Extras ou Evolved Mekanism : elles se lisent
+dans JEI ou EMI.
 ` : `---
 title: "All crafting recipes"
 description: "Every crafting table recipe of the mod, read from its recipe files: hover or tap a slot to see the item."
 sidebar:
   order: 3
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 Every recipe below is read from the mod's own recipe files at each update of this site. A slot that accepts any item
-of a kind (any steel ingot, any elite circuit...) shows the one Mekanism makes. Hover or tap a slot to see its name.
+of a kind (any steel ingot, any elite circuit...) shows the one Mekanism makes. Hover or tap a slot to see its name. Under each recipe is its id, for modpacks.
+
+Some items are not made in a crafting grid: the Catalyzed Actinide Core comes from the
+[Antiproton Catalysis Chamber](${BASE}/antiproton-catalysis-chamber/), the
+[Supraquantum cables](${BASE}/supraquantum-transmitters/) from the Supraquantum Compressor, and the
+[Supraquantum Annihilator](${BASE}/supraquantum-annihilator/) from Mekanism's Antiprotonic Nucleosynthesizer.
+
+The recipes of the Radiant and Exoversal Forges need Mekanism Extras or Evolved Mekanism: see them in JEI or EMI.
 `) + `
-${byPage.map(id => { const page = pageOf[id] || pageOf[recipes[id].result.split(':')[1]];
-  return `## ${heading(id)}\n\n${recipeHtml(id)}\n${page ? `\n[${fr ? 'Lire la page' : 'Read the page'}](${BASE}${pre()}/${page}/)\n` : ''}`; }).join('\n')}`);
-const allIds = [...new Set(Object.values(PAGES).flatMap(p => p.ids || []))];
+<div class="me-filter not-content" hidden><label>${fr ? 'Chercher un craft ou un ingrédient' : 'Find a craft or an ingredient'}<input type="search" autocomplete="off" spellcheck="false"></label><p class="none" role="status" hidden>${fr ? 'Aucun craft trouvé.' : 'No craft found.'}</p></div>
+
+${CRAFTS.map(([name, pages]) => `<div class="me-crafts">\n\n## ${name}\n\n${byPage.filter(id => pages.includes(madeOn(id))).sort((a, b) => pages.indexOf(madeOn(a)) - pages.indexOf(madeOn(b))).map(craftHtml).join('\n\n')}\n\n</div>`).join('\n\n')}
+
+## Guide Book
+
+${fr ? "1 Livre + 1 Alliage infusé, n'importe où dans la grille." : '1 Book + 1 Infused Alloy, anywhere in the grid.'}
+`);
+// the items with no page of their own come last
+const FORGES = [...['absolute', 'supreme', 'cosmic', 'infinite'].map(t => `${t}_radiant_forge`), ...['overclocked', 'quantum', 'dense', 'multiversal'].map(t => `${t}_exoversal_forge`)];
+const allIds = [...new Set([...Object.values(PAGES).flatMap(p => p.ids || []), ...FORGES, 'guide_book'])];
 const texts = gameTexts(allIds.map(i => `${NS}:${i}`));
 write(path.join(OUT, 'in-game-texts.md'), (fr ? `---
 title: "Textes du jeu"
@@ -610,12 +610,12 @@ for (const from of (process.env.I18N_STAMP || '').split(',').filter(Boolean).fla
 }
 
 // the sidebar of the machines: one group per family, in the order above, named in both languages
-const machinePages = Object.values(PAGES).filter(p => p.family).sort((a, b) => a.order - b.order);
+const machinePages = Object.values(PAGES).filter(p => p.family && !p.part).sort((a, b) => a.order - b.order);
 write(path.join(ROOT, 'src/data/sidebar.json'), JSON.stringify(Object.entries(FAMILIES).map(([f, label]) =>
   ({ label, translations: { fr: FAMILIES_FR[f] }, items: [...machinePages.filter(p => p.family === f).map(p => p.to), ...(HAND_PAGES[f] || [])] })), null, 1));
 
 // every model, blockstate and texture the 3D views can use, in one file: online, a hundred small files fetched one after
-// the other take far too long (src/lib/mcmodel.js reads this file first)
+// the other take far too long (src/lib/mcmodel.js reads a page's own part of it first, see split-mc.mjs)
 const bundle = {};
 const walkMc = dir => {
   for (const f of fs.readdirSync(dir)) {
@@ -627,6 +627,7 @@ const walkMc = dir => {
 };
 walkMc(path.join(PUB, 'mc'));
 write(path.join(PUB, 'data/mc.json'), JSON.stringify(bundle));
+execFileSync(process.execPath, [path.join(ROOT, 'scripts/split-mc.mjs')], { stdio: 'inherit' }); // one file per page, from src/data/mc-pages.json
 
 // the version as the mod's release is named (CurseForge notes "1.2" for a jar numbered 1.2.0)
 const shortVersion = props.mod_version.replace(/\.0$/, '');

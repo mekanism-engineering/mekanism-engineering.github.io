@@ -1,4 +1,4 @@
-<!-- source: 27169ddf4ed8f5b06c4b8efa9e01ae4387c83ccd -->
+<!-- source: a2002093bef6da8b7eee2b93b76460b86b320591 -->
 # Contrôleur d'améliorations de précision
 
 > Stocke les améliorations Mekanism de toute une usine et les pose dans chaque machine autour de lui.
@@ -9,7 +9,7 @@
 |---|---|
 | Type | Machine |
 | Taille | 1 bloc |
-| Taille de pile | 1 (en 1.21.1 depuis la 1.2.1, comme en 1.20.1 ; les piles déjà présentes dans un monde gardent leur nombre) |
+| Taille de pile | 1 (les piles déjà présentes dans un monde gardent leur nombre) |
 | Énergie | 400 J/t pendant un scan ou une application (`upgrade_controller.energyUsage`) ; stocke 200 000 J (`upgrade_controller.energyStorage`) |
 | Améliorations | Vitesse, Énergie (n'agissent que sur la vitesse de scan et d'application du Contrôleur et sur son coût en énergie) |
 | Configuration des faces | Oui (Mekanism) : objets et énergie |
@@ -24,9 +24,10 @@ une. Il ne touche **qu'**aux améliorations : jamais aux entrées, aux sorties, 
   de chaque côté par défaut, soit 17 × 17 × 17 en tout). Les joueurs ne peuvent pas la changer depuis l'écran ; elle s'affiche
   dans le monde avec l'onglet **Visuels** de Mekanism, la même boîte translucide que Mekanism dessine pour la zone du Mineur digital.
 - **Le coffre** contient jusqu'à `vaultCapacityPerType` (1 024 par défaut) de chacun des sept types d'amélioration de Mekanism
-  (Vitesse, Énergie, Chemical, Filtre, Étouffement, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
+  (Vitesse, Énergie, Chemical, Filtre, Sourdine, Ancrage, Générateur de Roche). Il se remplit par Maj + clic sur des améliorations de votre
   inventaire, par un clic sur une ligne du coffre avec des améliorations en main, ou en envoyant par tuyau des améliorations dans n'importe quelle face configurée en entrée d'objets. Il n'y a pas d'emplacement où les déposer. Si Mekanism Extras (ou un autre
   addon) ajoute des types d'amélioration, ils apparaissent aussi dans le coffre, et s'y ajoutent de la même façon.
+  Le Stabilisateur de source de la [Large Fluid Pump](Large-Fluid-Pump.md) est aussi dans la liste ; une pompe en prend un.
 - **Une amélioration à la fois.** L'écran montre toujours une seule amélioration, celle sélectionnée dans le coffre. Les nombres réglés,
   **Tout au max** et **Appliquer** ne concernent que cette amélioration. Appliquer Vitesse ne déplace jamais les Mises à
   niveau énergétiques, même si une autre amélioration est sélectionnée pendant le travail.
@@ -85,10 +86,8 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
   pile de cette amélioration dans l'inventaire, et Maj + double-clic en met tout ce qui tient. Rien n'est jamais jeté au sol : ce que l'inventaire n'a pas la place
   de recevoir reste dans le coffre. Avec des améliorations en main, un clic sur une ligne du coffre les y met toutes et un clic droit en met une. Dans votre propre inventaire,
   Maj + clic sur une amélioration (Maj + double-clic pour toutes celles du même type) l'envoie au coffre, quel que soit le mod d'où elle vient.
-- **Liste déroulante pour les améliorations des autres mods.** Quand Mekanism Extras (ou un autre addon) ajoute des types d'amélioration, un
-  bouton comme **+3 ▼** (le nombre indique combien sont ajoutés) se trouve sur la ligne de titre du coffre. Il ouvre ces améliorations
-  dans une liste par-dessus le coffre (l'infobulle du bouton dit « Améliorations ajoutées par d'autres mods ») ; cliquer sur l'une d'elles pour l'afficher, cliquer n'importe où ailleurs pour fermer la
-  liste. Maj + clic sur une ligne de la liste retire une pile, comme sur le coffre. Sans un tel addon, il n'y a pas de bouton.
+- **Les améliorations des autres mods.** Quand Mekanism Extras (ou un autre addon) ajoute des types d'amélioration, ils sont dans la même
+  liste, sous ceux de Mekanism. La molette ou la barre à côté la font défiler.
 - **Machines de la zone** (en haut au milieu) : les boutons **Scanner** et **Arrêt**. Le scan consomme de l'énergie pendant le travail ; Arrêt
   met fin à un scan ou à une application en cours, et rien n'est jamais laissé à moitié déplacé.
 - **L'amélioration affichée** (au milieu) : son icône et son nom, puis les colonnes **Machines** et **Cible par
@@ -117,9 +116,9 @@ L'écran est haut : s'il ne tient pas dans la fenêtre (par exemple avec une Tai
 
 ## Automatisation
 
-- La configuration des faces fonctionne comme sur n'importe quelle machine Mekanism : faces d'objets (améliorations entrantes, améliorations sortantes) et une face d'énergie. Par
-  défaut, chaque face accepte les améliorations dans les deux sens et l'énergie en entrée ; activer l'éjection automatique depuis l'onglet de configuration des faces pour
-  que le surplus du coffre soit poussé dehors automatiquement.
+- La configuration des faces fonctionne comme sur n'importe quelle machine Mekanism, pour les objets et l'énergie. Par
+  défaut, chaque face accepte les améliorations en entrée et chaque face accepte l'énergie. Les améliorations ne sortent jamais du coffre par une face :
+  les retirer par un Maj + clic sur une ligne du coffre.
 - Un transporteur logistique qui envoie des améliorations dans n'importe quelle face réglée en entrée d'objets remplit le coffre de la même façon qu'un
   Maj + clic. Une sauvegarde d'une version antérieure qui avait laissé des améliorations dans les anciens emplacements Déposer ou Récupérer les rend au coffre à son premier chargement.
 - Le rayon de la zone est un réglage valable pour tout le serveur, pas pour chaque bloc.

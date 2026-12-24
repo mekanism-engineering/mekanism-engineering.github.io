@@ -1,0 +1,7 @@
+---
+// The page of all the machines and items (src/content/docs/machines.mdx): the search window's list, with every line in full.
+import { getCollection } from 'astro:content';
+import { wiki } from '../lib/item-page.mjs';
+---
+
+<Fragment set:html={wiki(Astro.locals.starlightRoute.lang, await getCollection('docs')).all()} />

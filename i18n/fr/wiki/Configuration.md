@@ -1,13 +1,13 @@
-<!-- source: 92ade07e5d15a16b57177b80ba37fddaeceb0fd1 -->
+<!-- source: 17608d89d49731a91982c8d2e56bf0ce5d10bfee -->
 # Configuration
 
-Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est propre à chaque monde, ici :
+Mekanism: Engineering enregistre une configuration NeoForge **SERVER**, qui contient presque tous les réglages, et une petite configuration **CLIENT** (voir [Réglages client](#client-settings)) ; il n'y a pas de configuration COMMON. La configuration serveur est un seul fichier, partagé par tous les mondes du jeu ou du serveur, ici :
 
 ```
-<world>/serverconfig/mekanismengineering-server.toml
+config/mekanismengineering-server.toml
 ```
 
-Elle est générée au premier lancement du monde avec le mod installé. En multijoueur, c'est le fichier du **serveur** qui s'applique, pas celui d'un client. Chaque entrée ci-dessous est rangée selon sa section dans ce fichier ; le nom de la section figure entre crochets dans chaque titre.
+Un monde qui a son propre `<world>/serverconfig/mekanismengineering-server.toml` utilise ce fichier à la place. Sur Minecraft 1.20.1 (Forge), le fichier est toujours propre à chaque monde, dans `<world>/serverconfig/`. Elle est générée au premier lancement d'un monde avec le mod installé. En multijoueur, c'est le fichier du **serveur** qui s'applique, pas celui d'un client. Chaque entrée ci-dessous est rangée selon sa section dans ce fichier ; le nom de la section figure entre crochets dans chaque titre.
 
 NeoForge ramène un nombre hors de la plage indiquée à la valeur autorisée la plus proche, et une valeur qui n'est pas un nombre revient à la valeur par défaut. Par exemple, un `intervalTicks` du Distributor inférieur à 40 devient 40.
 
@@ -17,14 +17,14 @@ La [Quantum Ore Refinery](Quantum-Ore-Refinery.md) n'a **aucune clé** dans ce f
 les accélérateurs), ses réservoirs et son prix en énergie sont fixés dans l'addon. Son énergie suit le réglage de la Chambre
 d'enrichissement de Mekanism (chaque recette de minerai coûte 200 fois ce que la chambre consomme en un tick) : un modpack qui modifie l'énergie
 des machines de Mekanism modifie donc aussi celle de la raffinerie. Il en va de même pour le [Quantum Entangloporter
-radioactif](Radioactive-Quantum-Entangloporter.md), dont la réserve, la vitesse et les prix sont des valeurs fixes, et pour la [Tablette
-de réseau quantique](Quantum-Network-Tablet.md).
+radioactif](Radioactive-Quantum-Entangloporter.md), dont la réserve, la vitesse et les prix sont des valeurs fixes. La [Tablette
+de réseau quantique](Quantum-Network-Tablet.md) utilise les clés `[quantum_network]` du Contrôleur.
 
-## Digital Miner Companion `[surveyor]`
+## Quantum Digital Companion `[surveyor]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `enabled` | `true` | s. o. | Active ou désactive le Digital Miner Companion : liaison, lecture, contrôle à distance, estimations et relocalisations. |
+| `enabled` | `true` | s. o. | Active ou désactive le Quantum Digital Companion : liaison, lecture, contrôle à distance, estimations et relocalisations. |
 | `cooldownTicks` | `10` | 1 – 200 | Délai minimal (en ticks) entre deux liaisons du même Companion, par joueur. |
 | `estimateEnabled` | `true` | s. o. | Autorise l'« estimation à jour » à la demande du Companion, qui compte les blocs que le brouillon minerait actuellement. Lecture seule : elle ne lit que les chunks déjà chargés, ne démarre jamais le mineur et se répartit sur plusieurs ticks. |
 | `estimateBudgetMicros` | `2000` | 100 – 20 000 | Temps serveur (microsecondes par tick) partagé entre toutes les estimations en cours. |
@@ -59,7 +59,7 @@ de réseau quantique](Quantum-Network-Tablet.md).
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `enabled` | `true` | s. o. | Autorise le déplacement d'un Quantum Digital Miner qui a terminé sa zone vers une zone voisine jamais exploitée, avec le Digital Miner Companion. |
+| `enabled` | `true` | s. o. | Autorise le déplacement, avec le Quantum Digital Companion, d'un Quantum Digital Miner qui a terminé sa zone : automatiquement vers une zone voisine jamais exploitée, ou à la main. |
 | `energyCost` | `80,000,000` J | 0 – max | Énergie prélevée sur le Companion pour une relocalisation. |
 | `gap` | `2` | 0 – 64 | Blocs laissés intacts entre la zone terminée et la suivante. |
 | `maxHeightDifference` | `3` | 0 – 16 | Plus grand écart de hauteur du sol encore accepté sous la plateforme d'arrivée ; les emplacements plus accidentés sont ignorés. |
@@ -68,11 +68,11 @@ de réseau quantique](Quantum-Network-Tablet.md).
 | `ceilingSearchRange` | `16` | 1 – 64 | Dans les dimensions à plafond (le Nether), blocs explorés au-dessus et au-dessous de la hauteur du mineur pour trouver un sol. |
 | `chargeTicks` | `30` | 0 – 200 | Ticks pendant lesquels le mineur se charge visiblement sur place avant de partir. `0` le déplace immédiatement. |
 
-## Batterie du Digital Miner Companion `[companion]`
+## Batterie du Quantum Digital Companion `[companion]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `energyCapacity` | `256,000,000` J | 1 – max | Énergie stockée par le Digital Miner Companion. |
+| `energyCapacity` | `256,000,000` J | 1 – max | Énergie stockée par le Quantum Digital Companion. |
 | `chargeRate` | `1,000,000` J | 1 – max | Énergie acceptée par le Companion à chaque tick pendant la charge. |
 
 ## Quantum Portable Teleporter `[quantum_teleporter]`
@@ -122,7 +122,9 @@ de réseau quantique](Quantum-Network-Tablet.md).
 | `energyUsage` | `5,000` J | 0 – max | Énergie consommée par le Constructor pour chaque bloc qu'il pose, sans mise à niveau. Les Mises à niveau énergétiques la réduisent selon la règle de Mekanism. |
 | `energyStorage` | `4,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
 
-## Industrial Fluid Pump `[quantum_fluid_pump]`
+## Large Fluid Pump `[large_fluid_pump]`
+
+Jusqu'à la 1.4.1, cette section s'appelait `[quantum_fluid_pump]`. Quand la 2.0 (Minecraft 1.21.1) charge une configuration serveur qui a encore l'ancienne section, ses valeurs sont copiées dans `[large_fluid_pump]` (jamais par-dessus une section `[large_fluid_pump]` qui existe déjà) et l'ancienne section est retirée du fichier. Un cas n'est pas couvert : un ancien fichier placé à la main dans le dossier `serverconfig/` d'un monde tout neuf.
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
@@ -152,22 +154,22 @@ de réseau quantique](Quantum-Network-Tablet.md).
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
 | `zoneRadius` | `10` | 1 – 128 | Rayon du cube qu'une [Quantum Digital Pump](Quantum-Digital-Pump.md) scanne autour d'elle quand son joueur n'en a jamais réglé, en blocs ; jamais au-dessus de `maxRadius`. |
-| `maxRadius` | `32` | 1 – 128 | Plus grand rayon qu'un joueur peut régler sur une Quantum Digital Pump, en blocs. Le `maxRadius` du Quantum Digital Miner le plafonne aussi. Le scan lit au plus `scanBudget` blocs par tick quel que soit le rayon : une zone plus grande ne coûte pas plus au serveur par tick, son tour dure seulement plus longtemps. |
+| `maxRadius` | `128` | 1 – 128 | Plus grand rayon qu'un joueur peut régler sur une Quantum Digital Pump, en blocs. Le `maxRadius` du Quantum Digital Miner le plafonne aussi. Un monde qui a encore l'ancienne valeur par défaut de `32` passe à `128` une fois, à son premier démarrage ; une valeur que vous avez choisie reste. Le scan lit au plus `scanBudget` blocs par tick quel que soit le rayon : une zone plus grande ne coûte pas plus au serveur par tick, son tour dure seulement plus longtemps. |
 | `scanBudget` | `512` | 16 – 4 096 | Nombre maximal de blocs que la pompe lit en un tick pendant qu'elle cherche des sources. |
 | `emptyZoneRetryTicks` | `600` | 20 – 72 000 | Ticks que la pompe attend avant de scanner à nouveau sa zone après un scan complet qui n'a trouvé aucune source. |
 | `lavaEnergyFactor` | `12.0` | 1,0 – 1 000,0 | Multiplicateur d'énergie pendant que la pompe prélève de la lave (une source qu'elle prélève est toujours retirée, donc la lave n'est jamais gratuite). `1` facture la lave comme l'eau. |
 | `energyUsage` | `32,000` J/t | 0 – max | Énergie consommée par tick de travail sans mise à niveau. Modifiée par les Mises à niveau de la vitesse et énergétiques selon la règle de Mekanism. |
 | `energyStorage` | `16,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
 
-La taille du stock de la pompe est `digitalPumpCapacity`, dans la section Industrial Fluid Pump ci-dessus.
+La taille du stock de la pompe est `digitalPumpCapacity`, dans la section Large Fluid Pump ci-dessus.
 
 ## Fluides `[fluids]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
-| `fluidBlacklist` | `[]` | liste d'identifiants de fluides | Fluides que le mod ne prélève jamais dans le monde, un identifiant par entrée (par exemple `"minecraft:lava"`). L'eau et la lave peuvent aussi y figurer. S'applique à l'Industrial Fluid Pump et à la [Quantum Digital Pump](Quantum-Digital-Pump.md) : un fluide listé n'amorce jamais l'Industrial Fluid Pump et n'est jamais prélevé par la Quantum Digital Pump, et une source déjà acceptée n'est plus prélevée dès que son fluide est listé. Les entrées invalides ou inconnues sont ignorées, avec un seul avertissement dans le journal. |
+| `fluidBlacklist` | `[]` | liste d'identifiants de fluides | Fluides que le mod ne prélève jamais dans le monde, un identifiant par entrée (par exemple `"minecraft:lava"`). L'eau et la lave peuvent aussi y figurer. S'applique à la Large Fluid Pump et à la [Quantum Digital Pump](Quantum-Digital-Pump.md) : un fluide listé n'amorce jamais la Large Fluid Pump et n'est jamais prélevé par la Quantum Digital Pump, et une source déjà acceptée n'est plus prélevée dès que son fluide est listé. Les entrées invalides ou inconnues sont ignorées, avec un seul avertissement dans le journal. |
 
-## Petrogenic Synthesizer et Petrogenic Synthesis Plant `[petrogenic_synthesis]`
+## Petrogenic Synthesizer et Large Petrogenic Synthesizer `[petrogenic_synthesis]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
@@ -175,14 +177,10 @@ La taille du stock de la pompe est `digitalPumpCapacity`, dans la section Indust
 | `synthesizerEnergyUsage` | `100` J/t | 0 – max | Énergie consommée par tick sur les Pierres sans mise à niveau. Modifiée par les Mises à niveau de la vitesse et énergétiques ; pour les autres produits, par leur recette. |
 | `synthesizerEnergyStorage` | `160,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
 | `synthesizerTankCapacity` | `16,000` mB | 1 000 – max | Capacité de chacun des deux réservoirs du Synthesizer (eau, lave). Volontairement réduite : à haute vitesse, l'approvisionnement doit suivre. |
-| `plantLineTicks` | `5.0` | 0,05 – 72 000,0 | Ticks nécessaires à l'une des huit lignes de la Petrogenic Synthesis Plant pour un bloc de Pierres sans Mise à niveau de la vitesse. |
+| `plantLineTicks` | `5.0` | 0,05 – 72 000,0 | Ticks nécessaires à l'une des huit lignes de la Large Petrogenic Synthesizer pour un bloc de Pierres sans Mise à niveau de la vitesse. |
 | `plantEnergyUsage` | `1,280` J/t | 0 – max | Énergie consommée par tick avec les huit lignes en marche sur les Pierres, sans mise à niveau. |
 | `plantEnergyStorage` | `64,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
-| `plantTankCapacity` | `2,000,000` mB | 1 000 – max | Capacité de chacun des deux tampons de la Plant (eau, lave). |
-| `hydroCondenserRate` | `1,000` mB/t | 0 – 1 000 000 | Quantité maximale d'eau produite par une Hydro Condenser Upgrade. |
-| `hydroCondenserEnergyPerMb` | `5.0` J/mB | 0,0 – 1 000 000,0 | Coût en énergie par mB d'eau produite par les Hydro Condenser Upgrades. Les Mises à niveau énergétiques ne le réduisent pas. |
-| `magmaSynthesizerRate` | `1,000` mB/t | 0 – 1 000 000 | Quantité maximale de lave produite par une Magma Synthesizer Upgrade. |
-| `magmaSynthesizerEnergyPerMb` | `1,000.0` J/mB | 0,0 – 1 000 000,0 | Coût en énergie par mB de lave produite par les Magma Synthesizer Upgrades. Les Mises à niveau énergétiques ne le réduisent pas ; il est gardé au-dessus de ce qu'un générateur produirait avec cette lave. |
+| `plantTankCapacity` | `2,000,000` mB | 1 000 – max | Capacité de chacun des deux tampons de la Large Petrogenic Synthesizer (eau, lave). |
 
 ## Time Overclocker `[overclocker]`
 
@@ -202,11 +200,17 @@ Le coût en énergie de l'Overclocker par tick supplémentaire (100 J) et son st
 | `maxRadius` | `18` | 1 – 18 | Plus grand rayon qu'un joueur peut régler sur un [Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md), en blocs : il accélère chaque bloc du cube de ce rayon autour de lui qu'un Time Overclocker pourrait accélérer. Une nouvelle machine démarre à 16 (ou à cette valeur si elle est plus basse). 18 est le plafond : un balayage complet de la zone dure alors environ 10 secondes. |
 | `scanBudget` | `256` | 16 – 4 096 | Nombre maximal de blocs qu'il lit en un tick pendant qu'il cherche des blocs à accélérer. |
 | `targetCap` | `4,096` | 16 – 65 536 | Nombre maximal de blocs qu'une machine garde à accélérer ; quand sa zone en contient plus, les plus proches sont gardés. |
-| `speed` | `16` | 2 – 1 024 | Vitesse qu'il donne, comme celle d'un Time Overclocker : un bloc fait ce nombre de ticks en un tick. `maxMultiplier` et `maxExtraTicksPerServerTick` de la section `[overclocker]` s'appliquent toujours. |
-| `energyPerExtraTick` | `100` J | 1 – 1 000 000 | Énergie prise pour un tick supplémentaire d'un bloc. |
-| `energyStorage` | `20,000,000` J | 1 – max | Énergie stockée par la machine. |
+| `speed` | `1,024` | 2 – 1 024 | Vitesse qu'il donne, comme celle d'un Time Overclocker : un bloc fait ce nombre de ticks en un tick, ramené à 256 tant que le serveur est chargé (voir `throttle`). `maxMultiplier` et `maxExtraTicksPerServerTick` de la section `[overclocker]` s'appliquent toujours. |
+| `energyPerExtraTick` | `71` J | 1 – 1 000 000 | Énergie prise pour un tick supplémentaire d'un bloc. |
+| `energyStorage` | `24,000,000` J | 1 – max | Énergie stockée par la machine. |
+| `throttle` | `true` | s. o. | Ralentit tous les Quantum Digital Time Overclockers à x256 tant que le serveur est chargé, et les ramène à x1024 une fois qu'il est de nouveau calme. Chaque démarrage du serveur commence à x256. `false` : ils tournent toujours à `speed`. |
+| `throttleSlowDownMspt` | `45` | 1 – 1 000 | Moyenne de millisecondes par tick au-dessus de laquelle les Overclockers ralentissent à x256. |
+| `throttleSpeedUpMspt` | `35` | 1 – 1 000 | Moyenne de millisecondes par tick en dessous de laquelle le serveur compte comme calme. Elle doit être plus basse que `throttleSlowDownMspt` ; sinon, `throttleSlowDownMspt` moins 1 est utilisé. |
+| `throttleSpeedUpSeconds` | `30` | 1 – 600 | Secondes d'affilée pendant lesquelles le serveur doit rester calme avant que les Overclockers repassent à x1024. |
 
 L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appliquent aussi à lui.
+
+Un monde qui a encore les valeurs par défaut de la 1.4 (`speed` 16, `energyPerExtraTick` 100, `energyStorage` 20 000 000) passe aux nouvelles (1 024, 71 et 24 000 000) une fois, à son premier démarrage en 2.0. Une valeur choisie à la main reste. Pour garder x16, la remettre après ce premier démarrage.
 
 ## Alloy Forge `[alloy_forge]`
 
@@ -224,12 +228,85 @@ L'interrupteur `enabled` et la `blacklist` de la section `[overclocker]` s'appli
 | `energyUsage` | `100` J/t | 0 – max | Énergie que la [Circuit Forge](Circuit-Forge.md) consomme par tick pendant qu'elle travaille. Une usine consomme cette valeur pour chaque ligne. |
 | `energyStorage` | `80,000` J | 1 – max | Énergie que stocke la Circuit Forge. Une usine en stocke la moitié par ligne, et jamais moins qu'un tick de sa consommation. |
 
+## Artificial Solar Neutron Activator `[artificial_solar_neutron_activator]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `artificialActivatorEnergyPerOperation` | `78` J | 1 – max | Énergie que l'[Artificial Solar Neutron Activator](Artificial-Solar-Neutron-Activator.md) prend sur sa charge pour chaque opération. Le débit maximal est le double de `maxSolarNeutronActivatorRate` de Mekanism en opérations par tick, au plus autant que la charge en paie. |
+| `artificialActivatorChargeStorage` | `2,000,000` J | 1 – max | Charge qu'il contient quand il est plein. Un Laser tiré dans son toit le remplit ; il démarre quand il est plein et s'arrête quand il ne peut plus payer une opération. |
+| `artificialActivatorTankCapacity` | `10,000` mB | 1 000 – max | Capacité de chacun de ses deux réservoirs de produit chimique (entrée, sortie). |
+| `artificialActivatorHeatPerJoule` | `0.8` | 0,0 – 1,0 | Chaleur qu'il dégage pour chaque Joule qu'une opération prend sur sa charge. Le Chauffeur électrique de Mekanism en donne 0,6. |
+
+## Large Artificial Solar Neutron Activator `[large_artificial_solar_neutron_activator]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `largeArtificialActivatorEnergyPerOperation` | `39` J | 1 – max | Énergie que le [Large Artificial Solar Neutron Activator](Large-Artificial-Solar-Neutron-Activator.md) prend sur sa charge pour chaque opération. À chaque tick, il fait autant d'opérations que son entrée, la place dans sa sortie et sa charge le permettent. |
+| `largeArtificialActivatorChargeStorage` | `8,000,000` J | 1 – max | Charge qu'il contient quand il est plein. Un Amplificateur laser tiré au milieu de son toit le remplit ; il démarre quand il est plein et s'arrête quand il ne peut plus payer une opération. |
+| `largeArtificialActivatorTankCapacity` | `80,000` mB | 1 000 – max | Capacité de chacun de ses deux réservoirs de produit chimique (entrée, sortie). |
+| `largeArtificialActivatorHeatPerJoule` | `1.0` | 0,0 – 1,0 | Chaleur qu'il dégage pour chaque Joule qu'une opération prend sur sa charge. Le Chauffeur électrique de Mekanism en donne 0,6. |
+
+## Spallation Transmuter `[spallation_transmuter]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `spallationEnergyUsage` | `10,000` J/t | 0 – max | Énergie que le [Spallation Transmuter](Spallation-Transmuter.md) consomme par tick pendant qu'il travaille, sans amélioration. Les Mises à niveau de la vitesse et énergétiques la changent selon la règle de Mekanism. |
+| `spallationEnergyStorage` | `2,000,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
+| `spallationTankCapacity` | `10,000` mB | 1 000 – max | Capacité de chacun de ses deux réservoirs (Spent Nuclear Waste en entrée, Minor Actinides en sortie). |
+
+## Supraquantum Compressor `[supraquantum_compressor]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `supraquantumCompressorEnergyUsage` | `100` J/t | 0 – max | Énergie que le [Supraquantum Compressor](Supraquantum-Compressor.md) consomme par tick pendant qu'il travaille, sans amélioration. Les Mises à niveau de la vitesse et énergétiques la changent selon la règle de Mekanism. |
+| `supraquantumCompressorEnergyStorage` | `80,000` J | 1 – max | Énergie stockée sans Mise à niveau énergétique. |
+| `supraquantumCompressorTankCapacity` | `1,050` mB | 1 000 – max | Capacité de son réservoir de produit chimique (Polonium Plasma). |
+
+## Supraquantum Annihilator `[supraquantum_annihilator]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `singularityFuel` | `ANTIMATTER` | `ANTIMATTER`, `POLONIUM`, `DT_FUEL` | Le produit chimique que le [Supraquantum Annihilator](Supraquantum-Annihilator.md) brûle pour lancer sa Singularité d'antimatière. `ANTIMATTER` : 100 à 1 000 mB par lancer selon la charge, réservoir de 10 000 mB. `POLONIUM` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB. `DT_FUEL` : 2 000 à 20 000 mB par lancer, réservoir de 200 000 mB, demande Mekanism: Generators (sans lui, la singularité est désactivée). Un réservoir qui contient déjà un autre produit chimique le garde et ne peut pas lancer avec lui : remettre ce réglage sur ce produit chimique pour l'épuiser. |
+| `singularityFallDistance` | `50` | 10 – 100 | Distance, en blocs, que parcourt une Singularité lancée à l'horizontale par un joueur debout avant de toucher un sol plat. Un nombre plus petit la rend plus lourde. Un lancer sur un bloc à moins de 8 blocs ne change pas. |
+| `annihilatorEnabled` | `true` | `true`, `false` | `false` interdit l'épée : ses trois recettes sont retirées (après `/reload` ou un redémarrage) ; une épée déjà possédée n'est pas supprimée, mais elle n'a plus de coup chargé et ne lance plus de Singularité. |
+| `annihilatorHitCost` | `1,000,000` RF | 0 – 100 000 000 | Énergie d'un coup chargé (1 RF = 2,5 J). La batterie contient 100 000 000 RF. `0` rend les coups chargés gratuits. |
+| `annihilatorHitDamage` | `0` | 0 – 1 000 000 | Dégâts d'un coup chargé. `0` : sans limite. |
+| `singularityEnabled` | `true` | `true`, `false` | `false` interdit la Singularité d'antimatière ; l'épée garde son coup. |
+| `singularityDamage` | `0` | 0 – 1 000 000 | Dégâts de l'implosion sur chaque créature retenue. `0` : sans limite. |
+| `singularityRadius` | `8` blocs | 1 – 16 | Rayon d'une Singularité sans charge ; une charge pleine le double. |
+| `singularityAntimatterCost` | `100` mB | 1 – 10 000 | Antimatière d'un lancer sans charge (carburant antimatière seulement). |
+| `singularityAntimatterMaxCost` | `1,000` mB | 1 – 10 000 | Antimatière d'un lancer à pleine charge (carburant antimatière seulement). Une valeur plus basse que le coût sans charge compte comme égale à lui. |
+
+## Antiproton Catalysis Chamber `[antiproton_catalysis_chamber]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `catalysisEnergyUsage` | `100,000` J/t | 0 – max | Énergie que l'[Antiproton Catalysis Chamber](Antiproton-Catalysis-Chamber.md) consomme par tick pendant qu'elle fabrique un Catalyzed Actinide Core. |
+| `catalysisEnergyStorage` | `1,000,000,000` J | 1 – max | Énergie qu'elle stocke. |
+| `catalysisTankCapacity` | `10,000` mB | 3 000 – max | Capacité de chacun de ses deux réservoirs (Minor Actinides, antimatière). |
+
 ## Contrôleur de réseau quantique `[quantum_network]`
 
 | Clé | Défaut | Plage | Signification |
 |---|---|---|---|
 | `timingLogs` | `false` | s. o. | Écrit une ligne dans `latest.log` pour chaque instantané envoyé par le contrôleur (côté serveur) et pour chaque attente affichée par l'écran du contrôleur (côté client) : où le temps est passé, combien d'appareils ont été examinés, quelle était la taille de la réponse. Mesure uniquement : rien de ce qui est affiché ou sauvegardé ne change. Pour le débogage seulement. |
 | `cacheSeconds` | `30` | 0 – 300 | Durée, en secondes, pendant laquelle l'écran du contrôleur ou de la tablette peut afficher les derniers chiffres connus pour une fréquence et une ressource, pendant que tourne la première mesure d'un écran ou d'un onglet tout juste ouvert. Les chiffres en direct les remplacent dès qu'ils existent, environ une ou deux secondes plus tard. `0` n'affiche aucun chiffre antérieur. |
+
+## Guide Book `[guide]`
+
+| Clé | Défaut | Plage | Signification |
+|---|---|---|---|
+| `giveBookOnFirstJoin` | `true` | s. o. | Donne le Guide Book à chaque joueur à sa première connexion. Désactivé, personne ne le reçoit et le joueur n'est pas marqué : le réactiver le donne donc à sa connexion suivante ; la recette de fabrication reste dans les deux cas. |
+
+## Commandes
+
+Pour les opérateurs.
+
+- `/mekeng build` et `/mekeng remove` posent ou retirent une Quantum Ore Refinery, un Large Artificial Solar Neutron Activator ou une Antiproton Catalysis Chamber. Un retrait ne rend rien, et demande `confirm` quand la structure contient encore quelque chose.
+- `/mekeng refinery` inspecte et règle une raffinerie.
+- `/mekeng miner` retrouve et liste les Quantum Digital Miners.
+- `/mekeng frequency` liste ou retire les fréquences Inventory.
+- `/mekeng about` affiche les versions pour un rapport de bug.
 
 ## Réglages client
 
@@ -240,4 +317,4 @@ Une petite configuration **CLIENT**, `mekanismengineering-client.toml`, dans le 
 |---|---|---|
 | `notifications` | `true` | Affiche une notification, avec le son de notification de Minecraft, quand un [Quantum Digital Miner](Quantum-Digital-Miner.md#notifications) du joueur a fini de miner, est bloqué ou s'est déplacé. Désactivé : aucune notification ni aucun son pour toutes les notifications du mod. Le serveur continue de les envoyer. |
 | `routing_hide_neighbours` | `false` | Masque les blocs autour d'un [Precision Logistical Distributor](Precision-Logistical-Distributor.md) dans sa fenêtre de routage et affiche à leur place un petit carré de la couleur de la face. On le règle normalement avec le bouton en forme d'œil de la fenêtre. |
-| `windows.<nom>` avec `x`, `y` et `pinned` | non défini, non épinglé | L'endroit où vous avez laissé une fenêtre du mod, et si vous l'avez épinglée. Le jeu écrit ces valeurs quand vous déplacez ou épinglez une fenêtre ; il n'y a rien à modifier. Quatre fenêtres sont mémorisées, les mêmes dans les deux versions de Minecraft : `distributor_routing`, `receiver_faces`, `receiver_frequency` et `chargepad_frequency`. |
+| `windows.<nom>` avec `x`, `y` et `pinned` | non défini, non épinglé | L'endroit où vous avez laissé une fenêtre du mod, et si vous l'avez épinglée. Le jeu écrit ces valeurs quand vous déplacez ou épinglez une fenêtre ; il n'y a rien à modifier. Sept fenêtres sont mémorisées, les mêmes dans les deux versions de Minecraft : `distributor_routing`, `receiver_faces`, `qdp_output`, `zone_configurations`, `rqe_frequency`, `companion_sheet` et `companion_config`. |

@@ -10,18 +10,24 @@ const loader = new THREE.TextureLoader();
 const split = id => (id.includes(':') ? id.split(':') : ['minecraft', id]);
 const fileUrl = (base, kind, id, ext) => { const [ns, p] = split(id); return `${base}/${ns}/${kind}/${p}${ext}`; };
 
-// all the files in one download when the site has it (data/mc.json, next to the mc folder), else one file at a time
+// all the files of a page in one download (data/mc/<page>.json, made by scripts/split-mc.mjs from what the page really asks
+// for), else the whole of them (data/mc.json), else one file at a time
 const bundles = new Map();
+// the page's name: its path without the site's base and the language, "/" as "__" ("/fr/quantum-digital-pump/" -> "quantum-digital-pump")
+const pageKey = base => (location.pathname.slice(base.length).replace(/^\/fr(?=\/|$)/, '').replace(/^\/|\/$/g, '') || '_home').replace(/\//g, '__');
+const getBundle = async url => { const r = await fetch(url).catch(() => null); return r && r.ok ? r.json() : null; };
 async function fromBundle(url) {
   const m = url.match(/^(.*)\/mc\/(.+)$/);
   if (!m) return undefined;
-  if (!bundles.has(m[1])) bundles.set(m[1], fetch(`${m[1]}/data/mc.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  if (!bundles.has(m[1])) bundles.set(m[1], getBundle(`${m[1]}/data/mc/${pageKey(m[1])}.json`).then(b => b || getBundle(`${m[1]}/data/mc.json`)).then(b => b || {}));
   return (await bundles.get(m[1]))[m[2]];
 }
+/** The address to load a file of mc/ from: its data URL when the page bundle has it (a picture), else its own address. */
+export const bundled = async url => (await fromBundle(url)) || url;
 /** Starts downloading the files of the 3D views before a view needs them. */
 export const preloadFiles = base => fromBundle(`${base}/_`);
 
-async function getJson(url, optional = false) {
+export async function getJson(url, optional = false) {
   if (!jsonCache.has(url)) jsonCache.set(url, fromBundle(url).then(b => b !== undefined ? b : fetch(url).then(r => (r.ok ? r.json() : null))));
   const j = await jsonCache.get(url);
   if (!j && !optional) throw new Error('missing ' + url);
@@ -37,10 +43,13 @@ const EMPTY = { textures: {}, elements: null, display: {}, render_type: null, sp
 /** A model with its parents merged in. `special` keeps the data of a custom loader (composite, energy cube, transmitter). */
 export async function loadModel(base, id) {
   const [ns, p] = split(id);
-  if (ns === 'minecraft' && p === 'item/generated') return { ...EMPTY, generated: true };
+  // item/handheld only changes how the item is held: drawn flat, it is item/generated
+  if (ns === 'minecraft' && (p === 'item/generated' || p === 'item/handheld')) return { ...EMPTY, generated: true };
   if (ns === 'minecraft' && p === 'builtin/entity') return { ...EMPTY, entity: true };
-  const m = await getJson(fileUrl(base, 'models', id, '.json'), true);
+  let m = await getJson(fileUrl(base, 'models', id, '.json'), true);
   if (!m) return { ...EMPTY };
+  // the base model is the one the inventory shows
+  if (m.loader === 'neoforge:separate_transforms') m = m.base;
   const parent = m.parent ? await loadModel(base, m.parent) : EMPTY;
   const own = m.loader && m.loader !== 'neoforge:item_layers' ? { loader: m.loader, data: m } : null;
   return {
@@ -64,9 +73,11 @@ export async function getTexture(base, id) {
   if (!texCache.has(id)) texCache.set(id, fromBundle(url).then(b => new Promise((ok, ko) => loader.load(b || url, async t => {
     t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
     t.colorSpace = THREE.SRGBColorSpace;
-    const frames = t.userData.frames = Math.max(1, Math.round(t.image.height / t.image.width));
-    // a tall texture is an animation strip, as in the game: its .mcmeta says how long each frame lasts (none = one tick each)
-    if (frames > 1) t.userData.anim = parseAnimation(await getJson(url + '.mcmeta', true).catch(() => null), frames);
+    // a tall texture is an animation strip only when a .mcmeta says so, as in the game (it gives how long each frame lasts)
+    const strip = Math.round(t.image.height / t.image.width);
+    const meta = strip > 1 ? await getJson(url + '.mcmeta', true).catch(() => null) : null;
+    const frames = t.userData.frames = meta?.animation ? strip : 1;
+    if (frames > 1) t.userData.anim = parseAnimation(meta, frames);
     ok(t);
   }, undefined, () => ko(new Error('missing texture ' + id))))));
   return texCache.get(id);
@@ -74,7 +85,7 @@ export async function getTexture(base, id) {
 
 /** The frames of a texture strip in play order, each with its length in game ticks (a tick lasts 50 ms). */
 function parseAnimation(meta, frames) {
-  const a = (meta && meta.animation) || {}, base = a.frametime || 1;
+  const a = meta.animation, base = a.frametime || 1;
   const seq = (a.frames || Array.from({ length: frames }, (_, i) => i)).map(f => (typeof f === 'number' ? { i: f, t: base } : { i: f.index, t: f.time || base }));
   return { seq, total: seq.reduce((n, f) => n + f.t, 0) || 1 };
 }
@@ -142,6 +153,14 @@ const normalOf = (p0, p1, p3) => {
   const L = Math.hypot(...n) || 1; return n.map(v => -v / L);
 };
 
+/** The turn a composite child is given: around a point, by angles, by one axis or by a quaternion, as NeoForge reads it. */
+function turnOf({ origin, rotation: r }) {
+  const deg = THREE.MathUtils.degToRad, [x, y, z] = Array.isArray(r) ? r : [r.x || 0, r.y || 0, r.z || 0];
+  const q = r.length === 4 ? new THREE.Quaternion(...r) : new THREE.Quaternion().setFromEuler(new THREE.Euler(deg(x), deg(y), deg(z)));
+  const o = origin === 'center' ? new THREE.Vector3(8, 8, 8) : new THREE.Vector3(...origin).multiplyScalar(16);
+  return p => new THREE.Vector3(...p).sub(o).applyQuaternion(q).add(o).toArray();
+}
+
 /** Parts to draw: lists of elements with their own textures and render type (composite children, energy cube frame...). */
 async function partsOf(base, model) {
   const sp = model.special;
@@ -150,7 +169,7 @@ async function partsOf(base, model) {
     for (const child of Object.values(sp.data.children || {})) {
       const c = child.parent ? await loadModel(base, child.parent) : EMPTY;
       parts.push({ elements: child.elements || c.elements || [], textures: { ...model.textures, ...c.textures, ...(child.textures || {}) },
-        render_type: child.render_type || c.render_type || model.render_type });
+        render_type: child.render_type || c.render_type || model.render_type, turn: child.transform && turnOf(child.transform) });
     }
     return parts;
   }
@@ -229,12 +248,13 @@ export async function buildBlock(base, modelId, { x = 0, y = 0, id = null, tints
   for (const part of await partsOf(base, model)) {
     const translucent = part.render_type === 'minecraft:translucent';
     for (const el of part.elements) {
-      const glow = !!(el.neoforge_data && el.neoforge_data.block_light);
+      const glow = part.render_type === 'neoforge:item_unlit' || !!(el.neoforge_data && el.neoforge_data.block_light);
       for (const [dir, face] of Object.entries(el.faces || {})) {
         const texId = resolveTex(part.textures, face.texture); if (!texId) continue;
         const bk = bucket(buckets, texId, glow, translucent, face.tintindex);
         let pts = FACE[dir](el.from, el.to);
         if (el.rotation) pts = pts.map(p => rotPoint(p, el.rotation.axis, el.rotation.angle, el.rotation.origin, el.rotation.rescale));
+        if (part.turn) pts = pts.map(part.turn);
         if (x) pts = pts.map(p => rotPoint(p, 'x', -x, [8, 8, 8]));
         if (y) pts = pts.map(p => rotPoint(p, 'y', -y, [8, 8, 8]));
         const uv = face.uv || DEFAULT_UV[dir](el.from, el.to);
@@ -259,7 +279,8 @@ export async function buildBlock(base, modelId, { x = 0, y = 0, id = null, tints
     g.setAttribute('uv', new THREE.Float32BufferAttribute(fr > 1 ? bk.uv.map((v, i) => (i % 2 ? 1 - (1 - v) / fr : v)) : bk.uv, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(bk.col, 3));
     g.computeBoundingBox();
-    const mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, side: THREE.DoubleSide,
+    // one side only, as the game: a chamber's inner wall is not seen from outside, so it does not hide what glows behind it
+    const mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, side: THREE.FrontSide,
       transparent: bk.translucent, alphaTest: bk.translucent ? 0.01 : 0.5, depthWrite: !bk.translucent });
     if (bk.tint !== undefined) { mat.userData.tint = bk.tint; if (tints[bk.tint] !== undefined) mat.color.setHex(tints[bk.tint]); }
     if (bk.glow) { mat.polygonOffset = true; mat.polygonOffsetFactor = -2; mat.polygonOffsetUnits = -2; }
