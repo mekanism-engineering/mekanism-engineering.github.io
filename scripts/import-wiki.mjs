@@ -411,7 +411,8 @@ function rewrite(md, from) {
     if (rel) { const v = shown.find(x => x === rel[1] || x === rel[1] + '.0'); return `](${BASE}${pre()}/changelog/${v ? v.replace(/\./g, '-') + '/' : ''})`; }
     return `](${GITLAB}/-/blob/${EDIT_REF}/docs/wiki/${href})`;
   });
-  return md;
+  // GitLab dropped the old address of the issue tracker, which the notes of older versions still give
+  return md.replaceAll(`${GITLAB}/-/issues`, `${GITLAB}/-/work_items`);
 }
 
 let written = 0;
