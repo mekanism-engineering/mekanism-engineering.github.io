@@ -1,0 +1,42 @@
+---
+title: "v2.0.1"
+sidebar:
+  order: 2
+---
+{/* The CurseForge changelog of 2.0.1, word for word. Copied by scripts/import-wiki.mjs to src/content/docs/changelog/2-0-1.mdx. */}
+
+A fix release for 2.0.0, on Minecraft 1.21.1 with NeoForge. Worlds, items and settings are unchanged. The server and its players update together.
+
+## Before you update Mekanism
+
+**Update this mod to 2.0.1 first, then Mekanism to 10.7.20.** With 2.0.0 and Mekanism 10.7.20, a Spallation Transmuter or an Artificial Solar Neutron Activator already in a world loses what it holds when the world loads. 2.0.1 works with Mekanism 10.7.15 to 10.7.20.
+
+## New look
+
+- **JEI and EMI**: every recipe page of the mod is redrawn, the same in both, with the machine in 3D, the amounts, the time and the energy.
+- **Jade and WTHIT**: a Supraquantum cable, pipe or tube shows what its network holds, what flows through it and how full it is.
+
+## Fixes
+
+- Mekanism 10.7.20 is supported.
+- **Artificial Solar Neutron Activator and Radioactive Quantum Entangloporter**: their upgrades stay in the item when you break them or take them down with a Configurator.
+- **Supraquantum cables, pipes and tubes**: a piece no longer breaks when that would erase what its line holds. A message says how much and what to do. Sneak and break to lose it.
+- **Forges**: the Desired row and "Distribute items" stay in the item when you break a forge or take it down.
+- **Precision Multiblock Constructor**: its item keeps the size of every structure type after the world is saved, not only the current one.
+- **Mekanism Extras**: its alloys no longer replace Supraquantum transmitters.
+- **Supraquantum Thermodynamic Conductor**: heat is now computed correctly in every layout. Crossings and the ends against a machine are slower than in 2.0.0, and long lines are still more than four times as fast as Ultimate ones.
+- **Antimatter Singularity**: mobs pulled in are no longer drawn a second time beside it.
+- **Quantum Digital Companion**: the machine stays visible in the middle when a window is open, and a window behind another one keeps its colours. Sending filters asks for a second click when the machine has changed since.
+- **Guide Book**: the machine is smaller when a page opens.
+- **Quantum Portable Teleporter**: the item in its energy slot is no longer lost when the server stops with the screen open.
+- **Quantum Digital Pump and Quantum Digital Time Overclocker**: loading a saved list brings all its filters, and Replace leaves none of the old ones. With two players in the same screen, the arrows move the filter you see.
+- **Precision Logistical Distributor**: two unused machines stack.
+- **Server settings**: a new world no longer changes a value you had chosen.
+- **Multiplayer**: a machine keeps working in its owner's claim while the owner is far away, in Spectator or Adventure mode, or offline. Like Mekanism's Digital Miner, it stops where the claim or the server refuses fake players.
+- **FTB Chunks**: a team that has turned off "Allow Fake Players by Player ID" stops its members' machines in its claims, whether they are online or not, as it stops Mekanism's Digital Miner. The setting is on by default.
+- Several fixes for servers. We recommend that every server updates.
+
+## Performance
+
+- **Large ASNA**: from 16 blocks away its star looks the same and costs the client about 40% less time per frame, with nine of them on screen.
+- Less work and fewer packets for the Quantum Digital Miner, the Quantum Digital Pump, the Petrogenic Synthesizers, the ASNA and the Antiproton Catalysis Chamber.

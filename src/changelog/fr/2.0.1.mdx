@@ -1,0 +1,42 @@
+---
+title: "v2.0.1"
+sidebar:
+  order: 2
+---
+{/* Traduction du changelog CurseForge de la 2.0.1. Copiée par scripts/import-wiki.mjs vers src/content/docs/fr/changelog/2-0-1.mdx. */}
+
+Une version de corrections pour la 2.0.0, sur Minecraft 1.21.1 avec NeoForge. Les mondes, les objets et les réglages ne changent pas. Le serveur et ses joueurs se mettent à jour ensemble.
+
+## Avant de mettre Mekanism à jour
+
+**Mettre d'abord ce mod à jour en 2.0.1, puis Mekanism en 10.7.20.** Avec la 2.0.0 et Mekanism 10.7.20, un Spallation Transmuter ou un Artificial Solar Neutron Activator déjà posé dans un monde perd son contenu au chargement de ce monde. La 2.0.1 fonctionne avec Mekanism 10.7.15 à 10.7.20.
+
+## Nouvel aspect
+
+- **JEI et EMI** : toutes les pages de recettes du mod sont redessinées, les mêmes dans les deux, avec la machine en 3D, les quantités, la durée et l'énergie.
+- **Jade et WTHIT** : un câble, un tuyau ou un tube Supraquantum montre ce que son réseau contient, ce qui y passe et à quel point il est rempli.
+
+## Corrections
+
+- Mekanism 10.7.20 est pris en charge.
+- **Artificial Solar Neutron Activator et Radioactive Quantum Entangloporter** : leurs améliorations restent dans l'objet quand on les casse ou qu'on les démonte au Configurator.
+- **Câbles, tuyaux et tubes Supraquantum** : un morceau ne se casse plus quand cela effacerait ce que contient sa ligne. Un message dit combien, et quoi faire. S'accroupir et casser pour le perdre.
+- **Forges** : la ligne « Choix » et « Répartir » restent dans l'objet quand on casse ou démonte une forge.
+- **Precision Multiblock Constructor** : son objet garde la taille de chaque type de structure après la sauvegarde du monde, plus seulement celle du type en cours.
+- **Mekanism Extras** : ses alliages ne remplacent plus les transmetteurs Supraquantum.
+- **Supraquantum Thermodynamic Conductor** : la chaleur est maintenant calculée juste dans toutes les formes. Les croisements et les bouts contre une machine sont plus lents qu'en 2.0.0, et les longues lignes restent plus de quatre fois plus rapides que les Ultimate.
+- **Singularité d'antimatière** : les créatures aspirées ne sont plus dessinées une seconde fois à côté d'elle.
+- **Quantum Digital Companion** : la machine reste visible au milieu quand une fenêtre est ouverte, et une fenêtre placée derrière une autre garde ses couleurs. Envoyer des filtres demande un second clic si la machine a changé depuis.
+- **Livre-guide** : la machine est plus petite à l'ouverture d'une page.
+- **Quantum Portable Teleporter** : l'objet dans sa case d'énergie n'est plus perdu quand le serveur s'arrête avec l'écran ouvert.
+- **Quantum Digital Pump et Quantum Digital Time Overclocker** : charger une liste enregistrée apporte tous ses filtres, et « Remplacer » ne laisse aucun des anciens. À deux joueurs sur le même écran, les flèches déplacent le filtre affiché.
+- **Precision Logistical Distributor** : deux machines jamais utilisées s'empilent.
+- **Réglages du serveur** : un monde neuf ne change plus une valeur déjà choisie.
+- **Multijoueur** : une machine continue de travailler dans le terrain de son propriétaire quand il est loin, en mode Spectateur ou Aventure, ou déconnecté. Comme le Digital Miner de Mekanism, elle s'arrête là où le terrain ou le serveur refuse les faux joueurs.
+- **FTB Chunks** : une équipe qui a coupé « Allow Fake Players by Player ID » arrête les machines de ses membres dans ses terrains, qu'ils soient connectés ou non, comme elle arrête le Digital Miner de Mekanism. Ce réglage est activé par défaut.
+- Plusieurs corrections pour les serveurs. La mise à jour est conseillée à tous les serveurs.
+
+## Performances
+
+- **Large ASNA** : à partir de 16 blocs, son étoile garde le même aspect et demande au client environ 40 % de temps en moins par image, avec neuf d'entre elles à l'écran.
+- Moins de travail et moins de paquets pour le Quantum Digital Miner, la Quantum Digital Pump, les Petrogenic Synthesizers, l'ASNA et l'Antiproton Catalysis Chamber.
