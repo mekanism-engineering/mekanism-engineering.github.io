@@ -1,4 +1,4 @@
-<!-- source: 2e9438cfb8eefe494deb8d372ebafac0c30e270d -->
+<!-- source: 21acaf29e117f6a63493a150f16309f61af470a2 -->
 # Mekanism: Engineering
 
 > Des outils d'ingénierie pour les usines Mekanism : minage à distance, raffinage du minerai sur toute la chaîne, distribution précise des objets, améliorations d'usine, pompage de fluides à grande échelle, synthèse de roches, forge d'alliages et de circuits, et suraccélération des machines.
@@ -18,13 +18,13 @@ Installer ces éléments **à la fois sur le client et sur le serveur** : ce n'e
 | Chargeur | NeoForge 21.1.200 jusqu'à 21.2 exclu |
 | Mekanism | 10.7.15 jusqu'à 10.7.24 exclu |
 
-La version 2.0.0 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.0 : il reste en 1.4.1.
+La version 2.0.1 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.1 : il reste en 1.4.1.
 
-Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder qu'une seule version de chaque mod. Mekanism Generators, Tools et Additions sont facultatifs. Une version de Mekanism hors de la plage acceptée est refusée au démarrage au lieu d'être chargée. En 1.21.1, les cinq builds officielles, de la 10.7.15 à la 10.7.19, sont celles qui sont prises en charge ; la 10.7.20 à la 10.7.23 est l'édition non officielle Mekanism Overclocked, qui se charge aussi : ces versions sont acceptées, mais sans garantie.
+Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder qu'une seule version de chaque mod. Mekanism Generators, Tools et Additions sont facultatifs. Une version de Mekanism hors de la plage acceptée est refusée au démarrage au lieu d'être chargée. En 1.21.1, les six builds officielles, de la 10.7.15 à la 10.7.20, sont celles qui sont prises en charge. L'édition non officielle Mekanism Overclocked, numérotée de la 10.7.20 à la 10.7.23, se charge aussi : elle est acceptée, mais sans garantie.
 
 La prise en charge de [JEI, EMI, Jade et WTHIT](JEI-Jade-WTHIT.md) est **facultative** elle aussi : si l'un d'eux est installé, l'addon y ajoute ses recettes et ses affichages ; sans eux, rien ne change.
 
-Notes de version : les [notes de la 2.0.0](../releases/2.0.0.md) listent ce qui a changé dans la version actuelle, les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md) celles de la version précédente, et les [notes de la 1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
+Notes de version : les [notes de la 2.0.1](../releases/2.0.1.md) listent ce qui a changé dans la version actuelle, les [notes de la 2.0.0](../releases/2.0.0.md) ce qu'a apporté la version précédente, et les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md), de la [1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
 
 ## Ce qu'il ajoute
 
