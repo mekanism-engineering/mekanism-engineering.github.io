@@ -27,7 +27,7 @@ réservoirs de la raffinerie.
 | **x2** | Enrichissement, puis fonte | 2 | rien |
 | **x3** | Purification (minerai et oxygène), Broyeur, Enrichissement, fonte | 3 | 200 mB d'oxygène |
 | **x4** | Injection (minerai et chlorure d'hydrogène), Purification (éclats et oxygène), Broyeur, Enrichissement, fonte | 4 | 200 mB de chlorure d'hydrogène, 800 mB d'oxygène |
-| **x5** | Dissolution (minerai et acide sulfurique), Lavage (eau), Cristallisation, Injection, Purification, Broyeur, Enrichissement, fonte | 5 | 200 mB d'acide sulfurique, 5 000 mB d'eau, 1 000 mB de chlorure d'hydrogène, 1 000 mB d'oxygène |
+| **x5** | Dissolution (minerai et acide sulfurique), Lavage (eau), Cristallisation, Injection, Purification, Broyeur, Enrichissement, fonte | 5 | 100 mB d'acide sulfurique, 5 000 mB d'eau, 1 000 mB de chlorure d'hydrogène, 1 000 mB d'oxygène |
 
 Les chiffres des deux dernières colonnes sont ceux que donnent les recettes de Mekanism pour le **minerai de fer**, avec les réglages
 par défaut de Mekanism. Chaque quantité est lue dans les recettes de l'objet à chaque étape, donc un autre minerai a ses propres rapports : trois

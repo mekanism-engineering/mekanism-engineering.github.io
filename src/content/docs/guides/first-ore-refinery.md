@@ -69,7 +69,7 @@ refused). Per iron ore, with Mekanism's default recipes:
 |---|---|---|
 | x3 | 3 | 200 mB oxygen |
 | x4 | 4 | 200 mB hydrogen chloride, 800 mB oxygen |
-| x5 | 5 | 200 mB sulfuric acid, 5,000 mB water, 1,000 mB hydrogen chloride, 1,000 mB oxygen |
+| x5 | 5 | 100 mB sulfuric acid, 5,000 mB water, 1,000 mB hydrogen chloride, 1,000 mB oxygen |
 
 Resources are taken only when a job ends. The four stocks hold 3,000,000 mB of water, 600,000 mB of hydrogen chloride,
 600,000 mB of oxygen and 120,000 mB of sulfuric acid.

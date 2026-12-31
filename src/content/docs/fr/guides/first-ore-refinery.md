@@ -76,7 +76,7 @@ trois ; tout autre produit chimique est refusé). Par minerai de fer, avec les r
 |---|---|---|
 | x3 | 3 | 200 mB d'oxygène |
 | x4 | 4 | 200 mB de chlorure d'hydrogène, 800 mB d'oxygène |
-| x5 | 5 | 200 mB d'acide sulfurique, 5 000 mB d'eau, 1 000 mB de chlorure d'hydrogène, 1 000 mB d'oxygène |
+| x5 | 5 | 100 mB d'acide sulfurique, 5 000 mB d'eau, 1 000 mB de chlorure d'hydrogène, 1 000 mB d'oxygène |
 
 Les ressources ne sont prélevées qu'à la fin d'une opération. Les quatre stocks contiennent 3 000 000 mB d'eau,
 600 000 mB de chlorure d'hydrogène, 600 000 mB d'oxygène et 120 000 mB d'acide sulfurique.

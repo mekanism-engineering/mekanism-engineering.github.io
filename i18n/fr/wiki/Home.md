@@ -24,7 +24,7 @@ Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder 
 
 La prise en charge de [JEI, EMI, Jade et WTHIT](JEI-Jade-WTHIT.md) est **facultative** elle aussi : si l'un d'eux est installé, l'addon y ajoute ses recettes et ses affichages ; sans eux, rien ne change.
 
-Notes de version : les [notes de la 2.0.1](../releases/2.0.1.md) listent ce qui a changé dans la version actuelle, les [notes de la 2.0.0](../releases/2.0.0.md) ce qu'a apporté la version précédente, et les [notes de la 1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md), de la [1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
+Notes de version : les [notes de la 2.0.1](../releases/2.0.1.md) listent ce qui a changé dans la version actuelle, les [notes de la 2.0.0](../releases/2.0.0.md) ce qu'a apporté la version précédente, et les [notes de la 1.4.2](../releases/1.4.2.md), de la [1.4.1](../publication/CURSEFORGE_CHANGELOG_1.4.1.md), de la [1.4.0](../releases/1.4.0.md), de la [1.3.1](../releases/1.3.1.md), de la [1.3](../releases/1.3.md), de la [1.2.1](../releases/1.2.1.md) et de la [1.2.0](../releases/1.2.md) celles d'avant ; les [notes de la 1.1.0](../releases/1.1.0.md) listent les builds de Mekanism, JEI, Jade et WTHIT avec lesquels cette version a été testée. Les [notes de la 1.0.0](../releases/1.0.0.md) retracent la première version stable.
 
 ## Ce qu'il ajoute
 

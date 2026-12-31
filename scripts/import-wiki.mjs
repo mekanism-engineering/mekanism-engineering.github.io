@@ -354,7 +354,7 @@ function pageText(from) {
   if (LNG === 'en') return fs.readFileSync(en, 'utf8').replace(/(Supraquantum )([Tt])ransmitters/g, (all, s, c) => s + (c === 'T' ? 'Cables' : 'cables'))
     .replace('the 2.0.0 notes list', 'the [2.0.0 notes](../releases/2.0.0.md) list')
     // 1.4.2 for Minecraft 1.20.1 comes out just before 2.0.1, whose wiki was written earlier
-    .replace('it stays on 1.4.1', 'it stays on 1.4.2')
+    .replace('it stays on 1.4.1', 'it stays on 1.4.2').replace('and the [1.4.1 notes](', 'and the [1.4.2 notes](../releases/1.4.2.md), the [1.4.1 notes](')
     // the site names that page after what is on it
     .replace('covers the rules every machine shares (side configuration, upgrades, security, broken-machine data)', 'covers side configuration, upgrades, security and what a broken machine keeps')
     .replaceAll('[Getting Started](Getting-Started', '[Rules for every machine](Getting-Started');

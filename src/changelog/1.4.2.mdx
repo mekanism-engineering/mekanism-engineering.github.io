@@ -1,0 +1,42 @@
+---
+title: "v1.4.2"
+sidebar:
+  order: 3
+---
+{/* The CurseForge changelog of 1.4.2, word for word. Copied by scripts/import-wiki.mjs to src/content/docs/changelog/1-4-2.mdx. */}
+
+1.4.2 is an update for Minecraft 1.20.1 only, for Forge 47.2.0 and later or NeoForge 47.1.106. It brings fixes and better performance to the 1.4 machines. No new block, item or recipe, and your 1.4.1 worlds open as they are.
+
+It also makes the mod safer on multiplayer servers. If you run one, we recommend updating.
+
+## Performance
+
+- **Time Overclockers** now share the server's time fairly, first between players, then between their machines. On a busy server, only the machines that take real time slow down, little by little, and the Overclockers always keep 10 ms of each tick between them.
+- **Time Overclockers** only pay for the runs that did something. The rest goes back to the other Overclockers.
+- **Very large factories** get much more done per tick, and use more of the server's time for it. Lower `throttleSlowDownMspt` (45 by default) for more headroom.
+- **Quantum Digital Time Overclocker**: a zone with nothing to do costs a fraction of what it did.
+- **Petrogenic Synthesis Plant**: much lighter when it feeds a Logistical Transporter.
+- **Pumps, Quantum Ore Refinery and Precision Multiblock Constructor**: lighter on the server when a Time Overclocker speeds them up.
+
+## Changes
+
+- **Pumps**: with a Time Overclocker, the Industrial Fluid Pump and the Quantum Digital Pump now take at most 32 source blocks per game tick. Server owners can change it with `maxSourcesPerGameTick`.
+- **Time Overclockers** leave Nether portals, beacons and conduits alone, and now speed up the advanced Electric Pump of Mekanism Extras.
+- **Protected land**: machines and teleporters follow the rights of their owner or user more closely. The Quantum Digital Miner says "Protected land" when only protected blocks are left.
+- **New server settings** for the Overclockers: `throttle`, `throttleSlowDownMspt` and `throttleGuaranteedMspt`.
+
+## Fixed
+
+- **Time Overclockers**: when two of them reach the same block, the faster one serves it. Before, the slower one could keep the block after you reopened your world.
+- **Industrial Fluid Pump**: a full intake line empties into the pump, heavy water also works with `tankCapacity` at its maximum, and the lava the pipe stands in is taken last.
+- **Quantum Digital Pump**: its stock stays exact and its ports answer after a reload, and its screen tells how much energy it needs even while it is stopped.
+- **Quantum Digital Miner**: blocks that were refused for a while are tried again before the zone ends, and a relocation checks the new place for creatures once they are loaded.
+- **Quantum Ore Refinery**: two refineries that share a wall keep their own pieces after a reload, a click on a piece opens the screen without using the item in your hand, the screen shows the progress of very short jobs, and a chest above the Output Port of an end is filled. The Quantum Ore Refinery Controller always keeps a horizontal facing.
+- **Alloy Forge, Circuit Forge and their factories** keep "Desired" and "Distribute items" when you pick them up, and a pipe can take back an emptied chemical tank.
+- **Radioactive Quantum Entangloporter** keeps its Energy Upgrades when you pick it up.
+- **Precision Multiblock Constructor**: Remove accepts a refinery whose last bit of energy can no longer run it.
+- **Precision Logistical Distributor**: "Wait for every output" sends the whole share to a transporter.
+- **Quantum Portable Teleporter**: the radar follows what you type, the distance to a Surface destination is right, and it accepts carpets on arrival.
+- **Screens**: clearer figures and names on several machines, and one information page per block when JEI and EMI are both installed.
+
+Server and players need to update together: a 1.4.1 client cannot join a 1.4.2 server, and the other way around.
