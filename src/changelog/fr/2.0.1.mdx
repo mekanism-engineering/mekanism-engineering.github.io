@@ -31,11 +31,12 @@ Plusieurs des tâches les plus lourdes coûtent maintenant beaucoup moins. Chaqu
 
 - **Combiner** : refaire un minerai dans le Combiner de Mekanism demande maintenant 32 redstones (16 avant), 32 poudres de lapis (27 avant) ou 16 poudres de fluorite (14 avant). Ce que donne la Quantum Ore Refinery ne change pas. Si un motif AE2 fabrique un de ces minerais, il faut l'encoder à nouveau avec la nouvelle quantité.
 - **Quantum Ore Refinery** : le x5 prend deux fois moins d'acide sulfurique, 100 mB au lieu de 200, comme la Chemical Dissolution Chamber de Mekanism.
-- **Large Fluid Pump et Quantum Digital Pump** : elles peuvent prendre 32 sources par tick, deux fois plus qu'avant. C'est aussi leur limite sous un Time Overclocker. Quatre améliorations de vitesse suffisent pour l'atteindre, et les suivantes ne consomment plus d'énergie en plus.
+- **Large Fluid Pump et Quantum Digital Pump** : elles peuvent prendre 32 sources par tick, deux fois plus qu'avant. C'est aussi leur limite sous un Time Overclocker, où elles pouvaient en prendre environ 1 000. Quatre améliorations de vitesse suffisent pour l'atteindre, et les suivantes ne consomment plus d'énergie en plus. Avec de l'eau sans fin, la Large Fluid Pump profite toujours des huit.
+- **Precision Multiblock Constructor** : sous un Time Overclocker, il pose au plus 64 blocs par tick. `budgetCap` règle cette limite.
 - **Quantum Digital Time Overclocker** : il n'agit plus sur les portails du Nether. Une ferme à or construite autour d'un portail retrouve donc sa vitesse normale. La terre labourée déjà humide n'est plus accélérée et ne coûte plus d'énergie.
 - **Supraquantum Annihilator** : entre joueurs, le masque et la bouteille de plongée de Mekanism ne protègent plus de la singularité d'antimatière.
 - **Time Overclockers** : dans les très grosses usines, les ticks en plus qu'une machine n'utilise pas vont maintenant aux autres. 192 usines Ultimate de Mekanism, nourries sans arrêt à x1024, produisent 2,4 fois plus d'objets. Le serveur passe le même temps sur chaque objet, donc plus au total.
-- **Time Overclockers** : les générateurs, les Energy Cubes et les câbles de Mekanism Extras sont laissés de côté, comme ceux de Mekanism. Le Radioactive Waste Barrel aussi, car Mekanism l'empêche d'aller plus vite.
+- **Time Overclockers** : les Energy Cubes et les câbles de Mekanism Extras sont laissés de côté, comme ceux de Mekanism. Le Radioactive Waste Barrel aussi, car Mekanism l'empêche d'aller plus vite.
 - **Quantum Digital Miner** : il ne prend plus la Creative Upgrade de Mekanism Extras.
 - **Devenir ingénieur en chef** : ce progrès demande sept machines de plus. S'il était déjà obtenu, il s'affiche inachevé tant qu'elles manquent.
 
@@ -72,7 +73,7 @@ Plusieurs des tâches les plus lourdes coûtent maintenant beaucoup moins. Chaqu
 
 ### Supraquantum
 
-- **Câbles, tuyaux et tubes** : un morceau ne se casse plus quand cela effacerait ce que contient sa ligne. Un message dit combien, et quoi faire. S'accroupir et casser pour le perdre.
+- **Câbles, tuyaux et tubes** : un morceau ne se casse plus quand cela effacerait ce que contient sa ligne. Un message dit combien, et quoi faire. S'accroupir et casser pour le perdre. Si la perte ne dépasse pas ce que contient un morceau Ultimate, il se casse comme avant.
 - **Supraquantum Mechanical Pipe** : une ligne très pleine ne perd plus de fluide quand un monde se charge ou quand deux lignes se rejoignent.
 - **Thermodynamic Conductor** : la chaleur est maintenant calculée juste dans toutes les formes. Les croisements et les bouts contre une machine sont plus lents qu'en 2.0.0, et les longues lignes restent plus de quatre fois plus rapides que les Ultimate.
 - **Logistical Transporter** : il vide un Bin à pleine vitesse.
