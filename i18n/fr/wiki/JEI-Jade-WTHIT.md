@@ -1,4 +1,4 @@
-<!-- source: c196aacf0ad1907d552cc84dcf16ad3c272bbb82 -->
+<!-- source: f50947d5bedb3b1ff56a4d2375f02b6862773557 -->
 # JEI, EMI, Jade et WTHIT
 
 > Prise en charge facultative de quatre mods d'information : des pages de recettes dans JEI et dans EMI, un affichage des machines dans Jade et dans WTHIT.
@@ -52,6 +52,9 @@ ne change dans les réglages de l'addon. Chacun des quatre fonctionne seul ; Jad
 - **Machines de la 1.4.0.** La [Quantum Digital Pump](Quantum-Digital-Pump.md), le [Quantum Digital Time Overclocker](Quantum-Digital-Time-Overclocker.md), le [Precision Multiblock Constructor](Precision-Multiblock-Constructor.md), les quatre Radiant Forges et les quatre Exoversal Forges ont chacun une page d'information. Les Radiant et Exoversal Forges sont des catalyseurs de la catégorie Alloy Forging, chacune seulement quand son add-on (Mekanism Extras, Evolved Mekanism) est installé.
 - **Catégories Alloy Forging et Circuit Forging** pour les recettes des deux forges.
 - **Catégories 2.0** : Polonium Plasma Activating, Supraquantum Compressing, Spallation et Antiproton Catalysis.
+- **Un seul style pour toutes les pages de recettes (2.0.1).** La machine se tient en 3D sur une carte sombre, les objets et les chemicals qu'elle prend et
+  fabrique sont des cases avec leurs quantités, et le bas de la carte donne la durée et l'énergie d'une opération. Les chemicals répondent aux touches de
+  recette et d'utilisation comme n'importe quel objet.
 - Les recettes de fabrication, le transfert des ingrédients vers une grille de fabrication et les ingrédients fantômes des filtres sont ceux de JEI et
   de Mekanism, laissés tels quels.
 
@@ -101,7 +104,10 @@ L'Alloy Forge, la Circuit Forge et leurs usines affichent leur état, une barre 
 
 Machines 2.0 : l'ASNA affiche « Laser : ON » ou « Laser : OFF », une barre d'énergie et ses deux réservoirs. N'importe quel bloc d'une Large ASNA ou d'une Antiproton Catalysis Chamber affiche « Multibloc formé » avec les barres de la structure, ou « Multibloc incomplet ». Le Supraquantum Compressor affiche l'objet qu'il travaille, sa progression, son Polonium Plasma et son énergie. La température de l'ASNA et de la Large ASNA est dans la vue détaillée. Le Spallation Transmuter n'a pas de ligne de notre part.
 
-Une jauge montre toujours le stock réel sur la capacité réelle, jamais un zéro à la place d'un chiffre manquant : une jauge dont
+Câbles, tuyaux et tubes Supraquantum (2.0.1) : une barre nomme ce que contient le réseau et combien, et des flèches la parcourent tant que quelque chose passe ; elle s'éteint quand rien ne passe. En dessous viennent
+la quantité qui passe en un tick et « Réseau rempli : N % ». Un réseau vide affiche « Vide ».
+
+Sauf sur ces câbles, dont la barre est toujours pleine, une jauge montre toujours le stock réel sur la capacité réelle, jamais un zéro à la place d'un chiffre manquant : une jauge dont
 la capacité ne peut pas être lue est omise, et le stock du Distributor indique « Indisponible ». Chaque couleur est doublée par des mots.
 
 ### Ce que vérifie le serveur

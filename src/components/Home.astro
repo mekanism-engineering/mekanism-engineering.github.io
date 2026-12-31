@@ -4,6 +4,7 @@
 // src/styles/home.css and wiki.css.
 import { getCollection } from 'astro:content';
 import { CURSEFORGE } from '../../site.config.mjs';
+import source from '../data/source.json'; // the released version of the mod, so the page never needs an edit for it
 import { ITEMS } from '../data/items.mjs';
 import { fam, go, polish, wiki } from '../lib/item-page.mjs';
 import Survey from './Survey.astro';
@@ -24,9 +25,9 @@ const doors = [['start', 'First steps'], ['guide', 'Guides'], ['ref', 'Reference
 <div class="me-home not-content">
 {/* before the scenes are drawn, so that they open in their standby state: with "reduce motion", the page stays still */}
 <script is:inline>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('mo');</script>
-<nav class="rail" aria-label={t("Sections")}><a href="#top"><span>Mekanism: Engineering 2.0</span></a><a href="#new"><span>Supraquantum Annihilator</span></a><a href="#road"><span>{t("Road to Supraquantum")}</span></a><a href="#transmitters"><span>{t("Supraquantum cables")}</span></a><a href="#screens"><span>{t("Redrawn screens")}</span></a><a href="#machines"><span>{t("Quantum machines and tools")}</span></a><a href="#mekanism"><span>{t("Mekanism-style machines")}</span></a><a href="#survey"><span>{t("Your opinion")}</span></a><a href="#start"><span>{t("The wiki")}</span></a></nav>
+<nav class="rail" aria-label={t("Sections")}><a href="#top"><span>Version {source.modVersion}</span></a><a href="#new"><span>Supraquantum Annihilator</span></a><a href="#road"><span>{t("Road to Supraquantum")}</span></a><a href="#transmitters"><span>{t("Supraquantum cables")}</span></a><a href="#screens"><span>{t("Redrawn screens")}</span></a><a href="#machines"><span>{t("Quantum machines and tools")}</span></a><a href="#mekanism"><span>{t("Mekanism-style machines")}</span></a><a href="#survey"><span>{t("Your opinion")}</span></a><a href="#start"><span>{t("The wiki")}</span></a></nav>
 <section class="sc hero" id="top"><div class="stage"><div class="wrap crt">
-<div><h1 id="_top"><span style="--i:0">Mekanism: Engineering 2.0</span><b style="--i:0"><i>Supra</i></b> <b style="--i:1"><i>Quantum</i></b> <b style="--i:2"><i>Reborn</i></b></h1><p class="lead" style="--i:5">{t("A Mekanism addon for Minecraft 1.21.1 on NeoForge. Version 2.0 adds the road to Supraquantum: five machines, five Supraquantum cables and a sword. Every machine screen is redrawn.")}</p><p class="btns" style="--i:6"><a class="b b1" href={CURSEFORGE}>{t("Get it on CurseForge")}</a><a class="b" href="#start">{t("Read the wiki")}</a></p></div>
+<div><h1 id="_top"><span style="--i:0">Version {source.modVersion}</span><b style="--i:0"><i>Supra</i></b> <b style="--i:1"><i>Quantum</i></b> <b style="--i:2"><i>Reborn</i></b></h1><p class="lead" style="--i:5">{t("A Mekanism addon for Minecraft 1.21.1 on NeoForge. Version 2.0 adds the road to Supraquantum: five machines, five Supraquantum cables and a sword. Every machine screen is redrawn.")}</p><p class="btns" style="--i:6"><a class="b b1" href={CURSEFORGE}>{t("Get it on CurseForge")}</a><a class="b" href="#start">{t("Read the wiki")}</a></p></div>
 <a class="hs" href={page('supraquantum-annihilator')}><img class="px" src={`${base}/img/sword.gif`} width="256" height="256" alt={t("The Supraquantum Annihilator, a sword with a plasma blade")} data-pic="supraquantum-annihilator"><span set:html={go('Supraquantum Annihilator')} /></a>
 </div></div></section>
 <section class="sc cell c-or" id="new" style="--len:70"><div class="stage"><div class="wrap sw">

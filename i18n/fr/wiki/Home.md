@@ -18,7 +18,7 @@ Installer ces éléments **à la fois sur le client et sur le serveur** : ce n'e
 | Chargeur | NeoForge 21.1.200 jusqu'à 21.2 exclu |
 | Mekanism | 10.7.15 jusqu'à 10.7.24 exclu |
 
-La version 2.0.1 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.1 : il reste en 1.4.1.
+La version 2.0.1 ne vise que NeoForge, comme Mekanism. Minecraft 1.20.1 n'est pas couvert par la 2.0.1 : il reste en 1.4.2.
 
 Mettre les jars de Mekanism et de Mekanism: Engineering dans `mods/`. Ne garder qu'une seule version de chaque mod. Mekanism Generators, Tools et Additions sont facultatifs. Une version de Mekanism hors de la plage acceptée est refusée au démarrage au lieu d'être chargée. En 1.21.1, les six builds officielles, de la 10.7.15 à la 10.7.20, sont celles qui sont prises en charge. L'édition non officielle Mekanism Overclocked, numérotée de la 10.7.20 à la 10.7.23, se charge aussi : elle est acceptée, mais sans garantie.
 

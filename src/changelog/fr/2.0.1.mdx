@@ -5,11 +5,45 @@ sidebar:
 ---
 {/* Traduction du changelog CurseForge de la 2.0.1. Copiée par scripts/import-wiki.mjs vers src/content/docs/fr/changelog/2-0-1.mdx. */}
 
-Une version de corrections pour la 2.0.0, sur Minecraft 1.21.1 avec NeoForge. Les mondes, les objets et les réglages ne changent pas. Le serveur et ses joueurs se mettent à jour ensemble.
+Une grosse version de corrections pour la 2.0.0, sur Minecraft 1.21.1 avec NeoForge. Presque toutes les machines et tous les écrans y gagnent quelque chose. Les mondes, les objets et les réglages sont conservés. Le serveur et ses joueurs se mettent à jour ensemble.
 
 ## Avant de mettre Mekanism à jour
 
 **Mettre d'abord ce mod à jour en 2.0.1, puis Mekanism en 10.7.20.** Avec la 2.0.0 et Mekanism 10.7.20, un Spallation Transmuter ou un Artificial Solar Neutron Activator déjà posé dans un monde perd son contenu au chargement de ce monde. La 2.0.1 fonctionne avec Mekanism 10.7.15 à 10.7.20.
+
+## Performances
+
+Plusieurs des tâches les plus lourdes coûtent maintenant beaucoup moins. Chaque chiffre compare avant et après, dans la même scène et sur le même ordinateur.
+
+- **Large Petrogenic Synthesizer** : environ 20 fois moins de temps serveur quand il remplit une ligne de Basic Logistical Transporters, pour les mêmes blocs livrés. Ils voyagent aussi dans dix fois moins de paquets.
+- **Quantum Digital Time Overclocker** : environ cinq fois moins de temps serveur sur une ferme de cannes à sucre arrivée à sa hauteur maximale. Les blocs qui n'ont rien à faire ne sont plus relus à chaque tick.
+- **Supraquantum Logistical Transporter** : plus de quatre fois moins de temps serveur quand il tire sans arrêt d'un stockage plein d'objets qui n'ont nulle part où aller, du simple tonneau au mur de 1 000 cases.
+- **Quantum Digital Miner** : la recherche de sa fenêtre de filtres est environ cinq fois plus rapide dans les gros modpacks. Avec huit améliorations de vitesse, ses ticks les plus lents durent environ 30 % de moins, et il travaille moins quand il remplace les blocs qu'il mine.
+- **Large ASNA** : à partir de 16 blocs, son étoile garde le même aspect et demande au client environ 40 % de temps en moins par image, avec neuf d'entre elles à l'écran.
+- **Livre-guide** : ses aperçus 3D prennent environ 40 % de temps en moins à dessiner.
+- **Petrogenic Synthesizers** : jusqu'à dix fois moins de paquets envoyés aux joueurs proches.
+- **Quantum Digital Miner, Pump et Time Overclocker** : avec plus de 64 machines d'une même sorte en vue, leurs écrans ne sont plus préparés de nouveau à chaque image. Leur texte n'est plus dessiné au-delà de 48 blocs, où il est trop petit pour être lu.
+- **Quantum Digital Pump** : moins de travail quand elle est pleine.
+- **ASNA et Antiproton Catalysis Chamber** : moins de travail quand des tubes les remplissent.
+- Moins de mémoire gardée après un changement de dimension ou de monde.
+
+## Ce qui change en jeu
+
+- **Combiner** : refaire un minerai dans le Combiner de Mekanism demande maintenant 32 redstones (16 avant), 32 poudres de lapis (27 avant) ou 16 poudres de fluorite (14 avant). Ce que donne la Quantum Ore Refinery ne change pas. Si un motif AE2 fabrique un de ces minerais, il faut l'encoder à nouveau avec la nouvelle quantité.
+- **Quantum Ore Refinery** : le x5 prend deux fois moins d'acide sulfurique, 100 mB au lieu de 200, comme la Chemical Dissolution Chamber de Mekanism.
+- **Large Fluid Pump et Quantum Digital Pump** : elles peuvent prendre 32 sources par tick, deux fois plus qu'avant. C'est aussi leur limite sous un Time Overclocker. Quatre améliorations de vitesse suffisent pour l'atteindre, et les suivantes ne consomment plus d'énergie en plus.
+- **Quantum Digital Time Overclocker** : il n'agit plus sur les portails du Nether. Une ferme à or construite autour d'un portail retrouve donc sa vitesse normale. La terre labourée déjà humide n'est plus accélérée et ne coûte plus d'énergie.
+- **Supraquantum Annihilator** : entre joueurs, le masque et la bouteille de plongée de Mekanism ne protègent plus de la singularité d'antimatière.
+- **Time Overclockers** : dans les très grosses usines, les ticks en plus qu'une machine n'utilise pas vont maintenant aux autres. 192 usines Ultimate de Mekanism, nourries sans arrêt à x1024, produisent 2,4 fois plus d'objets. Le serveur passe le même temps sur chaque objet, donc plus au total.
+- **Time Overclockers** : les générateurs, les Energy Cubes et les câbles de Mekanism Extras sont laissés de côté, comme ceux de Mekanism. Le Radioactive Waste Barrel aussi, car Mekanism l'empêche d'aller plus vite.
+- **Quantum Digital Miner** : il ne prend plus la Creative Upgrade de Mekanism Extras.
+- **Devenir ingénieur en chef** : ce progrès demande sept machines de plus. S'il était déjà obtenu, il s'affiche inachevé tant qu'elles manquent.
+
+## Nouveautés
+
+- **Alloy Forge et Circuit Forge** : les installateurs de niveau de Mekanism marchent maintenant dessus. Clic droit accroupi sur une forge posée avec celui de la taille suivante : elle grandit sur place et garde tout.
+- **Configuration Card** : elle copie le rayon, les hauteurs, les filtres et l'export d'une Quantum Digital Pump. Arrêter la pompe avant de les coller.
+- **Large ASNA** : un comparateur posé contre un port de gaz ou de chaleur lit le remplissage de sa cuve d'entrée.
 
 ## Nouvel aspect
 
@@ -18,25 +52,71 @@ Une version de corrections pour la 2.0.0, sur Minecraft 1.21.1 avec NeoForge. Le
 
 ## Corrections
 
+### Machines
+
+- **Artificial Solar Neutron Activator (ASNA) et Radioactive Quantum Entangloporter** : leurs améliorations restent dans l'objet quand on les casse ou qu'on les démonte au Configurator.
+- **Large ASNA** : son écran ne s'anime que quand elle travaille, et le voyant du laser reste juste sous un Time Overclocker.
+- **Spallation Transmuter, Supraquantum Compressor et Antiproton Catalysis Chamber** : une machine qui attend dit pourquoi, avec les alertes jaunes de Mekanism. L'onglet d'énergie du Transmuter compte tout ce qu'il consomme.
+- **Quantum Ore Refinery** : Informations donne la vraie raison d'un arrêt, un travail d'un seul tick s'affiche bien en marche, et Vérification ne met plus de coche verte sur une pièce pas encore regardée. Un clic sur une pièce ouvre l'écran et n'utilise plus l'objet tenu en main. Deux raffineries qui partagent un mur gardent chacune leurs pièces. La raffinerie ne se dit plus en marche une fois son dernier minerai retiré.
+- **Large Fluid Pump** : une ligne d'aspiration pleine ne la bloque plus, et ajouter un Source Stabilizer en marche ne l'arrête plus. Une grande machine posée contre un tuyau déjà là s'y branche.
+- **Quantum Digital Pump et Quantum Digital Time Overclocker** : charger une liste enregistrée apporte tous ses filtres, et « Remplacer » ne laisse aucun des anciens. À deux joueurs sur le même écran, on déplace, modifie ou supprime toujours le filtre affiché.
+- **Quantum Digital Time Overclocker** : les machines passent avant la terre labourée et les plantes. Dix machines au milieu de 200 terres labourées tournent à x1024 au lieu de x96. Sa liste et son pourcentage comptent maintenant toutes les machines de la zone.
+- **Time Overclockers** : les ticks en plus s'arrêtent peu après la fin du travail de la machine, donc bien moins sont payés pour rien. Sur un serveur chargé, seuls les Overclockers qui prennent vraiment du temps ralentissent, peu à peu, et ce temps est partagé entre les joueurs. Quand plusieurs atteignent le même bloc, celui qui donne le plus de vitesse le sert, même après un rechargement du monde.
+- **Quantum Digital Miner** : toute son énergie revient quand son chunk se recharge, même avec un grand rayon. Quand il ne reste que des blocs interdits au minage, il affiche « Terrain protégé ».
+- **Petrogenic Synthesizers** : une ligne ralentie le dit et compte dans le total. Le grand nomme le produit qui bloque. Leur alerte ne cache plus la barre d'énergie, et Maj + clic règle toutes les lignes d'un coup.
+- **Forges** : la ligne « Choix » et « Répartir » restent dans l'objet quand on casse ou démonte une forge. Un tuyau peut reprendre un réservoir chimique vidé. Un produit trop grand pour la forge le dit.
+- **Precision Multiblock Constructor** : son objet garde la taille de chaque type de structure après la sauvegarde du monde. « Retirer » explique comment vider nos trois grandes structures et ne s'arrête plus pour un reste minuscule. L'aperçu montre les ports dans leur vrai mode, et une flèche arrivée à sa limite devient grise. « Démarrer » est éteint une fois la structure finie. Si un bloc a été cassé, cliquer sur « Vérifier », puis sur « Démarrer ».
+- **Precision Upgrade Controller** : il dit combien d'améliorations manquent, et quand son coffre est trop plein pour en reprendre.
+- **Precision Logistical Distributor** : « Attendre chaque sortie » attend aussi quand une sortie passe par un transporteur. Les grands nombres se lisent en entier, et deux machines jamais utilisées s'empilent.
+- **Quantum Network Controller, Quantum Chargepad et Time Overclockers** : ils restent droits quand on les tourne au Configurator par le dessus ou le dessous.
+
+### Supraquantum
+
+- **Câbles, tuyaux et tubes** : un morceau ne se casse plus quand cela effacerait ce que contient sa ligne. Un message dit combien, et quoi faire. S'accroupir et casser pour le perdre.
+- **Supraquantum Mechanical Pipe** : une ligne très pleine ne perd plus de fluide quand un monde se charge ou quand deux lignes se rejoignent.
+- **Thermodynamic Conductor** : la chaleur est maintenant calculée juste dans toutes les formes. Les croisements et les bouts contre une machine sont plus lents qu'en 2.0.0, et les longues lignes restent plus de quatre fois plus rapides que les Ultimate.
+- **Logistical Transporter** : il vide un Bin à pleine vitesse.
+- **Supraquantum Annihilator** : au sol, il ne brûle plus dans la lave ni dans le feu. Il ne casse aucun bloc en Créatif, et un coup que le jeu ignore ne coûte rien. Avec un mod qui augmente les dégâts, comme Apotheosis, une créature prise dans l'implosion ne peut plus rester en vie sans pouvoir mourir.
+- **Singularité d'antimatière** : les très grandes créatures sont aspirées et touchées elles aussi. Sous un plafond, le butin reste en dessous. Les créatures aspirées ne sont plus dessinées une seconde fois à côté d'elle, et un boss long à mourir n'est plus redessiné une fois qu'elle a disparu.
+
+### Réseau, Companion et téléporteur
+
+- **Quantum Network Controller** : les Quantum Digital Pumps, les Quantum Digital Time Overclockers et les Quantum Ore Refineries ont maintenant leur ligne, et les entrées ont leur propre liste.
+- **Listes de fréquences** : la barre de défilement se prend à la souris, et les noms longs se lisent, avec leur propriétaire.
+- **Quantum Energy Receiver** : il dit quand la machine qu'il alimente est pleine.
+- **Quantum Digital Companion** : ses onglets de côté restent dans l'écran à la taille d'interface par défaut. La machine reste visible au milieu quand une fenêtre est ouverte. Un bouton éteint dit pourquoi, et une machine bloquée dit quoi faire. Envoyer des filtres demande un second clic si la machine a changé depuis.
+- **Quantum Portable Teleporter** : on peut arriver sur un tapis, et une trappe ouverte ne compte plus comme un sol. L'écran prévient quand l'arrivée n'est pas exactement la place demandée, et ses boutons font du bruit. L'objet dans sa case d'énergie n'est plus perdu quand le serveur s'arrête avec l'écran ouvert.
+
+### Écrans, livre-guide et textes
+
+- Au retour de JEI ou d'EMI, ou quand la fenêtre change de taille, les fenêtres ouvertes et les listes restent où elles étaient.
+- **Livre-guide** : la recherche montre tous les résultats et trouve tous les objets du mod. La machine est plus petite à l'ouverture d'une page, et ses textures animées bougent aussi avec Sodium.
+- **Améliorations de vitesse** : la fenêtre des améliorations donne le vrai gain de chaque machine.
+- Les textes de JEI, d'EMI, du livre-guide et des infobulles disent maintenant ce que font les machines. En français, chaque chose porte un seul nom partout, et les réglages sont expliqués en français.
+
+### Autres mods
+
 - Mekanism 10.7.20 est pris en charge.
-- **Artificial Solar Neutron Activator et Radioactive Quantum Entangloporter** : leurs améliorations restent dans l'objet quand on les casse ou qu'on les démonte au Configurator.
-- **Câbles, tuyaux et tubes Supraquantum** : un morceau ne se casse plus quand cela effacerait ce que contient sa ligne. Un message dit combien, et quoi faire. S'accroupir et casser pour le perdre.
-- **Forges** : la ligne « Choix » et « Répartir » restent dans l'objet quand on casse ou démonte une forge.
-- **Precision Multiblock Constructor** : son objet garde la taille de chaque type de structure après la sauvegarde du monde, plus seulement celle du type en cours.
-- **Mekanism Extras** : ses alliages ne remplacent plus les transmetteurs Supraquantum.
-- **Supraquantum Thermodynamic Conductor** : la chaleur est maintenant calculée juste dans toutes les formes. Les croisements et les bouts contre une machine sont plus lents qu'en 2.0.0, et les longues lignes restent plus de quatre fois plus rapides que les Ultimate.
-- **Singularité d'antimatière** : les créatures aspirées ne sont plus dessinées une seconde fois à côté d'elle.
-- **Quantum Digital Companion** : la machine reste visible au milieu quand une fenêtre est ouverte, et une fenêtre placée derrière une autre garde ses couleurs. Envoyer des filtres demande un second clic si la machine a changé depuis.
-- **Livre-guide** : la machine est plus petite à l'ouverture d'une page.
-- **Quantum Portable Teleporter** : l'objet dans sa case d'énergie n'est plus perdu quand le serveur s'arrête avec l'écran ouvert.
-- **Quantum Digital Pump et Quantum Digital Time Overclocker** : charger une liste enregistrée apporte tous ses filtres, et « Remplacer » ne laisse aucun des anciens. À deux joueurs sur le même écran, les flèches déplacent le filtre affiché.
-- **Precision Logistical Distributor** : deux machines jamais utilisées s'empilent.
-- **Réglages du serveur** : un monde neuf ne change plus une valeur déjà choisie.
+- **Mekanism Extras** : ses alliages ne remplacent plus les transmetteurs Supraquantum. Sa pompe avancée peut être accélérée par un Time Overclocker, et son naquadah brut passe en x5 par lots.
+- **Mekanism Unleashed** : l'ASNA continue de fonctionner avec 24 améliorations de vitesse et plus.
+- **JEI avec EMI** : chaque page d'information n'apparaît qu'une fois.
+- Quand un autre mod provoque une erreur à côté d'une de nos machines, le journal nomme ce mod.
+
+### Mondes et serveurs
+
+- **Plusieurs corrections pour les serveurs. La mise à jour est conseillée à tous les serveurs.**
 - **Multijoueur** : une machine continue de travailler dans le terrain de son propriétaire quand il est loin, en mode Spectateur ou Aventure, ou déconnecté. Comme le Digital Miner de Mekanism, elle s'arrête là où le terrain ou le serveur refuse les faux joueurs.
 - **FTB Chunks** : une équipe qui a coupé « Allow Fake Players by Player ID » arrête les machines de ses membres dans ses terrains, qu'ils soient connectés ou non, comme elle arrête le Digital Miner de Mekanism. Ce réglage est activé par défaut.
-- Plusieurs corrections pour les serveurs. La mise à jour est conseillée à tous les serveurs.
+- **Mondes** : si la version de Mekanism installée empêche le mod de créer un de ses blocs, le monde reste fermé et un écran dit quoi faire. Rien n'y est touché. Le réglage serveur `openWithMissingBlocks` l'ouvre quand même.
+- **Copies de secours** : la copie faite avant une mise à jour contient aussi les deux grands multiblocs. Si elle ne peut pas être faite, un message le dit dans le chat.
+- **Fichiers du monde** : si un fichier du mod ne peut pas être lu, une copie en est gardée.
+- **Réglages du serveur** : ouvrir un autre monde ne change plus une valeur déjà choisie.
+- `/mekeng build ... replace` refuse aussi de remplacer une machine qui contient des améliorations ou une réserve cachée.
 
-## Performances
+### Pour les serveurs et les modpacks
 
-- **Large ASNA** : à partir de 16 blocs, son étoile garde le même aspect et demande au client environ 40 % de temps en moins par image, avec neuf d'entre elles à l'écran.
-- Moins de travail et moins de paquets pour le Quantum Digital Miner, la Quantum Digital Pump, les Petrogenic Synthesizers, l'ASNA et l'Antiproton Catalysis Chamber.
+- `maxSourcesPerTick` passe de 16 à 32. Un fichier resté à 16 passe une fois à 32, toute autre valeur reste. Le nouveau `maxSourcesPerGameTick` (32) est la limite sous un Time Overclocker.
+- `throttleGuaranteedMspt` (10) remplace `throttleSpeedUpMspt` : ce sont les millisecondes par tick que tous les Overclockers ensemble peuvent toujours prendre.
+- Si un modpack a ses propres recettes de Combiner, moins chères, pour les minerais de redstone, de lapis ou de fluorite, la raffinerie en donne moins de x3 à x5.
+- Sept recettes, dont celle du livre-guide, demandent maintenant des tags d'objets au lieu des objets de Mekanism.
+- Deux textures du Quantum Digital Time Overclocker font maintenant 704 x 160 au lieu de 704 x 704. Un pack de ressources qui les remplace doit prendre la nouvelle taille.
