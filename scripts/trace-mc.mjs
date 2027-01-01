@@ -31,6 +31,9 @@ for (const u of only ? pages.filter(u => only.includes(key(u))) : pages) {
   await p.goto(base + (u || '') + '/', { waitUntil: 'networkidle' });
   for (let i = 0; i <= 8; i++) { await p.evaluate(f => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * f), i / 8); await sleep(350); }
   await p.waitForLoadState('networkidle');
+  // on a long page a view can lie between two of the stops above: each one is brought into sight
+  for (const v of await p.$$('[data-me3d]')) { await v.scrollIntoViewIfNeeded(); await sleep(500); }
+  await p.waitForLoadState('networkidle');
   // every button near a 3D view (states, layers, modes), twice: the second press shows the other state
   for (let pass = 0; pass < 2; pass++) for (const b of await p.$$('[data-me3d] button, [data-me3d] ~ * button, .me-stage button, .me-ref-bar button')) {
     await b.click({ timeout: 800, force: true }).catch(() => {}); await sleep(250);
