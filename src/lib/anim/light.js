@@ -9,7 +9,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = () => matchMedia('(max-width: 720px), (pointer: coarse)').matches;
 
 /** Quads that share a texture (or none). A solid one hides what is behind it; the others are light added to the picture. */
-class Layer extends THREE.Mesh {
+export class Layer extends THREE.Mesh {
   constructor(map, solid = false) {
     super(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
       uniforms: { map: { value: map } }, defines: { ...(map && { PICTURE: 1 }), ...(solid && { SOLID: 1 }) }, side: THREE.DoubleSide,

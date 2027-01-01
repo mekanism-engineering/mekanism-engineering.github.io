@@ -1,12 +1,8 @@
 // Precision Multiblock Constructor: the projector that prints its hologram, then builds the structure, as the game does.
 // Sources, all in the mod (src/main/java/io/github/enzodr/mekanismengineering/):
-// - common/constructor/HologramPrint.java: the print sweep. millis(height) = clamp(900 + 90 * height, 1200, 2600); the progress is a smoothstep of
-//   the linear one; the front is (height + 3) * progress; a layer is printed while y < front; the 3 layers behind the front glow
-//   (glow = clamp(1 - (front - y - 1) / 3, 0, 1), colours lifted towards white by 0.7 * glow).
-// - client/render/ConstructorHologram.java: one see-through cube per place of the shell (inset 0.07, fill alpha 0.28 + 0.3 glow, edge alpha 0.6 + 0.35 glow,
-//   teal), the box outline (teal, grown by 0.02), a slab at the print front (laser blue, alpha 0.3 + 0.2 pulse, pulse = 0.5 + 0.5 sin(ms / 300)),
-//   four beams from the lens to the bottom corners of the box (alpha 0.7). While it builds, the cubes shown are those above the layer in hand,
-//   and a second slab marks that layer (alpha 0.22 + 0.2 pulse).
+// - client/render/ConstructorHologram.java, version A frozen on 22 December 2026: the hologram is the real blocks of the plan turned to green light,
+//   printed from the bottom up; while it waits a wave passes over it; while it builds a sheet of light lies on the row being laid, each block laid
+//   flashes, and the blocks still to lay stay green; a last wave closes the run. The drawing itself is in hologram.js.
 // - the lens sits on the back of the projector, 22/16 of a block high.
 // - common/constructor/Plan*, StructurePlan: the structure rises behind the machine (facing north: towards +z), centred on it, floor at its level,
 //   a gap of one empty place; the blocks go layer by layer, row by row from the machine side, the master block last.
@@ -20,17 +16,12 @@ import { cells as refineryCells, stateOf as refineryState } from '../refinery.js
 import { caption } from './ui.js';
 import { lang } from '../i18n.js';
 import { loadFont, width, write as writeFont } from './mcfont.js';
+import { skin, ProjectorLight, printMs, headAt, fresh, wave, smooth, END_MS, FLASH_MS } from './hologram.js';
 
 const T = (en, fr) => (lang() === 'fr' ? fr : en);
 const GEN = 'mekanismgenerators:', MEK = 'mekanism:', ME = 'mekanismengineering:';
-const BUILD_MS = 30000, HOLD_MS = 2200;
-const INSET = 0.07, OUTSET = 0.02, GAP = 1;
-const TEAL = [0.33, 0.84, 0.78], LASER = [0.45, 0.88, 1.0];
+const BUILD_MS = 30000, HOLD_MS = 3200, GAP = 1;
 const LENS = new THREE.Vector3(0.5, 22 / 16, 1 + 1 / 64);
-const srgb = ([r, g, b]) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);
-const smooth = x => x * x * (3 - 2 * x);
-const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
-const lift = (c, glow) => c.map(v => v + (1 - v) * 0.7 * glow);
 
 // ---------------------------------------------------------------------------------------------------------------- the structures
 // each returns the places of the box: x across, y up, z from the wall that faces the machine; `master` is the block laid last
@@ -77,42 +68,21 @@ function ordered(s) {
   const key = p => (p.master ? 1e9 : p.y * 1e5 + p.z * 100 + (p.z % 2 === 0 ? p.x : s.w - 1 - p.x));
   return s.places.slice().sort((a, b) => key(a) - key(b));
 }
-/** The shell: places that do not have a solid place on all six sides. */
-function shellOf(places) {
-  const set = new Set(places.map(p => `${p.x},${p.y},${p.z}`));
-  return places.filter(p => ![[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].every(([a, b, c]) => set.has(`${p.x + a},${p.y + b},${p.z + c}`)));
-}
-
-// one geometry for all the cubes of a layer: 8 corners a cube, 12 triangles and 12 edges (corner bits: 1 = x, 2 = y, 4 = z)
-const FACES = [[0, 4, 6, 2], [1, 3, 7, 5], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]];
-function cubesOf(list) {
-  const pos = [], tri = [], edge = [];
-  list.forEach(([x, y, z], i) => {
-    const b = i * 8;
-    for (let k = 0; k < 8; k++) pos.push(x + (k & 1 ? 1 - INSET : INSET), y + (k & 2 ? 1 - INSET : INSET), z + (k & 4 ? 1 - INSET : INSET));
-    for (const [a, c, d, e] of FACES) tri.push(b + a, b + c, b + d, b + a, b + d, b + e);
-    for (let k = 0; k < 8; k++) for (const bit of [1, 2, 4]) if (!(k & bit)) edge.push(b + k, b + (k | bit));
-  });
-  const attr = () => new THREE.Float32BufferAttribute(pos, 3);
-  const fill = new THREE.BufferGeometry(), line = new THREE.BufferGeometry();
-  fill.setAttribute('position', attr()); fill.setIndex(tri);
-  line.setAttribute('position', attr()); line.setIndex(edge);
-  return { fill, line };
-}
-
 export default async function setup(ctx) {
   const { stage, base, still, host, active, choice } = ctx;
   const note = caption(host);
   const world = new THREE.Group(); stage.root.add(world);
 
-  // ---------------- what the hologram draws besides the cubes: outline, four beams, two slabs
-  const unit = new THREE.BoxGeometry(1, 1, 1);
-  const outline = new THREE.LineSegments(new THREE.EdgesGeometry(unit), new THREE.LineBasicMaterial({ color: srgb(TEAL), transparent: true, opacity: 0.9, depthWrite: false }));
-  const beams = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: srgb(LASER), transparent: true, opacity: 0.7, depthWrite: false }));
-  const slab = () => new THREE.Mesh(unit, new THREE.MeshBasicMaterial({ color: srgb(LASER), transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-  const printSlab = slab(), layerSlab = slab();
-  for (const m of [outline, beams]) { m.renderOrder = 6; world.add(m); }
-  for (const m of [printSlab, layerSlab]) { m.renderOrder = 5; m.visible = false; world.add(m); }
+  // ---------------- the light of the projector, written again for each picture as it turns toward the eye
+  const light = new ProjectorLight(LENS.toArray());
+  stage.scene.add(light); stage.renderer.localClippingEnabled = true;
+  stage.scene.onBeforeRender = (_, __, cam) => {
+    if (!cur) return;
+    // the camera has no perspective: its eye stands far back on the line of sight
+    const eye = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2).multiplyScalar(1000).add(stage.controls.target);
+    light.start(eye.toArray(), { x0: cur.minX, x1: cur.minX + cur.w, z0: GAP + 1, z1: GAP + 1 + cur.d, h: cur.h });
+    shine(); light.end();
+  };
 
   // ---------------- one structure, built when it is first chosen
   const built = {};
@@ -135,66 +105,57 @@ export default async function setup(ctx) {
       if (o) { o.position.set(s.minX + p.x, p.y, GAP + 1 + p.z); o.visible = false; blocks.add(o); }
       s.seq.push(o);
     }
-    // the cubes, one mesh a layer so that a layer has its own glow and can be shown or hidden
-    s.layers = [];
-    const shell = shellOf(order);
-    for (let y = 0; y < s.h; y++) {
-      const list = shell.filter(p => p.y === y).map(p => [s.minX + p.x, p.y, GAP + 1 + p.z]);
-      if (!list.length) { s.layers.push(null); continue; }
-      const g = cubesOf(list);
-      const fill = new THREE.Mesh(g.fill, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-      const line = new THREE.LineSegments(g.line, new THREE.LineBasicMaterial({ transparent: true, depthWrite: false }));
-      fill.renderOrder = 3; line.renderOrder = 4; holder.add(fill, line);
-      s.layers.push({ fill, line });
-    }
     Object.assign(s, { holder, order, missing });
-    s.printMs = Math.min(2600, Math.max(1200, 900 + 90 * s.h));
+    s.holo = skin(s, p => tpl.get(p.id + JSON.stringify(p.props)), [s.minX, 0, GAP + 1]);
+    holder.add(s.holo.group);
+    s.printMs = printMs(s.h);
     s.total = s.printMs + BUILD_MS + HOLD_MS;
     s.box = new THREE.Box3(new THREE.Vector3(Math.min(s.minX, 0), 0, 0), new THREE.Vector3(Math.max(s.minX + s.w, 1), Math.max(s.h, 2), GAP + 1 + s.d));
     return (built[key] = s);
   }
 
-  // ---------------- one picture of the cycle at `ms` (idle: the finished hologram, standing still)
-  function slabAt(m, s, y, alpha) {
-    m.visible = alpha > 0.01;
-    if (!m.visible) return;
-    m.scale.set(s.w + 2 * OUTSET, 0.06, s.d + 2 * OUTSET); m.position.set(s.minX + s.w / 2, y, GAP + 1 + s.d / 2);
-    m.material.opacity = Math.min(alpha, 1);
-  }
+  // ---------------- one picture at `ms` of the cycle (idle: the hologram is printed, then waits)
   function setPlaced(s, k) {
     if (k === placedNow) return;
     placedNow = k;
     s.seq.forEach((o, i) => { if (o) o.visible = i < k; });
   }
   let text = '';
+  let now = { ms: 0, idle: true, placed: 0, layer: 0, row: 0 };
   function render(ms, idle = false) {
-    const s = cur, h = s.h, n = s.order.length, pulse = 0.5 + 0.5 * Math.sin(ms / 300);
-    const bt = ms - s.printMs;
-    const printing = !idle && ms < s.printMs, building = !idle && bt >= 0 && bt < BUILD_MS;
-    const placed = idle || printing ? 0 : building ? Math.min(n, Math.floor(n * bt / BUILD_MS)) : n;
-    const front = printing ? (h + 3) * smooth(clamp01(ms / s.printMs)) : h + 3;
-    const layer = building ? s.order[Math.min(placed, n - 1)].y : h, from = Math.min(layer + 1, h);
+    const s = cur, h = s.h, n = s.order.length, bt = ms - s.printMs;
+    const printing = ms < s.printMs, building = !idle && !printing && bt < BUILD_MS;
+    const placed = idle || printing ? 0 : building ? Math.min(n - 1, Math.floor(n * bt / BUILD_MS)) : n;
+    // the master block comes last, out of its row: the light stays where it is
+    const { y: layer, z: row } = s.order[Math.min(placed, n - 2)], head = headAt(ms, h);
+    now = { ms, bt, idle, printing, building, placed, layer, row };
     setPlaced(s, placed);
-    s.layers.forEach((l, y) => {
-      if (!l) return;
-      const on = idle || printing ? y < front : building && y >= from;
-      l.fill.visible = l.line.visible = on;
-      if (!on) return;
-      const glow = clamp01(1 - (front - y - 1) / 3), c = srgb(lift(TEAL, glow));
-      l.fill.material.color.copy(c); l.fill.material.opacity = 0.28 + 0.3 * glow;
-      l.line.material.color.copy(c); l.line.material.opacity = 0.6 + 0.35 * glow;
-    });
-    slabAt(printSlab, s, front, printing && front > 0 && front <= h ? 0.3 + 0.2 * pulse : 0);
-    slabAt(layerSlab, s, from, building ? 0.22 + 0.2 * pulse : 0);
-    outline.material.opacity = idle || ms >= s.printMs || front > h ? 0.9 : 0.5;
+    s.holo.show(placed, printing ? head : 1e6,
+      y => (printing ? fresh(head, y) : !building ? wave(bt, h, y) : y === layer ? 0.22 : 0),
+      y => (!building ? 0.8 : y === layer ? 0.92 : 0.74));
     // the phase, said in words under the view
     let t;
-    if (idle) t = T('Idle: the hologram stands still, as it does when it is switched on and nothing is being built.', "Inactif : l'hologramme reste immobile, comme quand il est allumé et que rien ne se construit.");
+    if (idle && !printing) t = T('Idle: the hologram waits, and a wave of light passes over it from time to time. Nothing is being built.', "Inactif : l'hologramme attend, et une vague de lumière passe dessus de temps en temps. Rien ne se construit.");
     else if (printing) t = T('The projector prints the hologram from the bottom up.', "Le projecteur imprime l'hologramme de bas en haut.");
-    else if (building) t = T(`Building, layer ${layer + 1} of ${h}: the see-through cubes are still to place, the real blocks rise from the floor. This demo takes 30 seconds; in the game the speed depends on the Speed Upgrades.`,
-      `Construction, étage ${layer + 1} sur ${h} : les cubes translucides restent à poser, les vrais blocs montent depuis le sol. Cette démonstration dure 30 secondes ; dans le jeu, la vitesse dépend des Speed Upgrades.`);
+    else if (building) t = T(`Building, layer ${layer + 1} of ${h}: the green blocks are still to place, the real blocks rise from the floor. This demo takes 30 seconds; in the game the speed depends on the Speed Upgrades.`,
+      `Construction, étage ${layer + 1} sur ${h} : les blocs verts restent à poser, les vrais blocs montent depuis le sol. Cette démonstration dure 30 secondes ; dans le jeu, la vitesse dépend des Speed Upgrades.`);
     else t = T('Done: the master block is placed last and the structure forms. It disappears at once and the cycle starts again.', "Terminé : le bloc maître est posé en dernier et la structure se forme. Elle disparaît d'un coup, puis le cycle recommence.");
     if (t !== text) { text = t; note.set(t); }
+  }
+
+  /** The light of the picture `render` has set. */
+  function shine() {
+    const s = cur, { ms, bt, idle, printing, building, placed, layer, row } = now;
+    if (printing) light.projection(ms / s.printMs, headAt(ms, s.h));
+    if (printing || idle) { light.spot(1); if (idle) light.cone(smooth(0.86 * s.printMs, s.printMs + 200, ms) * (0.8 + 0.2 * Math.sin(ms / 1000 * 2.6))); return; }
+    const each = BUILD_MS / s.order.length;
+    for (let i = placed - 1; i >= 0; i--) {
+      const age = (bt - (i + 1) * each) / FLASH_MS; if (age >= 1) break;
+      for (const [p, side] of s.holo.flashSides(i, placed)) light.flash(p, side, Math.max(0, age));
+    }
+    if (building) { light.row(layer, row); light.cone(0.3); light.spot(1); return; }
+    const end = (bt - BUILD_MS) / END_MS;
+    if (end < 1) { light.last(end, s.holo.outer); light.spot(1 - end); }
   }
 
   // ---------------- choosing the structure
@@ -205,12 +166,6 @@ export default async function setup(ctx) {
     if (cur) cur.holder.visible = false;
     cur = s; kindKey = key; clock = 0; placedNow = -1; text = '';
     s.holder.visible = true;
-    // outline and beams for this box (the box grown by 0.02, the beams to its four bottom corners)
-    outline.scale.set(s.w + 2 * OUTSET, s.h + 2 * OUTSET, s.d + 2 * OUTSET);
-    outline.position.set(s.minX + s.w / 2, s.h / 2, GAP + 1 + s.d / 2);
-    const x0 = s.minX - OUTSET, x1 = s.minX + s.w + OUTSET, z0 = GAP + 1 - OUTSET, z1 = GAP + 1 + s.d + OUTSET, c = [];
-    for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) c.push(LENS.x, LENS.y, LENS.z, x, -OUTSET, z);
-    beams.geometry.setAttribute('position', new THREE.Float32BufferAttribute(c, 3));
     stage.fitBox = () => s.box.clone();
     stage.frame(true, false);
     if (still) { clock = s.printMs + BUILD_MS * 0.45; render(clock); }
@@ -226,12 +181,12 @@ export default async function setup(ctx) {
   await show(kindKey);
 
   // ---------------- the cycle: print, build, hold, vanish at once, again
-  active.onChange(on => { clock = 0; if (cur) render(0, !on); stage.draw(); });
+  active.onChange(on => { clock = !still || !cur ? 0 : cur.printMs + (on ? BUILD_MS * 0.45 : 0); if (cur) render(clock, !on); stage.draw(); });
   if (!still) {
     stage.live((now, dt) => {
-      if (!cur || paused || !active.on) return false;
-      clock += dt; if (clock >= cur.total) clock -= cur.total;
-      render(clock);
+      if (!cur || paused) return false;
+      clock += dt; if (active.on && clock >= cur.total) clock -= cur.total;
+      render(clock, !active.on);
       return true;
     }, { fps: 30 });
     active.set(true);
