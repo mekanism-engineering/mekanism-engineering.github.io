@@ -35,11 +35,11 @@ export const FR_ANIM = {
   'Tuff': 'Tuf',
   'Blackstone': 'Roche noire',
   'Smooth Basalt': 'Basalte lisse',
-  'Running: the LEDs, the core field and the ports are lit.': 'En marche : les LED, le champ du cœur et les ports sont allumés.',
-  'Idle: the LEDs, the core field and the ports are dark.': 'Inactif : les LED, le champ du cœur et les ports sont éteints.',
+  'Running: the light bands and the ports are lit.': 'En marche : les bandes lumineuses et les ports sont allumés.',
+  'Idle: the light bands and the ports are dark.': 'Inactif : les bandes lumineuses et les ports sont éteints.',
   '{product} shows on the roof ({water} mB of water and {lava} mB of lava a block).':
     "Sur le toit : {product} ({water} mB d'eau et {lava} mB de lave par bloc).",
-  'No product chosen: the roof square stays teal.': 'Aucun produit choisi : le carré du toit reste turquoise.',
+  'No product chosen: the roof shows its bare obsidian.': 'Aucun produit choisi : le toit montre son obsidienne nue.',
   'Product on the roof': 'Produit sur le toit',
   'None': 'Aucun',
 

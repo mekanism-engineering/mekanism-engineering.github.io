@@ -65,9 +65,9 @@ export default async function setup({ stage, base, host, active, choice }) {
 
   const text = () => {
     const p = PRODUCTS.find(x => x[0] === current);
-    const state = active.on ? L('Running: the LEDs, the core field and the ports are lit.') : L('Idle: the LEDs, the core field and the ports are dark.');
+    const state = active.on ? L('Running: the light bands and the ports are lit.') : L('Idle: the light bands and the ports are dark.');
     return state + ' ' + (p ? L('{product} shows on the roof ({water} mB of water and {lava} mB of lava a block).', { product: p[1], water: num(p[3]), lava: num(p[4]) })
-      : L('No product chosen: the roof square stays teal.'));
+      : L('No product chosen: the roof shows its bare obsidian.'));
   };
 
   async function show(id) {
