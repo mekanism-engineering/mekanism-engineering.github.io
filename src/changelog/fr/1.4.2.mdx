@@ -1,0 +1,44 @@
+---
+title: "v1.4.2"
+sidebar:
+  order: 3
+---
+{/* Traduction du changelog CurseForge de la 1.4.2. Copiée par scripts/import-wiki.mjs vers src/content/docs/fr/changelog/1-4-2.mdx. */}
+
+Bonne année !
+
+La 1.4.2 est une mise à jour pour Minecraft 1.20.1 seulement, pour Forge 47.2.0 et plus ou NeoForge 47.1.106. Elle apporte des corrections et de meilleures performances aux machines de la 1.4. Aucun nouveau bloc, objet ni recette, et les mondes de la 1.4.1 s'ouvrent tels quels.
+
+Elle rend aussi le mod plus sûr sur les serveurs multijoueurs. La mise à jour est conseillée à tous les serveurs.
+
+## Performances
+
+- **Time Overclockers** : ils se partagent maintenant équitablement le temps du serveur, d'abord entre les joueurs, puis entre leurs machines. Sur un serveur chargé, seules les machines qui prennent vraiment du temps ralentissent, petit à petit, et les Overclockers gardent toujours 10 ms de chaque tick entre eux.
+- **Time Overclockers** : ils ne paient que les passages qui ont servi à quelque chose. Le reste revient aux autres Overclockers.
+- **Très grosses usines** : elles produisent bien plus par tick, et prennent pour cela plus de temps au serveur. Baisser `throttleSlowDownMspt` (45 par défaut) pour garder plus de marge.
+- **Quantum Digital Time Overclocker** : une zone qui n'a rien à faire coûte une fraction de ce qu'elle coûtait.
+- **Petrogenic Synthesis Plant** : bien plus légère quand elle alimente un Logistical Transporter.
+- **Pompes, Quantum Ore Refinery et Precision Multiblock Constructor** : plus légers pour le serveur quand un Time Overclocker les accélère.
+
+## Changements
+
+- **Pompes** : avec un Time Overclocker, l'Industrial Fluid Pump et la Quantum Digital Pump prennent maintenant 32 blocs source au plus par tick de jeu. Un administrateur peut changer ce nombre avec `maxSourcesPerGameTick`.
+- **Time Overclockers** : ils laissent tranquilles les portails du Nether, les balises et les conduits, et accélèrent maintenant l'Electric Pump avancée de Mekanism Extras.
+- **Terrains protégés** : les machines et les téléporteurs suivent de plus près les droits de leur propriétaire ou de leur utilisateur. Le Quantum Digital Miner affiche « Terrain protégé » quand il ne reste que des blocs protégés.
+- **Nouveaux réglages du serveur** pour les Overclockers : `throttle`, `throttleSlowDownMspt` et `throttleGuaranteedMspt`.
+
+## Corrigé
+
+- **Time Overclockers** : quand deux d'entre eux atteignent le même bloc, le plus rapide le sert. Avant, le plus lent pouvait garder le bloc après la réouverture du monde.
+- **Industrial Fluid Pump** : une ligne d'aspiration pleine se vide dans la pompe, l'eau lourde marche aussi avec `tankCapacity` au maximum, et la lave où se tient le tuyau est prise en dernier.
+- **Quantum Digital Pump** : son stock reste exact et ses ports répondent après un rechargement, et son écran dit l'énergie qu'il lui faut même à l'arrêt.
+- **Quantum Digital Miner** : les blocs refusés un moment sont réessayés avant la fin de la zone, et un déplacement cherche les créatures au nouvel endroit une fois qu'elles sont chargées.
+- **Quantum Ore Refinery** : deux raffineries qui partagent un mur gardent leurs propres pièces après un rechargement, un clic sur une pièce ouvre l'écran sans utiliser l'objet tenu en main, l'écran montre l'avancement des travaux très courts, et un coffre au-dessus de l'Output Port d'une extrémité se remplit. Le Quantum Ore Refinery Controller reste toujours tourné à l'horizontale.
+- **Alloy Forge, Circuit Forge et leurs usines** : elles gardent « Choix » et « Répartir » quand on les ramasse, et un tuyau peut reprendre un réservoir chimique vidé.
+- **Radioactive Quantum Entangloporter** : il garde ses Energy Upgrades quand on le ramasse.
+- **Precision Multiblock Constructor** : « Retirer » accepte une raffinerie dont le dernier reste d'énergie ne peut plus la faire tourner.
+- **Precision Logistical Distributor** : « Attendre chaque sortie » envoie toute la part à un transporteur.
+- **Quantum Portable Teleporter** : le radar suit ce qu'on tape, la distance d'une destination en Surface est juste, et il accepte les tapis à l'arrivée.
+- **Écrans** : des chiffres et des noms plus clairs sur plusieurs machines, et une seule page d'information par bloc quand JEI et EMI sont tous deux installés.
+
+Le serveur et les joueurs doivent faire la mise à jour ensemble : un client en 1.4.1 ne peut pas rejoindre un serveur en 1.4.2, et inversement.

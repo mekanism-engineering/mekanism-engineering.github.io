@@ -19,7 +19,7 @@ export default {
   screen: { img: 'digital_miner_companion', alt: ['The Quantum Digital Companion screen, linked to a miner', "L'écran du Quantum Digital Companion, lié à un mineur"],
     // [x0, y0, x1, y1] on the 932 × 444 capture
     marks: [
-      [[586, 8, 806, 37], ['<b>Link.</b> Where the machine is, or why it is offline.', '<b>Liaison.</b> Où est la machine, ou pourquoi elle est hors ligne.']],
+      [[586, 8, 806, 37], ['<b>Link.</b> Where the machine is.', '<b>Liaison.</b> Où est la machine.']],
       [[68, 44, 344, 424], ['<b>Scan.</b> Blocks found around the miner. It never starts it.', "<b>Scanner.</b> Les blocs trouvés autour du mineur. Il ne le démarre pas."]],
       [[368, 110, 614, 378], ['<b>Machine</b> linked, its progress and state.', '<b>Machine</b> liée, sa progression et son état.']],
       [[367, 387, 617, 429], ['<b>Start, Stop, Reset, Relocate.</b>', '<b>Démarrer, Arrêt, Réinitialiser, Relocaliser.</b>']],
@@ -28,7 +28,7 @@ export default {
       [[2, 45, 52, 151], ['<b>Configuration</b> and <b>Machine</b> tabs.', 'Onglets <b>Configuration</b> et <b>Machine</b>.'], true],
     ] },
   probs: { h: ['If it stops', "S'il s'arrête"], li: [
-    ['<b>Offline.</b> The header says why: chunk not loaded or access denied by Mekanism security.', "<b>Hors ligne.</b> L'en-tête dit pourquoi : chunk non chargé ou accès refusé par la sécurité de Mekanism."],
+    ['<b>Offline.</b> The text under the machine says why: chunk not loaded or access denied by Mekanism security.', "<b>Hors ligne.</b> Le texte sous la machine dit pourquoi : chunk non chargé ou accès refusé par la sécurité de Mekanism."],
     ['<b>Unlinked.</b> The machine was broken or replaced. Link it again.', '<b>Non lié.</b> La machine a été cassée ou remplacée. Liez-la de nouveau.'],
     ['<b>Push refused.</b> Reset the miner first. A pump or a Time Overclocker only has to be stopped.', "<b>Envoi refusé.</b> Réinitialisez d'abord le mineur. Une pompe ou un Time Overclocker doit seulement être à l'arrêt."],
     ['<b>No Relocate.</b> It needs a Quantum Digital Miner with 0 blocks left and a charged battery.', '<b>Pas de Relocaliser.</b> Il faut un Quantum Digital Miner à 0 bloc restant et une batterie chargée.'],

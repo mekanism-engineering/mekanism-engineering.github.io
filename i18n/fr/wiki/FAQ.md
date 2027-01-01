@@ -1,4 +1,4 @@
-<!-- source: a78d9809117a1977c82430f6aedadd5b6c16e462 -->
+<!-- source: 80f92543723e0de14ab7392c273f83ad8009165f -->
 # FAQ
 
 ## Pourquoi une machine ne répond-elle pas en mon absence, ou indique-t-elle qu'un chunk n'est pas chargé ?
@@ -36,6 +36,15 @@ Ce sont certaines des machines du mod sans la configuration des faces de Mekanis
 ## Pourquoi le Precision Logistical Distributor n'a-t-il pas livré exactement les pourcentages affichés ?
 
 Les pourcentages décrivent les parts configurées, pas une capacité finale garantie : un inventaire voisin peut toujours refuser une livraison ou ne l'accepter qu'en partie. En mode « Attendre chaque sortie », une part refusée fait attendre tout le lot ; avec « Attendre chaque sortie » désactivé, une part refusée est redistribuée aux autres sorties. Les livraisons déjà envoyées ne sont jamais annulées.
+
+## Le monde s'arrête sur une erreur à chaque ouverture. Que faire ?
+
+Si le rapport de plantage nomme un bloc (« Ticking block entity »), NeoForge peut retirer ce seul bloc pour que le monde s'ouvre à nouveau :
+
+1. Arrêter le jeu ou le serveur et **copier le dossier du monde**.
+2. Dans `config/neoforge-server.toml`, mettre `removeErroringBlockEntities = true`.
+3. Ouvrir le monde. Seul le bloc en erreur est retiré, avec ce qu'il contenait.
+4. Remettre l'option à `false`, puis [nous envoyer le rapport de plantage](https://gitlab.com/enzodr/mekanism-engineering/-/blob/main/docs/SUPPORT.md).
 
 ## En cassant une machine, perd-on ses réglages ?
 
