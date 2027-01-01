@@ -1,6 +1,6 @@
 // Spallation Transmuter, short version. Every text is [English, French].
 export default {
-  view: { kind: 'block', item: 'spallation_transmuter' },
+  view: { kind: 'block', item: 'spallation_transmuter', yaw: -35 },
   lead: ['Turns 10 mB of Spent Nuclear Waste into 1 mB of Minor Actinides every tick.', "Transforme 10 mB de déchets nucléaires usés en 1 mB d'actinides mineurs à chaque tick."],
   facts: [
     [['Size', 'Taille'], ['1 block', '1 bloc']],

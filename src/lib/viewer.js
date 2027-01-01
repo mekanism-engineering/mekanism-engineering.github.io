@@ -189,7 +189,8 @@ export async function itemObject(id) {
 }
 
 export async function mountBlock(host) {
-  const stage = new Stage(host, { yaw: 35, pitch: 28, pad: 0.02 });
+  // data-yaw: the side to start from, for a block whose work is not seen from the usual one (the Spallation Transmuter's beam)
+  const stage = new Stage(host, { yaw: +host.dataset.yaw || 35, pitch: 28, pad: 0.02 });
   const id = host.dataset.item, focus = host.dataset.focus || null;
   const obj = await itemObject(id);
   stage.root.add(obj);

@@ -486,6 +486,8 @@
  "large-fluid-pump": [
   "mekanismengineering/models/block/large_fluid_pump.json",
   "mekanismengineering/models/block/large_fluid_pump_active.json",
+  "mekanismengineering/models/block/large_fluid_pump_fluid.json",
+  "mekanismengineering/models/block/large_fluid_pump_screw.json",
   "mekanismengineering/models/item/large_fluid_pump.json",
   "mekanismengineering/textures/block/design/casing_dark-06aa02.png",
   "mekanismengineering/textures/block/design/casing_light-5da7bb.png",
@@ -504,7 +506,9 @@
   "mekanismengineering/textures/block/petrogenic/port_input_off.png",
   "mekanismengineering/textures/block/petrogenic/port_output.png",
   "mekanismengineering/textures/block/petrogenic/port_output_off.png",
-  "mekanismengineering/textures/block/petrogenic/port_rim.png"
+  "mekanismengineering/textures/block/petrogenic/port_rim.png",
+  "minecraft/textures/block/water_still.png",
+  "minecraft/textures/block/water_still.png.mcmeta"
  ],
  "petrogenic-synthesis-plant": [
   "mekanism/textures/liquid/steam.png",
@@ -565,11 +569,15 @@
   "minecraft/textures/block/deepslate_top.png",
   "minecraft/textures/block/diorite.png",
   "minecraft/textures/block/granite.png",
+  "minecraft/textures/block/lava_still.png",
+  "minecraft/textures/block/lava_still.png.mcmeta",
   "minecraft/textures/block/obsidian.png",
   "minecraft/textures/block/smooth_basalt.png",
   "minecraft/textures/block/smooth_stone.png",
   "minecraft/textures/block/stone.png",
-  "minecraft/textures/block/tuff.png"
+  "minecraft/textures/block/tuff.png",
+  "minecraft/textures/block/water_still.png",
+  "minecraft/textures/block/water_still.png.mcmeta"
  ],
  "precision-logistical-distributor": [
   "mekanismengineering/models/block/precision_logistical_distributor.json",

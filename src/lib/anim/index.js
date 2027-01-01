@@ -57,6 +57,10 @@ export async function animate(id, ctx) {
     const anim = textureAnimator(onObj);
     if (anim.count) stage.live(now => (active.on ? anim(now) : false), { fps: 30 });
     if (atWork) active.set(true);
+  } else if (!mod) {
+    // a block with one model only (the Circuit Forge's dais): its strips always run, as in the game
+    const anim = textureAnimator(ctx.obj);
+    if (anim.count) stage.live(anim, { fps: 20 });
   }
   const full = { ...ctx, active, onObj, state: () => active.on, choice: (label, items, value, fn) => choice(ctx.host, label, items, value, fn), buildBlock };
   if (mod) await mod(full);

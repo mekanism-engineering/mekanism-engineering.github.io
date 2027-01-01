@@ -78,6 +78,7 @@ export async function getTexture(base, id) {
     const meta = strip > 1 ? await getJson(url + '.mcmeta', true).catch(() => null) : null;
     const frames = t.userData.frames = meta?.animation ? strip : 1;
     if (frames > 1) t.userData.anim = parseAnimation(meta, frames);
+    if (frames > 1 && meta.animation.interpolate) blend(t);
     ok(t);
   }, undefined, () => ko(new Error('missing texture ' + id))))));
   return texCache.get(id);
@@ -88,6 +89,22 @@ function parseAnimation(meta, frames) {
   const a = meta.animation, base = a.frametime || 1;
   const seq = (a.frames || Array.from({ length: frames }, (_, i) => i)).map(f => (typeof f === 'number' ? { i: f, t: base } : { i: f.index, t: f.time || base }));
   return { seq, total: seq.reduce((n, f) => n + f.t, 0) || 1 };
+}
+
+/** A strip whose .mcmeta says `interpolate` fades from each frame to the next: drawn again with one frame per tick. */
+function blend(t) {
+  const { seq, total } = t.userData.anim, img = t.image, w = img.width;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = w * total;
+  const ctx = cv.getContext('2d'); let y = 0;
+  seq.forEach((f, n) => {
+    const next = seq[(n + 1) % seq.length];
+    for (let k = 0; k < f.t; k++, y += w) {
+      ctx.globalAlpha = 1; ctx.drawImage(img, 0, f.i * w, w, w, 0, y, w, w);
+      ctx.globalAlpha = k / f.t; ctx.drawImage(img, 0, next.i * w, w, w, 0, y, w, w);
+    }
+  });
+  t.image = cv; t.needsUpdate = true;
+  t.userData.frames = total; t.userData.anim = { seq: Array.from({ length: total }, (_, i) => ({ i, t: 1 })), total };
 }
 
 /** Index of the strip's frame shown `ms` milliseconds after the start. */
